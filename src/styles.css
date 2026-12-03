@@ -426,8 +426,7 @@ button { font: inherit; color: inherit; }
 }
 .ks-answer.focused { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 .ks-answer.focused:not(.locked) .ks-answer-text::after,
-.ks-answer.focused:not(.locked) .ks-placeholder::before,
-.ks-answer.focused.retype .ks-answer-reveal::after {
+.ks-answer.focused:not(.locked) .ks-placeholder::before {
   content: '';
   display: inline-block;
   width: 2px;
@@ -439,9 +438,9 @@ button { font: inherit; color: inherit; }
 }
 .ks-placeholder { font-size: 15px; color: var(--muted); }
 .ks-answer.bad { background: var(--bad-bg); border-color: var(--bad); animation: shake 0.3s; }
+.ks-answer.nudge { animation: shake 0.3s, nudge 0.6s; }
 .ks-answer-reveal { font-size: 22px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 6px; }
 .ks-answer-reveal .jp { color: var(--bad); font-size: 26px; text-decoration: line-through; }
-.ks-arrow { font-size: 15px; color: var(--muted); }
 
 .ks-stats { display: flex; justify-content: space-between; align-items: center; font-size: 16px; padding: 0 4px; font-variant-numeric: tabular-nums; }
 .ks-combo strong { font-size: 20px; }
@@ -501,6 +500,7 @@ button { font: inherit; color: inherit; }
   75% { transform: translateX(6px); }
 }
 @keyframes blink { 50% { opacity: 0; } }
+@keyframes nudge { from { border-color: var(--bad); background: var(--bad-bg); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }

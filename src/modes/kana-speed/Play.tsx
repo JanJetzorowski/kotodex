@@ -233,23 +233,23 @@ export function Play(props: Props) {
         </div>
       </div>
 
+      {/* The solution is shown under the kana; this box only shows what you type
+          (or, in the timed pause, your wrong answer crossed out). */}
       <div
         key={`a${g.shake}`}
-        class={`ks-answer ${g.reveal ? 'bad' : ''} ${g.phase === 'reveal' ? 'locked' : ''} ${retyping ? 'retype' : ''} ${focused ? 'focused' : ''}`}
+        class={`ks-answer ${g.phase === 'reveal' ? 'bad locked' : ''} ${retyping && g.shake ? 'nudge' : ''} ${focused ? 'focused' : ''}`}
         onClick={onFocusRequest}
       >
-        {g.reveal && !(retyping && g.buffer) ? (
+        {g.phase === 'reveal' && g.reveal ? (
           <span class="ks-answer-reveal">
             <span class="jp" lang="ja">{g.reveal.given ? g.reveal.given.char : g.reveal.typed || '?'}</span>
-            {g.reveal.given && <span class="muted"> ({g.reveal.given.romaji[0]})</span>}
-            <span class="ks-arrow">{retyping ? '→ jetzt tippen:' : '→ richtig:'}</span>
-            <strong>{target.romaji[0]}</strong>
+            {g.reveal.given && <span class="muted">({g.reveal.given.romaji[0]})</span>}
           </span>
         ) : g.buffer ? (
           <span class="ks-answer-text jp" lang="ja">{displayKana(g.buffer, target.script)}</span>
         ) : (
           <span class="ks-placeholder">
-            {g.phase === 'ready' ? 'Lesung tippen – die Zeit startet mit dem ersten Buchstaben' : 'Romaji tippen …'}
+            {g.phase === 'ready' ? 'Lesung tippen – die Zeit startet mit dem ersten Buchstaben' : retyping ? '' : 'Romaji tippen …'}
           </span>
         )}
       </div>
