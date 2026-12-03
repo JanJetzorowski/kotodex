@@ -2,6 +2,7 @@ import { useEffect } from 'preact/hooks';
 import { UpdateBanner } from './components/UpdateBanner';
 import { setSoundEnabled } from './lib/sound';
 import { useRoute } from './lib/router';
+import { KanaSpeedPage } from './modes/kana-speed/KanaSpeed';
 import { ComingSoon } from './pages/ComingSoon';
 import { KanaTab } from './pages/KanaTab';
 import { MoreTab } from './pages/MoreTab';
@@ -20,6 +21,7 @@ const TABS = [
 const FULLSCREEN = ['/kana/speed'];
 
 function Page({ route }: { route: string }) {
+  if (route === '/kana/speed') return <KanaSpeedPage />;
   if (route.startsWith('/kana')) return <KanaTab />;
   if (route.startsWith('/words')) {
     return <ComingSoon title="Wörter" items={['Bild → Wort (4 Optionen)', 'Wort ↔ Bedeutung', 'Hören → Wort', 'Lesung tippen']} />;
