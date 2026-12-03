@@ -66,7 +66,12 @@ Tagesplan, keine Paywall. Langfristiges Ziel: Nihondex vollständig ersetzen (N5
   `removeGlossesDe`, `dropDe`, `useSeq` = falsch verknüpften JMdict-Eintrag umleiten, `onlyFor` =
   nur für eine Schreibung; jeweils mit Begründung) – nie still im Skript oder in `public/data/`.
   Zusätzlich entfernt die Pipeline automatisch eindeutige Eigennamen-Glossen (Orte, Personen, Werke).
-  Jan kann japanische Daten nicht selbst prüfen (Anfänger) – Datenqualität ist Claudes Aufgabe. Betroffene
+  Jan kann japanische Daten nicht selbst prüfen (Anfänger) – Datenqualität ist Claudes Aufgabe.
+- **Übersetzungen Englisch → Deutsch** (Jans Wunsch, 2026-12-03) liegen in `data-manual/translations/`
+  (`words-de.json`: `short` = kurze deutsche Hauptbedeutung aus dem ersten englischen Sinn, `senses` für
+  Wörter ohne JMdict-Deutsch; `kanji-de.json`: deutsche Kanji-Bedeutungen). Von Claude übersetzt, in der
+  App als „aus dem Englischen übersetzt“ gekennzeichnet; Jan kann sie gegen die englische Zeile prüfen.
+  Stand: N5/N4 übersetzt, N3–N1 noch nicht. Betroffene
   Einträge bekommen `manual: true`. Die Pipeline listet verdächtig lange deutsche Bedeutungen
   zur Prüfung auf (JMdict-ger/WaDoku mischt z. B. bei Zahlwörtern fremde Glossen ein).
 

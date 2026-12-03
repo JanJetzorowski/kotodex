@@ -37,9 +37,20 @@ export function WordDetail({ w, meta, progress, onClose }: { w: Word; meta: Word
 
       <WordProgress p={progress} />
 
-      <h3 class="sub-title">Deutsch</h3>
+      {w.shortDe && (
+        <>
+          <h3 class="sub-title">Bedeutung</h3>
+          <p class="word-short">{w.shortDe}</p>
+          <p class="small muted translated-note">aus dem Englischen übersetzt (erster englischer Sinn)</p>
+        </>
+      )}
+
+      <h3 class="sub-title">{w.shortDe ? 'Weitere deutsche Bedeutungen' : 'Deutsch'}</h3>
       {w.meaningsDe.length > 0 ? (
-        <ol class="sense-list">{w.meaningsDe.map((m, i) => <li key={i}>{m}</li>)}</ol>
+        <>
+          <ol class="sense-list">{w.meaningsDe.map((m, i) => <li key={i}>{m}</li>)}</ol>
+          <p class="small muted translated-note">{w.deFromEn ? 'aus dem Englischen übersetzt – JMdict hat für dieses Wort kein Deutsch' : 'aus WaDoku (über JMdict), nicht nach Häufigkeit sortiert'}</p>
+        </>
       ) : (
         <p class="small muted">Keine deutsche Übersetzung in JMdict – siehe Englisch.</p>
       )}

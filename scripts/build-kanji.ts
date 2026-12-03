@@ -6,7 +6,7 @@
 //   npm run data:kanji
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { download, getJson, jmdictRelease, OUT, RAW, untarFirst } from './lib.ts';
+import { download, getJson, jmdictRelease, OUT, RAW, ROOT, untarFirst } from './lib.ts';
 
 const KANJI_DATA_REPO = 'davidluzgouveia/kanji-data';
 const MAX_EXAMPLES = 8;
@@ -31,6 +31,7 @@ interface Kanji {
   examples: string[];
   asWord?: string[];
   parts: string[];
+  deFromEn?: boolean;
 }
 
 async function main() {
@@ -54,6 +55,8 @@ async function main() {
   const krad = (JSON.parse(untarFirst(readFileSync(files.kradfile), '.json').toString('utf8')) as { kanji: Record<string, string[]> }).kanji;
   const levelData = JSON.parse(readFileSync(levelsFile, 'utf8')) as Record<string, { jlpt_new?: number | null }>;
   const byChar = new Map(kd.characters.map((c) => [c.literal, c]));
+  const kanjiDe = (JSON.parse(readFileSync(join(ROOT, 'data-manual', 'translations', 'kanji-de.json'), 'utf8')) as { kanji: Record<string, string[]> }).kanji;
+  let translated = 0;
 
   const words: Word[] = [];
   for (const lvl of [5, 4, 3, 2, 1]) {
@@ -86,7 +89,8 @@ async function main() {
       char,
       on: readings.filter((r) => r.type === 'ja_on').map((r) => r.value),
       kun: readings.filter((r) => r.type === 'ja_kun').map((r) => r.value),
-      meaningsDe: [],
+      meaningsDe: kanjiDe[char] ?? [],
+      ...(kanjiDe[char]?.length ? { deFromEn: true } : {}),
       meaningsEn: meanings,
       strokes: c.misc.strokeCounts[0],
       jlpt: lvl,
@@ -96,6 +100,7 @@ async function main() {
       ...(asWord.length ? { asWord } : {}),
       parts: (krad[char] ?? []).filter((p) => p !== char),
     };
+    if (kanjiDe[char]?.length) translated++;
     if (!perLevel.has(lvl)) perLevel.set(lvl, []);
     perLevel.get(lvl)!.push(entry);
   }
@@ -110,6 +115,7 @@ async function main() {
     const noExample = list.filter((k) => k.examples.length === 0).length;
     console.log(`  N${lvl}: ${list.length} kanji (${noExample} without example word in the JLPT word lists)`);
   }
+  console.log(`  German meanings (translated): ${translated} kanji`);
   if (missing) console.log(`  ${missing} listed kanji not in KANJIDIC2 – skipped`);
 
   writeFileSync(join(OUT, 'kanji-meta.json'), JSON.stringify({

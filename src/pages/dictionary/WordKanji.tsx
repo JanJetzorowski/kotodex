@@ -17,7 +17,7 @@ export function WordKanji({ w }: { w: Word }) {
           <li key={k!.id}>
             <a class="kw-list-word jp" lang="ja" href={`#/dex/kanji?k=${encodeURIComponent(k!.char)}`}>{k!.char}</a>
             <span class="small">
-              <span class="tag-en">EN</span>{k!.meaningsEn.slice(0, 3).join('; ')}
+              {k!.meaningsDe.length ? k!.meaningsDe.slice(0, 3).join('; ') : <><span class="tag-en">EN</span>{k!.meaningsEn.slice(0, 3).join('; ')}</>}
               <br /><span class="muted jp" lang="ja">{readingsText(k!)}</span> <span class="muted">· N{k!.jlpt}</span>
             </span>
           </li>

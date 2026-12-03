@@ -1,9 +1,14 @@
 // Helpers around word meanings shared by the word modes, the dictionary and the dex.
 import type { Word } from '../types';
 
-/** First German sense, or null if JMdict has no German for this word. */
+/** Main German meaning: the short translation of the first English sense if available, else the first German sense. */
 export function primaryDe(w: Word): string | null {
-  return w.meaningsDe[0] ?? null;
+  return w.shortDe ?? w.meaningsDe[0] ?? null;
+}
+
+/** True if what primaryDe shows was translated from English (not WaDoku). */
+export function primaryDeTranslated(w: Word): boolean {
+  return !!w.shortDe || !!w.deFromEn;
 }
 
 export function primaryEn(w: Word): string {
@@ -15,7 +20,7 @@ const norm = (s: string) => s.replace(/\([^)]*\)|\{[^}]*\}|\[[^\]]*\]/g, ' ').re
 /** Gloss set of the first sense (DE + EN), used to avoid two "correct" options. */
 export function primaryGlosses(w: Word): Set<string> {
   const out = new Set<string>();
-  for (const sense of [w.meaningsDe[0], w.meaningsEn[0]]) {
+  for (const sense of [w.shortDe, w.meaningsDe[0], w.meaningsEn[0]]) {
     for (const g of (sense ?? '').split(';')) {
       const n = norm(g);
       if (n) out.add(n);

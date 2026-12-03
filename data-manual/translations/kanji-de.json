@@ -1,0 +1,1187 @@
+{
+ "_info": "German translations of the English JMdict/KANJIDIC2 glosses, made by Claude for kotodex (Jan can check them against the English line shown in the app). Derived from CC BY-SA 4.0 data, therefore also CC BY-SA 4.0.",
+ "kanji": {
+  "日": [
+   "Tag",
+   "Sonne",
+   "Japan",
+   "Zählwort für Tage"
+  ],
+  "一": [
+   "eins",
+   "Radikal Nr. 1"
+  ],
+  "国": [
+   "Land"
+  ],
+  "人": [
+   "Person"
+  ],
+  "年": [
+   "Jahr",
+   "Zählwort für Jahre"
+  ],
+  "大": [
+   "groß"
+  ],
+  "十": [
+   "zehn"
+  ],
+  "二": [
+   "zwei",
+   "Radikal Nr. 7"
+  ],
+  "本": [
+   "Buch",
+   "gegenwärtig",
+   "Haupt-",
+   "Ursprung",
+   "wahr",
+   "Zählwort für lange, zylindrische Dinge"
+  ],
+  "中": [
+   "in",
+   "innen",
+   "Mitte",
+   "Durchschnitt",
+   "Zentrum"
+  ],
+  "長": [
+   "lang",
+   "Leiter",
+   "Vorgesetzter",
+   "älter"
+  ],
+  "出": [
+   "Ausgang",
+   "verlassen",
+   "hinausgehen",
+   "herauskommen",
+   "herausstellen",
+   "hervorstehen"
+  ],
+  "三": [
+   "drei"
+  ],
+  "時": [
+   "Zeit",
+   "Stunde"
+  ],
+  "行": [
+   "gehen",
+   "Reise",
+   "ausführen",
+   "handeln",
+   "Zeile",
+   "Bank"
+  ],
+  "見": [
+   "sehen",
+   "Aussichten",
+   "Idee",
+   "Meinung",
+   "anschauen",
+   "sichtbar"
+  ],
+  "月": [
+   "Monat",
+   "Mond"
+  ],
+  "後": [
+   "hinter",
+   "hinten",
+   "später"
+  ],
+  "前": [
+   "vorne",
+   "vor"
+  ],
+  "生": [
+   "Leben",
+   "echt",
+   "Geburt"
+  ],
+  "五": [
+   "fünf"
+  ],
+  "間": [
+   "Abstand",
+   "Zwischenraum"
+  ],
+  "上": [
+   "über",
+   "oben"
+  ],
+  "東": [
+   "Osten"
+  ],
+  "四": [
+   "vier"
+  ],
+  "今": [
+   "jetzt"
+  ],
+  "金": [
+   "Gold"
+  ],
+  "九": [
+   "neun"
+  ],
+  "入": [
+   "eintreten",
+   "einfügen"
+  ],
+  "学": [
+   "Studium",
+   "Lernen",
+   "Wissenschaft"
+  ],
+  "高": [
+   "hoch",
+   "teuer"
+  ],
+  "円": [
+   "Kreis",
+   "Yen",
+   "rund"
+  ],
+  "子": [
+   "Kind",
+   "Zeichen der Ratte",
+   "23–1 Uhr",
+   "erstes Zeichen des chinesischen Tierkreises"
+  ],
+  "外": [
+   "außen"
+  ],
+  "八": [
+   "acht",
+   "Radikal Nr. 12"
+  ],
+  "六": [
+   "sechs"
+  ],
+  "下": [
+   "unter",
+   "hinunter",
+   "hinabsteigen",
+   "geben",
+   "niedrig",
+   "minderwertig"
+  ],
+  "来": [
+   "kommen",
+   "fällig",
+   "nächste",
+   "verursachen",
+   "werden"
+  ],
+  "気": [
+   "Geist",
+   "Gemüt",
+   "Luft",
+   "Atmosphäre",
+   "Stimmung"
+  ],
+  "小": [
+   "klein"
+  ],
+  "七": [
+   "sieben"
+  ],
+  "山": [
+   "Berg"
+  ],
+  "話": [
+   "Erzählung",
+   "Gespräch"
+  ],
+  "女": [
+   "Frau",
+   "weiblich"
+  ],
+  "北": [
+   "Norden"
+  ],
+  "午": [
+   "Mittag",
+   "Zeichen des Pferdes",
+   "11–13 Uhr",
+   "siebtes Zeichen des chinesischen Tierkreises"
+  ],
+  "百": [
+   "hundert"
+  ],
+  "書": [
+   "schreiben"
+  ],
+  "先": [
+   "zuvor",
+   "voraus",
+   "vorherig",
+   "Zukunft",
+   "Vorrang"
+  ],
+  "名": [
+   "Name",
+   "bekannt",
+   "angesehen",
+   "Ruf"
+  ],
+  "川": [
+   "Bach",
+   "Fluss",
+   "Radikal Nr. 47"
+  ],
+  "千": [
+   "tausend"
+  ],
+  "水": [
+   "Wasser"
+  ],
+  "半": [
+   "Hälfte",
+   "Mitte",
+   "ungerade Zahl",
+   "halb-",
+   "teil-"
+  ],
+  "男": [
+   "Mann"
+  ],
+  "西": [
+   "Westen",
+   "Spanien"
+  ],
+  "電": [
+   "Elektrizität"
+  ],
+  "校": [
+   "Prüfung",
+   "Schule",
+   "Druck",
+   "Korrekturfahne",
+   "Korrektur"
+  ],
+  "語": [
+   "Wort",
+   "Rede",
+   "Sprache"
+  ],
+  "土": [
+   "Erdreich",
+   "Erde",
+   "Boden",
+   "Türkei"
+  ],
+  "木": [
+   "Baum",
+   "Holz"
+  ],
+  "聞": [
+   "hören",
+   "fragen",
+   "zuhören"
+  ],
+  "食": [
+   "essen",
+   "Nahrung"
+  ],
+  "車": [
+   "Auto"
+  ],
+  "何": [
+   "was"
+  ],
+  "南": [
+   "Süden"
+  ],
+  "万": [
+   "zehntausend",
+   "10.000"
+  ],
+  "毎": [
+   "jeder"
+  ],
+  "白": [
+   "weiß"
+  ],
+  "天": [
+   "Himmel",
+   "kaiserlich"
+  ],
+  "母": [
+   "Mutter"
+  ],
+  "火": [
+   "Feuer"
+  ],
+  "右": [
+   "rechts"
+  ],
+  "読": [
+   "lesen"
+  ],
+  "友": [
+   "Freund"
+  ],
+  "左": [
+   "links"
+  ],
+  "休": [
+   "ausruhen",
+   "freier Tag",
+   "sich zurückziehen",
+   "schlafen"
+  ],
+  "父": [
+   "Vater"
+  ],
+  "雨": [
+   "Regen"
+  ],
+  "会": [
+   "Versammlung",
+   "treffen",
+   "Feier",
+   "Vereinigung",
+   "Unterredung",
+   "zusammenfügen"
+  ],
+  "同": [
+   "gleich",
+   "übereinstimmen",
+   "gleichwertig"
+  ],
+  "事": [
+   "Angelegenheit",
+   "Sache",
+   "Tatsache",
+   "Geschäft",
+   "Grund",
+   "möglicherweise"
+  ],
+  "自": [
+   "selbst"
+  ],
+  "社": [
+   "Unternehmen",
+   "Firma",
+   "Büro",
+   "Gesellschaft",
+   "Schrein"
+  ],
+  "発": [
+   "Abfahrt",
+   "Entladung",
+   "veröffentlichen",
+   "aussenden",
+   "enthüllen",
+   "Zählwort für Schüsse"
+  ],
+  "者": [
+   "jemand",
+   "Person"
+  ],
+  "地": [
+   "Boden",
+   "Erde"
+  ],
+  "業": [
+   "Geschäft",
+   "Beruf",
+   "Künste",
+   "Leistung"
+  ],
+  "方": [
+   "Richtung",
+   "Person",
+   "Alternative"
+  ],
+  "新": [
+   "neu"
+  ],
+  "場": [
+   "Ort",
+   "Platz"
+  ],
+  "員": [
+   "Angestellter",
+   "Mitglied",
+   "Anzahl",
+   "Zuständiger"
+  ],
+  "立": [
+   "aufstehen",
+   "sich erheben",
+   "aufstellen",
+   "errichten"
+  ],
+  "開": [
+   "öffnen",
+   "entfalten",
+   "entsiegeln"
+  ],
+  "手": [
+   "Hand"
+  ],
+  "力": [
+   "Kraft",
+   "Stärke",
+   "stark",
+   "Anstrengung",
+   "durchhalten",
+   "sich anstrengen"
+  ],
+  "問": [
+   "Frage",
+   "fragen",
+   "Problem"
+  ],
+  "代": [
+   "Ersatz",
+   "ersetzen",
+   "Zeitalter",
+   "Zählwort für Lebensjahrzehnte, Epochen usw.",
+   "Generation",
+   "Gebühr"
+  ],
+  "明": [
+   "hell",
+   "Licht"
+  ],
+  "動": [
+   "bewegen",
+   "Bewegung",
+   "verändern",
+   "Verwirrung",
+   "verschieben",
+   "schütteln"
+  ],
+  "京": [
+   "Hauptstadt",
+   "10^16"
+  ],
+  "目": [
+   "Auge",
+   "Klasse",
+   "Blick",
+   "Einsicht",
+   "Erfahrung",
+   "Fürsorge"
+  ],
+  "通": [
+   "Verkehr",
+   "durchgehen",
+   "Straße",
+   "pendeln",
+   "Zählwort für Briefe, Notizen, Dokumente usw."
+  ],
+  "言": [
+   "sagen",
+   "Wort"
+  ],
+  "理": [
+   "Logik",
+   "Anordnung",
+   "Grund",
+   "Gerechtigkeit",
+   "Wahrheit"
+  ],
+  "体": [
+   "Körper",
+   "Substanz",
+   "Objekt",
+   "Wirklichkeit",
+   "Zählwort für Bildnisse"
+  ],
+  "田": [
+   "Reisfeld"
+  ],
+  "主": [
+   "Herr",
+   "Oberhaupt",
+   "Gebieter",
+   "Hauptsache",
+   "Haupt-"
+  ],
+  "題": [
+   "Thema",
+   "Gegenstand"
+  ],
+  "意": [
+   "Idee",
+   "Sinn",
+   "Herz",
+   "Gedanke",
+   "Wunsch",
+   "Vorliebe"
+  ],
+  "不": [
+   "negativ",
+   "un-",
+   "schlecht",
+   "hässlich",
+   "ungeschickt"
+  ],
+  "作": [
+   "machen",
+   "Herstellung",
+   "zubereiten",
+   "bauen"
+  ],
+  "用": [
+   "nutzen",
+   "Angelegenheit",
+   "Dienst",
+   "benutzen",
+   "verwenden"
+  ],
+  "度": [
+   "Grad",
+   "Vorkommnis",
+   "Mal",
+   "Zählwort für Vorkommnisse",
+   "erwägen",
+   "Haltung"
+  ],
+  "強": [
+   "stark"
+  ],
+  "公": [
+   "öffentlich",
+   "Fürst",
+   "offiziell",
+   "staatlich"
+  ],
+  "持": [
+   "halten",
+   "haben"
+  ],
+  "野": [
+   "Ebene",
+   "Feld",
+   "ländlich",
+   "Zivilleben"
+  ],
+  "以": [
+   "mittels",
+   "weil",
+   "angesichts",
+   "verglichen mit"
+  ],
+  "思": [
+   "denken"
+  ],
+  "家": [
+   "Haus",
+   "Zuhause",
+   "Familie",
+   "Profi",
+   "Experte",
+   "Darsteller"
+  ],
+  "世": [
+   "Generation",
+   "Welt",
+   "Gesellschaft",
+   "Öffentlichkeit"
+  ],
+  "多": [
+   "viele",
+   "häufig",
+   "viel"
+  ],
+  "正": [
+   "richtig",
+   "Gerechtigkeit",
+   "rechtschaffen",
+   "10^40"
+  ],
+  "安": [
+   "entspannen",
+   "billig",
+   "niedrig",
+   "ruhig",
+   "zufrieden",
+   "friedlich"
+  ],
+  "院": [
+   "Institut",
+   "Einrichtung",
+   "Tempel",
+   "Herrenhaus",
+   "Schule"
+  ],
+  "心": [
+   "Herz",
+   "Geist",
+   "Seele",
+   "Radikal Nr. 61"
+  ],
+  "界": [
+   "Welt",
+   "Grenze"
+  ],
+  "教": [
+   "lehren",
+   "Glaube",
+   "Lehre"
+  ],
+  "文": [
+   "Satz",
+   "Literatur",
+   "Stil",
+   "Kunst",
+   "Verzierung",
+   "Radikal Nr. 67"
+  ],
+  "元": [
+   "Anfang",
+   "frühere Zeit",
+   "Ursprung"
+  ],
+  "重": [
+   "schwer",
+   "wichtig",
+   "schätzen",
+   "achten",
+   "aufstapeln",
+   "-fach"
+  ],
+  "近": [
+   "nah",
+   "bald",
+   "verwandt",
+   "gleichbedeutend"
+  ],
+  "考": [
+   "erwägen",
+   "überdenken"
+  ],
+  "画": [
+   "Pinselstrich",
+   "Bild"
+  ],
+  "海": [
+   "Meer",
+   "Ozean"
+  ],
+  "売": [
+   "verkaufen"
+  ],
+  "知": [
+   "wissen",
+   "Weisheit"
+  ],
+  "道": [
+   "Weg",
+   "Straße",
+   "Bezirk",
+   "Kurs",
+   "Moral",
+   "Lehre"
+  ],
+  "集": [
+   "sammeln",
+   "sich treffen",
+   "sich versammeln",
+   "schwärmen",
+   "sich scharen"
+  ],
+  "別": [
+   "trennen",
+   "abzweigen",
+   "sich gabeln",
+   "anderer",
+   "extra",
+   "besonders"
+  ],
+  "物": [
+   "Ding",
+   "Gegenstand",
+   "Sache"
+  ],
+  "使": [
+   "benutzen",
+   "entsenden",
+   "anordnen",
+   "Bote",
+   "Botschafter",
+   "veranlassen"
+  ],
+  "品": [
+   "Waren",
+   "Vornehmheit",
+   "Würde",
+   "Artikel",
+   "Zählwort für Menügänge"
+  ],
+  "計": [
+   "aushecken",
+   "planen",
+   "Vorhaben",
+   "messen"
+  ],
+  "死": [
+   "Tod",
+   "sterben"
+  ],
+  "特": [
+   "besonders"
+  ],
+  "私": [
+   "privat",
+   "ich",
+   "mich"
+  ],
+  "始": [
+   "beginnen",
+   "anfangen"
+  ],
+  "朝": [
+   "Morgen",
+   "Dynastie",
+   "Regime",
+   "Epoche",
+   "Periode",
+   "(Nord-)Korea"
+  ],
+  "運": [
+   "tragen",
+   "Glück",
+   "Schicksal",
+   "Los",
+   "transportieren",
+   "Fortschritt"
+  ],
+  "終": [
+   "Ende",
+   "beenden"
+  ],
+  "台": [
+   "Sockel",
+   "Gestell",
+   "Zählwort für Maschinen und Fahrzeuge"
+  ],
+  "広": [
+   "weit",
+   "breit",
+   "geräumig"
+  ],
+  "住": [
+   "wohnen",
+   "ansässig sein",
+   "leben",
+   "bewohnen"
+  ],
+  "真": [
+   "wahr",
+   "Wirklichkeit",
+   "buddhistische Sekte"
+  ],
+  "有": [
+   "besitzen",
+   "haben",
+   "existieren",
+   "geschehen",
+   "vorkommen",
+   "ungefähr"
+  ],
+  "口": [
+   "Mund"
+  ],
+  "少": [
+   "wenige",
+   "wenig"
+  ],
+  "町": [
+   "Stadt",
+   "Dorf",
+   "Häuserblock",
+   "Straße"
+  ],
+  "料": [
+   "Gebühr",
+   "Materialien"
+  ],
+  "工": [
+   "Handwerk",
+   "Bau",
+   "Radikal Nr. 48"
+  ],
+  "建": [
+   "bauen"
+  ],
+  "空": [
+   "leer",
+   "Himmel",
+   "Leere",
+   "unbesetzt",
+   "Vakuum"
+  ],
+  "急": [
+   "sich beeilen",
+   "Notfall",
+   "plötzlich",
+   "steil"
+  ],
+  "止": [
+   "stoppen",
+   "anhalten"
+  ],
+  "送": [
+   "begleiten",
+   "schicken"
+  ],
+  "切": [
+   "schneiden",
+   "Abtrennung",
+   "scharf sein"
+  ],
+  "転": [
+   "sich drehen",
+   "umdrehen",
+   "wechseln"
+  ],
+  "研": [
+   "polieren",
+   "Erforschung",
+   "schärfen"
+  ],
+  "足": [
+   "Bein",
+   "Fuß",
+   "ausreichen",
+   "Zählwort für Schuhpaare"
+  ],
+  "究": [
+   "Forschung",
+   "Studium"
+  ],
+  "楽": [
+   "Musik",
+   "Bequemlichkeit",
+   "Leichtigkeit"
+  ],
+  "起": [
+   "wecken",
+   "aufwachen",
+   "aufstehen"
+  ],
+  "着": [
+   "anziehen",
+   "ankommen",
+   "tragen",
+   "Zählwort für Anzüge"
+  ],
+  "店": [
+   "Geschäft",
+   "Laden"
+  ],
+  "病": [
+   "krank"
+  ],
+  "質": [
+   "Substanz",
+   "Qualität",
+   "Materie",
+   "Temperament"
+  ],
+  "待": [
+   "warten",
+   "abhängen von"
+  ],
+  "試": [
+   "testen",
+   "versuchen",
+   "Versuch",
+   "Experiment",
+   "Feuerprobe"
+  ],
+  "族": [
+   "Stamm",
+   "Familie"
+  ],
+  "銀": [
+   "Silber"
+  ],
+  "早": [
+   "früh",
+   "schnell"
+  ],
+  "映": [
+   "widerspiegeln",
+   "Spiegelung",
+   "Projektion"
+  ],
+  "親": [
+   "Elternteil",
+   "Innigkeit",
+   "Verwandter",
+   "Vertrautheit",
+   "Geber (Kartenspiel)"
+  ],
+  "験": [
+   "Überprüfung",
+   "Wirkung",
+   "Prüfung"
+  ],
+  "英": [
+   "England",
+   "Englisch",
+   "Held",
+   "hervorragend",
+   "Blütenkelch"
+  ],
+  "医": [
+   "Arzt",
+   "Medizin"
+  ],
+  "仕": [
+   "aufwarten",
+   "Tun",
+   "Beamter",
+   "dienen"
+  ],
+  "去": [
+   "fort",
+   "vergangen",
+   "aufhören",
+   "verlassen",
+   "verstreichen",
+   "beseitigen"
+  ],
+  "味": [
+   "Aroma",
+   "Geschmack"
+  ],
+  "写": [
+   "kopieren",
+   "fotografiert werden",
+   "beschreiben"
+  ],
+  "字": [
+   "Schriftzeichen",
+   "Buchstabe",
+   "Wort",
+   "Ortsteil"
+  ],
+  "答": [
+   "Lösung",
+   "Antwort"
+  ],
+  "夜": [
+   "Nacht",
+   "Abend"
+  ],
+  "音": [
+   "Klang",
+   "Geräusch"
+  ],
+  "注": [
+   "gießen",
+   "bewässern",
+   "einfließen",
+   "sich konzentrieren auf",
+   "Anmerkungen",
+   "Kommentar"
+  ],
+  "帰": [
+   "Heimkehr",
+   "ankommen",
+   "führen zu",
+   "hinauslaufen auf"
+  ],
+  "古": [
+   "alt"
+  ],
+  "歌": [
+   "Lied",
+   "singen"
+  ],
+  "買": [
+   "kaufen"
+  ],
+  "悪": [
+   "schlecht",
+   "Laster",
+   "Schurke",
+   "falsch",
+   "böse",
+   "unrecht"
+  ],
+  "図": [
+   "Landkarte",
+   "Zeichnung",
+   "Plan",
+   "außergewöhnlich",
+   "kühn"
+  ],
+  "週": [
+   "Woche"
+  ],
+  "室": [
+   "Zimmer",
+   "Wohnung",
+   "Kammer",
+   "Gewächshaus",
+   "Keller"
+  ],
+  "歩": [
+   "zu Fuß gehen",
+   "Zählwort für Schritte"
+  ],
+  "風": [
+   "Wind",
+   "Luft",
+   "Stil",
+   "Art"
+  ],
+  "紙": [
+   "Papier"
+  ],
+  "黒": [
+   "schwarz"
+  ],
+  "花": [
+   "Blume"
+  ],
+  "春": [
+   "Frühlingszeit",
+   "Frühling"
+  ],
+  "赤": [
+   "rot"
+  ],
+  "青": [
+   "blau",
+   "grün"
+  ],
+  "館": [
+   "Gebäude",
+   "Herrenhaus",
+   "großes Gebäude",
+   "Palast"
+  ],
+  "屋": [
+   "Dach",
+   "Haus",
+   "Laden",
+   "Händler",
+   "Verkäufer"
+  ],
+  "色": [
+   "Farbe"
+  ],
+  "走": [
+   "rennen"
+  ],
+  "秋": [
+   "Herbst"
+  ],
+  "夏": [
+   "Sommer"
+  ],
+  "習": [
+   "lernen"
+  ],
+  "駅": [
+   "Bahnhof"
+  ],
+  "洋": [
+   "Ozean",
+   "Meer",
+   "ausländisch",
+   "westlicher Stil"
+  ],
+  "旅": [
+   "Reise",
+   "reisen"
+  ],
+  "服": [
+   "Kleidung",
+   "zugeben",
+   "gehorchen",
+   "erfüllen"
+  ],
+  "夕": [
+   "Abend"
+  ],
+  "借": [
+   "sich leihen",
+   "mieten"
+  ],
+  "曜": [
+   "Wochentag"
+  ],
+  "飲": [
+   "trinken",
+   "rauchen",
+   "einnehmen"
+  ],
+  "肉": [
+   "Fleisch"
+  ],
+  "貸": [
+   "verleihen"
+  ],
+  "堂": [
+   "öffentlicher Saal",
+   "Halle"
+  ],
+  "鳥": [
+   "Vogel",
+   "Huhn"
+  ],
+  "飯": [
+   "Mahlzeit",
+   "gekochter Reis"
+  ],
+  "勉": [
+   "Anstrengung",
+   "Bemühung",
+   "ermutigen",
+   "streben",
+   "sich bemühen",
+   "fleißig"
+  ],
+  "冬": [
+   "Winter"
+  ],
+  "昼": [
+   "tagsüber",
+   "Mittag"
+  ],
+  "茶": [
+   "Tee"
+  ],
+  "弟": [
+   "jüngerer Bruder",
+   "treuer Dienst an Älteren"
+  ],
+  "牛": [
+   "Rind"
+  ],
+  "魚": [
+   "Fisch"
+  ],
+  "兄": [
+   "älterer Bruder",
+   "großer Bruder"
+  ],
+  "犬": [
+   "Hund"
+  ],
+  "妹": [
+   "jüngere Schwester"
+  ],
+  "姉": [
+   "ältere Schwester"
+  ],
+  "漢": [
+   "sino-",
+   "China"
+  ]
+ }
+}

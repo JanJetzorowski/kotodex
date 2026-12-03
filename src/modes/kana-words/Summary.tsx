@@ -1,5 +1,6 @@
 import { MistakeList } from '../kana/MistakeList';
 import { Headword } from '../../pages/dictionary/Ruby';
+import { primaryDe } from '../../data/wordMeaning';
 import { configLabel, type WordsConfig } from './config';
 import type { WordsStats } from './Play';
 
@@ -45,7 +46,7 @@ export function Summary({ config, stats: s, onAgain, onSetup, onExit }: Props) {
             {unique.map((w) => (
               <li key={w.id}>
                 <span class="kw-list-word"><Headword w={w} /></span>
-                <span class="muted small">{w.meaningsDe[0] ?? w.meaningsEn[0]}</span>
+                <span class="muted small">{primaryDe(w) ?? w.meaningsEn[0]}</span>
               </li>
             ))}
           </ul>

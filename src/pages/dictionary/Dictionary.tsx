@@ -7,6 +7,7 @@ import { loadAllWords, type WordsMeta } from '../../data/words';
 import { useAsync } from '../../lib/useAsync';
 import type { Word } from '../../types';
 import { Headword } from './Ruby';
+import { primaryDe } from '../../data/wordMeaning';
 import { buildIndex, search, sortByReading } from './search';
 import { WordDetail } from './WordDetail';
 
@@ -90,7 +91,7 @@ function Dictionary({ meta, words }: { meta: WordsMeta; words: Word[] }) {
                 <span class="pill">N{w.jlpt}</span>
               </span>
               <span class="dict-meaning">
-                {w.meaningsDe[0] ?? <><span class="tag-en">EN</span>{w.meaningsEn[0]}</>}
+                {primaryDe(w) ?? <><span class="tag-en">EN</span>{w.meaningsEn[0]}</>}
               </span>
             </button>
           </li>

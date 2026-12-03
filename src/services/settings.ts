@@ -6,9 +6,11 @@ export type Theme = 'system' | 'dark' | 'light';
 export interface Settings {
   sound: boolean;
   theme: Theme;
+  /** Small English line under German meanings in quizzes (to compare with translations). */
+  showEnglish: boolean;
 }
 
-export const DEFAULT_SETTINGS: Settings = { sound: true, theme: 'system' };
+export const DEFAULT_SETTINGS: Settings = { sound: true, theme: 'system', showEnglish: true };
 
 const THEME_LS_KEY = 'kotodex.theme';
 

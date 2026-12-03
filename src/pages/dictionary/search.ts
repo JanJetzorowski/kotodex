@@ -55,7 +55,7 @@ export function buildIndex(words: Word[]): Indexed[] {
       kanji: w.kanji ?? '',
       romaji: romaji.replace(/[^a-z]/g, ''),
       loose: looseRomaji(romaji),
-      de: glosses(w.meaningsDe, false),
+      de: glosses(w.shortDe ? [w.shortDe, ...w.meaningsDe] : w.meaningsDe, false),
       en: glosses(w.meaningsEn, true),
     };
   });

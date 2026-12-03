@@ -1,0 +1,4071 @@
+{
+ "_info": "German translations of the English JMdict/KANJIDIC2 glosses, made by Claude for kotodex (Jan can check them against the English line shown in the app). Derived from CC BY-SA 4.0 data, therefore also CC BY-SA 4.0. \"short\" = translation of the first English sense (used as the main German meaning); \"senses\" = all senses, only for words without German in JMdict.",
+ "words": {
+  "jm-1198180": {
+   "short": "treffen; begegnen; (jmdn.) sehen"
+  },
+  "jm-1381380": {
+   "short": "Blau; Azur"
+  },
+  "jm-1381390": {
+   "short": "blau; azurblau"
+  },
+  "jm-2013900": {
+   "short": "Rot; Purpurrot; Scharlachrot"
+  },
+  "jm-1383240": {
+   "short": "rot; purpurrot; scharlachrot"
+  },
+  "jm-1532350": {
+   "short": "hell; licht; gut beleuchtet"
+  },
+  "jm-1332650": {
+   "short": "Herbst"
+  },
+  "jm-1586270": {
+   "short": "aufgehen; sich öffnen (z. B. Türen)"
+  },
+  "jm-1202450": {
+   "short": "öffnen (Tür usw.); auspacken; aufschließen"
+  },
+  "jm-1352320": {
+   "short": "heben; hochheben; erhöhen"
+  },
+  "jm-1428280": {
+   "short": "Morgen"
+  },
+  "jm-1586330": {
+   "short": "Frühstück"
+  },
+  "jm-1584640": {
+   "short": "übermorgen"
+  },
+  "jm-1404630": {
+   "short": "Fuß; Pfote; Arm (eines Tintenfisches usw.)"
+  },
+  "jm-1584660": {
+   "short": "morgen"
+  },
+  "jm-1000320": {
+   "short": "dort; dort drüben; jener Ort"
+  },
+  "jm-1542160": {
+   "short": "spielen; sich vergnügen; Spaß haben"
+  },
+  "jm-1586420": {
+   "short": "warm; mild; angenehm heiß"
+  },
+  "jm-1582310": {
+   "short": "Kopf"
+  },
+  "jm-1361490": {
+   "short": "neu; frisch; aktuell; modern"
+  },
+  "jm-1483185": {
+   "short": "dorthin; in diese Richtung; dort drüben"
+  },
+  "jm-1343460": {
+   "short": "heiß (Wetter); warm; schwül"
+  },
+  "jm-1467720": {
+   "short": "heiß (bei Berührung)"
+  },
+  "jm-1275320": {
+   "short": "dick; tief; schwer"
+  },
+  "jm-1483185-あっち": {
+   "short": "dorthin; in diese Richtung; dort drüben"
+  },
+  "jm-1269320": {
+   "short": "hinten; Rückseite"
+  },
+  "jm-1223615": {
+   "short": "du; Sie"
+  },
+  "jm-1249900": {
+   "short": "älterer Bruder"
+  },
+  "jm-1307630": {
+   "short": "ältere Schwester"
+  },
+  "jm-1000430": {
+   "short": "sag mal; also; äh; ähm"
+  },
+  "jm-1017760": {
+   "short": "Wohnhaus; Mietshaus; Apartmenthaus"
+  },
+  "jm-1547450": {
+   "short": "sich übergießen (z. B. mit Wasser); (eine Dusche) nehmen; sich sonnen; baden in"
+  },
+  "jm-1218380": {
+   "short": "gefährlich; riskant; unsicher; heikel"
+  },
+  "jm-1213400": {
+   "short": "süß (im Geschmack); süß; zuckrig; gezuckert"
+  },
+  "jm-1584930": {
+   "short": "Rest; Überrest; Überschuss; Essensreste"
+  },
+  "jm-1171900": {
+   "short": "Regen"
+  },
+  "jm-1153520": {
+   "short": "Bonbon; Toffee"
+  },
+  "jm-1390930": {
+   "short": "waschen; reinigen; spülen"
+  },
+  "jm-1296400": {
+   "short": "sein; existieren; vorhanden sein"
+  },
+  "jm-1514320": {
+   "short": "gehen; laufen; zu Fuß gehen"
+  },
+  "jm-1000580": {
+   "short": "das (dort); jenes Ding"
+  },
+  "jm-2820690": {
+   "short": "gut; ausgezeichnet; schön; angenehm",
+   "senses": [
+    "gut; ausgezeichnet; schön; nett; angenehm",
+    "ausreichend; genug; fertig; bereit",
+    "vorteilhaft; lohnend; nützlich",
+    "okay; in Ordnung; kein Problem",
+    "nein danke; brauche ich nicht; nicht nötig"
+   ]
+  },
+  "jm-1605820": {
+   "short": "gut; ausgezeichnet; schön; angenehm"
+  },
+  "jm-1583250": {
+   "short": "nein"
+  },
+  "jm-1587040": {
+   "short": "sagen; äußern; erklären"
+  },
+  "jm-1191730": {
+   "short": "Haus; Wohnung; Zuhause; Heim"
+  },
+  "jm-2845606": {
+   "short": "wie; auf welche Weise; wie wäre es mit"
+  },
+  "jm-1578850": {
+   "short": "gehen; fahren; sich (hin)bewegen; aufbrechen (nach)"
+  },
+  "jm-1219960": {
+   "short": "wie viele"
+  },
+  "jm-1219980": {
+   "short": "wie viel"
+  },
+  "jm-1421700": {
+   "short": "Teich"
+  },
+  "jm-1159980": {
+   "short": "Arzt; Ärztin; Mediziner"
+  },
+  "jm-1157070": {
+   "short": "Stuhl; Sitz; Hocker; Bank"
+  },
+  "jm-1519290": {
+   "short": "beschäftigt; vielbeschäftigt; hektisch"
+  },
+  "jm-1432680": {
+   "short": "schmerzhaft; wund; weh"
+  },
+  "jm-1160790": {
+   "short": "eins; 1"
+  },
+  "jm-1576260": {
+   "short": "ein Tag"
+  },
+  "jm-1165970": {
+   "short": "Nummer eins; erster; erster Platz"
+  },
+  "jm-1188760": {
+   "short": "wann; um wie viel Uhr; wie bald",
+   "senses": [
+    "wann; um wie viel Uhr; wie bald",
+    "gewöhnliche Zeiten; normale Tage"
+   ]
+  },
+  "jm-1268570": {
+   "short": "Fünfter (Tag des Monats)"
+  },
+  "jm-1163400": {
+   "short": "zusammen; gemeinsam"
+  },
+  "jm-1268070": {
+   "short": "fünf"
+  },
+  "jm-1188890": {
+   "short": "immer; die ganze Zeit; stets"
+  },
+  "jm-1258330": {
+   "short": "Hund"
+  },
+  "jm-1288850": {
+   "short": "jetzt; Gegenwart; gerade eben; gleich"
+  },
+  "jm-1156800": {
+   "short": "Bedeutung; Sinn"
+  },
+  "jm-1524590": {
+   "short": "jüngere Schwester"
+  },
+  "jm-1587610": {
+   "short": "unangenehm; widerwillig; nicht wollen; abgeneigt"
+  },
+  "jm-1582820": {
+   "short": "Eingang; Zugang; Tor"
+  },
+  "jm-1577980": {
+   "short": "sein (bei Lebewesen); da sein; existieren"
+  },
+  "jm-1546640": {
+   "short": "nötig sein; gebraucht werden; brauchen; benötigen"
+  },
+  "jm-1465610": {
+   "short": "hineintun; hereinlassen; hineinstecken; einfügen"
+  },
+  "jm-1357600": {
+   "short": "Farbe; Farbton; Tönung"
+  },
+  "jm-1587850": {
+   "short": "verschieden; vielerlei; allerlei"
+  },
+  "jm-1352130": {
+   "short": "oben; über; auf"
+  },
+  "jm-1269410": {
+   "short": "hinten; Rücken; Rückseite"
+  },
+  "jm-1475480": {
+   "short": "dünn (von Gegenständen)"
+  },
+  "jm-1193180": {
+   "short": "Lied; Gesang"
+  },
+  "jm-1588120": {
+   "short": "singen"
+  },
+  "jm-1378690": {
+   "short": "geboren werden"
+  },
+  "jm-1201190": {
+   "short": "Meer; Ozean; See"
+  },
+  "jm-1473950": {
+   "short": "verkaufen"
+  },
+  "jm-1481920": {
+   "short": "laut; lärmend"
+  },
+  "jm-1580340": {
+   "short": "Mantel; Jacke; Oberbekleidung"
+  },
+  "jm-1202270": {
+   "short": "Bild; Zeichnung; Gemälde; Skizze"
+  },
+  "jm-1173720": {
+   "short": "Film; Kinofilm"
+  },
+  "jm-1173750": {
+   "short": "Kino; Filmtheater"
+  },
+  "jm-1174420": {
+   "short": "Englisch (Sprache)"
+  },
+  "jm-1001140": {
+   "short": "ja; richtig; stimmt"
+  },
+  "jm-1175140": {
+   "short": "Bahnhof; Station"
+  },
+  "jm-1030630": {
+   "short": "Aufzug; Fahrstuhl"
+  },
+  "jm-1178590": {
+   "short": "Bleistift"
+  },
+  "jm-1486650": {
+   "short": "lecker; köstlich; schmackhaft; gut (schmeckend)"
+  },
+  "jm-1407460": {
+   "short": "viel; viele; zahlreich"
+  },
+  "jm-1588880": {
+   "short": "groß; riesig"
+  },
+  "jm-1412890": {
+   "short": "groß; riesig"
+  },
+  "jm-1414220": {
+   "short": "Menschenmenge; viele Leute"
+  },
+  "jm-1002650": {
+   "short": "Mutter; Mama; Mutti"
+  },
+  "jm-1001710": {
+   "short": "Süßigkeiten; Süßwaren; Konfekt; Kuchen"
+  },
+  "jm-1001820": {
+   "short": "Geld"
+  },
+  "jm-1223640": {
+   "short": "aufstehen; sich erheben; aufflammen (Feuer)"
+  },
+  "jm-1421850": {
+   "short": "legen; stellen; setzen"
+  },
+  "jm-1179330": {
+   "short": "Ehefrau; Ihre Frau; seine Frau; verheiratete Frau"
+  },
+  "jm-1329015": {
+   "short": "Alkohol; Sake",
+   "senses": [
+    "Alkohol; Sake"
+   ]
+  },
+  "jm-1299685": {
+   "short": "Teller; Schale",
+   "senses": [
+    "Teller; Schale"
+   ]
+  },
+  "jm-1002320": {
+   "short": "Großvater; Opa"
+  },
+  "jm-1236900": {
+   "short": "lehren; unterrichten; beibringen"
+  },
+  "jm-2261490": {
+   "short": "Onkel"
+  },
+  "jm-1180470": {
+   "short": "drücken; schieben; stoßen"
+  },
+  "jm-1421970": {
+   "short": "langsam"
+  },
+  "jm-1002430": {
+   "short": "Tee (bes. grüner Tee oder Gerstentee)"
+  },
+  "jm-1002100": {
+   "short": "Toilette; WC; Waschraum"
+  },
+  "jm-1002590": {
+   "short": "Vater; Papa; Vati"
+  },
+  "jm-1581930": {
+   "short": "jüngerer Bruder; kleiner Bruder"
+  },
+  "jm-1419990": {
+   "short": "Mann; männlich"
+  },
+  "jm-1420010": {
+   "short": "Junge; Sohn; männliches Baby"
+  },
+  "jm-1576050": {
+   "short": "vorgestern"
+  },
+  "jm-1576060": {
+   "short": "vorletztes Jahr"
+  },
+  "jm-1414170": {
+   "short": "Erwachsener; erwachsen"
+  },
+  "jm-1002610": {
+   "short": "Bauch; Unterleib; Magen"
+  },
+  "jm-1451750": {
+   "short": "gleich; derselbe; identisch; ähnlich"
+  },
+  "jm-1001830": {
+   "short": "älterer Bruder"
+  },
+  "jm-1001990": {
+   "short": "ältere Schwester"
+  },
+  "jm-1002330": {
+   "short": "Großmutter; Oma"
+  },
+  "jm-2261500": {
+   "short": "Tante"
+  },
+  "jm-2220600": {
+   "short": "Bad",
+   "senses": [
+    "Bad"
+   ]
+  },
+  "jm-1513065": {
+   "short": "Bento; japanische Lunchbox"
+  },
+  "jm-1206050": {
+   "short": "sich merken; auswendig lernen; einprägen; sich erinnern"
+  },
+  "jm-1002120": {
+   "short": "Polizist(in)"
+  },
+  "jm-1335750": {
+   "short": "schwer; gewichtig"
+  },
+  "jm-1533580": {
+   "short": "interessant; spannend; faszinierend"
+  },
+  "jm-1174340": {
+   "short": "schwimmen"
+  },
+  "jm-1589500": {
+   "short": "hinuntergehen (z. B. Berg); absteigen; herunterkommen"
+  },
+  "jm-1589600": {
+   "short": "enden; zu Ende gehen; aufhören; vorbei sein"
+  },
+  "jm-1183720": {
+   "short": "Musik"
+  },
+  "jm-1344930": {
+   "short": "Frau; weiblich"
+  },
+  "jm-1344970": {
+   "short": "Mädchen; Tochter; weibliches Baby"
+  },
+  "jm-1203620": {
+   "short": "Ausland; fremdes Land"
+  },
+  "jm-1203650": {
+   "short": "Ausländer(in); ausländischer Staatsbürger; Nicht-Japaner"
+  },
+  "jm-1198550": {
+   "short": "Firma; Unternehmen; Gesellschaft"
+  },
+  "jm-1203090": {
+   "short": "Treppe; Stufen; Treppenhaus"
+  },
+  "jm-1589730": {
+   "short": "Einkaufen; Einkäufe"
+  },
+  "jm-1473740": {
+   "short": "kaufen; erwerben"
+  },
+  "jm-1512130": {
+   "short": "zurückgeben; zurückbringen; zurücklegen"
+  },
+  "jm-1221270": {
+   "short": "zurückkehren; nach Hause kommen; nach Hause gehen"
+  },
+  "jm-1207590": {
+   "short": "(Zeit, Geld) kosten; dauern; in Anspruch nehmen"
+  },
+  "jm-1260490": {
+   "short": "Schlüssel"
+  },
+  "jm-1343950": {
+   "short": "schreiben; verfassen",
+   "senses": [
+    "schreiben; verfassen; niederschreiben",
+    "zeichnen; malen"
+   ]
+  },
+  "jm-1206900": {
+   "short": "Student(in); Schüler(in)"
+  },
+  "jm-1207610": {
+   "short": "aufhängen (z. B. Mantel, Bild); hängen lassen; hissen"
+  },
+  "jm-1301940": {
+   "short": "Regenschirm; Sonnenschirm"
+  },
+  "jm-1411160": {
+   "short": "leihen; verleihen"
+  },
+  "jm-1499720": {
+   "short": "Wind; Brise; Luftzug"
+  },
+  "jm-1583720": {
+   "short": "Erkältung; Grippe"
+  },
+  "jm-1192150": {
+   "short": "Familie"
+  },
+  "jm-1516925": {
+   "short": "Richtung; Weg"
+  },
+  "jm-1206730": {
+   "short": "Schule"
+  },
+  "jm-1037670": {
+   "short": "Tasse; Becher; Pokal; Körbchen (BH)"
+  },
+  "jm-1192280": {
+   "short": "Zuhause; Haushalt; Familie; Heim"
+  },
+  "jm-1206110": {
+   "short": "Ecke; Kante"
+  },
+  "jm-1208910": {
+   "short": "Tasche; Schultasche; Aktentasche"
+  },
+  "jm-1194870": {
+   "short": "(Blumen-)Vase"
+  },
+  "jm-1311530": {
+   "short": "Papier"
+  },
+  "jm-1038350": {
+   "short": "Kamera; Fotoapparat"
+  },
+  "jm-1194290": {
+   "short": "Dienstag"
+  },
+  "jm-1365850": {
+   "short": "scharf; würzig"
+  },
+  "jm-1409140": {
+   "short": "Körper"
+  },
+  "jm-1323560": {
+   "short": "(sich) leihen; ausleihen; borgen"
+  },
+  "jm-1252560": {
+   "short": "leicht (nicht schwer); sich leicht anfühlen"
+  },
+  "jm-1039140": {
+   "short": "Curry (bes. japanisches Curry)"
+  },
+  "jm-1039220": {
+   "short": "Kalender"
+  },
+  "jm-1390020": {
+   "short": "Fluss; Bach"
+  },
+  "jm-1390020-かわ": {
+   "short": "Fluss; Strom"
+  },
+  "jm-1577200": {
+   "short": "süß; niedlich; reizend; hübsch"
+  },
+  "jm-1213170": {
+   "short": "Kanji; chinesisches Schriftzeichen"
+  },
+  "jm-1534520": {
+   "short": "Baum; Strauch; Busch"
+  },
+  "jm-1576760": {
+   "short": "Gelb; Bernsteingelb"
+  },
+  "jm-1182030": {
+   "short": "gelb"
+  },
+  "jm-1350040": {
+   "short": "verschwinden; erlöschen; außer Sicht geraten; verloren gehen"
+  },
+  "jm-1591110": {
+   "short": "hören"
+  },
+  "jm-1520670": {
+   "short": "Norden"
+  },
+  "jm-1042820": {
+   "short": "Gitarre"
+  },
+  "jm-1178940": {
+   "short": "schmutzig; dreckig; unsauber"
+  },
+  "jm-1226440": {
+   "short": "Café; Teestube; Kaffeehaus"
+  },
+  "jm-1385070": {
+   "short": "Briefmarke"
+  },
+  "jm-1385170": {
+   "short": "Fahrkarte; Eintrittskarte; Ticket"
+  },
+  "jm-1579260": {
+   "short": "gestern"
+  },
+  "jm-1578150": {
+   "short": "neun; 9"
+  },
+  "jm-1578150-く": {
+   "short": "neun; 9"
+  },
+  "jm-1231580": {
+   "short": "Rindfleisch"
+  },
+  "jm-1231590": {
+   "short": "(Kuh-)Milch"
+  },
+  "jm-1579110": {
+   "short": "heute; dieser Tag"
+  },
+  "jm-1237150": {
+   "short": "Klassenzimmer; Hörsaal"
+  },
+  "jm-1249960": {
+   "short": "Geschwister; Brüder und Schwestern"
+  },
+  "jm-1231690": {
+   "short": "letztes Jahr; voriges Jahr"
+  },
+  "jm-1257240": {
+   "short": "nicht mögen; hassen; verabscheuen"
+  },
+  "jm-1384830": {
+   "short": "schneiden; durchschneiden; (eine Operation) durchführen"
+  },
+  "jm-1423000": {
+   "short": "anziehen; tragen (Kleidung ab den Schultern)"
+  },
+  "jm-1591900": {
+   "short": "hübsch; schön; reizend"
+  },
+  "jm-1042610": {
+   "short": "Kilo-; 1000",
+   "senses": [
+    "Kilo-; 1000",
+    "Kilogramm",
+    "Kilometer",
+    "Kilo-; 1024; 2^10"
+   ]
+  },
+  "jm-1042620": {
+   "short": "Kilogramm"
+  },
+  "jm-1042650": {
+   "short": "Kilometer"
+  },
+  "jm-1243490": {
+   "short": "Bank; Geldinstitut"
+  },
+  "jm-1243320": {
+   "short": "Freitag"
+  },
+  "jm-1538160": {
+   "short": "Medizin; Arznei; Medikament; Tablette"
+  },
+  "jm-1184270": {
+   "short": "bitte (geben Sie mir)"
+  },
+  "jm-1193060": {
+   "short": "Obst; Frucht"
+  },
+  "jm-1275640": {
+   "short": "Mund"
+  },
+  "jm-1246700": {
+   "short": "Schuh; Schuhe; Stiefel; Schuhwerk"
+  },
+  "jm-1246740": {
+   "short": "Socken; Strümpfe"
+  },
+  "jm-1592250": {
+   "short": "Land; Staat"
+  },
+  "jm-1592340": {
+   "short": "Bewölkung; bewölktes Wetter"
+  },
+  "jm-1457560": {
+   "short": "sich bewölken; sich bedecken; trüb werden"
+  },
+  "jm-1154330": {
+   "short": "dunkel; finster; düster"
+  },
+  "jm-1044070": {
+   "short": "Klasse"
+  },
+  "jm-1046810": {
+   "short": "Gramm"
+  },
+  "jm-1547720": {
+   "short": "kommen; sich nähern; ankommen"
+  },
+  "jm-1323080": {
+   "short": "Auto; Wagen; Fahrzeug"
+  },
+  "jm-1287410": {
+   "short": "Schwarz"
+  },
+  "jm-1287420": {
+   "short": "schwarz"
+  },
+  "jm-1252330": {
+   "short": "Polizist(in); Polizeibeamter"
+  },
+  "jm-1579100": {
+   "short": "heute Morgen"
+  },
+  "jm-1350110": {
+   "short": "löschen; ausradieren; durchstreichen; entfernen"
+  },
+  "jm-1254760": {
+   "short": "großartig; schön; wunderbar; ausgezeichnet"
+  },
+  "jm-1254790": {
+   "short": "Heirat; Ehe"
+  },
+  "jm-1255890": {
+   "short": "Montag"
+  },
+  "jm-1263400": {
+   "short": "Eingang; Haustür; Eingangsbereich; Diele"
+  },
+  "jm-1260720": {
+   "short": "munter; lebhaft; energisch; voller Energie"
+  },
+  "jm-1268060": {
+   "short": "fünf; 5"
+  },
+  "jm-1273270": {
+   "short": "(öffentlicher) Park"
+  },
+  "jm-1592970": {
+   "short": "Kreuzung; Straßenkreuzung"
+  },
+  "jm-1280770": {
+   "short": "schwarzer Tee"
+  },
+  "jm-1272500": {
+   "short": "Polizeihäuschen; Koban; kleine Polizeiwache"
+  },
+  "jm-1380440": {
+   "short": "Stimme"
+  },
+  "jm-1049000": {
+   "short": "Mantel"
+  },
+  "jm-1049180": {
+   "short": "Kaffee"
+  },
+  "jm-1288810": {
+   "short": "hier; dieser Ort"
+  },
+  "jm-1268990": {
+   "short": "Nachmittag; nachmittags"
+  },
+  "jm-1243850": {
+   "short": "Neunter (Tag des Monats)"
+  },
+  "jm-1243600": {
+   "short": "neun"
+  },
+  "jm-1269060": {
+   "short": "Vormittag; vormittags"
+  },
+  "jm-1449540": {
+   "short": "antworten; beantworten; erwidern"
+  },
+  "jm-1004500": {
+   "short": "hierher; in diese Richtung"
+  },
+  "jm-1004500-こっち": {
+   "short": "hierher; in diese Richtung"
+  },
+  "jm-1050390": {
+   "short": "Glas (Trinkglas); Becher"
+  },
+  "jm-1579130": {
+   "short": "dieses Jahr"
+  },
+  "jm-1264540": {
+   "short": "Sprache; Dialekt"
+  },
+  "jm-1307850": {
+   "short": "Kind; Kinder"
+  },
+  "jm-1582920": {
+   "short": "dies; dieser",
+   "senses": [
+    "dies; dieser",
+    "letzte (paar Jahre usw.); diese; vergangene",
+    "du (wie in „du Lügner“)"
+   ]
+  },
+  "jm-1270590": {
+   "short": "gekochter Reis"
+  },
+  "jm-1050590": {
+   "short": "Kopie; Nachbildung; Fotokopie; Coverversion (eines Liedes)"
+  },
+  "jm-1289590": {
+   "short": "in Schwierigkeiten sein; Probleme haben; ratlos sein; verlegen sein"
+  },
+  "jm-1628530": {
+   "short": "dies; dieses hier"
+  },
+  "jm-1289100": {
+   "short": "diesen Monat"
+  },
+  "jm-1289220": {
+   "short": "diese Woche"
+  },
+  "jm-1004880": {
+   "short": "so ein; solch; derartig; wie dieses"
+  },
+  "jm-1289470": {
+   "short": "heute Abend; heute Nacht"
+  },
+  "jm-1005110": {
+   "short": "komm; los; na komm"
+  },
+  "jm-1296970": {
+   "short": "Geldbörse; Portemonnaie; Brieftasche"
+  },
+  "jm-1578010": {
+   "short": "Fisch"
+  },
+  "jm-1387210": {
+   "short": "Spitze; Ende; Düse"
+  },
+  "jm-1297210": {
+   "short": "blühen; aufblühen; sich öffnen"
+  },
+  "jm-1297960": {
+   "short": "Aufsatz; Schreiben (eines Aufsatzes); Komposition"
+  },
+  "jm-1291330": {
+   "short": "scheinen (Licht)"
+  },
+  "jm-1299400": {
+   "short": "Zeitschrift; Magazin; Journal"
+  },
+  "jm-1291600": {
+   "short": "Zucker"
+  },
+  "jm-1210360": {
+   "short": "kalt (z. B. Wetter)"
+  },
+  "jm-1293660": {
+   "short": "übernächstes Jahr"
+  },
+  "jm-1579350": {
+   "short": "drei; 3"
+  },
+  "jm-1303620": {
+   "short": "Spaziergang; Bummel"
+  },
+  "jm-1579470": {
+   "short": "vier; 4"
+  },
+  "jm-1579470-よん": {
+   "short": "vier; 4"
+  },
+  "jm-1576630": {
+   "short": "Salz; Kochsalz; Tafelsalz; Natriumchlorid"
+  },
+  "jm-1505990": {
+   "short": "aber; jedoch"
+  },
+  "jm-1315920": {
+   "short": "Zeit"
+  },
+  "jm-1304970": {
+   "short": "Arbeit; Job; Beruf; Aufgabe"
+  },
+  "jm-1318970": {
+   "short": "Wörterbuch; Lexikon"
+  },
+  "jm-1381820": {
+   "short": "ruhig; still"
+  },
+  "jm-1184140": {
+   "short": "unten; unter; jünger (z. B. Tochter)"
+  },
+  "jm-1319210": {
+   "short": "sieben"
+  },
+  "jm-1319210-なな": {
+   "short": "sieben"
+  },
+  "jm-1320760": {
+   "short": "Frage; Anfrage"
+  },
+  "jm-1318290": {
+   "short": "Fahrrad; Rad"
+  },
+  "jm-1318400": {
+   "short": "Auto; Automobil; Kraftfahrzeug"
+  },
+  "jm-1310730": {
+   "short": "sterben; verscheiden"
+  },
+  "jm-1315140": {
+   "short": "Wörterbuch"
+  },
+  "jm-1318610": {
+   "short": "ich selbst; du selbst; sich selbst; er/sie selbst"
+  },
+  "jm-1436560": {
+   "short": "geschlossen werden; schließen; zu sein"
+  },
+  "jm-1508590": {
+   "short": "schließen; zumachen"
+  },
+  "jm-1436570": {
+   "short": "binden; befestigen; festziehen"
+  },
+  "jm-1005900": {
+   "short": "dann; also; na; na dann"
+  },
+  "jm-1005900-じゃあ": {
+   "short": "dann; also; na; na dann"
+  },
+  "jm-1321900": {
+   "short": "Foto; Fotografie; Bild"
+  },
+  "jm-1061520": {
+   "short": "Unterhemd; Hemd (Unterwäsche); Shirt"
+  },
+  "jm-1061820": {
+   "short": "Dusche"
+  },
+  "jm-1579840": {
+   "short": "zehn; 10"
+  },
+  "jm-1579840-とお": {
+   "short": "zehn; 10"
+  },
+  "jm-1330290": {
+   "short": "Unterricht; Unterrichtsstunde; Lektion; Schularbeit"
+  },
+  "jm-1337270": {
+   "short": "Hausaufgabe; Aufgabe"
+  },
+  "jm-1353320": {
+   "short": "geschickt; gut (in); fähig; versiert"
+  },
+  "jm-1580480": {
+   "short": "gesund; robust; stark; haltbar"
+  },
+  "jm-1595020": {
+   "short": "Sojasoße; Shoyu"
+  },
+  "jm-1358550": {
+   "short": "Speisesaal; Esszimmer; Kantine; Mensa"
+  },
+  "jm-1420470": {
+   "short": "wissen; kennen; erfahren; herausfinden"
+  },
+  "jm-1474900": {
+   "short": "Weiß"
+  },
+  "jm-1474910": {
+   "short": "weiß"
+  },
+  "jm-1362360": {
+   "short": "Zeitung"
+  },
+  "jm-1372190": {
+   "short": "Mittwoch"
+  },
+  "jm-1228260": {
+   "short": "einatmen; (Zigarette usw.) rauchen; saugen"
+  },
+  "jm-1067470": {
+   "short": "Rock"
+  },
+  "jm-1277450": {
+   "short": "mögen; gern haben; Lieblings-; nach jmds. Geschmack"
+  },
+  "jm-1348910": {
+   "short": "wenig; wenige; gering; knapp"
+  },
+  "jm-1430620": {
+   "short": "sofort; gleich; auf der Stelle"
+  },
+  "jm-1348870": {
+   "short": "ein wenig; ein bisschen; etwas; ein paar"
+  },
+  "jm-1554370": {
+   "short": "kühl; erfrischend"
+  },
+  "jm-1070790": {
+   "short": "Heizofen; Ofen"
+  },
+  "jm-1072590": {
+   "short": "Löffel"
+  },
+  "jm-1073210": {
+   "short": "Sport"
+  },
+  "jm-1074260": {
+   "short": "Hose"
+  },
+  "jm-1334040": {
+   "short": "wohnen; leben (Menschen); ansässig sein",
+   "senses": [
+    "wohnen; leben (Menschen); ansässig sein; hausen"
+   ]
+  },
+  "jm-1073900": {
+   "short": "Hausschuh; Hausschuhe; Pantoffeln"
+  },
+  "jm-1157170": {
+   "short": "tun; machen; ausführen"
+  },
+  "jm-1291800": {
+   "short": "sich setzen; sitzen; Platz nehmen; knien (auf dem Boden)"
+  },
+  "jm-2147990": {
+   "short": "Rücken"
+  },
+  "jm-1379380": {
+   "short": "Schüler(in); Student(in)"
+  },
+  "jm-1074270": {
+   "short": "Pullover"
+  },
+  "jm-1382590": {
+   "short": "Seife"
+  },
+  "jm-1472740": {
+   "short": "Anzug; Geschäftsanzug"
+  },
+  "jm-1237680": {
+   "short": "eng; schmal; klein; beengt"
+  },
+  "jm-2839962": {
+   "short": "null; 0"
+  },
+  "jm-1388740": {
+   "short": "tausend; 1.000"
+  },
+  "jm-1387500": {
+   "short": "letzter Monat; voriger Monat"
+  },
+  "jm-1387870": {
+   "short": "letzte Woche; vorige Woche"
+  },
+  "jm-1387990": {
+   "short": "Lehrer(in); Meister"
+  },
+  "jm-1390980": {
+   "short": "Waschen; Wäsche"
+  },
+  "jm-1396130": {
+   "short": "alles; ganz; gesamt; insgesamt"
+  },
+  "jm-1399790": {
+   "short": "Putzen; Saubermachen; Fegen; Abstauben"
+  },
+  "jm-1612860": {
+   "short": "und; so"
+  },
+  "jm-1006730": {
+   "short": "und; und dann; also; und schließlich"
+  },
+  "jm-1006670": {
+   "short": "da; dort (nahe beim Gesprächspartner)"
+  },
+  "jm-1006780": {
+   "short": "dorthin; in diese Richtung"
+  },
+  "jm-1006780-そっち": {
+   "short": "dorthin; in diese Richtung"
+  },
+  "jm-1203250": {
+   "short": "draußen; Außenseite; außen"
+  },
+  "jm-1006830": {
+   "short": "dieser; jener; der/die/das"
+  },
+  "jm-1403830": {
+   "short": "Nähe; neben; dicht bei; Umgebung"
+  },
+  "jm-1245290": {
+   "short": "Himmel; Luft"
+  },
+  "jm-1006970": {
+   "short": "das; es"
+  },
+  "jm-1006980": {
+   "short": "und dann; danach"
+  },
+  "jm-1406050": {
+   "short": "nun; also; tja dann"
+  },
+  "jm-1413240": {
+   "short": "Universität; Hochschule"
+  },
+  "jm-1413890": {
+   "short": "Botschaft (Gebäude)"
+  },
+  "jm-1414150": {
+   "short": "sicher; in Ordnung; okay; problemlos"
+  },
+  "jm-1413660": {
+   "short": "sehr mögen; lieben; vergöttern"
+  },
+  "jm-1414340": {
+   "short": "wichtig; bedeutend; ernst; entscheidend"
+  },
+  "jm-1412640": {
+   "short": "Küche"
+  },
+  "jm-1415000": {
+   "short": "sehr; äußerst; furchtbar; schrecklich"
+  },
+  "jm-1283190": {
+   "short": "hoch; groß (von Wuchs)"
+  },
+  "jm-1415870": {
+   "short": "viel; viele; eine Menge; reichlich"
+  },
+  "jm-1076190": {
+   "short": "Taxi"
+  },
+  "jm-1338180": {
+   "short": "herausnehmen; herausholen"
+  },
+  "jm-1597040": {
+   "short": "stehen; aufstehen; sich erheben; zu Berge stehen (Haare)"
+  },
+  "jm-1335640": {
+   "short": "Senkrechte; Höhe; Länge"
+  },
+  "jm-1257540": {
+   "short": "Gebäude"
+  },
+  "jm-1207240": {
+   "short": "vergnüglich; lustig; angenehm; fröhlich"
+  },
+  "jm-1548370": {
+   "short": "bitten; ersuchen; anflehen"
+  },
+  "jm-1597150": {
+   "short": "Tabak; Zigarette; Zigarre"
+  },
+  "jm-1407980": {
+   "short": "wahrscheinlich; vermutlich; vielleicht"
+  },
+  "jm-1358340": {
+   "short": "Essen; Nahrung; Lebensmittel"
+  },
+  "jm-1358280": {
+   "short": "essen"
+  },
+  "jm-1549140": {
+   "short": "Ei; Eier; Laich; Rogen"
+  },
+  "jm-1416830": {
+   "short": "wer"
+  },
+  "jm-1416840": {
+   "short": "jemand"
+  },
+  "jm-1419110": {
+   "short": "Geburtstag"
+  },
+  "jm-1597350": {
+   "short": "allmählich; nach und nach; schrittweise; immer mehr"
+  },
+  "jm-1347750": {
+   "short": "klein; winzig"
+  },
+  "jm-2136180": {
+   "short": "klein; winzig"
+  },
+  "jm-1242130": {
+   "short": "nah; nahe; kurz (Entfernung)"
+  },
+  "jm-1158880": {
+   "short": "sich unterscheiden; anders sein; verschieden sein; nicht übereinstimmen"
+  },
+  "jm-1242160": {
+   "short": "Nähe; Umgebung; Nachbarschaft"
+  },
+  "jm-1420900": {
+   "short": "U-Bahn; Metro"
+  },
+  "jm-1421290": {
+   "short": "Landkarte; Karte; Atlas; Plan"
+  },
+  "jm-1422720": {
+   "short": "Braun; Hellbraun"
+  },
+  "jm-1597530": {
+   "short": "Reisschale; Teeschale; Teetasse"
+  },
+  "jm-1427340": {
+   "short": "genau; gerade; exakt; günstigerweise"
+  },
+  "jm-1163940": {
+   "short": "ein wenig; ein bisschen; etwas"
+  },
+  "jm-2225040": {
+   "short": "Erster (Tag des Monats)"
+  },
+  "jm-1305990": {
+   "short": "benutzen; verwenden; gebrauchen"
+  },
+  "jm-1483740": {
+   "short": "müde werden; ermüden; erschöpft sein"
+  },
+  "jm-1316380": {
+   "short": "nächster; folgender"
+  },
+  "jm-1422970": {
+   "short": "ankommen; erreichen"
+  },
+  "jm-1220210": {
+   "short": "Schreibtisch; Pult"
+  },
+  "jm-1597890": {
+   "short": "machen; herstellen; produzieren; bauen"
+  },
+  "jm-1495770": {
+   "short": "anbringen; befestigen; verbinden; hinzufügen"
+  },
+  "jm-1240825": {
+   "short": "arbeiten (bei, in); angestellt sein; dienen (als)"
+  },
+  "jm-1008190": {
+   "short": "langweilig; uninteressant; öde"
+  },
+  "jm-1556730": {
+   "short": "kalt (bei Berührung); kühl; eisig"
+  },
+  "jm-1236070": {
+   "short": "stark; kräftig; mächtig; zäh"
+  },
+  "jm-1327190": {
+   "short": "Hand; Arm"
+  },
+  "jm-1078750": {
+   "short": "Band; Klebeband; Tonband"
+  },
+  "jm-1078630": {
+   "short": "Tisch; Ständer"
+  },
+  "jm-1078810": {
+   "short": "Tonbandgerät; Kassettenrekorder"
+  },
+  "jm-1598550": {
+   "short": "ausgehen; weggehen; aufbrechen; losgehen"
+  },
+  "jm-1327720": {
+   "short": "Brief; Notiz"
+  },
+  "jm-1340450": {
+   "short": "können; möglich sein; dürfen"
+  },
+  "jm-1338850": {
+   "short": "Ausgang"
+  },
+  "jm-1079760": {
+   "short": "Test; Prüfung; Klausur; Quiz"
+  },
+  "jm-1008450": {
+   "short": "dann; also; na; na dann"
+  },
+  "jm-1083590": {
+   "short": "Kaufhaus; Warenhaus"
+  },
+  "jm-1008460": {
+   "short": "aber; jedoch; trotzdem; dennoch"
+  },
+  "jm-1338240": {
+   "short": "hinausgehen; verlassen; herauskommen; ausgehen"
+  },
+  "jm-1080510": {
+   "short": "Fernsehen; Fernseher; TV"
+  },
+  "jm-1438690": {
+   "short": "Wetter"
+  },
+  "jm-1443000": {
+   "short": "Elektrizität; Strom"
+  },
+  "jm-1443530": {
+   "short": "Zug; elektrischer Zug; Bahn"
+  },
+  "jm-1443840": {
+   "short": "Telefonanruf; Anruf"
+  },
+  "jm-1266970": {
+   "short": "Tür (bes. japanischer Art)"
+  },
+  "jm-1087820": {
+   "short": "Tür"
+  },
+  "jm-1084810": {
+   "short": "Toilette; WC; Klo"
+  },
+  "jm-1008910": {
+   "short": "wie; auf welche Weise; wie wäre es mit"
+  },
+  "jm-1466940": {
+   "short": "wie; auf welche Weise; womit"
+  },
+  "jm-1189130": {
+   "short": "bitte; seien Sie so gut",
+   "senses": [
+    "bitte; seien Sie so gut; ich bitte Sie",
+    "selbstverständlich; gern; nur zu; bedienen Sie sich",
+    "bitte schön; hier, bitte",
+    "geben",
+    "over (Funkverkehr)"
+   ]
+  },
+  "jm-1451470": {
+   "short": "Tier; Lebewesen; Fauna"
+  },
+  "jm-1009000": {
+   "short": "danke"
+  },
+  "jm-1177800": {
+   "short": "weit; fern; weit weg; in der Ferne"
+  },
+  "jm-1335000": {
+   "short": "Zehnter (Tag des Monats)"
+  },
+  "jm-1598680": {
+   "short": "manchmal; gelegentlich; ab und zu; hin und wieder"
+  },
+  "jm-1316140": {
+   "short": "Uhr; Armbanduhr"
+  },
+  "jm-1577140": {
+   "short": "wo; welcher Ort"
+  },
+  "jm-1343100": {
+   "short": "Ort; Stelle; Platz"
+  },
+  "jm-1468060": {
+   "short": "Jahr"
+  },
+  "jm-1370420": {
+   "short": "Bibliothek; Bücherei"
+  },
+  "jm-1189360": {
+   "short": "welche Richtung; wohin; wo"
+  },
+  "jm-1189360-どっち": {
+   "short": "welche Richtung; wohin; wo"
+  },
+  "jm-1008630": {
+   "short": "sehr; äußerst; überaus"
+  },
+  "jm-1189370": {
+   "short": "wer (höflich)"
+  },
+  "jm-1555830": {
+   "short": "neben; benachbart; angrenzend"
+  },
+  "jm-1920240": {
+   "short": "welcher; welche Art"
+  },
+  "jm-1429700": {
+   "short": "fliegen; aufsteigen"
+  },
+  "jm-1310620": {
+   "short": "anhalten; stehen bleiben; stoppen"
+  },
+  "jm-1540170": {
+   "short": "Freund(in); Kamerad"
+  },
+  "jm-1445590": {
+   "short": "Samstag"
+  },
+  "jm-1430250": {
+   "short": "Vogel"
+  },
+  "jm-1253020": {
+   "short": "Hühnerfleisch; Hähnchen"
+  },
+  "jm-1326980": {
+   "short": "nehmen; aufheben; greifen; fangen"
+  },
+  "jm-1298790": {
+   "short": "(ein Foto) machen; aufnehmen"
+  },
+  "jm-1009290": {
+   "short": "welcher (von dreien oder mehr)"
+  },
+  "jm-1089890": {
+   "short": "Messer"
+  },
+  "jm-1423310": {
+   "short": "innen; Inneres"
+  },
+  "jm-1429750": {
+   "short": "lang (Entfernung, Länge)"
+  },
+  "jm-1532870": {
+   "short": "Laut geben (Tier); rufen; schreien; zwitschern"
+  },
+  "jm-1529530": {
+   "short": "verlieren (etw.)"
+  },
+  "jm-1577120": {
+   "short": "warum; wieso; aus welchem Grund"
+  },
+  "jm-1191320": {
+   "short": "Sommer"
+  },
+  "jm-1191420": {
+   "short": "Sommerferien; Sommerurlaub"
+  },
+  "jm-1582300": {
+   "short": "usw.; und so weiter; und dergleichen",
+   "senses": [
+    "usw.; und so weiter; und dergleichen",
+    "oder so (etwas)",
+    "so jemand wie; Leute wie",
+    "zum Beispiel; etwa"
+   ]
+  },
+  "jm-1319220": {
+   "short": "sieben"
+  },
+  "jm-1579630": {
+   "short": "Siebter (Tag des Monats)"
+  },
+  "jm-1531710": {
+   "short": "Name"
+  },
+  "jm-1333070": {
+   "short": "Unterricht nehmen; lernen (bei einem Lehrer); unterrichtet werden; studieren (bei)"
+  },
+  "jm-1508380": {
+   "short": "sich anstellen; Schlange stehen; sich in einer Reihe aufstellen"
+  },
+  "jm-1508390": {
+   "short": "aufreihen; aufstellen; in einer Reihe anordnen"
+  },
+  "jm-1375610": {
+   "short": "werden; erreichen; gelangen"
+  },
+  "jm-2846738": {
+   "short": "was"
+  },
+  "jm-1577100": {
+   "short": "was"
+  },
+  "jm-1461140": {
+   "short": "zwei; 2"
+  },
+  "jm-1463480": {
+   "short": "belebt; geschäftig; voller Menschen; lebhaft"
+  },
+  "jm-1463520": {
+   "short": "Fleisch"
+  },
+  "jm-1380840": {
+   "short": "Westen"
+  },
+  "jm-1464900": {
+   "short": "Sonntag"
+  },
+  "jm-1195430": {
+   "short": "Gepäck; Paket"
+  },
+  "jm-1091500": {
+   "short": "Nachrichten; Neuigkeiten"
+  },
+  "jm-1436130": {
+   "short": "Garten; Hof; Innenhof"
+  },
+  "jm-1416400": {
+   "short": "ausziehen (Kleidung, Schuhe usw.); sich ausziehen"
+  },
+  "jm-1183300": {
+   "short": "lauwarm; lau"
+  },
+  "jm-1092820": {
+   "short": "Krawatte; Schlips"
+  },
+  "jm-1467640": {
+   "short": "Katze"
+  },
+  "jm-1360010": {
+   "short": "schlafen (im Liegen)"
+  },
+  "jm-1093450": {
+   "short": "Heft; Notizheft; Schulheft"
+  },
+  "jm-1352570": {
+   "short": "hinaufsteigen; hinaufgehen; klettern"
+  },
+  "jm-1600430": {
+   "short": "Getränk"
+  },
+  "jm-1169870": {
+   "short": "trinken; schlucken; (Medizin) einnehmen"
+  },
+  "jm-1355120": {
+   "short": "einsteigen (Zug, Flugzeug, Bus, Schiff usw.); fahren mit; an Bord gehen"
+  },
+  "jm-1313000": {
+   "short": "Zahn; Zähne"
+  },
+  "jm-1100760": {
+   "short": "Party; Feier"
+  },
+  "jm-1010080": {
+   "short": "ja; richtig"
+  },
+  "jm-1201940": {
+   "short": "Aschenbecher"
+  },
+  "jm-1465590": {
+   "short": "eintreten; hereinkommen; hineingehen; ankommen"
+  },
+  "jm-1546590": {
+   "short": "Postkarte"
+  },
+  "jm-1607260": {
+   "short": "anziehen (Hose, Rock, Schuhe usw.); tragen"
+  },
+  "jm-1585650": {
+   "short": "Kiste; Kasten; Schachtel; Packung"
+  },
+  "jm-1237410": {
+   "short": "Brücke"
+  },
+  "jm-1476410": {
+   "short": "Essstäbchen"
+  },
+  "jm-1307500": {
+   "short": "beginnen; anfangen; starten"
+  },
+  "jm-1342540": {
+   "short": "Anfang; Beginn; Start"
+  },
+  "jm-1342540-はじめ": {
+   "short": "Anfang; Beginn; Start"
+  },
+  "jm-1342550": {
+   "short": "zum ersten Mal; erstmals"
+  },
+  "jm-1402540": {
+   "short": "rennen; laufen"
+  },
+  "jm-1098390": {
+   "short": "Bus",
+   "senses": [
+    "Bus",
+    "Bus (Datenbus, Computer)"
+   ]
+  },
+  "jm-1098620": {
+   "short": "Butter"
+  },
+  "jm-1600790": {
+   "short": "20 Jahre alt"
+  },
+  "jm-1451150": {
+   "short": "arbeiten"
+  },
+  "jm-1583090": {
+   "short": "acht; 8"
+  },
+  "jm-1600850": {
+   "short": "Zwanzigster (Tag des Monats)"
+  },
+  "jm-1194500": {
+   "short": "Blume; Blüte; Blütenblatt"
+  },
+  "jm-1486720": {
+   "short": "Nase"
+  },
+  "jm-1600900": {
+   "short": "Gespräch; Rede; Unterhaltung; Plauderei"
+  },
+  "jm-1562350": {
+   "short": "sprechen; reden; sich unterhalten; plaudern"
+  },
+  "jm-1404975": {
+   "short": "schnell; rasch; zügig; prompt"
+  },
+  "jm-1404975-はやい": {
+   "short": "schnell; rasch; zügig; prompt"
+  },
+  "jm-1341000": {
+   "short": "Frühling; Frühjahr"
+  },
+  "jm-1427900": {
+   "short": "kleben; aufkleben; anbringen"
+  },
+  "jm-1376460": {
+   "short": "heiteres Wetter; schönes Wetter"
+  },
+  "jm-1376470": {
+   "short": "sich aufklären; aufklaren; sonnig sein; aufhören zu regnen"
+  },
+  "jm-1478750": {
+   "short": "halb; Hälfte; Halb-; teilweise"
+  },
+  "jm-1482110": {
+   "short": "Abend; Nacht"
+  },
+  "jm-1103090": {
+   "short": "Brot; (süßes) Gebäck",
+   "senses": [
+    "Brot; (süßes) Gebäck",
+    "Brot des Lebens; tägliches Brot; Lebensunterhalt"
+   ]
+  },
+  "jm-1096420": {
+   "short": "Taschentuch"
+  },
+  "jm-1482290": {
+   "short": "Nummer; Zahlenfolge"
+  },
+  "jm-1601340": {
+   "short": "Abendessen"
+  },
+  "jm-1479890": {
+   "short": "Hälfte; halb"
+  },
+  "jm-1447440": {
+   "short": "Osten"
+  },
+  "jm-1169250": {
+   "short": "ziehen; zerren; führen (z. B. ein Pferd)"
+  },
+  "jm-1419370": {
+   "short": "spielen (Saiten- oder Tasteninstrument)"
+  },
+  "jm-1434180": {
+   "short": "niedrig; tief (Rang, Grad, Wert, Qualität usw.)"
+  },
+  "jm-1485470": {
+   "short": "Flugzeug"
+  },
+  "jm-1290800": {
+   "short": "links; linke Seite"
+  },
+  "jm-1580640": {
+   "short": "Person; Mensch; jemand"
+  },
+  "jm-1160820": {
+   "short": "eins"
+  },
+  "jm-1162130": {
+   "short": "ein Monat"
+  },
+  "jm-1576150": {
+   "short": "eine Person"
+  },
+  "jm-1577280": {
+   "short": "Freizeit; freie Zeit; Muße"
+  },
+  "jm-1488000": {
+   "short": "hundert; 100"
+  },
+  "jm-1490220": {
+   "short": "Krankenhaus; Klinik; Arztpraxis"
+  },
+  "jm-1490230": {
+   "short": "Krankheit; Erkrankung"
+  },
+  "jm-1426250": {
+   "short": "Mittag; Mittagszeit"
+  },
+  "jm-1602340": {
+   "short": "Mittagessen"
+  },
+  "jm-1278410": {
+   "short": "geräumig; weit; breit"
+  },
+  "jm-1109380": {
+   "short": "Film (Fotofilm)"
+  },
+  "jm-1499690": {
+   "short": "Briefumschlag; Kuvert"
+  },
+  "jm-1115150": {
+   "short": "Schwimmbad; Pool"
+  },
+  "jm-1110110": {
+   "short": "Gabel"
+  },
+  "jm-1370760": {
+   "short": "wehen (Wind); blasen"
+  },
+  "jm-1500940": {
+   "short": "Kleidung (bes. westliche); Kleid; Anzug; Outfit"
+  },
+  "jm-1461160": {
+   "short": "zwei"
+  },
+  "jm-1457440": {
+   "short": "Schweinefleisch"
+  },
+  "jm-1582670": {
+   "short": "zwei Personen; zwei Leute; Paar"
+  },
+  "jm-1462900": {
+   "short": "Zweiter (Tag des Monats)"
+  },
+  "jm-1408180": {
+   "short": "dick; fett; kräftig"
+  },
+  "jm-1446070": {
+   "short": "Winter"
+  },
+  "jm-1282790": {
+   "short": "fallen (Regen, Schnee, Asche usw.); niedergehen"
+  },
+  "jm-1265070": {
+   "short": "alt; betagt; uralt; altmodisch"
+  },
+  "jm-1500100": {
+   "short": "Bad; Baden; Badewanne; Badezimmer"
+  },
+  "jm-1505470": {
+   "short": "Text; Aufsatz; Artikel; Schreibstil"
+  },
+  "jm-1120410": {
+   "short": "Seite"
+  },
+  "jm-1185200": {
+   "short": "ungeschickt; schlecht (in etw.); unbeholfen"
+  },
+  "jm-1119650": {
+   "short": "Bett"
+  },
+  "jm-1120990": {
+   "short": "Haustier"
+  },
+  "jm-1499320": {
+   "short": "Zimmer; Raum"
+  },
+  "jm-1512070": {
+   "short": "Gegend; Umgebung; Region"
+  },
+  "jm-1121380": {
+   "short": "Stift; Schreibstift"
+  },
+  "jm-1512670": {
+   "short": "Lernen; Studium"
+  },
+  "jm-1512610": {
+   "short": "praktisch; bequem; nützlich"
+  },
+  "jm-1519170": {
+   "short": "Hut; Mütze; Kappe"
+  },
+  "jm-1123590": {
+   "short": "Kugelschreiber; Kuli"
+  },
+  "jm-1203260": {
+   "short": "anderer Ort; woanders; außerhalb"
+  },
+  "jm-1124970": {
+   "short": "Tasche (an Kleidung); Hosentasche"
+  },
+  "jm-1547330": {
+   "short": "haben wollen; sich wünschen; begehren"
+  },
+  "jm-1125150": {
+   "short": "Briefkasten"
+  },
+  "jm-1295510": {
+   "short": "dünn; schlank; fein"
+  },
+  "jm-1123880": {
+   "short": "Knopf (Kleidung)"
+  },
+  "jm-1122650": {
+   "short": "Hotel"
+  },
+  "jm-1522150": {
+   "short": "Buch; Band; Drehbuch"
+  },
+  "jm-1522980": {
+   "short": "Bücherregal; Bücherschrank"
+  },
+  "jm-1523060": {
+   "short": "Wahrheit; Wirklichkeit; Tatsache"
+  },
+  "jm-1524700": {
+   "short": "jeden Morgen"
+  },
+  "jm-1584350": {
+   "short": "jeden Monat; monatlich"
+  },
+  "jm-1584350-まいつき": {
+   "short": "jeden Monat; monatlich"
+  },
+  "jm-1524690": {
+   "short": "jede Woche"
+  },
+  "jm-1524720": {
+   "short": "jeden Tag; täglich"
+  },
+  "jm-1584360": {
+   "short": "jedes Jahr; jährlich"
+  },
+  "jm-1584360-まいとし": {
+   "short": "jedes Jahr; jährlich"
+  },
+  "jm-1524730": {
+   "short": "jeden Abend; jede Nacht"
+  },
+  "jm-1392580": {
+   "short": "vorne; vor (z. B. einem Gebäude)"
+  },
+  "jm-1239730": {
+   "short": "sich biegen; sich krümmen; sich verziehen; sich winden"
+  },
+  "jm-1495000": {
+   "short": "schlecht (schmeckend); ungenießbar; scheußlich; unangenehm"
+  },
+  "jm-1524930": {
+   "short": "wieder; noch einmal; ein andermal"
+  },
+  "jm-1527110": {
+   "short": "noch; bisher; erst"
+  },
+  "jm-1603990": {
+   "short": "Stadt; Stadtviertel; Nachbarschaft"
+  },
+  "jm-1410590": {
+   "short": "warten"
+  },
+  "jm-1580600": {
+   "short": "geradeaus; gerade; direkt; aufrecht"
+  },
+  "jm-1128430": {
+   "short": "Streichholz"
+  },
+  "jm-1401400": {
+   "short": "Fenster"
+  },
+  "jm-1604230": {
+   "short": "rund; kreisförmig; kugelförmig"
+  },
+  "jm-1604230-まるい": {
+   "short": "rund; kreisförmig; kugelförmig"
+  },
+  "jm-1584460": {
+   "short": "10.000; zehntausend"
+  },
+  "jm-1526360": {
+   "short": "Füllfederhalter; Füller"
+  },
+  "jm-1523940": {
+   "short": "polieren; scheuern; schrubben; (Zähne) putzen"
+  },
+  "jm-1171010": {
+   "short": "rechts; rechte Seite"
+  },
+  "jm-1418620": {
+   "short": "kurz"
+  },
+  "jm-1371260": {
+   "short": "Wasser (bes. kühles oder kaltes)"
+  },
+  "jm-1582120": {
+   "short": "Laden; Geschäft; Lokal; Restaurant"
+  },
+  "jm-1259210": {
+   "short": "zeigen; vorführen"
+  },
+  "jm-1454080": {
+   "short": "Weg; Straße; Pfad; Gasse"
+  },
+  "jm-1301330": {
+   "short": "Dritter (Tag des Monats)"
+  },
+  "jm-1299740": {
+   "short": "drei"
+  },
+  "jm-1555300": {
+   "short": "Grün"
+  },
+  "jm-1202170": {
+   "short": "alle; jeder"
+  },
+  "jm-1459870": {
+   "short": "Süden"
+  },
+  "jm-1317170": {
+   "short": "Ohr"
+  },
+  "jm-1259290": {
+   "short": "sehen; schauen; anschauen; beobachten"
+  },
+  "jm-1259290-みる": {
+   "short": "sehen; schauen; anschauen; beobachten"
+  },
+  "jm-1202150": {
+   "short": "alle; jeder"
+  },
+  "jm-1561470": {
+   "short": "Sechster (Tag des Monats)"
+  },
+  "jm-1277140": {
+   "short": "gegenüberliegende Seite; andere Seite"
+  },
+  "jm-1460850": {
+   "short": "schwierig; schwer; kompliziert; ernst (Krankheit, Problem usw.)"
+  },
+  "jm-1585315": {
+   "short": "sechs"
+  },
+  "jm-1406820": {
+   "short": "Dorf"
+  },
+  "jm-1604890": {
+   "short": "Auge; Augapfel"
+  },
+  "jm-1132570": {
+   "short": "Meter"
+  },
+  "jm-1577670": {
+   "short": "Brille"
+  },
+  "jm-1012480": {
+   "short": "schon; bereits; jetzt; nicht mehr"
+  },
+  "jm-2005860": {
+   "short": "noch einmal; nochmal"
+  },
+  "jm-1534890": {
+   "short": "Donnerstag"
+  },
+  "jm-1315720": {
+   "short": "halten (in der Hand); nehmen; tragen"
+  },
+  "jm-1012620": {
+   "short": "mehr; noch mehr; länger; weiter"
+  },
+  "jm-1502390": {
+   "short": "Ding; Gegenstand; Sache; Zeug"
+  },
+  "jm-1584800": {
+   "short": "Tor"
+  },
+  "jm-1536010": {
+   "short": "Frage (z. B. in einer Prüfung); Aufgabe; Problem"
+  },
+  "jm-1476960": {
+   "short": "Gemüsehändler; Obst- und Gemüseladen"
+  },
+  "jm-1537370": {
+   "short": "Gemüse"
+  },
+  "jm-1157000": {
+   "short": "leicht; einfach; schlicht"
+  },
+  "jm-1153670": {
+   "short": "billig; preiswert; günstig"
+  },
+  "jm-1227500": {
+   "short": "Pause; Ruhe; Erholung"
+  },
+  "jm-1227560": {
+   "short": "fehlen; abwesend sein; (einen Tag) freinehmen"
+  },
+  "jm-1583095": {
+   "short": "acht"
+  },
+  "jm-1302680": {
+   "short": "Berg; Hügel"
+  },
+  "jm-1012980": {
+   "short": "tun; machen; durchführen; (ein Spiel) spielen"
+  },
+  "jm-1542790": {
+   "short": "früher Abend; Abenddämmerung"
+  },
+  "jm-1584910": {
+   "short": "Abendessen; Abendbrot"
+  },
+  "jm-1542430": {
+   "short": "Postamt; Post"
+  },
+  "jm-1542640": {
+   "short": "letzte Nacht; gestern Abend"
+  },
+  "jm-1541620": {
+   "short": "berühmt; bekannt"
+  },
+  "jm-1386500": {
+   "short": "Schnee; Schneefall"
+  },
+  "jm-1578850-ゆく": {
+   "short": "gehen; fahren; sich (hin)bewegen; aufbrechen (nach)"
+  },
+  "jm-1013050": {
+   "short": "langsam; gemächlich; ohne Eile; in aller Ruhe"
+  },
+  "jm-1476920": {
+   "short": "Achter (Tag des Monats)"
+  },
+  "jm-1546020": {
+   "short": "westliche Kleidung (im Gegensatz zu japanischer)"
+  },
+  "jm-1605870": {
+   "short": "gut; schön; richtig; geschickt"
+  },
+  "jm-1180570": {
+   "short": "horizontal; waagerecht (im Gegensatz zu senkrecht)"
+  },
+  "jm-1307320": {
+   "short": "Vierter (Tag des Monats)"
+  },
+  "jm-1307040": {
+   "short": "vier; 4"
+  },
+  "jm-1266440": {
+   "short": "rufen; zurufen; anrufen"
+  },
+  "jm-1456360": {
+   "short": "lesen"
+  },
+  "jm-1536350": {
+   "short": "Nacht; Abend"
+  },
+  "jm-1324520": {
+   "short": "schwach; gebrechlich; zart; empfindlich"
+  },
+  "jm-1547900": {
+   "short": "nächster Monat; nächsten Monat"
+  },
+  "jm-1548010": {
+   "short": "nächste Woche"
+  },
+  "jm-1548220": {
+   "short": "nächstes Jahr"
+  },
+  "jm-1138860": {
+   "short": "Radio"
+  },
+  "jm-1138960": {
+   "short": "Radiorekorder; Kassettenradio"
+  },
+  "jm-1138900": {
+   "short": "Radiorekorder; Kassettenrekorder"
+  },
+  "jm-1551790": {
+   "short": "prächtig; großartig; stattlich; beeindruckend"
+  },
+  "jm-1552750": {
+   "short": "Auslandsstudent(in); Austauschstudent(in)"
+  },
+  "jm-1602710": {
+   "short": "Eltern; beide Eltern"
+  },
+  "jm-1554310": {
+   "short": "Kochen; Küche (Kochkunst); Essen; Gericht"
+  },
+  "jm-1553170": {
+   "short": "Reise; Ausflug; Tour"
+  },
+  "jm-1557630": {
+   "short": "null"
+  },
+  "jm-1557110": {
+   "short": "Kühlschrank"
+  },
+  "jm-1144940": {
+   "short": "Schallplatte"
+  },
+  "jm-1145310": {
+   "short": "Restaurant (bes. westliches)"
+  },
+  "jm-1559160": {
+   "short": "Übung; Training; Üben; Drill"
+  },
+  "jm-1560670": {
+   "short": "Korridor; Flur; Gang"
+  },
+  "jm-1585310": {
+   "short": "sechs; 6"
+  },
+  "jm-1148640": {
+   "short": "Oberhemd; Hemd (mit Knöpfen); Businesshemd"
+  },
+  "jm-1324300": {
+   "short": "jung; jugendlich"
+  },
+  "jm-1606560": {
+   "short": "verstehen; begreifen; erfassen; kapieren"
+  },
+  "jm-1519210": {
+   "short": "vergessen; liegen lassen"
+  },
+  "jm-2842390": {
+   "short": "ich (höflich); mich"
+  },
+  "jm-1311110": {
+   "short": "ich; mich"
+  },
+  "jm-1444610": {
+   "short": "übersetzen (z. B. über einen Fluss); hinüberbringen; hinüberbefördern"
+  },
+  "jm-1444680": {
+   "short": "überqueren; hinübergehen"
+  },
+  "jm-1151260": {
+   "short": "schlecht; schlimm; unerwünscht"
+  },
+  "jm-1013190": {
+   "short": "als (Vergleich)"
+  },
+  "jm-1516930": {
+   "short": "Richtung; Seite; Gegend (in einer bestimmten Richtung)"
+  },
+  "jm-2394370": {
+   "short": "ach; oh"
+  },
+  "jm-2085080": {
+   "short": "so; auf diese Weise",
+   "senses": [
+    "so; auf diese Weise"
+   ]
+  },
+  "jm-1151120": {
+   "short": "Gruß; Begrüßung; Grußformel"
+  },
+  "jm-1215230": {
+   "short": "Zwischenraum; Lücke; Abstand; Intervall"
+  },
+  "jm-1284430": {
+   "short": "zusammenkommen; sich vereinigen; sich treffen"
+  },
+  "jm-1383260": {
+   "short": "Baby; Säugling"
+  },
+  "jm-1352290": {
+   "short": "steigen; hinaufgehen; aufsteigen; erhöht werden"
+  },
+  "jm-1383310": {
+   "short": "Baby; Säugling"
+  },
+  "jm-1586270-あく": {
+   "short": "sich öffnen (z. B. Türen); aufgehen"
+  },
+  "jm-1015220": {
+   "short": "Accessoire; Schmuck"
+  },
+  "jm-1352320-あげる": {
+   "short": "heben; erhöhen"
+  },
+  "jm-1390800": {
+   "short": "flach; seicht; oberflächlich"
+  },
+  "jm-1526960": {
+   "short": "Geschmack; Aroma"
+  },
+  "jm-1015840": {
+   "short": "Asien"
+  },
+  "jm-1584660-あす": {
+   "short": "morgen"
+  },
+  "jm-1542070": {
+   "short": "Spiel; Spielen"
+  },
+  "jm-1333550": {
+   "short": "sich versammeln; sich sammeln; zusammenkommen"
+  },
+  "jm-1333560": {
+   "short": "sammeln; versammeln; zusammenbringen"
+  },
+  "jm-1017330": {
+   "short": "Ansager(in); Moderator(in); Sprecher(in); Reporter(in)"
+  },
+  "jm-1929050": {
+   "short": "Afrika"
+  },
+  "jm-1149830": {
+   "short": "Amerika; Vereinigte Staaten; USA"
+  },
+  "jm-1323010": {
+   "short": "sich entschuldigen"
+  },
+  "jm-1019280": {
+   "short": "Alkohol"
+  },
+  "jm-1019420": {
+   "short": "Teilzeitjob; Nebenjob"
+  },
+  "jm-1153890": {
+   "short": "Seelenruhe; Erleichterung; Sicherheitsgefühl; Beruhigung"
+  },
+  "jm-1153930": {
+   "short": "Sicherheit"
+  },
+  "jm-1000590": {
+   "short": "solch; so ein; derartig; so"
+  },
+  "jm-1154860": {
+   "short": "Führung; Wegweisung; Herumführen"
+  },
+  "jm-1155060": {
+   "short": "nicht mehr als …; … und darunter; höchstens …"
+  },
+  "jm-1155090": {
+   "short": "außer; ausgenommen; abgesehen von; neben"
+  },
+  "jm-1159810": {
+   "short": "Medizin; Heilkunde"
+  },
+  "jm-1378520": {
+   "short": "leben; existieren"
+  },
+  "jm-1156530": {
+   "short": "Meinung; Ansicht; Kommentar"
+  },
+  "jm-1382440": {
+   "short": "Stein; Fels; Kiesel"
+  },
+  "jm-1195140": {
+   "short": "schikanieren; mobben; quälen; hänseln"
+  },
+  "jm-1155120": {
+   "short": "nicht weniger als …; … und darüber; mindestens …"
+  },
+  "jm-1228650": {
+   "short": "sich beeilen; eilen; hasten"
+  },
+  "jm-1421900": {
+   "short": "tun; machen"
+  },
+  "jm-1587290": {
+   "short": "bekommen; erhalten; annehmen; nehmen; kaufen"
+  },
+  "jm-1576250": {
+   "short": "einmal; ein Mal"
+  },
+  "jm-1164010": {
+   "short": "sehr fleißig; mit größter Mühe; mit aller Kraft; eifrig"
+  },
+  "jm-1165670": {
+   "short": "eine Tasse (voll); ein Glas (voll); eine Schüssel (voll)"
+  },
+  "jm-1311450": {
+   "short": "Faden; Garn; Schnur"
+  },
+  "jm-1155180": {
+   "short": "innerhalb; binnen; weniger als",
+   "senses": [
+    "innerhalb; binnen; weniger als"
+   ]
+  },
+  "jm-1442750": {
+   "short": "ländliche Gegend; Land; Provinz"
+  },
+  "jm-1222770": {
+   "short": "beten; ein Gebet sprechen; das Tischgebet sprechen"
+  },
+  "jm-1000940": {
+   "short": "kommen; gehen; (irgendwo) sein",
+   "senses": [
+    "kommen; gehen; (irgendwo) sein",
+    "(gerade etw.) tun; sein (Hilfsverb)"
+   ]
+  },
+  "jm-1357250": {
+   "short": "pflanzen; anbauen; züchten"
+  },
+  "jm-1305700": {
+   "short": "(jmdn.) besuchen; vorbeikommen; einen Besuch abstatten; (jmdm.) aufwarten"
+  },
+  "jm-1588060": {
+   "short": "Empfang; Rezeption; Auskunft; Empfangsmitarbeiter(in)"
+  },
+  "jm-1329590": {
+   "short": "empfangen; bekommen; erhalten"
+  },
+  "jm-1451210": {
+   "short": "sich bewegen; sich rühren; sich verschieben; wackeln"
+  },
+  "jm-1172400": {
+   "short": "Lüge; Flunkerei; Unwahrheit"
+  },
+  "jm-1457730": {
+   "short": "Inneres; innerhalb"
+  },
+  "jm-1408810": {
+   "short": "schlagen; hauen; klopfen; stoßen"
+  },
+  "jm-1486360": {
+   "short": "schön; hübsch; lieblich; rein (Herz, Freundschaft usw.)"
+  },
+  "jm-1588320": {
+   "short": "kopieren; abschreiben; nachzeichnen; abpausen"
+  },
+  "jm-1158210": {
+   "short": "umziehen (an einen anderen Ort); wechseln (Zustand); versetzt werden"
+  },
+  "jm-1562850": {
+   "short": "Arm"
+  },
+  "jm-1310460": {
+   "short": "geschickt; gut; gekonnt; klug; treffend"
+  },
+  "jm-1550190": {
+   "short": "Rückseite; Unterseite; Kehrseite; verborgene Seite"
+  },
+  "jm-1588550": {
+   "short": "Verkaufsbereich; Verkaufstheke; Abteilung"
+  },
+  "jm-1219510": {
+   "short": "froh; glücklich; erfreut"
+  },
+  "jm-1001090": {
+   "short": "ja; jep; mhm"
+  },
+  "jm-1172830": {
+   "short": "Betrieb (einer Maschine); Bedienung; Laufen"
+  },
+  "jm-1172870": {
+   "short": "Fahrer(in); Chauffeur"
+  },
+  "jm-1172910": {
+   "short": "Bewegung (körperlich); Sport; Training"
+  },
+  "jm-1028580": {
+   "short": "Rolltreppe"
+  },
+  "jm-1310530": {
+   "short": "Ast; Zweig"
+  },
+  "jm-1588730": {
+   "short": "wählen; auswählen; aussuchen"
+  },
+  "jm-1178450": {
+   "short": "Zurückhaltung; Bescheidenheit; Zögern; Takt"
+  },
+  "jm-1001180": {
+   "short": "sein; anwesend sein"
+  },
+  "jm-1612770": {
+   "short": "Glückwunsch; Gratulation; Feier"
+  },
+  "jm-1032030": {
+   "short": "Motorrad"
+  },
+  "jm-1001640": {
+   "short": "Gnade (Gottes); Wohlwollen (Buddhas); Segen"
+  },
+  "jm-1190860": {
+   "short": "lustig; komisch; amüsant; lächerlich"
+  },
+  "jm-1182620": {
+   "short": "hundert Millionen; 100.000.000; 10^8"
+  },
+  "jm-1182710": {
+   "short": "Dach; Dachterrasse"
+  },
+  "jm-1589030": {
+   "short": "Geschenk; Präsent"
+  },
+  "jm-1402730": {
+   "short": "senden; schicken; versenden; übermitteln"
+  },
+  "jm-1589040": {
+   "short": "sich verspäten; verspätet sein; in Verzug geraten; überfällig sein"
+  },
+  "jm-1223660": {
+   "short": "aufrichten; aufheben; aufstellen; hochheben"
+  },
+  "jm-1589060": {
+   "short": "durchführen; tun; ausführen; sich verhalten"
+  },
+  "jm-1445690": {
+   "short": "wütend werden; sich ärgern; die Beherrschung verlieren"
+  },
+  "jm-1589110": {
+   "short": "Wandschrank (meist mit Schiebetüren); Einbauschrank"
+  },
+  "jm-1002170": {
+   "short": "Tochter (eines anderen)"
+  },
+  "jm-1002400": {
+   "short": "Ihr Haus; Ihr Zuhause; Ihre Familie"
+  },
+  "jm-1548550": {
+   "short": "fallen; herunterfallen; abstürzen; einstürzen"
+  },
+  "jm-1238840": {
+   "short": "sagen; sprechen; erzählen"
+  },
+  "jm-1496480": {
+   "short": "Ehemann; Mann"
+  },
+  "jm-1270550": {
+   "short": "Wechselgeld; Rückgeld"
+  },
+  "jm-1576900": {
+   "short": "Geräusch; Klang; Laut; Lärm"
+  },
+  "jm-1589260": {
+   "short": "fallen lassen; verlieren; liegen lassen"
+  },
+  "jm-1546880": {
+   "short": "Tanz; Tanzen"
+  },
+  "jm-1538440": {
+   "short": "tanzen"
+  },
+  "jm-1238680": {
+   "short": "überrascht sein; erstaunt sein; verblüfft sein; erschrecken"
+  },
+  "jm-1604135": {
+   "short": "Fest; Festival; Volksfest; Matsuri"
+  },
+  "jm-1001870": {
+   "short": "Krankenbesuch; Besuch (bei Krankheit oder Unglück); Anteilnahme"
+  },
+  "jm-1002500": {
+   "short": "Mitbringsel; Reisesouvenir (als Geschenk); regionale Spezialität"
+  },
+  "jm-1309260": {
+   "short": "sich erinnern; sich entsinnen; einfallen"
+  },
+  "jm-1589350": {
+   "short": "denken; meinen; glauben; halten für"
+  },
+  "jm-1217070": {
+   "short": "Spielzeug"
+  },
+  "jm-1489340": {
+   "short": "Oberfläche"
+  },
+  "jm-1365040": {
+   "short": "Elternteil; Eltern"
+  },
+  "jm-1589500-おりる": {
+   "short": "hinabsteigen (z. B. einen Berg); hinuntergehen; herunterkommen"
+  },
+  "jm-1385910": {
+   "short": "brechen; abbrechen; pflücken (z. B. Blumen)"
+  },
+  "jm-1270810": {
+   "short": "Dank; Dankbarkeit"
+  },
+  "jm-1385920": {
+   "short": "brechen; zerbrechen; abknicken"
+  },
+  "jm-1589590": {
+   "short": "Ende; Schluss; Abschluss"
+  },
+  "jm-1036290": {
+   "short": "Vorhang; Gardine"
+  },
+  "jm-1201280": {
+   "short": "Küste; Meeresufer; Strand"
+  },
+  "jm-1198360": {
+   "short": "Besprechung; Konferenz; Sitzung; Versammlung"
+  },
+  "jm-1198380": {
+   "short": "Konferenzraum; Sitzungssaal"
+  },
+  "jm-1198660": {
+   "short": "Versammlungshalle; Veranstaltungsort; Austragungsort; Gelände"
+  },
+  "jm-1198880": {
+   "short": "Gespräch; Unterhaltung; Konversation"
+  },
+  "jm-1221250": {
+   "short": "Rückkehr; Heimweg; Rückweg"
+  },
+  "jm-1510650": {
+   "short": "ändern; verändern; umwandeln; wechseln"
+  },
+  "jm-1192700": {
+   "short": "Wissenschaft; Naturwissenschaft"
+  },
+  "jm-1238550": {
+   "short": "Spiegel"
+  },
+  "jm-1357210": {
+   "short": "schmücken; dekorieren; verzieren"
+  },
+  "jm-1193950": {
+   "short": "Brand; Feuer"
+  },
+  "jm-1040060": {
+   "short": "Gas (als Brennstoff)"
+  },
+  "jm-1040250": {
+   "short": "Benzin"
+  },
+  "jm-1040260": {
+   "short": "Tankstelle"
+  },
+  "jm-1257110": {
+   "short": "hart; fest; zäh"
+  },
+  "jm-1257110-かたい": {
+   "short": "hart; fest; zäh"
+  },
+  "jm-1257110-かたい-2": {
+   "short": "hart; fest; zäh"
+  },
+  "jm-1250220": {
+   "short": "Form; Gestalt; Figur"
+  },
+  "jm-1511790": {
+   "short": "aufräumen; in Ordnung bringen; wegräumen"
+  },
+  "jm-1195840": {
+   "short": "Abteilungsleiter(in); Sektionschef(in)"
+  },
+  "jm-1346150": {
+   "short": "gewinnen; siegen"
+  },
+  "jm-1590480": {
+   "short": "Form; Gestalt; Figur; Haltung; Pose"
+  },
+  "jm-1192420": {
+   "short": "(meine) Ehefrau"
+  },
+  "jm-1483190": {
+   "short": "traurig; elend; unglücklich; betrübt"
+  },
+  "jm-1487400": {
+   "short": "immer; ausnahmslos; unbedingt; ganz bestimmt"
+  },
+  "jm-2429350": {
+   "short": "reicher Mensch; Reiche(r)"
+  },
+  "jm-1242970": {
+   "short": "reicher Mensch; Reiche(r)"
+  },
+  "jm-1483150": {
+   "short": "sie (Singular); ihr"
+  },
+  "jm-1509290": {
+   "short": "Wand; Mauer; Trennwand"
+  },
+  "jm-1279680": {
+   "short": "etw. ausmachen; sich kümmern um; sich sorgen um; Rücksicht nehmen auf"
+  },
+  "jm-1477950": {
+   "short": "Haar (auf dem Kopf); Haare"
+  },
+  "jm-1209240": {
+   "short": "beißen"
+  },
+  "jm-1432850": {
+   "short": "regelmäßig hingehen; pendeln; verkehren (Bus, Zug usw.)"
+  },
+  "jm-1040380": {
+   "short": "Glas; Scheibe"
+  },
+  "jm-1483070": {
+   "short": "er; ihn"
+  },
+  "jm-1483090": {
+   "short": "sie (Plural); ihnen"
+  },
+  "jm-1209650": {
+   "short": "trocknen; trocken werden"
+  },
+  "jm-1590770": {
+   "short": "Ersatz; Vertretung; Stellvertretung"
+  },
+  "jm-1510790": {
+   "short": "sich ändern; sich verändern; sich verwandeln; variieren"
+  },
+  "jm-1281020": {
+   "short": "denken (an, über); nachdenken; überlegen; erwägen"
+  },
+  "jm-1215810": {
+   "short": "Beziehung; Verhältnis; Verbindung; Zusammenhang"
+  },
+  "jm-1213870": {
+   "short": "Krankenschwester"
+  },
+  "jm-1214330": {
+   "short": "einfach; leicht; unkompliziert"
+  },
+  "jm-1221520": {
+   "short": "Geist; Gemüt; Herz"
+  },
+  "jm-1220800": {
+   "short": "Gelegenheit; Chance; Anlass"
+  },
+  "jm-1218560": {
+   "short": "Gefahr; Risiko"
+  },
+  "jm-1591150": {
+   "short": "zu hören sein; hörbar sein; zu Ohren kommen"
+  },
+  "jm-1222700": {
+   "short": "Dampflok; Dampfzug"
+  },
+  "jm-1225130": {
+   "short": "Technik; Technologie; Ingenieurwesen"
+  },
+  "jm-1222840": {
+   "short": "Jahreszeit; Saison"
+  },
+  "jm-1223021": {
+   "short": "Regel; Vorschrift"
+  },
+  "jm-1003430": {
+   "short": "sicher; bestimmt; höchstwahrscheinlich"
+  },
+  "jm-1258710": {
+   "short": "Seide"
+  },
+  "jm-1262530": {
+   "short": "streng; hart; unnachgiebig; schonungslos"
+  },
+  "jm-1222590": {
+   "short": "Gefühl; Stimmung; Laune"
+  },
+  "jm-1591420": {
+   "short": "entschieden werden; feststehen; festgelegt werden; vereinbart werden"
+  },
+  "jm-1247250": {
+   "short": "du; Kumpel"
+  },
+  "jm-1254180": {
+   "short": "entscheiden; wählen; bestimmen; sich entschließen; festlegen"
+  },
+  "jm-1591430": {
+   "short": "Gefühl; Empfindung; Stimmung; Gemütszustand"
+  },
+  "jm-1423240": {
+   "short": "Kimono; traditionelle japanische Kleidung"
+  },
+  "jm-1226630": {
+   "short": "Gast; Besucher(in)"
+  },
+  "jm-1228560": {
+   "short": "plötzlich; abrupt; unerwartet"
+  },
+  "jm-1228690": {
+   "short": "Eilen (zu einem Ort); Hasten; Herbeieilen"
+  },
+  "jm-1236950": {
+   "short": "Bildung; Erziehung; Ausbildung; Unterricht"
+  },
+  "jm-1237030": {
+   "short": "Kirche; Gemeinde"
+  },
+  "jm-1234140": {
+   "short": "Wettbewerb; Konkurrenz; Rivalität; Wettlauf"
+  },
+  "jm-1238410": {
+   "short": "Interesse (an etw.); Neugier (auf etw.)"
+  },
+  "jm-1242350": {
+   "short": "Nachbarschaft; Umgebung; Nähe"
+  },
+  "jm-1592500": {
+   "short": "Zustand; Verfassung"
+  },
+  "jm-1245470": {
+   "short": "Luft; Atmosphäre"
+  },
+  "jm-1245570": {
+   "short": "Flughafen"
+  },
+  "jm-1401910": {
+   "short": "Gras; Unkraut; Kraut"
+  },
+  "jm-1184280": {
+   "short": "geben; verleihen; schenken"
+  },
+  "jm-1592270": {
+   "short": "Hals"
+  },
+  "jm-1173100": {
+   "short": "Wolke"
+  },
+  "jm-1483540": {
+   "short": "vergleichen"
+  },
+  "jm-1269130": {
+   "short": "geben; (jmdn.) etw. haben lassen"
+  },
+  "jm-1514960": {
+   "short": "dunkel werden; dämmern"
+  },
+  "jm-1247260": {
+   "short": "Herr; junger Herr; Junge",
+   "senses": [
+    "Herr; junger Herr; Junge",
+    "Frau; Fräulein",
+    "mein Herr; gnädige Frau"
+   ]
+  },
+  "jm-1533820": {
+   "short": "Haar; Haare"
+  },
+  "jm-1252090": {
+   "short": "Plan; Projekt; Zeitplan; Programm"
+  },
+  "jm-1251270": {
+   "short": "Erfahrung"
+  },
+  "jm-1251320": {
+   "short": "Wirtschaft; Ökonomie; Wirtschaftswissenschaft"
+  },
+  "jm-1252390": {
+   "short": "Polizei"
+  },
+  "jm-1047860": {
+   "short": "Kuchen; Torte"
+  },
+  "jm-1200220": {
+   "short": "Verletzung; Wunde"
+  },
+  "jm-1250870": {
+   "short": "Landschaft; Szenerie; Aussicht"
+  },
+  "jm-1350080": {
+   "short": "Radiergummi"
+  },
+  "jm-1185290": {
+   "short": "Untermiete; Unterkunft; Kost und Logis"
+  },
+  "jm-1254130": {
+   "short": "niemals; keineswegs; überhaupt nicht (mit Verneinung)"
+  },
+  "jm-2853889": {
+   "short": "aber; jedoch; obwohl"
+  },
+  "jm-2853889-けれども": {
+   "short": "aber; jedoch; obwohl"
+  },
+  "jm-1261190": {
+   "short": "Ursache; Ursprung; Quelle"
+  },
+  "jm-1257040": {
+   "short": "Streit; Rauferei; Schlägerei; Zank"
+  },
+  "jm-1258520": {
+   "short": "Forschung; Studie; Untersuchung"
+  },
+  "jm-1258570": {
+   "short": "Labor; Forschungsraum"
+  },
+  "jm-1260000": {
+   "short": "Besichtigung; Sightseeing; Zuschauen"
+  },
+  "jm-1307770": {
+   "short": "Kind; Jugendliche(r); junger Mensch"
+  },
+  "jm-1004310": {
+   "short": "so; auf diese Weise; folgendermaßen"
+  },
+  "jm-1282490": {
+   "short": "Vorort; Stadtrand; Pendlergürtel"
+  },
+  "jm-1282260": {
+   "short": "Vorlesung"
+  },
+  "jm-1278040": {
+   "short": "(verarbeitende) Industrie"
+  },
+  "jm-1283500": {
+   "short": "Oberschule; High School"
+  },
+  "jm-1283510": {
+   "short": "Oberschüler(in)"
+  },
+  "jm-1578700": {
+   "short": "Fabrik; Werk; Werkstatt"
+  },
+  "jm-1279590": {
+   "short": "Schulleiter(in); Rektor(in); Direktor(in)"
+  },
+  "jm-1272280": {
+   "short": "Verkehr; Transport"
+  },
+  "jm-1282340": {
+   "short": "Aula; Hörsaal"
+  },
+  "jm-1283860": {
+   "short": "Oberschule; High School"
+  },
+  "jm-1274820": {
+   "short": "Beamter; Beamtin; Angestellte(r) im öffentlichen Dienst"
+  },
+  "jm-1286400": {
+   "short": "international"
+  },
+  "jm-1360480": {
+   "short": "Geist; Herz; Seele"
+  },
+  "jm-1270390": {
+   "short": "Ihr Ehemann; ihr Ehemann"
+  },
+  "jm-1267180": {
+   "short": "Defekt; Störung; Panne; Ausfall"
+  },
+  "jm-1593570": {
+   "short": "Wissen; Bescheid wissen (über)"
+  },
+  "jm-1449530": {
+   "short": "Antwort; Erwiderung; Reaktion"
+  },
+  "jm-1593590": {
+   "short": "Bewirtung; Leckerbissen (Essen und Trinken); Einladung (zum Essen)"
+  },
+  "jm-1313580": {
+   "short": "Sache; Angelegenheit"
+  },
+  "jm-1348530": {
+   "short": "kleiner Vogel; Vögelchen"
+  },
+  "jm-1004690": {
+   "short": "neulich; kürzlich; vor Kurzem"
+  },
+  "jm-1004710": {
+   "short": "heutzutage; in letzter Zeit; derzeit; neuerdings"
+  },
+  "jm-1295530": {
+   "short": "klein"
+  },
+  "jm-1369900": {
+   "short": "Müll; Abfall"
+  },
+  "jm-1593410": {
+   "short": "überfüllt sein; voll sein; verstopft sein (Verkehr)"
+  },
+  "jm-1508750": {
+   "short": "Reis (geschälte Körner)"
+  },
+  "jm-2217040": {
+   "short": "sehen; schauen; anschauen"
+  },
+  "jm-1004790": {
+   "short": "von jetzt an; ab jetzt; danach; in Zukunft"
+  },
+  "jm-1593480": {
+   "short": "unheimlich; beängstigend; furchterregend; schrecklich"
+  },
+  "jm-1199890": {
+   "short": "kaputt machen; zerbrechen; zerstören; abreißen"
+  },
+  "jm-1199900": {
+   "short": "kaputtgehen; zerbrechen; zusammenbrechen; beschädigt werden"
+  },
+  "jm-1051970": {
+   "short": "Konzert"
+  },
+  "jm-1289370": {
+   "short": "diesmal; jetzt"
+  },
+  "jm-1053350": {
+   "short": "Computer"
+  },
+  "jm-1053350-コンピューター": {
+   "short": "Computer"
+  },
+  "jm-1289520": {
+   "short": "heute Abend; heute Nacht"
+  },
+  "jm-1293780": {
+   "short": "kürzlich; in letzter Zeit; heutzutage"
+  },
+  "jm-1293810": {
+   "short": "Ende; Schluss"
+  },
+  "jm-1293990": {
+   "short": "Anfang; Beginn; erste(r, s)"
+  },
+  "jm-1297110": {
+   "short": "Hang; Steigung; Anhöhe"
+  },
+  "jm-1593670": {
+   "short": "suchen; nach etw. suchen; fahnden"
+  },
+  "jm-1184160": {
+   "short": "herunterkommen; hinuntergehen; fallen; sinken"
+  },
+  "jm-1379750": {
+   "short": "blühend; florierend; erfolgreich; rege"
+  },
+  "jm-1184170": {
+   "short": "hängen; aufhängen; tragen (z. B. Orden)"
+  },
+  "jm-1291270": {
+   "short": "hochheben; emporhalten; erheben"
+  },
+  "jm-1005180": {
+   "short": "vorhin; gerade eben; vor Kurzem"
+  },
+  "jm-1579720": {
+   "short": "einsam; verlassen"
+  },
+  "jm-1293640": {
+   "short": "übernächster Monat"
+  },
+  "jm-1293650": {
+   "short": "übernächste Woche"
+  },
+  "jm-1057850": {
+   "short": "Salat"
+  },
+  "jm-1403040": {
+   "short": "Lärm machen; laut sein; Krach machen"
+  },
+  "jm-1357980": {
+   "short": "berühren; anfassen; befühlen"
+  },
+  "jm-1303770": {
+   "short": "Industrie"
+  },
+  "jm-1058480": {
+   "short": "Sandale"
+  },
+  "jm-1058580": {
+   "short": "Sandwich"
+  },
+  "jm-1304680": {
+   "short": "bedauerlich; schade; enttäuschend; ärgerlich"
+  },
+  "jm-1308090": {
+   "short": "Stadt"
+  },
+  "jm-1315130": {
+   "short": "Schriftzeichen (bes. Kanji); Buchstabe; Schrift"
+  },
+  "jm-1312420": {
+   "short": "Spiel; Match; Wettkampf"
+  },
+  "jm-1594110": {
+   "short": "Art und Weise; Methode; Mittel; Weg"
+  },
+  "jm-1394730": {
+   "short": "solch; so ein"
+  },
+  "jm-1312350": {
+   "short": "Prüfung; Examen; Test"
+  },
+  "jm-1313850": {
+   "short": "Unfall; Zwischenfall; Störung"
+  },
+  "jm-1421210": {
+   "short": "Erdbeben"
+  },
+  "jm-1316300": {
+   "short": "Zeitalter; Epoche; Ära; Periode"
+  },
+  "jm-1185930": {
+   "short": "Unterwäsche; Dessous"
+  },
+  "jm-1310260": {
+   "short": "Vorbereitung; Vorkehrungen"
+  },
+  "jm-1594400": {
+   "short": "fest (festhalten); sicher; straff"
+  },
+  "jm-1320140": {
+   "short": "Misserfolg; Fehler; Patzer"
+  },
+  "jm-1595270": {
+   "short": "Wörterbuch; Lexikon"
+  },
+  "jm-1490670": {
+   "short": "Artikel; Ware; Gegenstand"
+  },
+  "jm-1304420": {
+   "short": "einen Moment; eine Weile; kurz"
+  },
+  "jm-1446760": {
+   "short": "Insel"
+  },
+  "jm-1308690": {
+   "short": "Bürger(in); Bürgerschaft"
+  },
+  "jm-1314400": {
+   "short": "Büro"
+  },
+  "jm-1322700": {
+   "short": "Gesellschaft; Öffentlichkeit; Gemeinschaft; die Welt"
+  },
+  "jm-1322920": {
+   "short": "Firmenchef(in); Geschäftsführer(in); Direktor(in)"
+  },
+  "jm-1323500": {
+   "short": "Hindernis; Störung; Belästigung; Unterbrechung"
+  },
+  "jm-1065680": {
+   "short": "Marmelade; Konfitüre"
+  },
+  "jm-1318720": {
+   "short": "Freiheit"
+  },
+  "jm-1333090": {
+   "short": "Gewohnheit"
+  },
+  "jm-1334080": {
+   "short": "Adresse; Wohnsitz; Wohnort"
+  },
+  "jm-1335440": {
+   "short": "Judo"
+  },
+  "jm-1335080": {
+   "short": "genug; ausreichend; reichlich; zufriedenstellend"
+  },
+  "jm-1339460": {
+   "short": "Anwesenheit; Teilnahme; Erscheinen"
+  },
+  "jm-1340000": {
+   "short": "Abfahrt; Aufbruch; Abreise"
+  },
+  "jm-1329000": {
+   "short": "Hobby; Freizeitbeschäftigung"
+  },
+  "jm-1341670": {
+   "short": "Vorbereitung; Vorkehrungen; Bereitstellung"
+  },
+  "jm-1351430": {
+   "short": "Vorstellung; Einführung; Empfehlung; Präsentation (eines Produkts)"
+  },
+  "jm-1347870": {
+   "short": "Grundschule"
+  },
+  "jm-1348430": {
+   "short": "Roman; Erzählung; Fiktion"
+  },
+  "jm-1349610": {
+   "short": "Einladung"
+  },
+  "jm-1349480": {
+   "short": "Kenntnis; Wissen; Bewusstsein"
+  },
+  "jm-1347710": {
+   "short": "Zukunft; Zukunftsaussichten"
+  },
+  "jm-1358490": {
+   "short": "Mahlzeit; Essen"
+  },
+  "jm-1358680": {
+   "short": "Lebensmittel"
+  },
+  "jm-1345250": {
+   "short": "Frau; weiblich"
+  },
+  "jm-1420410": {
+   "short": "benachrichtigen; mitteilen; informieren"
+  },
+  "jm-1429060": {
+   "short": "untersuchen; nachschlagen; prüfen; erforschen; nachforschen"
+  },
+  "jm-1367300": {
+   "short": "Bevölkerung; Einwohnerzahl"
+  },
+  "jm-1364670": {
+   "short": "Shinto-Schrein"
+  },
+  "jm-1365250": {
+   "short": "freundlich; nett; rücksichtsvoll; liebenswürdig"
+  },
+  "jm-1360930": {
+   "short": "Sorge; Besorgnis; Angst; Unruhe"
+  },
+  "jm-1362400": {
+   "short": "Zeitungsverlag"
+  },
+  "jm-1371320": {
+   "short": "Schwimmen"
+  },
+  "jm-1371920": {
+   "short": "Wasserversorgung; Wasserwerk; Leitungswasser"
+  },
+  "jm-1372800": {
+   "short": "sehr; äußerst; überraschend; ziemlich; beträchtlich"
+  },
+  "jm-1372980": {
+   "short": "Mathematik"
+  },
+  "jm-1066680": {
+   "short": "Anzug; Kostüm"
+  },
+  "jm-1066690": {
+   "short": "Koffer"
+  },
+  "jm-1195970": {
+   "short": "vorbeigehen; vorüberziehen; überschreiten"
+  },
+  "jm-1586265": {
+   "short": "leerer werden; sich lichten; leer werden"
+  },
+  "jm-1068550": {
+   "short": "Leinwand; Bildschirm"
+  },
+  "jm-1374550": {
+   "short": "schrecklich; furchtbar"
+  },
+  "jm-1365980": {
+   "short": "vorankommen; vorwärtsgehen; sich vorwärtsbewegen"
+  },
+  "jm-1006110": {
+   "short": "ganz; völlig; vollständig; gründlich"
+  },
+  "jm-1006140": {
+   "short": "gerade; schnell; direkt; plötzlich"
+  },
+  "jm-1070280": {
+   "short": "Steak"
+  },
+  "jm-1322320": {
+   "short": "wegwerfen; entsorgen; fortwerfen"
+  },
+  "jm-1070650": {
+   "short": "Stereo (Ton)"
+  },
+  "jm-1291500": {
+   "short": "Sand; feiner Kies"
+  },
+  "jm-1397300": {
+   "short": "wunderbar; großartig; prächtig; erstaunlich"
+  },
+  "jm-1208640": {
+   "short": "rutschen; gleiten; Schlittschuh laufen; Ski fahren"
+  },
+  "jm-1246440": {
+   "short": "Ecke; Winkel; Nische"
+  },
+  "jm-1295070": {
+   "short": "fertig werden; enden; abgeschlossen sein; erledigt sein"
+  },
+  "jm-1567450": {
+   "short": "Taschendieb(in)"
+  },
+  "jm-1006280": {
+   "short": "(und) dann; daraufhin; worauf"
+  },
+  "jm-1378860": {
+   "short": "Leben; Lebensführung; Alltag"
+  },
+  "jm-1378990": {
+   "short": "Produktion; Herstellung"
+  },
+  "jm-1375970": {
+   "short": "Politik; Regierung"
+  },
+  "jm-1381100": {
+   "short": "der Westen; Abendland; westliche Länder"
+  },
+  "jm-1373860": {
+   "short": "Welt; Gesellschaft; Universum"
+  },
+  "jm-1382250": {
+   "short": "Sitzplatz; Platz"
+  },
+  "jm-1386460": {
+   "short": "Erklärung; Darlegung; Beschreibung; Bildunterschrift; Legende"
+  },
+  "jm-1472800": {
+   "short": "Rücken"
+  },
+  "jm-1374530": {
+   "short": "unbedingt; auf jeden Fall"
+  },
+  "jm-1374300": {
+   "short": "Pflege; Betreuung; Hilfe; Unterstützung"
+  },
+  "jm-1391780": {
+   "short": "Linie; Streifen"
+  },
+  "jm-1395620": {
+   "short": "überhaupt nicht; nicht im Geringsten (mit Verneinung)"
+  },
+  "jm-1390360": {
+   "short": "Krieg"
+  },
+  "jm-1388410": {
+   "short": "Ältere(r) (in Schule, Arbeit usw.); Vorgesetzte(r); Vorgänger(in)"
+  },
+  "jm-1006610": {
+   "short": "scheinbar; anscheinend; aussehen wie; den Anschein haben",
+   "senses": [
+    "scheinbar; anscheinend; aussehen wie; den Anschein haben"
+   ]
+  },
+  "jm-1401210": {
+   "short": "Beratung; Besprechung; Rat einholen"
+  },
+  "jm-1160570": {
+   "short": "aufziehen; großziehen; erziehen"
+  },
+  "jm-1405890": {
+   "short": "Abschluss (Schule, Studium); Beendigung (eines Kurses)"
+  },
+  "jm-1396840": {
+   "short": "Großvater"
+  },
+  "jm-1075500": {
+   "short": "weich; sanft"
+  },
+  "jm-1396860": {
+   "short": "Großmutter"
+  },
+  "jm-1007000": {
+   "short": "also; deshalb; und; (und) dann"
+  },
+  "jm-1007040": {
+   "short": "außerdem; zusätzlich; auch; überdies"
+  },
+  "jm-1007060": {
+   "short": "so sehr; in dem Maße; so viel"
+  },
+  "jm-1345605": {
+   "short": "bald; demnächst; jeden Moment"
+  },
+  "jm-1007130": {
+   "short": "solch; so ein; derartig; so"
+  },
+  "jm-2008740": {
+   "short": "so sehr; so; so viel"
+  },
+  "jm-1411300": {
+   "short": "Entlassung aus dem Krankenhaus"
+  },
+  "jm-1413260": {
+   "short": "Student(in); Hochschulstudent(in)"
+  },
+  "jm-1413940": {
+   "short": "wichtig; ernst; entscheidend"
+  },
+  "jm-1414470": {
+   "short": "im Allgemeinen; im Großen und Ganzen; meistens; fast; ungefähr; etwa"
+  },
+  "jm-1414580": {
+   "short": "meistens; gewöhnlich; normalerweise; im Allgemeinen"
+  },
+  "jm-1075940": {
+   "short": "Typ; Art; Sorte; Stil"
+  },
+  "jm-1414920": {
+   "short": "beträchtlich; ziemlich; sehr; viel"
+  },
+  "jm-1596780": {
+   "short": "Taifun; Wirbelsturm"
+  },
+  "jm-1445790": {
+   "short": "umfallen; hinfallen; zusammenbrechen; stürzen"
+  },
+  "jm-1007310": {
+   "short": "also; deshalb; daher; folglich; aus diesem Grund"
+  },
+  "jm-1596930": {
+   "short": "sicher; gewiss; bestimmt; eindeutig"
+  },
+  "jm-1404700": {
+   "short": "addieren (Zahlen); hinzufügen"
+  },
+  "jm-1518070": {
+   "short": "besuchen; aufsuchen; einen Besuch abstatten"
+  },
+  "jm-1369940": {
+   "short": "fragen; sich erkundigen"
+  },
+  "jm-1376600": {
+   "short": "richtig; korrekt"
+  },
+  "jm-1356750": {
+   "short": "Tatami-Matte; japanische Strohmatte (Bodenbelag)"
+  },
+  "jm-1551530": {
+   "short": "aufstellen; aufrichten; errichten; hochstellen; pflanzen"
+  },
+  "jm-1257330": {
+   "short": "bauen; errichten"
+  },
+  "jm-1556370": {
+   "short": "zum Beispiel; beispielsweise; z. B."
+  },
+  "jm-1416700": {
+   "short": "Regal; Brett; Ablage; Gestell"
+  },
+  "jm-1207250": {
+   "short": "Vergnügen; Freude; Spaß; Unterhaltung; Hobby"
+  },
+  "jm-1207270": {
+   "short": "genießen; sich vergnügen; Spaß haben; sich amüsieren"
+  },
+  "jm-1634500": {
+   "short": "gelegentlich; ab und zu; hin und wieder"
+  },
+  "jm-1157080": {
+   "short": "Nutzen; Vorteil; Wohl; Gutes"
+  },
+  "jm-1409110": {
+   "short": "nicht gut; nutzlos; zwecklos; kaputt"
+  },
+  "jm-1404740": {
+   "short": "genügen; ausreichen; reichen"
+  },
+  "jm-1420160": {
+   "short": "Mann; männlich"
+  },
+  "jm-1419860": {
+   "short": "Heizung (in Innenräumen)"
+  },
+  "jm-1255060": {
+   "short": "Blut"
+  },
+  "jm-1077550": {
+   "short": "Karo (Muster); Schottenkaro"
+  },
+  "jm-1554820": {
+   "short": "Kraft; Stärke; Macht; Energie"
+  },
+  "jm-1007560": {
+   "short": "überhaupt nicht; kein bisschen; nicht im Geringsten (mit Verneinung)"
+  },
+  "jm-1007660": {
+   "short": "Suffix für vertraute Personen",
+   "senses": [
+    "Suffix für vertraute Personen"
+   ]
+  },
+  "jm-1426530": {
+   "short": "Aufmerksamkeit; Beachtung; Achtsamkeit"
+  },
+  "jm-1423650": {
+   "short": "Mittelschule; Unterstufe der Sekundarschule"
+  },
+  "jm-1426590": {
+   "short": "Injektion; Spritze"
+  },
+  "jm-1426920": {
+   "short": "Parkplatz; Parkhaus"
+  },
+  "jm-1421540": {
+   "short": "Geografie; Erdkunde"
+  },
+  "jm-1597780": {
+   "short": "fangen; ergreifen; festnehmen; packen"
+  },
+  "jm-1255430": {
+   "short": "Mond"
+  },
+  "jm-1495740": {
+   "short": "befestigt sein; verbunden sein; haften; kleben; anhaften"
+  },
+  "jm-1433680": {
+   "short": "einweichen; einlegen; eintauchen; tunken"
+  },
+  "jm-1444980": {
+   "short": "Umstände; Bedingungen; Zweckmäßigkeit; Gelegenheit"
+  },
+  "jm-1441870": {
+   "short": "übermitteln; berichten; mitteilen; überliefern; lehren"
+  },
+  "jm-1405790": {
+   "short": "andauern; weitergehen; fortdauern"
+  },
+  "jm-1405800": {
+   "short": "fortsetzen; weitermachen; beibehalten"
+  },
+  "jm-1584060": {
+   "short": "einwickeln; verpacken; einpacken; bündeln"
+  },
+  "jm-1294330": {
+   "short": "Ehefrau; Frau",
+   "senses": [
+    "Ehefrau; Frau",
+    "Garnierung (bes. zu Sashimi); Beilage",
+    "Begleitung; Nebenbemerkung"
+   ]
+  },
+  "jm-1382980": {
+   "short": "Absicht; Plan; Zweck; Erwartung"
+  },
+  "jm-1434120": {
+   "short": "angeln; fischen; fangen"
+  },
+  "jm-1559290": {
+   "short": "(jmdn.) mitnehmen; mitbringen; begleiten; begleitet werden von"
+  },
+  "jm-1427360": {
+   "short": "höflich; zuvorkommend; respektvoll"
+  },
+  "jm-1079290": {
+   "short": "Text"
+  },
+  "jm-1437450": {
+   "short": "geeignet; passend; angemessen; ausreichend"
+  },
+  "jm-1340460": {
+   "short": "so viel wie möglich; so gut man kann; nach Möglichkeit"
+  },
+  "jm-1328190": {
+   "short": "helfen; unterstützen; mithelfen"
+  },
+  "jm-1080000": {
+   "short": "Tennis"
+  },
+  "jm-1328090": {
+   "short": "Handschuh; Fäustling"
+  },
+  "jm-1315240": {
+   "short": "Tempel (buddhistisch)"
+  },
+  "jm-1441390": {
+   "short": "Punkt; Fleck; Tupfen; Markierung"
+  },
+  "jm-1440670": {
+   "short": "Verkäufer(in); Angestellte(r) (eines Geschäfts)"
+  },
+  "jm-1438770": {
+   "short": "Wettervorhersage; Wetterbericht"
+  },
+  "jm-1443660": {
+   "short": "elektrisches Licht; Lampe"
+  },
+  "jm-1443760": {
+   "short": "Telegramm"
+  },
+  "jm-1440660": {
+   "short": "Ausstellung"
+  },
+  "jm-1621470": {
+   "short": "Metropole (Tokio); Metropolregion Tokio; Stadtpräfektur"
+  },
+  "jm-1454180": {
+   "short": "Werkzeug; Gerät; Instrument; Utensil"
+  },
+  "jm-1449890": {
+   "short": "schließlich; endlich; am Ende; letztendlich"
+  },
+  "jm-1451490": {
+   "short": "Zoo; Tiergarten"
+  },
+  "jm-1177820": {
+   "short": "weit weg; Ferne; große Entfernung; in der Ferne"
+  },
+  "jm-1433030": {
+   "short": "vorbeigehen; vorbeifahren; entlanggehen; passieren; (eine Route) nehmen"
+  },
+  "jm-1454670": {
+   "short": "besonders; insbesondere; speziell; ausdrücklich"
+  },
+  "jm-1455280": {
+   "short": "besonders; speziell; außergewöhnlich; außerordentlich"
+  },
+  "jm-1349410": {
+   "short": "Friseursalon; Herrenfriseur; Barbier"
+  },
+  "jm-1582200": {
+   "short": "unterwegs; auf dem Weg"
+  },
+  "jm-1454750": {
+   "short": "Sonderexpress (Zug mit Zuschlagticket)"
+  },
+  "jm-1457210": {
+   "short": "liefern; zustellen; weiterleiten; schicken"
+  },
+  "jm-1474850": {
+   "short": "übernachten (z. B. im Hotel); absteigen"
+  },
+  "jm-1310670": {
+   "short": "anhalten; stoppen; ausschalten"
+  },
+  "jm-1326830": {
+   "short": "austauschen; tauschen; eintauschen; handeln"
+  },
+  "jm-1599340": {
+   "short": "Dieb(in); Einbrecher(in); Räuber(in)"
+  },
+  "jm-1009320": {
+   "short": "Trommeln (Geräusch); Klopfen; Hämmern; Dröhnen; Stampfen"
+  },
+  "jm-1599390": {
+   "short": "reparieren; ausbessern; korrigieren (Fehler, Angewohnheit usw.); in Ordnung bringen; richten"
+  },
+  "jm-2846390": {
+   "short": "repariert werden; wieder in Ordnung sein; behoben werden"
+  },
+  "jm-1599400": {
+   "short": "gesund werden; sich erholen (von einer Krankheit); geheilt werden; heilen"
+  },
+  "jm-1599420": {
+   "short": "sehr; ziemlich; recht; beträchtlich; ohne Weiteres"
+  },
+  "jm-1229840": {
+   "short": "weinen; Tränen vergießen; schluchzen"
+  },
+  "jm-1529550": {
+   "short": "verloren gehen (z. B. Gepäck); fehlen; verschwinden"
+  },
+  "jm-1518540": {
+   "short": "sterben; verscheiden; ableben"
+  },
+  "jm-1447000": {
+   "short": "werfen; schleudern; zuwerfen"
+  },
+  "jm-1157090": {
+   "short": "tun; machen"
+  },
+  "jm-1532910": {
+   "short": "klingen; läuten; ertönen; widerhallen; dröhnen"
+  },
+  "jm-1375620": {
+   "short": "möglichst; so viel wie möglich; nach Möglichkeit; wenn möglich"
+  },
+  "jm-1375820": {
+   "short": "ach so; verstehe; stimmt!; in der Tat"
+  },
+  "jm-1212670": {
+   "short": "sich gewöhnen an; vertraut werden mit"
+  },
+  "jm-1599760": {
+   "short": "Geruch; Duft; Gestank"
+  },
+  "jm-1244310": {
+   "short": "bitter (Geschmack)"
+  },
+  "jm-1599800": {
+   "short": "zweistöckiges Gebäude"
+  },
+  "jm-1450330": {
+   "short": "weglaufen; fliehen; entkommen; flüchten"
+  },
+  "jm-1463930": {
+   "short": "Tagebuch; Journal"
+  },
+  "jm-1465720": {
+   "short": "Krankenhausaufenthalt; Einlieferung ins Krankenhaus"
+  },
+  "jm-1465850": {
+   "short": "Aufnahme (an Schule oder Universität); Eintritt; Einschreibung; Immatrikulation"
+  },
+  "jm-1314600": {
+   "short": "ähneln; ähnlich sehen; gleichen; (jmdm.) nachschlagen"
+  },
+  "jm-1367120": {
+   "short": "Puppe; Marionette"
+  },
+  "jm-1448440": {
+   "short": "stehlen"
+  },
+  "jm-1444270": {
+   "short": "streichen; bestreichen; auftragen (Creme, Lotion); verputzen; lackieren"
+  },
+  "jm-1467620": {
+   "short": "nass werden"
+  },
+  "jm-1600160": {
+   "short": "Preis; Kosten"
+  },
+  "jm-1467710": {
+   "short": "Hitze; Wärme"
+  },
+  "jm-1467910": {
+   "short": "eifrig; begeistert; leidenschaftlich; inbrünstig"
+  },
+  "jm-1360320": {
+   "short": "lange Schlafen; Verschlafen"
+  },
+  "jm-1529330": {
+   "short": "schläfrig; müde"
+  },
+  "jm-1529390": {
+   "short": "schlafen"
+  },
+  "jm-1304510": {
+   "short": "bleiben; übrig bleiben; zurückbleiben"
+  },
+  "jm-1600280": {
+   "short": "Kehle; Hals; Rachen"
+  },
+  "jm-1600470": {
+   "short": "umsteigen (Zug, Bus)"
+  },
+  "jm-1600530": {
+   "short": "Fahrzeug; Verkehrsmittel; Beförderungsmittel"
+  },
+  "jm-1546550": {
+   "short": "Blatt; Halm (Gras); Nadel (Kiefer); Laub"
+  },
+  "jm-1355810": {
+   "short": "Fall; Gelegenheit; Situation; Umstände"
+  },
+  "jm-1100810": {
+   "short": "Teil"
+  },
+  "jm-1473230": {
+   "short": "doppelt; zweimal (so viel)"
+  },
+  "jm-1472270": {
+   "short": "Sehen; Ansehen; Anschauen"
+  },
+  "jm-1313080": {
+   "short": "Zahnarzt; Zahnärztin"
+  },
+  "jm-1172660": {
+   "short": "tragen; transportieren; befördern; bewegen"
+  },
+  "jm-1307550": {
+   "short": "anfangen; beginnen; starten; einleiten"
+  },
+  "jm-1355850": {
+   "short": "Ort; Platz; Stelle; Position; Gegend"
+  },
+  "jm-1476430": {
+   "short": "sollte (sein); müsste (sein); voraussichtlich; muss (sein)"
+  },
+  "jm-1421630": {
+   "short": "peinlich; verlegen; beschämt; schüchtern"
+  },
+  "jm-1101570": {
+   "short": "PC; Personal Computer"
+  },
+  "jm-1477170": {
+   "short": "Aussprache"
+  },
+  "jm-1010150": {
+   "short": "deutlich; klar; eindeutig"
+  },
+  "jm-1194660": {
+   "short": "Kirschblütenbetrachtung; Blütenschau"
+  },
+  "jm-1555440": {
+   "short": "Wald; Wäldchen; Hain; Gehölz; Dickicht"
+  },
+  "jm-1501620": {
+   "short": "bezahlen (z. B. Geld, Rechnung); zahlen"
+  },
+  "jm-1482340": {
+   "short": "Sendung (z. B. TV); Programm"
+  },
+  "jm-1480670": {
+   "short": "Widerstand; Opposition; Einwand; Ablehnung; Feindseligkeit"
+  },
+  "jm-1096770": {
+   "short": "Handtasche"
+  },
+  "jm-1463770": {
+   "short": "Tag; Tage"
+  },
+  "jm-1193610": {
+   "short": "Feuer; Flamme; Brand"
+  },
+  "jm-1106400": {
+   "short": "Klavier; Piano"
+  },
+  "jm-1556630": {
+   "short": "kalt werden; abkühlen; sich abkühlen"
+  },
+  "jm-1272780": {
+   "short": "Licht"
+  },
+  "jm-1272820": {
+   "short": "leuchten; glänzen; glitzern; hell sein"
+  },
+  "jm-1601650": {
+   "short": "Schublade"
+  },
+  "jm-1601660": {
+   "short": "herausziehen; herausnehmen; hervorholen"
+  },
+  "jm-1601810": {
+   "short": "Schnurrbart; Bart; Schnurrhaare; Koteletten"
+  },
+  "jm-1485520": {
+   "short": "Flugplatz; Flughafen"
+  },
+  "jm-1227370": {
+   "short": "lange Zeit (seit dem letzten Mal); zum ersten Mal seit Langem"
+  },
+  "jm-1486460": {
+   "short": "Kunstmuseum; Kunstgalerie"
+  },
+  "jm-1484930": {
+   "short": "sehr; äußerst; außerordentlich"
+  },
+  "jm-1226360": {
+   "short": "überrascht sein; erstaunt sein; erschrecken; zusammenzucken"
+  },
+  "jm-1169340": {
+   "short": "umziehen; den Wohnsitz wechseln"
+  },
+  "jm-1487660": {
+   "short": "nötig; notwendig; erforderlich; unerlässlich"
+  },
+  "jm-1602060": {
+   "short": "grausam; herzlos; hart; streng"
+  },
+  "jm-1202440": {
+   "short": "öffnen; aufmachen; entsiegeln; auspacken"
+  },
+  "jm-1106010": {
+   "short": "mehrstöckiges Gebäude; Gebäude",
+   "senses": [
+    "mehrstöckiges Gebäude; Gebäude"
+   ]
+  },
+  "jm-1581710": {
+   "short": "Tageszeit; tagsüber; am Tag"
+  },
+  "jm-1426290": {
+   "short": "Mittagspause"
+  },
+  "jm-1332570": {
+   "short": "aufheben; auflesen; sammeln"
+  },
+  "jm-1108180": {
+   "short": "Fax; Telefax"
+  },
+  "jm-1602440": {
+   "short": "zunehmen; sich vermehren; steigen"
+  },
+  "jm-1362640": {
+   "short": "tief (Loch, Wald, Schnee usw.)"
+  },
+  "jm-1501350": {
+   "short": "komplex; kompliziert; verwickelt; gemischt (Gefühle)"
+  },
+  "jm-1500800": {
+   "short": "Wiederholung (des Lernstoffs)"
+  },
+  "jm-1499460": {
+   "short": "Abteilungsleiter(in); Abteilungschef(in)"
+  },
+  "jm-1497190": {
+   "short": "normal; gewöhnlich; üblich; regulär; durchschnittlich"
+  },
+  "jm-1499230": {
+   "short": "Traube; Weinrebe"
+  },
+  "jm-1408220": {
+   "short": "zunehmen; dick werden; an Gewicht zulegen"
+  },
+  "jm-1496890": {
+   "short": "Futon; japanisches Bettzeug (Matratze und Decke)"
+  },
+  "jm-1602800": {
+   "short": "Schiff; Boot; Wasserfahrzeug"
+  },
+  "jm-1494860": {
+   "short": "Unannehmlichkeit; Unbequemlichkeit; Unhandlichkeit"
+  },
+  "jm-1450270": {
+   "short": "treten (auf); betreten; zertrampeln"
+  },
+  "jm-1282770": {
+   "short": "anfangen zu regnen; anfangen zu schneien"
+  },
+  "jm-1116840": {
+   "short": "Geschenk; Präsent"
+  },
+  "jm-1505120": {
+   "short": "Kultur; Zivilisation"
+  },
+  "jm-1505190": {
+   "short": "Literatur"
+  },
+  "jm-1505600": {
+   "short": "Grammatik"
+  },
+  "jm-1509430": {
+   "short": "Unterscheidung; Unterschied"
+  },
+  "jm-1120010": {
+   "short": "Glocke; Klingel",
+   "senses": [
+    "Glocke; Klingel"
+   ]
+  },
+  "jm-1510640": {
+   "short": "seltsam; merkwürdig; komisch; eigenartig; verdächtig"
+  },
+  "jm-1512220": {
+   "short": "Antwort; Erwiderung; Rückmeldung"
+  },
+  "jm-1520120": {
+   "short": "Außenhandel; internationaler Handel; Import und Export"
+  },
+  "jm-1516750": {
+   "short": "Sendung; Rundfunk; Übertragung; Programm; Durchsage"
+  },
+  "jm-1517480": {
+   "short": "Gesetz; Recht; Gesetzgebung"
+  },
+  "jm-1521400": {
+   "short": "ich; mich"
+  },
+  "jm-1376310": {
+   "short": "Stern; Planet; Himmelskörper"
+  },
+  "jm-1436510": {
+   "short": "Ausmaß; Grad; Maß"
+  },
+  "jm-1522050": {
+   "short": "fast; beinahe; größtenteils; praktisch; so gut wie"
+  },
+  "jm-1603550": {
+   "short": "loben; anerkennen; ein Kompliment machen; gut reden über"
+  },
+  "jm-1523400": {
+   "short": "Übersetzung"
+  },
+  "jm-1302070": {
+   "short": "gehen; kommen"
+  },
+  "jm-1497980": {
+   "short": "verlieren; besiegt werden; geschlagen werden"
+  },
+  "jm-1364360": {
+   "short": "ernst; ernsthaft; nüchtern; seriös"
+  },
+  "jm-1387240": {
+   "short": "zuerst; zunächst; als Erstes; vor allem anderen"
+  },
+  "jm-1524990": {
+   "short": "oder; entweder … oder …"
+  },
+  "jm-1215330": {
+   "short": "einen Fehler machen; sich irren; falsch machen"
+  },
+  "jm-1215260": {
+   "short": "rechtzeitig sein (für); noch rechtzeitig kommen"
+  },
+  "jm-1604290": {
+   "short": "Umfang; Umkreis"
+  },
+  "jm-1604300": {
+   "short": "sich drehen; rotieren; kreisen"
+  },
+  "jm-1526920": {
+   "short": "Comic; Cartoon; Comicstrip; Manga"
+  },
+  "jm-1604350": {
+   "short": "Mitte; Zentrum; Mittelpunkt; Herz"
+  },
+  "jm-1259140": {
+   "short": "gesehen werden; sichtbar sein; zu sehen sein"
+  },
+  "jm-1267280": {
+   "short": "See"
+  },
+  "jm-1527040": {
+   "short": "Miso; fermentierte Würzpaste (meist aus Sojabohnen)"
+  },
+  "jm-1604550": {
+   "short": "gefunden werden; entdeckt werden"
+  },
+  "jm-1604570": {
+   "short": "finden; entdecken; stoßen auf; erspähen; (jmdn. bei etw.) erwischen"
+  },
+  "jm-1202150-みな": {
+   "short": "alle; jeder"
+  },
+  "jm-1279990": {
+   "short": "Hafen"
+  },
+  "jm-1604800": {
+   "short": "gegenüberstehen; (jmdm.) zugewandt sein"
+  },
+  "jm-1253190": {
+   "short": "abholen; empfangen; begrüßen; willkommen heißen"
+  },
+  "jm-1382370": {
+   "short": "alte Zeiten; Vergangenheit; früher; vor langer Zeit"
+  },
+  "jm-1426680": {
+   "short": "Insekt; Käfer; Krabbeltier; Grille"
+  },
+  "jm-1404390": {
+   "short": "Sohn"
+  },
+  "jm-1531190": {
+   "short": "Tochter"
+  },
+  "jm-1530970": {
+   "short": "unvernünftig; unnatürlich; ungerechtfertigt"
+  },
+  "jm-1346370": {
+   "short": "essen; trinken"
+  },
+  "jm-1431850": {
+   "short": "selten; ungewöhnlich; außergewöhnlich; merkwürdig"
+  },
+  "jm-1362950": {
+   "short": "sagen; mitteilen; erklären; ausdrücken; (Grüße, Glückwünsche usw.) aussprechen"
+  },
+  "jm-1363090": {
+   "short": "sagen; heißen (genannt werden)"
+  },
+  "jm-2015610": {
+   "short": "bald; gleich; in Kürze; fast; beinahe",
+   "senses": [
+    "bald; gleich; in Kürze; fast; beinahe"
+   ]
+  },
+  "jm-1012500": {
+   "short": "wenn; falls; angenommen"
+  },
+  "jm-1535780": {
+   "short": "natürlich; selbstverständlich; sicher"
+  },
+  "jm-1293700": {
+   "short": "am meisten; äußerst; höchst"
+  },
+  "jm-1535880": {
+   "short": "umkehren (z. B. auf halbem Weg); zurückgehen"
+  },
+  "jm-1534870": {
+   "short": "Baumwolle (Stoff)"
+  },
+  "jm-1535910": {
+   "short": "bekommen; erhalten; annehmen"
+  },
+  "jm-1362490": {
+   "short": "Wald"
+  },
+  "jm-1350600": {
+   "short": "verbrennen; brennen"
+  },
+  "jm-1538130": {
+   "short": "Versprechen; Vereinbarung; Verabredung; Abmachung"
+  },
+  "jm-1537980": {
+   "short": "hilfreich sein; nützlich sein"
+  },
+  "jm-1350610": {
+   "short": "brennen; abbrennen; niederbrennen"
+  },
+  "jm-1539040": {
+   "short": "zärtlich; freundlich; sanft; liebevoll; liebenswürdig"
+  },
+  "jm-1605510": {
+   "short": "dünn werden; abnehmen; schlank werden"
+  },
+  "jm-1012800": {
+   "short": "endlich; schließlich"
+  },
+  "jm-2772770": {
+   "short": "wie erwartet; tatsächlich; wie gedacht"
+  },
+  "jm-1012810": {
+   "short": "wie erwartet; tatsächlich; wie gedacht"
+  },
+  "jm-1310640": {
+   "short": "aufhören; enden; vorbei sein"
+  },
+  "jm-1310680": {
+   "short": "aufhören (mit einer Tätigkeit); beenden; einstellen; aufgeben"
+  },
+  "jm-1605630": {
+   "short": "weich; zart; geschmeidig; biegsam; schlaff"
+  },
+  "jm-1448580": {
+   "short": "heißes Wasser"
+  },
+  "jm-1538820": {
+   "short": "Export; Ausfuhr"
+  },
+  "jm-1538870": {
+   "short": "Import; Einfuhr; Einführung"
+  },
+  "jm-1309650": {
+   "short": "Finger; Zeh"
+  },
+  "jm-1310050": {
+   "short": "Ring (Fingerring)"
+  },
+  "jm-1529410": {
+   "short": "Traum"
+  },
+  "jm-1545710": {
+   "short": "wackeln; schwanken; schaukeln; zittern; beben; flackern"
+  },
+  "jm-1546200": {
+   "short": "Angelegenheit; Aufgabe; Besorgung; Verpflichtung"
+  },
+  "jm-1546220": {
+   "short": "Vorbereitung; Vorkehrungen; Bereitstellung; Anrichten (z. B. einer Mahlzeit)"
+  },
+  "jm-1546300": {
+   "short": "Angelegenheit; Erledigungen; Verpflichtung; Besorgung"
+  },
+  "jm-1179005": {
+   "short": "schmutzig werden"
+  },
+  "jm-1543070": {
+   "short": "Vorbereitung auf den Unterricht"
+  },
+  "jm-1543240": {
+   "short": "Pläne; Vorhaben; Zeitplan; Programm; Erwartung"
+  },
+  "jm-1543750": {
+   "short": "Reservierung; Termin; Buchung; Vorbestellung"
+  },
+  "jm-1219680": {
+   "short": "sich nähern; näher kommen; nahe sein"
+  },
+  "jm-1218760": {
+   "short": "sich freuen; froh sein; erfreut sein; jubeln"
+  },
+  "jm-1224880": {
+   "short": "gut; okay; in Ordnung; schon gut; dürfen; können"
+  },
+  "jm-1550140": {
+   "short": "Grund; Begründung; Vorwand; Ausrede; Motiv"
+  },
+  "jm-1549660": {
+   "short": "Nutzung; Verwendung; Anwendung; Gebrauch"
+  },
+  "jm-1554010": {
+   "short": "beide; beide Seiten; beide Parteien"
+  },
+  "jm-1553130": {
+   "short": "Ryokan; traditionelles japanisches Gasthaus"
+  },
+  "jm-1552760": {
+   "short": "Abwesenheit; Nicht-zu-Hause-Sein"
+  },
+  "jm-1557290": {
+   "short": "Klimaanlage; Kühlung"
+  },
+  "jm-1558050": {
+   "short": "Geschichte"
+  },
+  "jm-1145130": {
+   "short": "Kasse; Registrierkasse"
+  },
+  "jm-1145990": {
+   "short": "Bericht; Referat; Hausarbeit"
+  },
+  "jm-1145990-リポート": {
+   "short": "Bericht; Referat; Hausarbeit"
+  },
+  "jm-1559900": {
+   "short": "Kontakt; Kontaktaufnahme; Verbindung; Kommunikation; Nachricht"
+  },
+  "jm-1148520": {
+   "short": "Textverarbeitungsgerät; Textverarbeitung"
+  },
+  "jm-1501660": {
+   "short": "kochen; erhitzen (Flüssigkeit); (ein Bad, heißes Getränk) zubereiten"
+  },
+  "jm-1606590": {
+   "short": "sich trennen (meist von Menschen); sich verabschieden; getrennt sein"
+  },
+  "jm-1606680": {
+   "short": "heiß werden (z. B. Wasser); kochen; sieden"
+  },
+  "jm-1538330": {
+   "short": "Grund; Ursache"
+  },
+  "jm-1519230": {
+   "short": "liegen gelassener Gegenstand; Fundsache; vergessene Sache"
+  },
+  "jm-1351360": {
+   "short": "lachen"
+  },
+  "jm-1606810": {
+   "short": "Rate; Verhältnis; Prozentsatz; Anteil"
+  },
+  "jm-1208020": {
+   "short": "zerbrechen; kaputtgehen; zerschlagen werden"
+  },
+  "jm-2005990": {
+   "short": "Art zu schwimmen; Schwimmweise; Schwimmstil"
+  }
+ }
+}

@@ -29,7 +29,7 @@ export function KanjiDetail({ k, kanjiByChar, wordsById, progress: p, onSelect, 
       <div class="detail-head">
         <span class={`detail-char kd-char jp stage-${stage}${isGolden(p, now) ? ' golden' : ''}`} lang="ja">{k.char}</span>
         <div class="detail-title">
-          <strong>{k.meaningsEn.slice(0, 3).join('; ')}</strong>
+          <strong>{(k.meaningsDe.length ? k.meaningsDe : k.meaningsEn).slice(0, 3).join('; ')}</strong>
           <span class="muted small">JLPT N{k.jlpt} · {k.strokes} Striche{k.grade ? ` · ${k.grade <= 6 ? `${k.grade}. Klasse` : 'Mittelschule'}` : ''}</span>
         </div>
         <SheetClose onClose={onClose} />
@@ -49,7 +49,9 @@ export function KanjiDetail({ k, kanjiByChar, wordsById, progress: p, onSelect, 
       </div>
 
       <h3 class="sub-title">Bedeutung</h3>
-      <p class="small kd-meaning"><span class="tag-en">EN</span>{k.meaningsEn.join('; ')}</p>
+      {k.meaningsDe.length > 0 && <p class="kd-meaning">{k.meaningsDe.join('; ')}</p>}
+      <p class="small kd-meaning muted"><span class="tag-en">EN</span>{k.meaningsEn.join('; ')}</p>
+      {k.deFromEn && <p class="small muted translated-note">Deutsch aus dem Englischen übersetzt (KANJIDIC2 hat kein Deutsch)</p>}
       {de && (
         <p class="small">Als eigenes Wort: <Headword w={de.word} /> – {de.de}</p>
       )}

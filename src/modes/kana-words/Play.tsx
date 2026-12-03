@@ -6,6 +6,7 @@ import type { Kana, Progress, Word } from '../../types';
 import { CloseButton, KeyboardHint } from '../kana/KanaBoard';
 import type { Mistake } from '../kana/trainer';
 import { Headword } from '../../pages/dictionary/Ruby';
+import { primaryDe } from '../../data/wordMeaning';
 import type { WordsConfig } from './config';
 import { WordTrainer, type WordTask } from './wordTrainer';
 
@@ -149,7 +150,7 @@ export function Play(props: Props) {
         <div class={`kw-last ${last.errors ? 'had-errors' : ''}`} key={`l${t.turn}`}>
           <span class="kw-last-word"><Headword w={last.task.word} /></span>
           <span class="kw-last-meaning">
-            {last.task.word.meaningsDe[0] ?? <><span class="tag-en">EN</span>{last.task.word.meaningsEn[0]}</>}
+            {primaryDe(last.task.word) ?? <><span class="tag-en">EN</span>{last.task.word.meaningsEn[0]}</>}
           </span>
         </div>
       )}

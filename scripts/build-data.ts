@@ -29,7 +29,11 @@ interface Word {
   usuallyKana?: boolean;
   /** Corrected via data-manual/overrides.json – for Jan to review. */
   manual?: boolean;
+  shortDe?: string;
+  deFromEn?: boolean;
 }
+
+interface Translation { short: string; senses?: string[] }
 
 interface Override {
   word?: string;
@@ -151,6 +155,8 @@ async function main() {
 
   const overrides = (JSON.parse(readFileSync(join(ROOT, 'data-manual', 'overrides.json'), 'utf8')) as { entries: Record<string, Override> }).entries;
   const usedOverrides = new Set<string>();
+  const translations = (JSON.parse(readFileSync(join(ROOT, 'data-manual', 'translations', 'words-de.json'), 'utf8')) as { words: Record<string, Translation> }).words;
+  const usedTranslations = new Set<string>();
   const suspicious: string[] = [];
   const usedPos = new Set<string>();
   const summary: Record<string, unknown> = {};
@@ -196,7 +202,11 @@ async function main() {
       for (let n = 2; emittedIds.has(uniqueId); n++) uniqueId = `${id}-${kana}-${n}`;
       emittedIds.add(uniqueId);
       const usuallyKana = !!kanji && !!firstSense?.misc.includes('uk');
-      words.push({ id: uniqueId, ...(kanji ? { kanji } : {}), kana, meaningsDe: de, meaningsEn: en, jlpt: lvl, pos, ...(usuallyKana ? { usuallyKana } : {}), ...(override ? { manual: true } : {}) });
+      const tr = translations[uniqueId];
+      if (tr) usedTranslations.add(uniqueId);
+      const deFromEn = !de.length && !!tr?.senses?.length;
+      if (deFromEn) de.push(...tr!.senses!);
+      words.push({ id: uniqueId, ...(kanji ? { kanji } : {}), kana, meaningsDe: de, meaningsEn: en, jlpt: lvl, pos, ...(usuallyKana ? { usuallyKana } : {}), ...(override ? { manual: true } : {}), ...(tr?.short ? { shortDe: tr.short } : {}), ...(deFromEn ? { deFromEn } : {}) });
     }
     const file = `words-n${lvl}.json`;
     writeFileSync(join(OUT, file), JSON.stringify({ version: 1, jlpt: lvl, words }) + '\n');
@@ -204,6 +214,8 @@ async function main() {
     console.log(`  N${lvl}: ${words.length} words (missing in JMdict: ${missing}, spelling not in entry: ${spellingMismatch}, no German: ${noGerman}, name glosses removed: ${nameGlosses})`);
   }
 
+  const unusedTr = Object.keys(translations).filter((k) => !usedTranslations.has(k));
+  console.log(`Translations: ${usedTranslations.size} used${unusedTr.length && levels.length === 5 ? `, ${unusedTr.length} unused (ids no longer exist): ${unusedTr.slice(0, 10).join(', ')}` : ''}`);
   if (duplicates) console.log(`Skipped ${duplicates} words already listed in an easier level.`);
   if (suspicious.length > 40) {
     console.log(`Review: ${suspicious.length} very long German senses (possibly mixed-up glosses) – first 40:`);

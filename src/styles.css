@@ -930,6 +930,8 @@ rt { font-size: 0.5em; font-weight: 400; color: var(--muted); letter-spacing: 0;
 .sense-list li { margin: 4px 0; }
 .muted-list { color: var(--muted); }
 .word-source { margin-top: 16px; }
+.word-short { margin: 4px 0 2px; font-size: 18px; font-weight: 600; }
+.translated-note { margin: 2px 0 8px; font-size: 12px; }
 
 /* ---------- Animations ---------- */
 @keyframes pop { from { transform: scale(0.82); opacity: 0.4; } to { transform: scale(1); opacity: 1; } }

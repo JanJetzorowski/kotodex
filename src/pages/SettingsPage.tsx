@@ -72,6 +72,12 @@ export function SettingsPage() {
           value={settings.theme}
           onChange={(v) => setSetting('theme', v)}
         />
+        <Toggle
+          label="Englisch zusätzlich zeigen"
+          hint="Kleine englische Zeile unter deutschen Bedeutungen im Quiz – gut zum Abgleichen der Übersetzungen"
+          checked={settings.showEnglish}
+          onChange={(v) => setSetting('showEnglish', v)}
+        />
       </Section>
 
       <Section title="Daten & Backup">

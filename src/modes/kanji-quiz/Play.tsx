@@ -1,9 +1,10 @@
 import { useEffect, useReducer, useRef } from 'preact/hooks';
 import { wordsInScope } from '../../data/chapters';
 import { readingsText } from '../../data/kanji';
-import { kanjiConflict, kanjiGerman, kanjiMeaningEn, kanjiSimilarity } from '../../data/kanjiMeaning';
+import { kanjiConflict, kanjiGerman, kanjiMeaningDe, kanjiMeaningEn, kanjiSimilarity } from '../../data/kanjiMeaning';
 import { primaryDe, primaryEn } from '../../data/wordMeaning';
 import { sfx } from '../../lib/sound';
+import { useSettings } from '../../services/settings';
 import { pickDistractors, shuffle } from '../../services/distractors';
 import { createLearningPicker, type LearningPicker } from '../../services/learning';
 import { effectiveStage, recordAnswer } from '../../services/progress';
@@ -39,11 +40,16 @@ interface State {
 interface Props { kanji: Kanji[]; wordsById: Map<string, Word>; progress: Map<string, Progress>; config: KanjiQuizConfig; onEnd: (s: KanjiQuizStats) => void; }
 
 export function KanjiMeaning({ k, wordsById, big }: { k: Kanji; wordsById: Map<string, Word>; big?: boolean }) {
-  const de = kanjiGerman(k, wordsById);
+  const { showEnglish } = useSettings();
+  const de = kanjiMeaningDe(k);
+  const word = kanjiGerman(k, wordsById);
   return (
     <span class={`wq-meaning ${big ? 'big' : ''}`}>
-      <span class="wq-de"><span class="tag-en">EN</span>{kanjiMeaningEn(k)}</span>
-      {de && <span class="wq-en">als Wort <span class="jp" lang="ja">{de.word.kana}</span>: {de.de}</span>}
+      {de
+        ? <span class="wq-de">{de}</span>
+        : <span class="wq-de"><span class="tag-en">EN</span>{kanjiMeaningEn(k)}</span>}
+      {de && showEnglish && <span class="wq-en"><span class="tag-en">EN</span>{kanjiMeaningEn(k)}</span>}
+      {!de && word && <span class="wq-en">als Wort <span class="jp" lang="ja">{word.word.kana}</span>: {word.de}</span>}
     </span>
   );
 }

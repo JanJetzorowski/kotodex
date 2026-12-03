@@ -131,10 +131,10 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
                   const golden = isGolden(p, now);
                   const cls = prefs.view === 'dex' ? `stage-${stage}${golden ? ' golden' : ''}` : !p?.seen ? 'heat-none' : `heat-${heatBucket(p.wrong, p.seen)}`;
                   return (
-                    <button key={k.id} class={`dex-cell kd-cell ${cls}`} onClick={() => setSelected(k)} aria-label={`${k.char}, ${k.meaningsEn[0] ?? ''}, Stufe ${STAGE_NAMES[stage]}`}>
+                    <button key={k.id} class={`dex-cell kd-cell ${cls}`} onClick={() => setSelected(k)} aria-label={`${k.char}, ${k.meaningsDe[0] ?? k.meaningsEn[0] ?? ''}, Stufe ${STAGE_NAMES[stage]}`}>
                       {golden && prefs.view === 'dex' && <span class="dex-star" aria-hidden="true">★</span>}
                       <span class="kd-cell-char jp" lang="ja">{k.char}</span>
-                      <span class="dex-sub">{prefs.view === 'heat' && p?.seen ? percent(p.wrong, p.seen) : (k.meaningsEn[0] ?? '')}</span>
+                      <span class="dex-sub">{prefs.view === 'heat' && p?.seen ? percent(p.wrong, p.seen) : (k.meaningsDe[0] ?? k.meaningsEn[0] ?? '')}</span>
                     </button>
                   );
                 })}

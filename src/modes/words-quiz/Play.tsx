@@ -3,6 +3,7 @@ import { toRomaji } from 'wanakana';
 import { wordsInScope } from '../../data/chapters';
 import { primaryDe, primaryEn, wordsConflict, wordSimilarity } from '../../data/wordMeaning';
 import { sfx } from '../../lib/sound';
+import { useSettings } from '../../services/settings';
 import { speak } from '../../lib/speech';
 import { pickDistractors, shuffle } from '../../services/distractors';
 import { createLearningPicker, type LearningPicker } from '../../services/learning';
@@ -40,11 +41,12 @@ interface State {
 interface Props { words: Word[]; posTags: Record<string, string>; progress: Map<string, Progress>; config: QuizConfig; onEnd: (s: QuizStats) => void; }
 
 function Meaning({ w, big }: { w: Word; big?: boolean }) {
+  const { showEnglish } = useSettings();
   const de = primaryDe(w);
   return (
     <span class={`wq-meaning ${big ? 'big' : ''}`}>
       {de ? <span class="wq-de">{de}</span> : <span class="wq-de"><span class="tag-en">EN</span>{primaryEn(w)}</span>}
-      {de && <span class="wq-en"><span class="tag-en">EN</span>{primaryEn(w)}</span>}
+      {de && showEnglish && <span class="wq-en"><span class="tag-en">EN</span>{primaryEn(w)}</span>}
     </span>
   );
 }

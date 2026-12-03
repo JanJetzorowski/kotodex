@@ -27,6 +27,10 @@ export interface Word {
   manual?: boolean;
   /** JMdict "uk": usually written in kana alone (kanji spelling is shown as secondary). */
   usuallyKana?: boolean;
+  /** Short German main meaning, translated from the first English sense (data-manual/translations). */
+  shortDe?: string;
+  /** meaningsDe were translated from English (JMdict has no German for this word). */
+  deFromEn?: boolean;
 }
 
 export interface Kanji {
@@ -47,6 +51,8 @@ export interface Kanji {
   grade?: number;
   /** Word IDs where this kanji alone is the word (水 → みず) – source of a German meaning. */
   asWord?: string[];
+  /** meaningsDe were translated from the English KANJIDIC2 meanings. */
+  deFromEn?: boolean;
 }
 
 export interface Progress {
