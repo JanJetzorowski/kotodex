@@ -2,8 +2,8 @@
 // JLPT lists (Jonathan Waller, with JMdict IDs, via stephenmk/yomitan-jlpt-vocab) into
 // data-raw/, joins them and writes compact files to public/data/.
 //
-//   npm run data                 # N5 (default)
-//   npm run data -- --levels 5,4 # more levels → words-n4.json etc., no app change needed
+//   npm run data                 # all levels N5–N1 (default)
+//   npm run data -- --levels 5,4 # only some levels (the app shows what words-meta.json lists)
 //   npm run data -- --refresh    # re-download even if the raw files exist
 //
 // Raw downloads are untrusted data: they only ever get parsed as JSON / CSV.
@@ -40,7 +40,7 @@ interface Word {
 interface Override { word?: string; keepGlossesDe?: string[]; removeGlossesDe?: string[]; reason: string }
 
 const args = process.argv.slice(2);
-const levels = (args.includes('--levels') ? args[args.indexOf('--levels') + 1] : '5')
+const levels = (args.includes('--levels') ? args[args.indexOf('--levels') + 1] : '5,4,3,2,1')
   .split(',').map(Number).filter((n): n is Word['jlpt'] => [1, 2, 3, 4, 5].includes(n));
 const refresh = args.includes('--refresh');
 const MAX_SENSES = 6;
@@ -169,7 +169,11 @@ async function main() {
   const suspicious: string[] = [];
   const usedPos = new Set<string>();
   const summary: Record<string, unknown> = {};
-  for (const lvl of levels) {
+  /** A word belongs to the easiest level it appears in (levels are processed N5 → N1). */
+  const emitted = new Set<string>();
+  let duplicates = 0;
+  const emittedIds = new Set<string>();
+  for (const lvl of levels.slice().sort((a, b) => b - a)) {
     const rows = parseCsv(readFileSync(join(RAW, 'jlpt', `n${lvl}.csv`), 'utf8'));
     const words: Word[] = [];
     const seen = new Set<string>();
@@ -184,6 +188,8 @@ async function main() {
       const key = `${id}|${kanji ?? ''}|${kana}`;
       if (seen.has(key)) continue;
       seen.add(key);
+      if (emitted.has(key)) { duplicates++; continue; }
+      emitted.add(key);
       const en = join2(senseGlosses(entry, 'eng', kanji, kana));
       let deSenses = senseGlosses(gerById.get(r.jmdict_seq), 'ger', kanji, kana);
       const override = overrides[r.jmdict_seq];
@@ -195,7 +201,9 @@ async function main() {
       const pos = firstSense?.partOfSpeech ?? [];
       pos.forEach((p) => usedPos.add(p));
       // Same entry listed with two readings → keep both, make the id unique.
-      const uniqueId = words.some((w) => w.id === id) ? `${id}-${kana}` : id;
+      let uniqueId = emittedIds.has(id) ? `${id}-${kana}` : id;
+      for (let n = 2; emittedIds.has(uniqueId); n++) uniqueId = `${id}-${kana}-${n}`;
+      emittedIds.add(uniqueId);
       const usuallyKana = !!kanji && !!firstSense?.misc.includes('uk');
       words.push({ id: uniqueId, ...(kanji ? { kanji } : {}), kana, meaningsDe: de, meaningsEn: en, jlpt: lvl, pos, ...(usuallyKana ? { usuallyKana } : {}), ...(override ? { manual: true } : {}) });
     }
@@ -205,7 +213,11 @@ async function main() {
     console.log(`  N${lvl}: ${words.length} words (missing in JMdict: ${missing}, spelling not in entry: ${spellingMismatch}, no German: ${noGerman})`);
   }
 
-  if (suspicious.length) {
+  if (duplicates) console.log(`Skipped ${duplicates} words already listed in an easier level.`);
+  if (suspicious.length > 40) {
+    console.log(`Review: ${suspicious.length} very long German senses (possibly mixed-up glosses) – first 40:`);
+    suspicious.slice(0, 40).forEach((line) => console.log(line));
+  } else if (suspicious.length) {
     console.log('Review (very long German senses, possibly mixed-up glosses – add to data-manual/overrides.json if wrong):');
     suspicious.forEach((line) => console.log(line));
   }
