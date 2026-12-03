@@ -5,6 +5,7 @@ import { useRoute } from './lib/router';
 import { KanaEndlessPage } from './modes/kana-endless/KanaEndless';
 import { KanaSpeedPage } from './modes/kana-speed/KanaSpeed';
 import { ComingSoon } from './pages/ComingSoon';
+import { KanadexPage } from './pages/kanadex/Kanadex';
 import { KanaTab } from './pages/KanaTab';
 import { MoreTab } from './pages/MoreTab';
 import { useSettings } from './services/settings';
@@ -31,9 +32,7 @@ function Page({ route }: { route: string }) {
   if (route.startsWith('/kanji')) {
     return <ComingSoon title="Kanji" items={['Bedeutung → Kanji', 'Kanji-Wort → Lesung tippen', 'Ähnliche Kanji unterscheiden', 'Aus Bausteinen zusammensetzen']} />;
   }
-  if (route.startsWith('/dex')) {
-    return <ComingSoon title="Dex" items={['Kanadex: Kana-Tabelle mit deinen Dex-Stufen', 'Fehler-Heatmap und Verwechslungen', 'Später: Kanjidex und Wörterdex']} note="Dein Fortschritt aus Kana-Speed wird schon jetzt gespeichert." />;
-  }
+  if (route.startsWith('/dex')) return <KanadexPage />;
   if (route.startsWith('/dict')) {
     return <ComingSoon title="Wörterbuch" items={['Suche über Romaji, Kana, Kanji, Deutsch und Englisch', 'Lesung, Bedeutungen, JLPT-Level, Audio', 'Start mit N5']} />;
   }

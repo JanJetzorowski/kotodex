@@ -14,14 +14,14 @@ export interface AnswerEvent {
 }
 
 /** Requirements to reach a stage: correct answers in a row + distinct days within that streak. */
-const STAGE_RULES: Record<2 | 3 | 4, { streak: number; days: number }> = {
+export const STAGE_RULES: Record<2 | 3 | 4, { streak: number; days: number }> = {
   2: { streak: 3, days: 1 },
   3: { streak: 6, days: 2 },
   4: { streak: 10, days: 3 },
 };
 
 /** A stage fades by one step after this many days without a correct answer. */
-const FADE_DAYS: Record<2 | 3 | 4, number> = { 2: 7, 3: 14, 4: 30 };
+export const FADE_DAYS: Record<2 | 3 | 4, number> = { 2: 7, 3: 14, 4: 30 };
 
 /** Long error-free streak on a mastered item → golden entry. */
 export const GOLDEN_STREAK = 20;
