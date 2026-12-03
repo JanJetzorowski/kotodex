@@ -209,6 +209,10 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 3. Ideen: Beispielsätze/Lesesätze aus Tatoeba (CC BY 2.0 FR), Konjugations-Trainer (regelbasiert aus
    JMdict-Wortarten, gut testbar), Hör-Modus, Statistik-Seite ohne Streak-Druck, Zahlen/Uhrzeit.
 4. Grammatik-Erklärungen nur als `manual` mit Tae-Kim-Verweis; Beispielsätze lieber aus Tatoeba als selbst erfunden.
+5. Fortschritt zwischen iPhone und PC (Jans Wunsch, 2026-12-03): zuerst Backup-Import „Zusammenführen“
+   (pro Item gewinnt das spätere `lastSeen`, Rekorde = Maximum; `restoreBackup` ersetzt bisher alles), danach
+   optional automatischer Abgleich über ein geheimes GitHub-Gist (Token nur mit gist-Recht, pro Gerät eingetragen).
+   PC nutzt https://janjetzorowski.github.io/kotodex/ (nicht localhost:4173 = Testserver).
 
 **Stolpersteine**
 - iOS: Tastatur öffnet nur bei `focus()` direkt im Tap → ein dauerhaftes verstecktes Input (`useKanaInput`).
