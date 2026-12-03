@@ -4,7 +4,7 @@ interface ModeCard { title: string; text: string; icon: string; href?: string; }
 
 const MODES: ModeCard[] = [
   { title: 'Kana-Speed', text: 'Gegen die Uhr: Zeichen sehen, Romaji tippen. Combo halten, Rekord knacken.', icon: '速', href: '#/kana/speed' },
-  { title: 'Kana-Endlos', text: 'Ohne Timer: Zeichen, Zeichenfolgen und kurze Wörter – so lange du willst.', icon: '∞' },
+  { title: 'Kana-Endlos', text: 'Ohne Timer: Zeichen sehen, Romaji tippen – so lange du willst. Schwierige Zeichen kommen öfter.', icon: '∞', href: '#/kana/endless' },
 ];
 
 export function KanaTab() {

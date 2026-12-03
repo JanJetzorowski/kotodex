@@ -122,8 +122,10 @@ Freie Tabs, jeder Modus jederzeit spielbar, beliebig lange.
      Sonderfall ん: „n“ akzeptieren, sobald das Zeichen ん gefragt ist.
    - Ende: Punkte, Trefferquote, Zeichen pro Minute, Liste der Fehler, Highscore pro
      Einstellung. Combo-Zähler während des Laufs. Sounds (abschaltbar).
-3. **Kana-Endlos** (wie Kuuuube): einzelne Zeichen, Zeichenfolgen und kurze Wörter,
-   ohne Timer, gewichtete Auswahl, laufende Trefferquote.
+3. **Kana-Endlos** (wie Kuuuube): endlose Version von Kana-Speed – einzelne Zeichen
+   inkl. Dakuten/Yōon, ohne Timer, gewichtete Auswahl, laufende Trefferquote.
+   (Jans Entscheidung: keine Zeichenfolgen/Wörter standardmäßig – Wörter kommen später als
+   eigener Modus oder per Schalter, siehe Version 2+.)
 4. **Kanadex:** Kana-Tabelle als Sammlung, jede Zelle zeigt die Dex-Stufe; Umschalter
    auf **Fehler-Heatmap** (Färbung nach Fehlerquote). Antippen → Details und Verwechslungen.
 5. **Wörterbuch (N5):** Suche über Romaji, Kana, Kanji, Deutsch und Englisch. Eintrag:
@@ -133,6 +135,8 @@ Freie Tabs, jeder Modus jederzeit spielbar, beliebig lange.
 ### Version 2+ (später, als eigene Module)
 
 - Wörter: Bild → Wort (4 Optionen), Wort ↔ Bedeutung, Hören → Wort, Lesung tippen.
+- Kana-Wörter lesen: kurze echte N5-Wörter (aus der Pipeline) in Kana sehen → Romaji tippen,
+  als eigener Modus oder Schalter in Kana-Endlos.
 - Kanji: Bild/Bedeutung → Kanji, Kanji-Wort → Lesung tippen, ähnliche Kanji
   unterscheiden, aus Bausteinen zusammensetzen, Merksätze. Speed-Modus für Kanji/Wörter.
 - Kanjidex und Wörterdex.
