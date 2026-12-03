@@ -71,7 +71,7 @@ Tagesplan, keine Paywall. Langfristiges Ziel: Nihondex vollständig ersetzen (N5
   (`words-de.json`: `short` = kurze deutsche Hauptbedeutung aus dem ersten englischen Sinn, `senses` für
   Wörter ohne JMdict-Deutsch; `kanji-de.json`: deutsche Kanji-Bedeutungen). Von Claude übersetzt, in der
   App als „aus dem Englischen übersetzt“ gekennzeichnet; Jan kann sie gegen die englische Zeile prüfen.
-  Stand: N5/N4 übersetzt, N3–N1 noch nicht. Betroffene
+  Stand: N5–N1 übersetzt (2026-12-03). Betroffene
   Einträge bekommen `manual: true`. Die Pipeline listet verdächtig lange deutsche Bedeutungen
   zur Prüfung auf (JMdict-ger/WaDoku mischt z. B. bei Zahlwörtern fremde Glossen ein).
 
@@ -189,7 +189,7 @@ Kanji-Quiz (Bedeutung/Lesung, ähnliche Kanji als Distraktoren), Kanjidex, Einst
 
 **Daten:** Wörter N5–N1 (8275, Waller/JMdict), Kanji N5–N1 (2211, KANJIDIC2/KRADFILE/Waller).
 54 Korrekturen in `data-manual/overrides.json` (N5/N4 von Hand geprüft). Deutsche Übersetzungen
-aus dem Englischen: N5/N4 fertig, N3–N1 offen → `data-manual/translations/README.md`.
+aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/translations/README.md`).
 
 **Arbeiten & Testen**
 - `npm test` (Unit, vitest) · `npm run build` · `npm run e2e` (9 Browser-Suites headless gegen
@@ -199,7 +199,10 @@ aus dem Englischen: N5/N4 fertig, N3–N1 offen → `data-manual/translations/RE
 - Vor jedem Commit: Typecheck, Unit-Tests, Build, betroffene E2E-Suites.
 
 **Nächste Schritte (mit Jan besprochen)**
-1. Übersetzungen N3–N1 (Workflow steht).
+1. Datenqualität N3–N1 (nur N5/N4 sind von Hand geprüft): `node --max-old-space-size=4096 scripts/scan-mislinks.ts 3 2 1`
+   listet Verdachtsfälle für falsch verknüpfte JLPT-Einträge. Bekannt, noch offen: バン (zeigt „Haarknoten“, gemeint
+   „Lieferwagen“ → `useSeq` 2849429), 明ける (zeigt die 空ける-Bedeutung „leeren“ statt „dämmern“), 跳ぶ (erster Sinn
+   „fliegen“ statt „springen“). Nach `useSeq` die neuen IDs mit `translations.mjs prepare` nachübersetzen.
 2. Kanji nachzeichnen mit KanjiVG (CC BY-SA 3.0): Lizenz in LICENSES/Info, Download vorher kurz
    mit Jan abstimmen (Dateiname, Quelle, Größe).
 3. Ideen: Beispielsätze/Lesesätze aus Tatoeba (CC BY 2.0 FR), Konjugations-Trainer (regelbasiert aus

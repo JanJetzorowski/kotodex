@@ -10,7 +10,7 @@ English glosses. Everything here is marked in the app as "aus dem Englischen üb
   - `senses`: one German string per English sense – only for words without German in JMdict.
 - `kanji-de.json` → `kanji[<char>] = [German meanings]` (same order as the English, max 6).
 
-Status (2026-12-03): N5 + N4 done (1324 words, 245 kanji). N3–N1 open.
+Status (2026-12-03): all levels done (N5–N1: 8275 words, 2211 kanji). After a JMdict/JLPT update or a `useSeq` fix, `prepare` picks up only the ids that have no translation yet.
 
 ## Workflow
 
