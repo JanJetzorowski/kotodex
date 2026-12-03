@@ -23,6 +23,10 @@ node scripts/translations.mjs merge               # validates (every id, sense c
 npm run data && npm test && npm run build && npm run e2e
 ```
 
+After a successful merge, move the chunk files out of `data-raw/translate/` (e.g. to
+`data-raw/translate-done-<date>/`): `merge` re-applies every chunk it finds there and would overwrite
+later hand fixes in `words-de.json` / `kanji-de.json`.
+
 Spot-check a sample of each chunk yourself before committing.
 
 ## Rules for the translator (words)

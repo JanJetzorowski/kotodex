@@ -41,6 +41,8 @@ interface Override {
   onlyFor?: string;
   /** The JLPT list points at the wrong JMdict entry – use this one instead. */
   useSeq?: string;
+  /** Merged JMdict entries (開ける/明ける): move these English senses, given by their first gloss, to the front. */
+  leadSenses?: string[];
   keepGlossesDe?: string[];
   removeGlossesDe?: string[];
   /** German glosses are unusable – show English instead. */
@@ -90,6 +92,16 @@ function senseGlosses(entry: JmWord | undefined, lang: string, kanji: string | u
     .filter((s) => applies(s.appliesToKanji, kanji) && applies(s.appliesToKana, kana))
     .map((s) => [...new Set(s.gloss.filter((g) => g.lang === lang).map((g) => g.text.trim()))])
     .filter((g) => g.length > 0);
+}
+
+/** Moves the senses whose first gloss is listed to the front, in that order; each must exist in the source. */
+function leadSenses(senses: string[][], lead: string[], id: string): string[][] {
+  const picked = lead.map((g) => {
+    const sense = senses.find((s) => s[0] === g);
+    if (!sense) throw new Error(`override ${id}: no English sense starting with "${g}"`);
+    return sense;
+  });
+  return [...picked, ...senses.filter((s) => !picked.includes(s))];
 }
 
 /** Applies a manual correction; every gloss it names must exist in the source. */
@@ -185,7 +197,9 @@ async function main() {
       seen.add(key);
       if (emitted.has(key)) { duplicates++; continue; }
       emitted.add(key);
-      const en = join2(senseGlosses(entry, 'eng', kanji, kana));
+      let enSenses = senseGlosses(entry, 'eng', kanji, kana);
+      if (override?.leadSenses) enSenses = leadSenses(enSenses, override.leadSenses, r.jmdict_seq);
+      const en = join2(enSenses);
       let deSenses = senseGlosses(gerById.get(r.jmdict_seq), 'ger', kanji, kana);
       if (override && (override.keepGlossesDe || override.removeGlossesDe || override.dropDe)) deSenses = applyOverride(deSenses, override, r.jmdict_seq);
       const before = deSenses.flat().length;

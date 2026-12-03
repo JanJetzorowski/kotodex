@@ -45,6 +45,11 @@
       ],
       "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
     },
+    "1100090": {
+      "word": "バン",
+      "useSeq": "2849429",
+      "reason": "Die JLPT-Liste verweist auf バン „Haarknoten“ (bun); Waller nennt u. a. „van“ – gemeint ist der Lieferwagen."
+    },
     "1103090": {
       "word": "パン",
       "dropDe": true,
@@ -94,6 +99,23 @@
         "Paeonia suffruticosa"
       ],
       "reason": "Die JLPT-Liste verweist auf 牡丹 (Pfingstrose) – gemeint ist der Knopf; im Knopf-Eintrag sind außerdem die Pfingstrosen-Glossen eingemischt."
+    },
+    "1202450": {
+      "word": "明ける",
+      "onlyFor": "明ける",
+      "leadSenses": [
+        "to dawn",
+        "to end (of a period, season)",
+        "to begin (of the New Year)"
+      ],
+      "keepGlossesDe": [
+        "hell werden",
+        "Tag werden",
+        "Morgen werden",
+        "anbrechen (ein neues Jahr, ein Tag)",
+        "zu Ende gehen (Regenzeit, Trauerzeit)"
+      ],
+      "reason": "JMdict führt 明ける im gemeinsamen Eintrag mit 開ける/空ける; für 明ける sind „dämmern / zu Ende gehen / beginnen“ gemeint (Waller: „to dawn, to become daylight“), nicht „leeren“. Deutsch (WaDoku) ist ebenso zusammengelegt – nur die passenden Glossen behalten."
     },
     "1214540": {
       "word": "缶",
@@ -232,6 +254,14 @@
         "Chūō (Stadtbezirk in Kumamoto, Präf. Kumamoto)"
       ],
       "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1429700": {
+      "word": "跳ぶ",
+      "onlyFor": "跳ぶ",
+      "leadSenses": [
+        "to jump"
+      ],
+      "reason": "JMdict führt 跳ぶ im gemeinsamen Eintrag mit 飛ぶ; für 跳ぶ ist „springen“ gemeint (Waller: „to jump, to fly, to leap“), nicht „fliegen“."
     },
     "1446760": {
       "word": "島",

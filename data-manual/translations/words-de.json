@@ -14271,7 +14271,7 @@
    "short": "Schock (seelisch)"
   },
   "jm-1064050": {
-   "short": "Jeans; Latzhose"
+   "short": "Jeans"
   },
   "jm-1065290": {
    "short": "Jazz"
@@ -18473,7 +18473,7 @@
    "short": "hineinspringen; sich stürzen in; tauchen"
   },
   "jm-1429700-とぶ": {
-   "short": "fliegen; sich emporschwingen"
+   "short": "springen; hüpfen; einen Satz machen"
   },
   "jm-1310620-とまる": {
    "short": "anhalten; zum Stehen kommen"
@@ -20339,7 +20339,7 @@
    "short": "Teufel; Dämon; Unhold"
   },
   "jm-1202450-あける": {
-   "short": "leeren; entfernen; Platz schaffen"
+   "short": "dämmern; hell werden; Tag werden"
   },
   "jm-1544990": {
    "short": "(jmdm.) zur Aufbewahrung geben; anvertrauen; hinterlegen; deponieren"
@@ -24502,12 +24502,6 @@
   "jm-2022640": {
    "short": "Nummer (in einer Reihe)"
   },
-  "jm-1100090": {
-   "short": "Dutt (Frisur)",
-   "senses": [
-    "Dutt (Frisur)"
-   ]
-  },
   "jm-1481890": {
    "short": "Umfang; Bereich; Reichweite; Spanne"
   },
@@ -25649,6 +25643,12 @@
   },
   "jm-1562800": {
    "short": "Bucht; Golf; Meeresarm"
+  },
+  "jm-2849429": {
+   "short": "Transporter; Lkw; Lieferwagen",
+   "senses": [
+    "Transporter; Lkw; Lieferwagen"
+   ]
   }
  }
 }

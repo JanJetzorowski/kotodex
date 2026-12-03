@@ -64,7 +64,8 @@ Tagesplan, keine Paywall. Langfristiges Ziel: Nihondex vollständig ersetzen (N5
   sichtbare Quellenangabe).
 - **Korrekturen an Quelldaten** nur über `data-manual/overrides.json` (Operationen: `keepGlossesDe`,
   `removeGlossesDe`, `dropDe`, `useSeq` = falsch verknüpften JMdict-Eintrag umleiten, `onlyFor` =
-  nur für eine Schreibung; jeweils mit Begründung) – nie still im Skript oder in `public/data/`.
+  nur für eine Schreibung, `leadSenses` = bei zusammengelegten JMdict-Einträgen (開ける/明ける, 飛ぶ/跳ぶ)
+  die passenden englischen Bedeutungen nach vorn holen; jeweils mit Begründung) – nie still im Skript oder in `public/data/`.
   Zusätzlich entfernt die Pipeline automatisch eindeutige Eigennamen-Glossen (Orte, Personen, Werke).
   Jan kann japanische Daten nicht selbst prüfen (Anfänger) – Datenqualität ist Claudes Aufgabe.
 - **Übersetzungen Englisch → Deutsch** (Jans Wunsch, 2026-12-03) liegen in `data-manual/translations/`
@@ -200,9 +201,9 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 
 **Nächste Schritte (mit Jan besprochen)**
 1. Datenqualität N3–N1 (nur N5/N4 sind von Hand geprüft): `node --max-old-space-size=4096 scripts/scan-mislinks.ts 3 2 1`
-   listet Verdachtsfälle für falsch verknüpfte JLPT-Einträge. Bekannt, noch offen: バン (zeigt „Haarknoten“, gemeint
-   „Lieferwagen“ → `useSeq` 2849429), 明ける (zeigt die 空ける-Bedeutung „leeren“ statt „dämmern“), 跳ぶ (erster Sinn
-   „fliegen“ statt „springen“). Nach `useSeq` die neuen IDs mit `translations.mjs prepare` nachübersetzen.
+   listet Verdachtsfälle für falsch verknüpfte JLPT-Einträge (バン, 明ける, 跳ぶ sind korrigiert). Die meisten Treffer sind
+   Waller-Eigenheiten, bei denen das angezeigte Wort samt Bedeutung trotzdem stimmt – nur irreführende Paare korrigieren.
+   Nach `useSeq` die neuen IDs mit `translations.mjs prepare` nachübersetzen.
 2. Kanji nachzeichnen mit KanjiVG (CC BY-SA 3.0): Lizenz in LICENSES/Info, Download vorher kurz
    mit Jan abstimmen (Dateiname, Quelle, Größe).
 3. Ideen: Beispielsätze/Lesesätze aus Tatoeba (CC BY 2.0 FR), Konjugations-Trainer (regelbasiert aus
