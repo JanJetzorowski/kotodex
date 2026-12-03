@@ -31,6 +31,17 @@ try {
   check('default list', (await text('.dict-count'))?.includes('Alle Wörter (8275)'), JSON.stringify(await items(3)));
   check('50 shown + more button', (await q(`document.querySelectorAll('.dict-item').length`)) === 50 && (await text('.dict-more'))?.includes('8225 weitere'));
   check('level chips Alle + N5..N1', (await q(`document.querySelectorAll('.chip').length`)) === 6);
+  const chip = (label) => q(`[...document.querySelectorAll('.chip')].find((b) => b.innerText.trim() === ${JSON.stringify(label)}).click()`);
+  const activeChips = () => q(`[...document.querySelectorAll('.chip.active')].map((b) => b.innerText.trim()).join(',')`);
+  await chip('N5'); await chip('N4'); await sleep(200);
+  check('multi-select N5 + N4', (await text('.dict-count'))?.includes('N5 + N4 (1324)') && (await activeChips()) === 'N5,N4', `${await text('.dict-count')} | ${await activeChips()}`);
+  await chip('N5'); await sleep(200);
+  check('toggle N5 off → only N4', (await text('.dict-count'))?.includes('N4 (640)') && (await activeChips()) === 'N4', await text('.dict-count'));
+  for (const l of ['N5', 'N3', 'N2', 'N1']) await chip(l);
+  await sleep(200);
+  check('all levels picked → "Alle"', (await text('.dict-count'))?.includes('Alle Wörter (8275)') && (await activeChips()) === 'Alle', await activeChips());
+  await chip('N3'); await chip('Alle'); await sleep(200);
+  check('"Alle" resets the selection', (await text('.dict-count'))?.includes('Alle Wörter (8275)') && (await activeChips()) === 'Alle', await activeChips());
   await c.shot(`${shotsDir}/${scheme}-dict-01-list.png`);
 
   await setQuery('taberu');

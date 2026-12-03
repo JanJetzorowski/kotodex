@@ -164,7 +164,7 @@ Freie Tabs, jeder Modus jederzeit spielbar, beliebig lange.
   über Kanji, die noch nicht „sicher“ sind.
 - Grammatik: Partikel-Lücken, Satzbau-Kacheln, Konjugation. Inhalte von Hand schreiben,
   als `manual` markieren und von Jan gegen Tae Kims Guide prüfen lassen.
-- Kanji mit dem Finger nachzeichnen (KanjiVG).
+- Kana und Kanji mit dem Finger nachzeichnen (KanjiVG enthält auch Hiragana/Katakana; Jans Wunsch: nicht nur Kanji).
 - N4 → N1: nur neue Daten-Dateien über die Pipeline, keine Code-Änderung nötig.
 
 ## Architektur-Leitlinie für Erweiterbarkeit
@@ -204,7 +204,7 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
    listet Verdachtsfälle für falsch verknüpfte JLPT-Einträge (バン, 明ける, 跳ぶ sind korrigiert). Die meisten Treffer sind
    Waller-Eigenheiten, bei denen das angezeigte Wort samt Bedeutung trotzdem stimmt – nur irreführende Paare korrigieren.
    Nach `useSeq` die neuen IDs mit `translations.mjs prepare` nachübersetzen.
-2. Kanji nachzeichnen mit KanjiVG (CC BY-SA 3.0): Lizenz in LICENSES/Info, Download vorher kurz
+2. Kana + Kanji nachzeichnen mit KanjiVG (CC BY-SA 3.0): Lizenz in LICENSES/Info, Download vorher kurz
    mit Jan abstimmen (Dateiname, Quelle, Größe).
 3. Ideen: Beispielsätze/Lesesätze aus Tatoeba (CC BY 2.0 FR), Konjugations-Trainer (regelbasiert aus
    JMdict-Wortarten, gut testbar), Hör-Modus, Statistik-Seite ohne Streak-Druck, Zahlen/Uhrzeit.

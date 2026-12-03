@@ -22,7 +22,8 @@ export function DictionaryPage() {
 
 function Dictionary({ meta, words }: { meta: WordsMeta; words: Word[] }) {
   const [query, setQuery] = useState('');
-  const [level, setLevel] = useState<number | 'all'>('all');
+  /** Selected JLPT levels; empty = all. */
+  const [levels, setLevels] = useState<number[]>([]);
   const [limit, setLimit] = useState(PAGE);
   const [selected, setSelected] = useState<Word | null>(null);
 
@@ -32,8 +33,13 @@ function Dictionary({ meta, words }: { meta: WordsMeta; words: Word[] }) {
   const all = useMemo(() => sortByReading(index), [index]);
   const results = useMemo(() => {
     const list = query.trim() ? search(index, query) : all;
-    return level === 'all' ? list : list.filter((w) => w.jlpt === level);
-  }, [index, all, query, level]);
+    return levels.length ? list.filter((w) => levels.includes(w.jlpt)) : list;
+  }, [index, all, query, levels]);
+  const toggleLevel = (l: number) => {
+    const next = levels.includes(l) ? levels.filter((x) => x !== l) : [...levels, l];
+    setLevels(next.length === meta.levels.length ? [] : next); // every level picked = "Alle"
+    setLimit(PAGE);
+  };
 
   const levelText = meta.levels.map((l) => `N${l}`).join(', ');
 
@@ -64,17 +70,22 @@ function Dictionary({ meta, words }: { meta: WordsMeta; words: Word[] }) {
       </div>
 
       {meta.levels.length > 1 && (
-        <div class="chip-row" role="radiogroup" aria-label="JLPT-Level">
-          {(['all', ...meta.levels] as const).map((l) => (
-            <button key={l} role="radio" aria-checked={level === l} class={`chip ${level === l ? 'active' : ''}`} onClick={() => setLevel(l)}>
-              {l === 'all' ? 'Alle' : `N${l}`}
+        <div class="chip-row" role="group" aria-label="JLPT-Level (mehrere wählbar)">
+          <button aria-pressed={!levels.length} class={`chip ${!levels.length ? 'active' : ''}`} onClick={() => { setLevels([]); setLimit(PAGE); }}>
+            Alle
+          </button>
+          {meta.levels.map((l) => (
+            <button key={l} aria-pressed={levels.includes(l)} class={`chip ${levels.includes(l) ? 'active' : ''}`} onClick={() => toggleLevel(l)}>
+              N{l}
             </button>
           ))}
         </div>
       )}
 
       <p class="muted small dict-count" aria-live="polite">
-        {query.trim() ? `${results.length} Treffer` : `Alle Wörter (${results.length}), nach Lesung sortiert`}
+        {query.trim()
+          ? `${results.length} Treffer`
+          : `${levels.length ? [...levels].sort((a, b) => b - a).map((l) => `N${l}`).join(' + ') : 'Alle Wörter'} (${results.length}), nach Lesung sortiert`}
       </p>
 
       {results.length === 0 && query.trim() && (
