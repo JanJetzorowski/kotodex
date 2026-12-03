@@ -1,6 +1,5 @@
-import { useEffect, useRef } from 'preact/hooks';
-import { getJapaneseVoices, speak } from '../../lib/speech';
-import { useAsync } from '../../lib/useAsync';
+import { Sheet, SheetClose, useCanSpeak } from '../../components/Sheet';
+import { speak } from '../../lib/speech';
 import { effectiveStage, GOLDEN_STREAK, isGolden, STAGE_RULES } from '../../services/progress';
 import type { Kana, Progress, Stage } from '../../types';
 import { percent, relativeDay, STAGE_NAMES } from './labels';
@@ -19,17 +18,8 @@ export function KanaDetail({ k, all, progress, now, onClose }: Props) {
   const stage = effectiveStage(p, now);
   const faded = !!p && stage < p.stage;
   const golden = isGolden(p, now);
-  const voices = useAsync(() => getJapaneseVoices(), []);
-  const canSpeak = voices.status === 'ok' && voices.value.length > 0;
-  const sheetRef = useRef<HTMLDivElement>(null);
+  const canSpeak = useCanSpeak();
   const byId = new Map(all.map((x) => [x.id, x]));
-
-  useEffect(() => {
-    sheetRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
-  }, []);
 
   // What you typed instead of this kana …
   const typedInstead = Object.entries(p?.confusions ?? {})
@@ -46,9 +36,7 @@ export function KanaDetail({ k, all, progress, now, onClose }: Props) {
   const next = stage >= 1 && stage < 4 ? STAGE_RULES[(stage + 1) as 2 | 3 | 4] : null;
 
   return (
-    <div class="sheet-backdrop" onClick={onClose}>
-      <div ref={sheetRef} tabIndex={-1} class="sheet" role="dialog" aria-modal="true" aria-label={`Details zu ${k.char}`} onClick={(e) => e.stopPropagation()}>
-        <div class="sheet-handle" aria-hidden="true" />
+    <Sheet label={`Details zu ${k.char}`} onClose={onClose}>
         <div class="detail-head">
           <span class={`detail-char jp stage-${stage}${golden ? ' golden' : ''}`} lang="ja">{k.char}</span>
           <div class="detail-title">
@@ -60,9 +48,7 @@ export function KanaDetail({ k, all, progress, now, onClose }: Props) {
               )}
             </span>
           </div>
-          <button class="icon-btn" onClick={onClose} aria-label="Schließen">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" /></svg>
-          </button>
+          <SheetClose onClose={onClose} />
         </div>
 
         <div class="detail-stage">
@@ -110,8 +96,7 @@ export function KanaDetail({ k, all, progress, now, onClose }: Props) {
         {mistakenFor.length > 0 && (
           <ConfusionList title={`${k.char} getippt statt`} items={mistakenFor} />
         )}
-      </div>
-    </div>
+    </Sheet>
   );
 }
 
