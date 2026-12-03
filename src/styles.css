@@ -390,6 +390,14 @@ button { font: inherit; color: inherit; }
 .ks-current { font-size: 104px; line-height: 1; font-weight: 500; animation: pop 0.16s ease-out; }
 .ks-play.is-wrong .ks-current-wrap { border-color: var(--bad); background: var(--bad-bg); animation: shake 0.3s; }
 .ks-play.is-wrong .ks-current { color: var(--bad); font-size: 84px; }
+.ks-countdown {
+  font-size: 104px;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  animation: pop 0.3s ease-out;
+}
 .ks-solution { font-size: 26px; font-weight: 700; color: var(--text); margin-top: 4px; }
 .ks-flash { position: absolute; inset: 0; background: var(--good-bg); animation: flash 0.35s ease-out forwards; pointer-events: none; }
 .ks-next {

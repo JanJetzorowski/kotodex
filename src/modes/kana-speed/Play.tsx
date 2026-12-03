@@ -22,10 +22,14 @@ export interface RunStats {
 /** How long a wrong answer stays on screen when retype is off (the clock keeps running). */
 const REVEAL_MS = 900;
 const LOOKAHEAD = 2;
+/** 3-2-1 before the clock starts; the kana stay hidden so nobody can read ahead. */
+const COUNTDOWN_STEPS = 3;
+const COUNTDOWN_STEP_MS = 700;
 
 interface Game {
   /** reveal = timed pause after a mistake; retype = waiting for the correct reading. */
-  phase: 'ready' | 'running' | 'reveal' | 'retype' | 'done';
+  phase: 'countdown' | 'running' | 'reveal' | 'retype' | 'done';
+  countdown: number;
   queue: Kana[]; // [current, ...next]
   buffer: string;
   end: number;
@@ -73,19 +77,36 @@ export function Play(props: Props) {
       matcher: createMatcher(props.all),
       picker,
       g: {
-        phase: 'ready', queue: Array.from({ length: LOOKAHEAD + 1 }, () => picker.next()), buffer: '', end: 0,
+        phase: 'countdown', countdown: COUNTDOWN_STEPS, queue: Array.from({ length: LOOKAHEAD + 1 }, () => picker.next()), buffer: '', end: 0,
         correct: 0, wrong: 0, combo: 0, bestCombo: 0, score: 0, mistakes: [], reveal: null, turn: 0, hits: 0, shake: 0,
       },
     };
   }
   const { matcher, picker, g } = engine.current;
-  const timers = useRef<{ tick?: number; reveal?: number }>({});
+  const timers = useRef<{ tick?: number; reveal?: number; countdown?: number }>({});
 
   function clearTimers() {
     clearInterval(timers.current.tick);
     clearTimeout(timers.current.reveal);
+    clearInterval(timers.current.countdown);
   }
-  useEffect(() => clearTimers, []);
+
+  // Countdown on mount, then the clock starts.
+  useEffect(() => {
+    sfx.countdown(false);
+    timers.current.countdown = window.setInterval(() => {
+      g.countdown--;
+      if (g.countdown <= 0) {
+        clearInterval(timers.current.countdown);
+        sfx.countdown(true);
+        startClock();
+      } else {
+        sfx.countdown(false);
+      }
+      rerender(0);
+    }, COUNTDOWN_STEP_MS);
+    return clearTimers;
+  }, []);
 
   function advance() {
     g.queue.shift();
@@ -127,11 +148,7 @@ export function Play(props: Props) {
   function onInput(raw: string) {
     const input = inputRef.current;
     const clear = () => { if (input) input.value = ''; };
-    if (g.phase === 'done' || g.phase === 'reveal') { clear(); return; }
-    if (g.phase === 'ready') {
-      if (!normalizeInput(raw)) return;
-      startClock(); // the clock starts with the first letter
-    }
+    if (g.phase === 'done' || g.phase === 'reveal' || g.phase === 'countdown') { clear(); return; }
 
     const target = g.queue[0];
     const res = matcher.evaluate(target, raw);
@@ -201,7 +218,8 @@ export function Play(props: Props) {
   useEffect(() => () => { props.handlerRef.current = null; }, []);
 
   const target = g.queue[0];
-  const remaining = g.phase === 'ready' ? config.duration : Math.max(0, (g.end - performance.now()) / 1000);
+  const counting = g.phase === 'countdown';
+  const remaining = counting ? config.duration : Math.max(0, (g.end - performance.now()) / 1000);
   const timeText = remaining >= 10 ? String(Math.ceil(remaining)) : remaining.toFixed(1);
   const mult = multiplier(g.combo);
   const running = g.phase === 'running' || g.phase === 'reveal' || g.phase === 'retype';
@@ -222,13 +240,19 @@ export function Play(props: Props) {
 
       <div class="ks-board" onClick={onFocusRequest}>
         <div class="ks-current-wrap">
-          {g.hits > 0 && <div class="ks-flash" key={`f${g.hits}`} />}
-          <div class="ks-current jp" key={`c${g.turn}`} lang="ja">{target.char}</div>
-          {g.reveal && <div class="ks-solution">{target.romaji[0]}</div>}
+          {counting ? (
+            <div class="ks-countdown" key={`cd${g.countdown}`} aria-live="assertive">{g.countdown}</div>
+          ) : (
+            <>
+              {g.hits > 0 && <div class="ks-flash" key={`f${g.hits}`} />}
+              <div class="ks-current jp" key={`c${g.turn}`} lang="ja">{target.char}</div>
+              {g.reveal && <div class="ks-solution">{target.romaji[0]}</div>}
+            </>
+          )}
         </div>
         <div class="ks-next" aria-label="Nächste Zeichen">
           {g.queue.slice(1).map((k, i) => (
-            <span key={`${g.turn}-${i}`} class="jp" lang="ja">{k.char}</span>
+            <span key={`${g.turn}-${i}-${counting}`} class="jp" lang="ja">{counting ? '' : k.char}</span>
           ))}
         </div>
       </div>
@@ -249,7 +273,7 @@ export function Play(props: Props) {
           <span class="ks-answer-text jp" lang="ja">{displayKana(g.buffer, target.script)}</span>
         ) : (
           <span class="ks-placeholder">
-            {g.phase === 'ready' ? 'Lesung tippen – die Zeit startet mit dem ersten Buchstaben' : retyping ? '' : 'Romaji tippen …'}
+            {counting ? 'Gleich geht’s los …' : retyping ? '' : 'Romaji tippen …'}
           </span>
         )}
       </div>

@@ -78,7 +78,7 @@ export function Setup({ all, initial, onStart, onBack }: Props) {
         <summary>So funktioniert's</summary>
         <ul class="plain-list small">
           <li>Tippe die Lesung in Romaji. Stimmt sie, geht es sofort weiter – ohne Enter.</li>
-          <li>Die Zeit startet mit deinem ersten Buchstaben.</li>
+          <li>Nach dem Start zählt ein Countdown 3 – 2 – 1 herunter, erst dann erscheinen die Zeichen und die Zeit läuft.</li>
           <li>Falsch: Die Lösung wird gezeigt, die Combo ist weg. Mit „Fehler nachtippen“ tippst du sie einmal selbst (ohne Punkte), sonst geht es nach kurzer Pause weiter.</li>
           <li>Rekorde werden pro Einstellung gespeichert – auch getrennt nach „Fehler nachtippen“.</li>
           <li>Jeder Treffer = 10 Punkte × Combo-Bonus (×2 ab 10 in Folge, bis ×5).</li>

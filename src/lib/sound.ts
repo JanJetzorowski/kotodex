@@ -50,6 +50,10 @@ export const sfx = {
       tone(130, 0.06, 0.2, 'square', 0.05);
     });
   },
+  /** Countdown beep; higher tone when the clock starts. */
+  countdown(go: boolean) {
+    play(() => tone(go ? 988 : 523, 0, go ? 0.18 : 0.1, 'sine', 0.1));
+  },
   milestone() {
     play(() => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.05, 0.12, 'triangle', 0.08)));
   },
