@@ -1,7 +1,6 @@
 import type { Highscore } from '../../db';
-import type { Kana } from '../../types';
-import type { KanaSpeedConfig } from './config';
-import { configLabel } from './labels';
+import { MistakeList } from '../kana/MistakeList';
+import { configLabel, type KanaSpeedConfig } from './config';
 import type { RunStats } from './Play';
 
 export interface RunResult extends RunStats {
@@ -12,22 +11,7 @@ export interface RunResult extends RunStats {
 
 interface Props { result: RunResult; onAgain: () => void; onSetup: () => void; onExit: () => void; }
 
-interface MistakeGroup { kana: Kana; count: number; typed: Map<string, number>; }
-
-function groupMistakes(r: RunResult): MistakeGroup[] {
-  const groups = new Map<string, MistakeGroup>();
-  for (const m of r.mistakes) {
-    const g = groups.get(m.kana.id) ?? { kana: m.kana, count: 0, typed: new Map() };
-    const label = m.given ? `${m.given.char} (${m.given.romaji[0]})` : m.typed || '–';
-    g.count++;
-    g.typed.set(label, (g.typed.get(label) ?? 0) + 1);
-    groups.set(m.kana.id, g);
-  }
-  return [...groups.values()].sort((a, b) => b.count - a.count);
-}
-
 export function Result({ result: r, onAgain, onSetup, onExit }: Props) {
-  const mistakes = groupMistakes(r);
   return (
     <div class="ks-result">
       <p class="muted center small">{configLabel(r.config)}</p>
@@ -56,23 +40,7 @@ export function Result({ result: r, onAgain, onSetup, onExit }: Props) {
         </div>
       </div>
 
-      <h2 class="section-title">{mistakes.length ? `Fehler (${r.wrong})` : 'Keine Fehler – stark!'}</h2>
-      {mistakes.length > 0 && (
-        <ul class="mistake-list card">
-          {mistakes.map((m) => (
-            <li key={m.kana.id}>
-              <span class="mistake-char jp" lang="ja">{m.kana.char}</span>
-              <span class="mistake-info">
-                <strong>{m.kana.romaji[0]}</strong>
-                <span class="muted small">
-                  getippt: {[...m.typed.entries()].map(([t, n]) => (n > 1 ? `${t} ×${n}` : t)).join(', ')}
-                </span>
-              </span>
-              {m.count > 1 && <span class="pill">{m.count}×</span>}
-            </li>
-          ))}
-        </ul>
-      )}
+      <MistakeList mistakes={r.mistakes} />
     </div>
   );
 }

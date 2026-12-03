@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { ErrorBox, Loading } from '../../components/ui';
 import { loadKana } from '../../data/kana';
 import { navigate } from '../../lib/router';
@@ -8,7 +8,9 @@ import { submitHighscore } from '../../services/highscores';
 import { loadProgressMap } from '../../services/progress';
 import { getValue, setValue } from '../../services/settings';
 import type { Kana, Progress } from '../../types';
-import { buildPool, CONFIG_STORAGE_KEY, configKey, DEFAULT_CONFIG, MODE_ID, type KanaSpeedConfig } from './config';
+import { buildPool } from '../kana/pool';
+import { useKanaInput } from '../kana/useKanaInput';
+import { CONFIG_STORAGE_KEY, configKey, DEFAULT_CONFIG, MODE_ID, type KanaSpeedConfig } from './config';
 import { Play, type RunStats } from './Play';
 import { Result, type RunResult } from './Result';
 import { Setup } from './Setup';
@@ -28,41 +30,16 @@ function KanaSpeed({ all, onExit }: { all: Kana[]; onExit: () => void }) {
   const [config, setConfig] = useState<KanaSpeedConfig | null>(null);
   const [run, setRun] = useState<Run | null>(null);
   const [result, setResult] = useState<RunResult | null>(null);
-  const [focused, setFocused] = useState(false);
-
-  // One input element lives for the whole mode. Focusing it synchronously inside the
-  // "Start" tap is what makes iOS open the keyboard (focus after an async render would not).
-  const inputRef = useRef<HTMLInputElement>(null);
-  const handlerRef = useRef<((value: string) => void) | null>(null);
+  const input = useKanaInput({ active: phase === 'play', onEscape: abort });
 
   useEffect(() => {
     getValue<Partial<KanaSpeedConfig>>(CONFIG_STORAGE_KEY, {}).then((c) => setConfig({ ...DEFAULT_CONFIG, ...c }));
   }, []);
 
-  // Desktop: typing anywhere goes to the game input; Escape aborts.
-  useEffect(() => {
-    if (phase !== 'play') return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { abort(); return; }
-      if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && document.activeElement !== inputRef.current) {
-        inputRef.current?.focus({ preventScroll: true });
-      }
-    };
-    addEventListener('keydown', onKey);
-    return () => removeEventListener('keydown', onKey);
-  }, [phase]);
-
-  function focusInput() {
-    const el = inputRef.current;
-    if (!el) return;
-    el.focus({ preventScroll: true });
-  }
-
   async function start(c: KanaSpeedConfig) {
     // Must stay synchronous until focus() → keyboard opens on iOS.
     unlockAudio();
-    if (inputRef.current) inputRef.current.value = '';
-    focusInput();
+    input.focus();
     const pool = buildPool(all, c);
     setConfig(c);
     void setValue(CONFIG_STORAGE_KEY, c);
@@ -73,14 +50,14 @@ function KanaSpeed({ all, onExit }: { all: Kana[]; onExit: () => void }) {
   }
 
   function abort() {
-    inputRef.current?.blur();
+    input.blur();
     setRun(null);
     setPhase('setup');
   }
 
   async function finish(stats: RunStats) {
     if (!run) return;
-    inputRef.current?.blur();
+    input.blur();
     const { isRecord, previous } = await submitHighscore(configKey(run.config), MODE_ID, {
       score: stats.score, correct: stats.correct, wrong: stats.wrong,
       accuracy: stats.accuracy, perMinute: stats.perMinute, bestCombo: stats.bestCombo,
@@ -100,10 +77,9 @@ function KanaSpeed({ all, onExit }: { all: Kana[]; onExit: () => void }) {
           pool={run.pool}
           progress={run.progress}
           config={run.config}
-          inputRef={inputRef}
-          handlerRef={handlerRef}
-          focused={focused}
-          onFocusRequest={focusInput}
+          handlerRef={input.handlerRef}
+          focused={input.focused}
+          onFocusRequest={input.focus}
           onFinish={finish}
           onAbort={abort}
         />
@@ -111,23 +87,7 @@ function KanaSpeed({ all, onExit }: { all: Kana[]; onExit: () => void }) {
       {phase === 'result' && result && (
         <Result result={result} onAgain={() => start(result.config)} onSetup={() => setPhase('setup')} onExit={onExit} />
       )}
-      <input
-        ref={inputRef}
-        class="ks-hidden-input"
-        type="text"
-        inputMode="text"
-        autoComplete="off"
-        autoCorrect="off"
-        autoCapitalize="none"
-        spellcheck={false}
-        enterKeyHint="next"
-        aria-label="Antwort in Romaji"
-        data-1p-ignore
-        data-lpignore="true"
-        onInput={(e) => handlerRef.current?.(e.currentTarget.value)}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
-      />
+      {input.element}
     </div>
   );
 }

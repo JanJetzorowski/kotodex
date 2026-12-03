@@ -3,8 +3,9 @@ import { PageHeader, Segmented, Toggle } from '../../components/ui';
 import { useHighscore } from '../../services/highscores';
 import { setSetting, useSettings } from '../../services/settings';
 import type { Kana } from '../../types';
-import { buildPool, configKey, DURATIONS, type Duration, type KanaSpeedConfig, type ScriptChoice } from './config';
-import { examples } from './labels';
+import { buildPool } from '../kana/pool';
+import { PoolFields, RetypeField } from '../kana/SetupFields';
+import { configKey, DURATIONS, type Duration, type KanaSpeedConfig } from './config';
 
 interface Props { all: Kana[]; initial: KanaSpeedConfig; onStart: (c: KanaSpeedConfig) => void; onBack: () => void; }
 
@@ -15,42 +16,13 @@ export function Setup({ all, initial, onStart, onBack }: Props) {
   const best = useHighscore(configKey(c));
   const set = (patch: Partial<KanaSpeedConfig>) => setC({ ...c, ...patch });
 
-  const ex = useMemo(() => ({
-    hira: examples(all, 'hira', (k) => k.group === 'basic', 1),
-    kata: examples(all, 'kata', (k) => k.group === 'basic', 1),
-    dakuten: examples(all, c.script, (k) => (k.group === 'dakuten' || k.group === 'handakuten') && k.romaji[0].endsWith('a'), 5),
-    yoon: examples(all, c.script, (k) => k.group === 'yoon' && k.romaji[0].endsWith('a'), 3),
-  }), [all, c.script]);
-
   return (
     <div class="ks-setup">
       <PageHeader title="Kana-Speed" subtitle="Zeichen sehen, Romaji tippen – so viele wie möglich." onBack={onBack} />
 
       <div class="card stack">
-        <Segmented<ScriptChoice>
-          label="Schrift"
-          options={[
-            { value: 'hira', label: <><span class="jp seg-kana">{ex.hira}</span>Hiragana</> },
-            { value: 'kata', label: <><span class="jp seg-kana">{ex.kata}</span>Katakana</> },
-            { value: 'mixed', label: <><span class="jp seg-kana">{ex.hira}{ex.kata}</span>Gemischt</> },
-          ]}
-          value={c.script}
-          onChange={(script) => set({ script })}
-        />
-        <div class="field">
-          <div class="field-label">Extras</div>
-          <Toggle label="Dakuten" hint={<span class="jp">{ex.dakuten}</span>} checked={c.dakuten} onChange={(dakuten) => set({ dakuten })} />
-          <Toggle label="Yōon" hint={<span class="jp">{ex.yoon}</span>} checked={c.yoon} onChange={(yoon) => set({ yoon })} />
-        </div>
-        <div class="field">
-          <div class="field-label">Bei Fehlern</div>
-          <Toggle
-            label="Fehler nachtippen"
-            hint={c.retype ? 'Richtige Lesung selbst tippen, dann geht es weiter' : 'Lösung kurz zeigen, dann direkt weiter'}
-            checked={c.retype}
-            onChange={(retype) => set({ retype })}
-          />
-        </div>
+        <PoolFields all={all} value={c} onChange={set} />
+        <RetypeField checked={c.retype} onChange={(retype) => set({ retype })} />
         <Segmented<Duration>
           label="Zeit"
           options={DURATIONS.map((d) => ({ value: d, label: `${d} s` }))}
@@ -80,8 +52,8 @@ export function Setup({ all, initial, onStart, onBack }: Props) {
           <li>Tippe die Lesung in Romaji. Stimmt sie, geht es sofort weiter – ohne Enter.</li>
           <li>Nach dem Start zählt ein Countdown 3 – 2 – 1 herunter, erst dann erscheinen die Zeichen und die Zeit läuft.</li>
           <li>Falsch: Die Lösung wird gezeigt, die Combo ist weg. Mit „Fehler nachtippen“ tippst du sie einmal selbst (ohne Punkte), sonst geht es nach kurzer Pause weiter.</li>
-          <li>Rekorde werden pro Einstellung gespeichert – auch getrennt nach „Fehler nachtippen“.</li>
           <li>Jeder Treffer = 10 Punkte × Combo-Bonus (×2 ab 10 in Folge, bis ×5).</li>
+          <li>Rekorde werden pro Einstellung gespeichert – auch getrennt nach „Fehler nachtippen“.</li>
           <li>Varianten wie <em>si/shi</em>, <em>tu/tsu</em>, <em>hu/fu</em> zählen auch. Für <span class="jp">ん</span> reicht ein „n“.</li>
           <li>Zeichen, die du oft falsch hast, kommen häufiger dran.</li>
         </ul>
