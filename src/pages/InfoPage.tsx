@@ -18,10 +18,12 @@ const DATA: Source[] = [
   { name: 'jmdict-simplified (scriptin)', use: 'JMdict im JSON-Format', license: 'CC BY-SA 4.0', url: 'https://github.com/scriptin/jmdict-simplified' },
   { name: 'JLPT-Listen von Jonathan Waller', use: 'Einteilung N5–N1 (inoffiziell)', license: 'CC BY', url: 'http://www.tanos.co.uk/jlpt/' },
   { name: 'yomitan-jlpt-vocab (stephenmk)', use: 'Wallers Listen mit JMdict-IDs', license: 'CC BY-SA 4.0', url: 'https://github.com/stephenmk/yomitan-jlpt-vocab' },
+  { name: 'KANJIDIC2 (EDRDG)', use: 'Kanji: Lesungen, Bedeutungen (englisch), Strichzahl, Häufigkeit', license: 'CC BY-SA 4.0', url: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project', licenseUrl: 'https://www.edrdg.org/edrdg/licence.html' },
+  { name: 'KRADFILE (EDRDG)', use: 'Bausteine der Kanji', license: 'CC BY-SA 4.0', url: 'https://www.edrdg.org/krad/kradinf.html', licenseUrl: 'https://www.edrdg.org/edrdg/licence.html' },
+  { name: 'kanji-data (David Gouveia)', use: 'Wallers JLPT-Kanji-Level (nur dieses Feld; keine WaniKani-Inhalte)', license: 'MIT', url: 'https://github.com/davidluzgouveia/kanji-data' },
 ];
 
 const PLANNED: Source[] = [
-  { name: 'KANJIDIC2 (EDRDG)', use: 'Kanji: Lesungen, Bedeutungen, Strichzahl', license: 'CC BY-SA 4.0', url: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project', licenseUrl: 'https://www.edrdg.org/edrdg/licence.html' },
   { name: 'Tatoeba', use: 'Beispielsätze', license: 'CC BY 2.0 FR', url: 'https://tatoeba.org/' },
   { name: 'KanjiVG', use: 'Strichfolge', license: 'CC BY-SA 3.0', url: 'https://kanjivg.tagaini.net/' },
 ];
@@ -80,8 +82,8 @@ export function InfoPage() {
         <h3 class="sub-title">Daten</h3>
         <SourceList items={DATA} />
         <p class="small">
-          This publication has included material from the JMdict (EDICT, etc.) dictionary files in accordance with the licence
-          provisions of the Electronic Dictionaries Research Group. See <a href="https://www.edrdg.org/" target="_blank" rel="noopener noreferrer">edrdg.org</a>.
+          This publication has included material from the JMdict (EDICT, etc.), KANJIDIC2 and KRADFILE dictionary files in accordance
+          with the licence provisions of the Electronic Dictionaries Research Group. See <a href="https://www.edrdg.org/" target="_blank" rel="noopener noreferrer">edrdg.org</a>.
         </p>
         <p class="small muted">
           Die Wörterbuchdaten sind gekürzt und umgewandelt (nur JLPT-Wörter, ausgewählte Bedeutungen); einige offensichtlich

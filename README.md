@@ -10,7 +10,7 @@ npm test           # unit tests (matcher, progress, selection)
 npm run build      # typecheck + production build into dist/
 npm run preview    # serve dist/ incl. service worker (offline test)
 npm run icons      # regenerate PWA icons
-npm run data       # rebuild word data N5–N1 from JMdict + JLPT lists (subset: -- --levels 5,4)
+npm run data       # rebuild word + kanji data (data:words, data:kanji)
 ```
 
 Deployment: `.github/workflows/deploy.yml` builds with `BASE_PATH=/<repo>/` and publishes to

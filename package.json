@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "icons": "node scripts/make-icons.mjs",
-    "data": "node --max-old-space-size=4096 scripts/build-data.ts"
+    "data": "npm run data:words && npm run data:kanji",
+    "data:words": "node --max-old-space-size=4096 scripts/build-data.ts",
+    "data:kanji": "node --max-old-space-size=4096 scripts/build-kanji.ts"
   },
   "dependencies": {
     "dexie": "^4.4.7",

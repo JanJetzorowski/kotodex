@@ -7,17 +7,11 @@
 //   npm run data -- --refresh    # re-download even if the raw files exist
 //
 // Raw downloads are untrusted data: they only ever get parsed as JSON / CSV.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
-import { gunzipSync } from 'node:zlib';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { download, getJson, jmdictRelease, OUT, RAW, ROOT, untarFirst } from './lib.ts';
 
-const ROOT = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
-const RAW = join(ROOT, 'data-raw');
-const OUT = join(ROOT, 'public', 'data');
-const JMDICT_REPO = 'scriptin/jmdict-simplified';
 const JLPT_REPO = 'stephenmk/yomitan-jlpt-vocab';
-const UA = { 'User-Agent': 'kotodex-data-pipeline' };
-
 interface JmGloss { lang: string; text: string; type?: string | null }
 interface JmSense { partOfSpeech: string[]; appliesToKanji: string[]; appliesToKana: string[]; misc: string[]; gloss: JmGloss[] }
 interface JmWord { id: string; kanji: { text: string }[]; kana: { text: string }[]; sense: JmSense[] }
@@ -53,42 +47,7 @@ interface Override {
 const args = process.argv.slice(2);
 const levels = (args.includes('--levels') ? args[args.indexOf('--levels') + 1] : '5,4,3,2,1')
   .split(',').map(Number).filter((n): n is Word['jlpt'] => [1, 2, 3, 4, 5].includes(n));
-const refresh = args.includes('--refresh');
 const MAX_SENSES = 6;
-
-async function getJson<T>(url: string): Promise<T> {
-  const r = await fetch(url, { headers: { ...UA, Accept: 'application/vnd.github+json' } });
-  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-  return r.json() as Promise<T>;
-}
-
-async function download(url: string, dest: string): Promise<void> {
-  if (existsSync(dest) && !refresh) {
-    console.log(`  cached   ${relative(ROOT, dest)}`);
-    return;
-  }
-  const r = await fetch(url, { headers: UA, redirect: 'follow' });
-  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
-  const buf = Buffer.from(await r.arrayBuffer());
-  writeFileSync(dest, buf);
-  console.log(`  download ${relative(ROOT, dest)} (${(buf.length / 1e6).toFixed(1)} MB)`);
-}
-
-/** Minimal tar reader: returns the first regular file whose name ends with `suffix`. */
-function untarFirst(tgz: Buffer, suffix: string): Buffer {
-  const tar = gunzipSync(tgz);
-  for (let off = 0; off + 512 <= tar.length;) {
-    const header = tar.subarray(off, off + 512);
-    if (header.every((b) => b === 0)) break;
-    const name = header.subarray(0, 100).toString('utf8').replace(/\0.*$/s, '');
-    const size = parseInt(header.subarray(124, 136).toString('ascii').replace(/\0.*$/s, '').trim() || '0', 8);
-    const type = String.fromCharCode(header[156] || 48);
-    const start = off + 512;
-    if ((type === '0' || type === '\0') && name.endsWith(suffix)) return tar.subarray(start, start + size);
-    off = start + Math.ceil(size / 512) * 512;
-  }
-  throw new Error(`no *${suffix} in archive`);
-}
 
 /** RFC-4180-ish CSV parser (quoted fields, escaped quotes, CRLF). */
 function parseCsv(text: string): Record<string, string>[] {
@@ -169,17 +128,10 @@ async function main() {
   mkdirSync(join(RAW, 'jlpt'), { recursive: true });
 
   console.log('JMdict (jmdict-simplified, latest release)');
-  const release = await getJson<{ tag_name: string; assets: { name: string; browser_download_url: string }[] }>(
-    `https://api.github.com/repos/${JMDICT_REPO}/releases/latest`,
-  );
-  const asset = (lang: string) => {
-    const a = release.assets.find((x) => new RegExp(`^jmdict-${lang}-\\d[^/]*\\.json\\.tgz$`).test(x.name));
-    if (!a) throw new Error(`no jmdict-${lang} asset in ${release.tag_name}`);
-    return a;
-  };
+  const { release, asset } = await jmdictRelease();
   const files: Record<'eng' | 'ger', string> = { eng: '', ger: '' };
   for (const lang of ['eng', 'ger'] as const) {
-    const a = asset(lang);
+    const a = asset(`jmdict-${lang}`);
     files[lang] = join(RAW, 'jmdict', a.name);
     await download(a.browser_download_url, files[lang]);
   }
@@ -267,7 +219,7 @@ async function main() {
     version: 1,
     generatedAt: new Date().toISOString().slice(0, 10),
     levels: levels.slice().sort((a, b) => b - a),
-    jmdict: { source: `https://github.com/${JMDICT_REPO}`, release: release.tag_name, version: eng.version, dictDate: eng.dictDate },
+    jmdict: { source: 'https://github.com/scriptin/jmdict-simplified', release: release.tag_name, version: eng.version, dictDate: eng.dictDate },
     jlpt: { source: `https://github.com/${JLPT_REPO}`, commit },
     posTags,
   };
