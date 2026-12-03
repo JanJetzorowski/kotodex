@@ -19,12 +19,13 @@ export interface RunStats {
   mistakes: Mistake[];
 }
 
-/** How long a wrong answer stays on screen (the clock keeps running). */
+/** How long a wrong answer stays on screen when retype is off (the clock keeps running). */
 const REVEAL_MS = 900;
 const LOOKAHEAD = 2;
 
 interface Game {
-  phase: 'ready' | 'running' | 'reveal' | 'done';
+  /** reveal = timed pause after a mistake; retype = waiting for the correct reading. */
+  phase: 'ready' | 'running' | 'reveal' | 'retype' | 'done';
   queue: Kana[]; // [current, ...next]
   buffer: string;
   end: number;
@@ -37,6 +38,7 @@ interface Game {
   reveal: Mistake | null;
   turn: number; // bumps on every new character (animation key)
   hits: number;
+  shake: number; // bumps on a wrong retype attempt (animation key)
 }
 
 interface Props {
@@ -72,7 +74,7 @@ export function Play(props: Props) {
       picker,
       g: {
         phase: 'ready', queue: Array.from({ length: LOOKAHEAD + 1 }, () => picker.next()), buffer: '', end: 0,
-        correct: 0, wrong: 0, combo: 0, bestCombo: 0, score: 0, mistakes: [], reveal: null, turn: 0, hits: 0,
+        correct: 0, wrong: 0, combo: 0, bestCombo: 0, score: 0, mistakes: [], reveal: null, turn: 0, hits: 0, shake: 0,
       },
     };
   }
@@ -143,6 +145,22 @@ export function Play(props: Props) {
     clear();
     g.buffer = '';
 
+    // Retyping after a mistake: no points, no extra error – just get it right once.
+    if (g.phase === 'retype') {
+      if (res.status === 'correct') {
+        g.reveal = null;
+        g.phase = 'running';
+        g.hits++;
+        sfx.correct(0);
+        advance();
+      } else {
+        g.shake++;
+        sfx.wrong();
+      }
+      rerender(0);
+      return;
+    }
+
     if (res.status === 'correct') {
       g.correct++;
       g.combo++;
@@ -158,9 +176,14 @@ export function Play(props: Props) {
       g.combo = 0;
       g.mistakes.push(mistake);
       g.reveal = mistake;
-      g.phase = 'reveal';
       sfx.wrong();
       record(target, false, res.given?.id);
+      if (config.retype) {
+        g.phase = 'retype';
+        rerender(0);
+        return;
+      }
+      g.phase = 'reveal';
       timers.current.reveal = window.setTimeout(() => {
         if (g.phase !== 'reveal') return;
         g.reveal = null;
@@ -181,7 +204,8 @@ export function Play(props: Props) {
   const remaining = g.phase === 'ready' ? config.duration : Math.max(0, (g.end - performance.now()) / 1000);
   const timeText = remaining >= 10 ? String(Math.ceil(remaining)) : remaining.toFixed(1);
   const mult = multiplier(g.combo);
-  const running = g.phase === 'running' || g.phase === 'reveal';
+  const running = g.phase === 'running' || g.phase === 'reveal' || g.phase === 'retype';
+  const retyping = g.phase === 'retype';
 
   return (
     <div class={`ks-play ${g.reveal ? 'is-wrong' : ''}`}>
@@ -209,12 +233,16 @@ export function Play(props: Props) {
         </div>
       </div>
 
-      <div class={`ks-answer ${g.reveal ? 'bad' : ''} ${focused ? 'focused' : ''}`} onClick={onFocusRequest}>
-        {g.reveal ? (
+      <div
+        key={`a${g.shake}`}
+        class={`ks-answer ${g.reveal ? 'bad' : ''} ${g.phase === 'reveal' ? 'locked' : ''} ${retyping ? 'retype' : ''} ${focused ? 'focused' : ''}`}
+        onClick={onFocusRequest}
+      >
+        {g.reveal && !(retyping && g.buffer) ? (
           <span class="ks-answer-reveal">
             <span class="jp" lang="ja">{g.reveal.given ? g.reveal.given.char : g.reveal.typed || '?'}</span>
             {g.reveal.given && <span class="muted"> ({g.reveal.given.romaji[0]})</span>}
-            <span class="ks-arrow">→ richtig:</span>
+            <span class="ks-arrow">{retyping ? '→ jetzt tippen:' : '→ richtig:'}</span>
             <strong>{target.romaji[0]}</strong>
           </span>
         ) : g.buffer ? (

@@ -425,8 +425,9 @@ button { font: inherit; color: inherit; }
   cursor: text;
 }
 .ks-answer.focused { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-.ks-answer.focused:not(.bad) .ks-answer-text::after,
-.ks-answer.focused:not(.bad) .ks-placeholder::before {
+.ks-answer.focused:not(.locked) .ks-answer-text::after,
+.ks-answer.focused:not(.locked) .ks-placeholder::before,
+.ks-answer.focused.retype .ks-answer-reveal::after {
   content: '';
   display: inline-block;
   width: 2px;
@@ -437,7 +438,7 @@ button { font: inherit; color: inherit; }
   animation: blink 1s steps(1) infinite;
 }
 .ks-placeholder { font-size: 15px; color: var(--muted); }
-.ks-answer.bad { background: var(--bad-bg); border-color: var(--bad); }
+.ks-answer.bad { background: var(--bad-bg); border-color: var(--bad); animation: shake 0.3s; }
 .ks-answer-reveal { font-size: 22px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 6px; }
 .ks-answer-reveal .jp { color: var(--bad); font-size: 26px; text-decoration: line-through; }
 .ks-arrow { font-size: 15px; color: var(--muted); }

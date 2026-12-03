@@ -8,10 +8,12 @@ export interface KanaSpeedConfig {
   dakuten: boolean; // includes handakuten (ぱ)
   yoon: boolean;
   duration: Duration;
+  /** After a mistake the correct reading must be typed before moving on. */
+  retype: boolean;
 }
 
 export const DURATIONS: Duration[] = [15, 30, 60, 120];
-export const DEFAULT_CONFIG: KanaSpeedConfig = { script: 'hira', dakuten: false, yoon: false, duration: 60 };
+export const DEFAULT_CONFIG: KanaSpeedConfig = { script: 'hira', dakuten: false, yoon: false, duration: 60, retype: true };
 export const CONFIG_STORAGE_KEY = 'kanaSpeed.lastConfig';
 export const MODE_ID = 'kana-speed';
 
@@ -34,9 +36,10 @@ export function buildPool(all: Kana[], c: KanaSpeedConfig): Kana[] {
   });
 }
 
-/** Highscores are kept per setting. */
+/** Highscores are kept per setting (retype runs are slower, so they get their own records). */
 export function configKey(c: KanaSpeedConfig): string {
-  return `${MODE_ID}:${c.script}:${c.dakuten ? 'd' : '-'}${c.yoon ? 'y' : '-'}:${c.duration}`;
+  const base = `${MODE_ID}:${c.script}:${c.dakuten ? 'd' : '-'}${c.yoon ? 'y' : '-'}:${c.duration}`;
+  return c.retype ? `${base}:retype` : base;
 }
 
 export const POINTS_PER_HIT = 10;

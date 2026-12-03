@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Kana } from '../../types';
-import { buildPool, DEFAULT_CONFIG, multiplier } from './config';
+import { buildPool, configKey, DEFAULT_CONFIG, multiplier } from './config';
 import { createMatcher } from './matcher';
 
 const all: Kana[] = JSON.parse(readFileSync('public/data/kana.json', 'utf8')).kana;
@@ -62,7 +62,15 @@ describe('pool', () => {
     expect(pool.some((k) => k.char === 'ぎゃ')).toBe(false);
   });
   it('mixed, all extras = 208', () => {
-    expect(buildPool(all, { script: 'mixed', dakuten: true, yoon: true, duration: 60 })).toHaveLength(208);
+    expect(buildPool(all, { script: 'mixed', dakuten: true, yoon: true, duration: 60, retype: true })).toHaveLength(208);
+  });
+});
+
+describe('config key', () => {
+  it('keeps the old key for direct mode and separates retype records', () => {
+    const c = { script: 'hira', dakuten: true, yoon: false, duration: 60 } as const;
+    expect(configKey({ ...c, retype: false })).toBe('kana-speed:hira:d-:60');
+    expect(configKey({ ...c, retype: true })).toBe('kana-speed:hira:d-:60:retype');
   });
 });
 

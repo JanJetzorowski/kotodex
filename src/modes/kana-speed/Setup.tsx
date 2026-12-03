@@ -42,6 +42,15 @@ export function Setup({ all, initial, onStart, onBack }: Props) {
           <Toggle label="Dakuten" hint={<span class="jp">{ex.dakuten}</span>} checked={c.dakuten} onChange={(dakuten) => set({ dakuten })} />
           <Toggle label="Yōon" hint={<span class="jp">{ex.yoon}</span>} checked={c.yoon} onChange={(yoon) => set({ yoon })} />
         </div>
+        <div class="field">
+          <div class="field-label">Bei Fehlern</div>
+          <Toggle
+            label="Fehler nachtippen"
+            hint={c.retype ? 'Richtige Lesung selbst tippen, dann geht es weiter' : 'Lösung kurz zeigen, dann direkt weiter'}
+            checked={c.retype}
+            onChange={(retype) => set({ retype })}
+          />
+        </div>
         <Segmented<Duration>
           label="Zeit"
           options={DURATIONS.map((d) => ({ value: d, label: `${d} s` }))}
@@ -70,7 +79,8 @@ export function Setup({ all, initial, onStart, onBack }: Props) {
         <ul class="plain-list small">
           <li>Tippe die Lesung in Romaji. Stimmt sie, geht es sofort weiter – ohne Enter.</li>
           <li>Die Zeit startet mit deinem ersten Buchstaben.</li>
-          <li>Falsch: Die Lösung wird kurz gezeigt, die Combo ist weg.</li>
+          <li>Falsch: Die Lösung wird gezeigt, die Combo ist weg. Mit „Fehler nachtippen“ tippst du sie einmal selbst (ohne Punkte), sonst geht es nach kurzer Pause weiter.</li>
+          <li>Rekorde werden pro Einstellung gespeichert – auch getrennt nach „Fehler nachtippen“.</li>
           <li>Jeder Treffer = 10 Punkte × Combo-Bonus (×2 ab 10 in Folge, bis ×5).</li>
           <li>Varianten wie <em>si/shi</em>, <em>tu/tsu</em>, <em>hu/fu</em> zählen auch. Für <span class="jp">ん</span> reicht ein „n“.</li>
           <li>Zeichen, die du oft falsch hast, kommen häufiger dran.</li>
