@@ -1,0 +1,190 @@
+import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { CHROME, connect, sleep } from './cdp.mjs';
+
+const [, , shotsDir, dataDir, profileDir, scheme = 'dark'] = process.argv;
+const kana = JSON.parse(readFileSync(`${dataDir}/kana.json`, 'utf8')).kana;
+const byChar = new Map(kana.map((k) => [k.char, k]));
+const words = [5, 4, 3, 2, 1].flatMap((l) => JSON.parse(readFileSync(`${dataDir}/words-n${l}.json`, 'utf8')).words);
+const byId = new Map(words.map((w) => [w.id, w]));
+const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=9344', `--user-data-dir=${profileDir}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+const problems = [];
+const check = (label, ok, info = '') => { console.log(ok ? '✓' : '✗', label, info); if (!ok) problems.push(label); };
+
+/** Test-side romaji for a kana reading (units like the app: yoon, っ, ー). */
+function romajiOf(reading) {
+  const chars = [...reading];
+  const units = [];
+  for (let i = 0; i < chars.length; i++) {
+    const two = chars[i] + (chars[i + 1] ?? '');
+    if (chars[i + 1] && /[ぁぃぅぇぉゃゅょァィゥェォャュョ]/.test(chars[i + 1]) && byChar.has(two)) { units.push(two); i++; } else units.push(chars[i]);
+  }
+  return units.map((u, i) => {
+    if (u === 'っ' || u === 'ッ') return byChar.get(units[i + 1])?.romaji[0][0] ?? 'xtu';
+    if (u === 'ー') return byChar.get(units[i - 1]).romaji[0].slice(-1);
+    return byChar.get(u).romaji[0];
+  }).join('');
+}
+
+try {
+  const c = await connect(9344);
+  c.on((m) => {
+    if (m.method === 'Runtime.exceptionThrown') problems.push('EXC ' + m.params.exceptionDetails.exception?.description);
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') problems.push('ERR ' + m.params.args.map((a) => a.value ?? a.description).join(' '));
+  });
+  await c.send('Runtime.enable'); await c.send('Page.enable');
+  await c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await c.send('Emulation.setFocusEmulationEnabled', { enabled: true });
+  await c.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
+  const q = (e) => c.evaluate(e);
+  const text = (sel) => q(`document.querySelector(${JSON.stringify(sel)})?.innerText.replace(/\\s+/g, ' ').trim() ?? null`);
+  const click = (label) => q(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === ${JSON.stringify(label)}).click()`);
+  const target = () => q(`document.querySelector('[data-target]')?.dataset.target`);
+  const answer = async (right) => {
+    const t = await target();
+    await q(`[...document.querySelectorAll('.wq-option')].find((b) => (b.dataset.id === ${JSON.stringify(t)}) === ${right}).click()`);
+    await sleep(80);
+    return t;
+  };
+  const waitNext = async (prev) => { for (let i = 0; i < 30 && (await target()) === prev; i++) await sleep(50); };
+
+  // Words tab
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/words' });
+  await sleep(1500);
+  check('words tab: 5 level rows', (await q(`document.querySelectorAll('.level-row').length`)) === 5, await text('.level-overview'));
+  check('words tab: mode cards', (await q(`[...document.querySelectorAll('a.mode-card')].map((a) => a.getAttribute('href')).join()`)).includes('#/words/quiz'));
+  await c.shot(`${shotsDir}/${scheme}-vocab-00-tab.png`);
+
+  // Quiz setup: chapters
+  await q(`document.querySelector('a.mode-card[href="#/words/quiz"]').click()`);
+  await sleep(1200);
+  const chapterCount = await q(`document.querySelectorAll('.chapter:not(.all)').length`);
+  check('N5 chapters (684 / 30 → 23)', chapterCount === 23, String(chapterCount));
+  await q(`[...document.querySelectorAll('.chapter')].find((b) => b.querySelector('strong')?.textContent === '1').click()`);
+  await sleep(200);
+  check('chapter 1 selected: 30 new', (await text('.ks-setup-info'))?.includes('30 neu'), await text('.ks-setup-info'));
+  await c.shot(`${shotsDir}/${scheme}-vocab-01-setup.png`, true);
+  await click('Start');
+  await sleep(600);
+  check('first question marked as new', !!(await q(`document.querySelector('.wq-new')`)));
+  check('4 options', (await q(`document.querySelectorAll('.wq-option').length`)) === 4);
+  const optionIds = await q(`[...document.querySelectorAll('.wq-option')].map((b) => b.dataset.id)`);
+  const opts = optionIds.map((id) => byId.get(id));
+  const tw = byId.get(await target());
+  const glossOverlap = opts.filter((o) => o.id !== tw.id && (o.meaningsDe[0] && o.meaningsDe[0] === tw.meaningsDe[0]));
+  check('no duplicate meaning among options', glossOverlap.length === 0, opts.map((o) => o.meaningsDe[0] ?? o.meaningsEn[0]).join(' | '));
+  await c.shot(`${shotsDir}/${scheme}-vocab-02-question.png`);
+
+  // Correct → auto next; wrong → feedback + Weiter
+  let prev = await answer(true);
+  check('correct → "Richtig!"', (await text('.wq-right')) === 'Richtig!');
+  await waitNext(prev);
+  prev = await answer(false);
+  check('wrong → solution + Weiter', !!(await q(`document.querySelector('.wq-feedback')`)) && !!(await q(`document.querySelector('.wq-option.right')`)), (await text('.wq-solution'))?.slice(0, 80));
+  await c.shot(`${shotsDir}/${scheme}-vocab-03-wrong.png`);
+  await click('Weiter');
+  await sleep(150);
+
+  // Dosing: always wrong → at most 8 different words
+  const seenTargets = new Set([prev]);
+  for (let i = 0; i < 40; i++) {
+    const t = await answer(false);
+    seenTargets.add(t);
+    await c.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+    await c.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 });
+    await sleep(60);
+  }
+  check('dosing: ≤ 8 words in rotation while nothing is learned', seenTargets.size <= 8, String(seenTargets.size));
+  // Answer right via keys 1–4 → words get learned, new ones come in
+  for (let i = 0; i < 80; i++) {
+    const t = await target();
+    const idx = await q(`[...document.querySelectorAll('.wq-option')].findIndex((b) => b.dataset.id === ${JSON.stringify(t)})`);
+    await c.send('Input.dispatchKeyEvent', { type: 'keyDown', key: String(idx + 1), code: `Digit${idx + 1}`, text: String(idx + 1) });
+    await c.send('Input.dispatchKeyEvent', { type: 'keyUp', key: String(idx + 1), code: `Digit${idx + 1}` });
+    seenTargets.add(t);
+    await waitNext(t);
+  }
+  check('learned words make room for new ones', seenTargets.size > 8, String(seenTargets.size));
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(400);
+  const sum = await text('.ks-result');
+  check('summary with "neu gelernt" and missed words', sum?.includes('neu gelernt') && sum.toLowerCase().includes('noch üben'), sum?.slice(0, 140));
+  await c.shot(`${shotsDir}/${scheme}-vocab-04-summary.png`, true);
+
+  // De → Jp direction
+  await click('Einstellungen');
+  await sleep(300);
+  await q(`[...document.querySelectorAll('.segmented button')].find((b) => b.textContent.trim().startsWith('De')).click()`);
+  await click('Start');
+  await sleep(500);
+  check('de-jp: prompt shows meaning, options show words', !!(await q(`document.querySelector('.wq-prompt .wq-meaning.big')`)) && (await q(`document.querySelectorAll('.wq-option .wq-word').length`)) === 4);
+  await c.shot(`${shotsDir}/${scheme}-vocab-05-dejp.png`);
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(300);
+
+  // Lesung tippen
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/words/reading' });
+  await sleep(1200);
+  check('reading: setup counts kanji words', /\d+ Wörter mit Kanji/.test(await text('.ks-setup-info')), await text('.ks-setup-info'));
+  await click('Start');
+  await sleep(500);
+  const r1 = byId.get(await target());
+  check('reading: kanji shown without furigana', !(await q(`!!document.querySelector('.wr-kanji rt')`)) && (await text('.wr-kanji')) === r1.kanji, `${r1.kanji} (${r1.kana})`);
+  check('reading: one slot per kana unit', (await q(`document.querySelectorAll('.wr-slot').length`)) >= 1);
+  await c.type(romajiOf(r1.kana));
+  await sleep(120);
+  check('reading: word solved → last card', (await text('.ks-accuracy strong')) === '1' && (await text('.kw-last'))?.includes(r1.kana), 'target=' + r1.kanji + '/' + r1.kana + ' typed=' + romajiOf(r1.kana) + ' count=' + (await text('.ks-accuracy strong')) + ' last=' + (await text('.kw-last')) + ' board=' + (await text('.wr-board')));
+  const r2 = byId.get(await target());
+  const firstKana = byChar.get([...r2.kana][0]);
+  await c.type(firstKana?.romaji.includes('shi') ? 'ka' : 'shi');
+  await sleep(120);
+  check('reading: mistake shows the kana + romaji', !!(await q(`document.querySelector('.wr-slot.current.bad')`)), await text('.wr-slot.current'));
+  await c.shot(`${shotsDir}/${scheme}-vocab-06-reading.png`);
+  await c.type(romajiOf(r2.kana));
+  await sleep(120);
+  for (let i = 0; i < 3; i++) { const w = byId.get(await target()); await c.type(romajiOf(w.kana)); await sleep(100); }
+  check('reading: 5 words', (await text('.ks-accuracy strong')) === '5', await text('.ks-accuracy strong'));
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(400);
+  check('reading summary', (await text('.ks-result'))?.includes('4 / 5'), (await text('.ks-result'))?.slice(0, 100));
+
+  // Wörterdex
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/dex/words' });
+  await sleep(1500);
+  check('wordsdex title + level chips', (await text('.page-header h1')) === 'Wörterdex' && (await q(`document.querySelectorAll('.dex-controls .segmented')[0].querySelectorAll('button').length`)) === 5);
+  const summary = await text('.dex-summary-head');
+  check('wordsdex counts practised words', /^(\d+) \/ 684 gesammelt/.test(summary) && Number(summary.split(' ')[0]) > 8, summary);
+  check('chapter 1 open with 30 tiles', (await q(`document.querySelectorAll('.wd-grid .wd-tile').length`)) === 30);
+  await c.shot(`${shotsDir}/${scheme}-vocab-07-wordsdex.png`);
+  await q(`[...document.querySelectorAll('.wd-tile')].find((b) => !b.className.includes('stage-0')).click()`);
+  await sleep(300);
+  check('tile → detail with stage', (await text('.word-progress'))?.includes('Stufe'), await text('.word-progress'));
+  await c.shot(`${shotsDir}/${scheme}-vocab-08-detail.png`);
+  await q(`document.querySelector('.sheet-backdrop').click()`);
+  await q(`[...document.querySelectorAll('.wd-chapter-head')][1].click()`);
+  await sleep(150);
+  check('open second chapter', (await q(`document.querySelectorAll('.wd-grid').length`)) === 2);
+  await q(`[...document.querySelectorAll('.dex-controls .segmented button')].find((b) => b.textContent === 'N1').click()`);
+  await sleep(300);
+  check('N1: 114 chapters, 0 collected', (await q(`document.querySelectorAll('.wd-chapter').length`)) === 114 && (await text('.dex-summary-head'))?.startsWith('0 / 3409'), await text('.dex-summary-head'));
+
+  // Dictionary now has level chips
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/dict' });
+  await sleep(1800);
+  check('dictionary: all levels', (await text('.page-header p'))?.includes('N5, N4, N3, N2, N1 · 8275'), await text('.page-header p'));
+  await q(`[...document.querySelectorAll('.chip')].find((b) => b.textContent === 'N1').click()`);
+  await sleep(200);
+  check('dictionary: N1 filter', (await text('.dict-count'))?.includes('(3409)'), await text('.dict-count'));
+  await c.shot(`${shotsDir}/${scheme}-vocab-09-dict.png`);
+
+  // Kana-Wörter level filter
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/kana/words' });
+  await sleep(1200);
+  check('Kana-Wörter: level picker, N5 default', (await text('.ks-setup-info'))?.includes('aus N5'), await text('.ks-setup-info'));
+  c.close();
+} catch (e) {
+  problems.push('SCRIPT ' + e.stack);
+} finally {
+  chrome.kill();
+}
+console.log(problems.length ? 'PROBLEMS:\n' + problems.join('\n') : 'all good');

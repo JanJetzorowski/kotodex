@@ -1,0 +1,135 @@
+import { spawn } from 'node:child_process';
+import { CHROME, connect, sleep } from './cdp.mjs';
+
+const [, , shotsDir, profileDir, scheme = 'dark'] = process.argv;
+const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=9345', `--user-data-dir=${profileDir}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
+const problems = [];
+const check = (label, ok, info = '') => { console.log(ok ? '✓' : '✗', label, info); if (!ok) problems.push(label); };
+
+try {
+  const c = await connect(9345);
+  c.on((m) => {
+    if (m.method === 'Runtime.exceptionThrown') problems.push('EXC ' + m.params.exceptionDetails.exception?.description);
+    if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') problems.push('ERR ' + m.params.args.map((a) => a.value ?? a.description).join(' '));
+  });
+  await c.send('Runtime.enable'); await c.send('Page.enable');
+  await c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
+  await c.send('Emulation.setFocusEmulationEnabled', { enabled: true });
+  await c.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
+  const q = (e) => c.evaluate(e);
+  const text = (sel) => q(`document.querySelector(${JSON.stringify(sel)})?.innerText.replace(/\\s+/g, ' ').trim() ?? null`);
+  const click = (label) => q(`[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === ${JSON.stringify(label)}).click()`);
+  const target = () => q(`document.querySelector('[data-target]')?.dataset.target`);
+  const answer = async (right) => { const t = await target(); await q(`[...document.querySelectorAll('.wq-option')].find((b) => (b.dataset.id === ${JSON.stringify(t)}) === ${right}).click()`); await sleep(80); return t; };
+  const waitNext = async (prev) => { for (let i = 0; i < 30 && (await target()) === prev; i++) await sleep(50); };
+  const enter = async () => { await c.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 }); await c.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13 }); await sleep(60); };
+
+  // Kanji tab
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/kanji' });
+  await sleep(1500);
+  check('kanji tab: level rows', (await text('.level-overview'))?.includes('0 / 79') && (await q(`document.querySelectorAll('.level-row').length`)) === 5, await text('.level-overview'));
+  await c.shot(`${shotsDir}/${scheme}-kanji-00-tab.png`);
+
+  // Quiz: Kanji → Bedeutung
+  await q(`document.querySelector('a.mode-card[href="#/kanji/quiz"]').click()`);
+  await sleep(1200);
+  check('N5 kanji chapters: 4 (79 / 20)', (await q(`document.querySelectorAll('.chapter:not(.all)').length`)) === 4);
+  await c.shot(`${shotsDir}/${scheme}-kanji-01-setup.png`, true);
+  await click('Start');
+  await sleep(500);
+  check('prompt shows a big kanji', (await q(`document.querySelector('.kq-kanji')?.textContent.length`)) === 1, await text('.kq-kanji'));
+  check('options show EN meanings', (await q(`document.querySelectorAll('.wq-option .tag-en').length`)) === 4);
+  await c.shot(`${shotsDir}/${scheme}-kanji-02-question.png`);
+  let prev = await answer(true);
+  await waitNext(prev);
+  prev = await answer(false);
+  check('wrong → solution with readings + examples', !!(await q(`document.querySelector('.kq-solution-kanji')`)) && (await text('.kq-solution-text'))?.includes('/'), (await text('.kq-solution-text'))?.slice(0, 120));
+  await c.shot(`${shotsDir}/${scheme}-kanji-03-wrong.png`);
+  await enter();
+  const seen = new Set([prev]);
+  for (let i = 0; i < 30; i++) { seen.add(await answer(false)); await enter(); }
+  check('dosing: ≤ 8 kanji while nothing is learned', seen.size <= 8, String(seen.size));
+  for (let i = 0; i < 60; i++) {
+    const t = await target();
+    const idx = await q(`[...document.querySelectorAll('.wq-option')].findIndex((b) => b.dataset.id === ${JSON.stringify(t)})`);
+    await c.send('Input.dispatchKeyEvent', { type: 'keyDown', key: String(idx + 1), code: `Digit${idx + 1}`, text: String(idx + 1) });
+    await c.send('Input.dispatchKeyEvent', { type: 'keyUp', key: String(idx + 1), code: `Digit${idx + 1}` });
+    seen.add(t);
+    await waitNext(t);
+  }
+  check('learned kanji make room for new ones', seen.size > 8, String(seen.size));
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(400);
+  check('summary', (await text('.ks-result'))?.includes('neu gelernt'), (await text('.ks-result'))?.slice(0, 100));
+
+  // Bedeutung → Kanji (look-alikes) and Kanji → Lesung
+  await click('Einstellungen');
+  await sleep(300);
+  await q(`[...document.querySelectorAll('.segmented button')].find((b) => b.textContent.includes('Abc')).click()`);
+  await click('Start');
+  await sleep(500);
+  check('m-k: 4 kanji options in a grid', (await q(`document.querySelectorAll('.kq-grid .kq-option-kanji').length`)) === 4);
+  await c.shot(`${shotsDir}/${scheme}-kanji-04-mk.png`);
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(300);
+  await q(`[...document.querySelectorAll('.segmented button')].find((b) => b.textContent.includes('Lesung')).click()`);
+  await click('Start');
+  await sleep(500);
+  check('k-r: reading options', (await q(`document.querySelectorAll('.kq-reading').length`)) === 4, await text('.wq-options'));
+  await c.shot(`${shotsDir}/${scheme}-kanji-05-kr.png`);
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(300);
+
+  // Kanjidex
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/dex/kanji' });
+  await sleep(1500);
+  check('kanjidex: title + 3-way switch', (await text('.page-header h1')) === 'Kanjidex' && (await q(`document.querySelectorAll('.dex-switch button').length`)) === 3);
+  check('kanjidex: chapter 1 with 20 tiles', (await q(`document.querySelectorAll('.kd-grid .kd-cell').length`)) === 20);
+  const collected = await text('.dex-summary-head');
+  check('kanjidex counts practised kanji', /^(\d+) \/ 79/.test(collected) && Number(collected.split(' ')[0]) > 8, collected);
+  await c.shot(`${shotsDir}/${scheme}-kanji-06-dex.png`);
+  await q(`[...document.querySelectorAll('.kd-cell')].find((b) => b.querySelector('.kd-cell-char').textContent === '日').click()`);
+  await sleep(300);
+  const sheet = await text('.sheet');
+  check('detail: readings, meaning, examples', sheet?.includes('ニチ') && sheet.includes('day') && sheet.includes('Beispielwörter') && sheet.includes('Sonne'), sheet?.slice(0, 160));
+  await c.shot(`${shotsDir}/${scheme}-kanji-07-detail.png`);
+  await q(`document.querySelector('.sheet-backdrop').click()`);
+  await sleep(200);
+
+  // Deep link + parts navigation
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/dex/kanji?k=%E8%AA%9E' });
+  await sleep(1500);
+  check('deep link opens 語', (await text('.sheet .detail-char')) === '語', await text('.sheet .detail-char'));
+  const partLinks = await q(`[...document.querySelectorAll('.kd-part.link')].map((b) => b.textContent)`);
+  check('parts that are kanji are links (言 口 五)', ['言', '口', '五'].every((p) => partLinks.includes(p)), JSON.stringify(partLinks));
+  await q(`[...document.querySelectorAll('.kd-part.link')].find((b) => b.textContent === '言').click()`);
+  await sleep(200);
+  check('tap part → shows 言', (await text('.sheet .detail-char')) === '言');
+  await q(`document.querySelector('.sheet-backdrop').click()`);
+
+  // Dictionary → word → kanji
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/dict' });
+  await sleep(1800);
+  await q(`(() => { const i = document.querySelector('.dict-search input'); i.focus(); })()`);
+  await c.send('Input.insertText', { text: 'eigo' });
+  await sleep(300);
+  await q(`document.querySelector('.dict-item').click()`);
+  await sleep(500);
+  const wk = await q(`[...document.querySelectorAll('.word-kanji a')].map((a) => a.textContent).join('')`);
+  check('word detail lists its kanji', wk === '英語', wk);
+  await c.shot(`${shotsDir}/${scheme}-kanji-08-wordkanji.png`);
+  await q(`[...document.querySelectorAll('.word-kanji a')].find((a) => a.textContent === '語').click()`);
+  await sleep(1500);
+  check('kanji link → Kanjidex with 語', (await q('decodeURIComponent(location.hash)')) === '#/dex/kanji?k=語' && (await text('.sheet .detail-char')) === '語', await q('decodeURIComponent(location.hash)'));
+
+  // Info page lists KANJIDIC2
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/more/info' });
+  await sleep(1200);
+  check('info lists KANJIDIC2 + KRADFILE', (await text('main'))?.includes('KANJIDIC2') && (await text('main')).includes('KRADFILE'));
+  c.close();
+} catch (e) {
+  problems.push('SCRIPT ' + e.stack);
+} finally {
+  chrome.kill();
+}
+console.log(problems.length ? 'PROBLEMS:\n' + problems.join('\n') : 'all good');

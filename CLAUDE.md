@@ -173,3 +173,42 @@ Freie Tabs, jeder Modus jederzeit spielbar, beliebig lange.
 - Inhalte liegen nur in `public/data/*.json`, nie im Code.
 - Auswahl-Logik (Gewichtung, Verwechslungen, Dex-Stufen) zentral in einem Service, damit
   alle Modi davon profitieren.
+
+## Stand & Übergabe (2026-12-03)
+
+**Live:** https://janjetzorowski.github.io/kotodex/ – jeder Push auf `main` deployt per GitHub Action.
+Git-Identität ist repo-lokal gesetzt (GitHub-noreply-Adresse, nie die private Mail). Jan testet auf
+dem iPhone (Homescreen-PWA) und hat Claude für Commits/Pushes freie Hand gegeben.
+
+**Fertig:** Version 1 komplett (Gerüst/PWA, Kana-Speed mit Countdown, Kana-Endlos, Kanadex,
+Wörterbuch) plus: Schwächen-Training (Problemzeichen + Verwechsler, „Üben“ im Kanadex),
+Kana-Wörter (っ/ー/erweiterte Katakana), Vokabel-Quiz (JP→DE, DE→JP, Hören), Lesung tippen,
+Kapitel (Wörter 30, Kanji 20) mit dosiertem Lernen (max. 8 „in Arbeit“), Wörterdex, Kanji-Tab,
+Kanji-Quiz (Bedeutung/Lesung, ähnliche Kanji als Distraktoren), Kanjidex, Einstellung
+„Englisch zusätzlich zeigen“.
+
+**Daten:** Wörter N5–N1 (8275, Waller/JMdict), Kanji N5–N1 (2211, KANJIDIC2/KRADFILE/Waller).
+54 Korrekturen in `data-manual/overrides.json` (N5/N4 von Hand geprüft). Deutsche Übersetzungen
+aus dem Englischen: N5/N4 fertig, N3–N1 offen → `data-manual/translations/README.md`.
+
+**Arbeiten & Testen**
+- `npm test` (Unit, vitest) · `npm run build` · `npm run e2e` (9 Browser-Suites headless gegen
+  `vite preview`, iPhone-Viewport; Chrome-Pfad per `CHROME_PATH`) · `npm run data` (Wörter + Kanji).
+- `node scripts/translations.mjs status|prepare|merge` für weitere Übersetzungen (parallel mit
+  Subagents, danach Stichprobe selbst prüfen).
+- Vor jedem Commit: Typecheck, Unit-Tests, Build, betroffene E2E-Suites.
+
+**Nächste Schritte (mit Jan besprochen)**
+1. Übersetzungen N3–N1 (Workflow steht).
+2. Kanji nachzeichnen mit KanjiVG (CC BY-SA 3.0): Lizenz in LICENSES/Info, Download vorher kurz
+   mit Jan abstimmen (Dateiname, Quelle, Größe).
+3. Ideen: Beispielsätze/Lesesätze aus Tatoeba (CC BY 2.0 FR), Konjugations-Trainer (regelbasiert aus
+   JMdict-Wortarten, gut testbar), Hör-Modus, Statistik-Seite ohne Streak-Druck, Zahlen/Uhrzeit.
+4. Grammatik-Erklärungen nur als `manual` mit Tae-Kim-Verweis; Beispielsätze lieber aus Tatoeba als selbst erfunden.
+
+**Stolpersteine**
+- iOS: Tastatur öffnet nur bei `focus()` direkt im Tap → ein dauerhaftes verstecktes Input (`useKanaInput`).
+- ん: „n“ wird sofort akzeptiert, ein zweites „n“ (nn) wird beim nächsten Zeichen verschluckt (Trainer + Wort-Engine).
+- Dexie-liveQuery sieht direkte IndexedDB-Schreibzugriffe nicht (in Tests nach dem Seeden neu laden).
+- JSX schluckt Zeilenumbrüche zwischen `{…}` und Text → `{' '}`.
+- Regex in Shell-Heredocs/`node -e`/Template-Strings verliert gern Backslashes – lieber Dateien mit dem Write-Tool schreiben.
