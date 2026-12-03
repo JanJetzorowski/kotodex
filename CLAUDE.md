@@ -62,8 +62,11 @@ Tagesplan, keine Paywall. Langfristiges Ziel: Nihondex vollständig ersetzen (N5
   pro Level getrennt). Neue JMdict-Version = Skript erneut laufen lassen.
 - **Info-Seite in der App** mit allen Quellen, Lizenzen und Links (EDRDG verlangt eine
   sichtbare Quellenangabe).
-- **Korrekturen an Quelldaten** nur über `data-manual/overrides.json` (Glossen aus der Quelle
-  auswählen/entfernen, mit Begründung) – nie still im Skript oder in `public/data/`. Betroffene
+- **Korrekturen an Quelldaten** nur über `data-manual/overrides.json` (Operationen: `keepGlossesDe`,
+  `removeGlossesDe`, `dropDe`, `useSeq` = falsch verknüpften JMdict-Eintrag umleiten, `onlyFor` =
+  nur für eine Schreibung; jeweils mit Begründung) – nie still im Skript oder in `public/data/`.
+  Zusätzlich entfernt die Pipeline automatisch eindeutige Eigennamen-Glossen (Orte, Personen, Werke).
+  Jan kann japanische Daten nicht selbst prüfen (Anfänger) – Datenqualität ist Claudes Aufgabe. Betroffene
   Einträge bekommen `manual: true`. Die Pipeline listet verdächtig lange deutsche Bedeutungen
   zur Prüfung auf (JMdict-ger/WaDoku mischt z. B. bei Zahlwörtern fremde Glossen ein).
 

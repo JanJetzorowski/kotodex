@@ -1,11 +1,441 @@
 {
   "_info": "Manual corrections applied by scripts/build-data.ts. Only selection or removal of glosses that exist in the source - no invented text. Affected words get \"manual\": true so Jan can review them. Keys are JMdict sequence numbers.",
   "entries": {
-    "1461140": { "word": "二", "keepGlossesDe": ["zwei", "2"], "reason": "JMdict-ger (WaDoku) mischt Glossen gleich ausgesprochener Wörter ein (Kleie, Eingeweide, Todesanzeige …); nur die passenden behalten." },
-    "1579470": { "word": "四", "keepGlossesDe": ["vier", "4"], "reason": "Sinn 1 enthält fremde Glossen (Ruine, Trompetenbaum, Essen …); nur die passenden behalten." },
-    "1268060": { "word": "五", "keepGlossesDe": ["fünf", "5"], "reason": "Fremde Glossen gleich ausgesprochener Wörter (wann, Binse, Gallenblase, Wildschwein …); nur die passenden behalten." },
-    "1578150": { "word": "九", "keepGlossesDe": ["neun", "9"], "reason": "Fremde Glossen gleich ausgesprochener Wörter (Moxa, Tragkorb, Verlassen der Heimat …); nur die passenden behalten." },
-    "1587610": { "word": "嫌", "removeGlossesDe": ["Ohr"], "reason": "„Ohr“ gehört zu einem anderen Wort (mimi/iya)." },
-    "1039140": { "word": "カレー", "removeGlossesDe": ["Calais (wichtige Hafenstadt in Nordfrankreich)", "Haskell Brooks Curry (US-amerik. Mathematiker und Logiker; 1900-1982)"], "reason": "Gleich geschriebene Namen (Calais, H. B. Curry) statt des Gerichts." }
+    "1036170": {
+      "word": "カー",
+      "removeGlossesDe": [
+        "Edward H. Carr (engl. Diplomat und Politologe; 1892-1982)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1039140": {
+      "word": "カレー",
+      "removeGlossesDe": [
+        "Calais (wichtige Hafenstadt in Nordfrankreich)",
+        "Haskell Brooks Curry (US-amerik. Mathematiker und Logiker; 1900-1982)"
+      ],
+      "reason": "Gleich geschriebene Namen (Calais, H. B. Curry) statt des Gerichts."
+    },
+    "1049000": {
+      "word": "コート",
+      "removeGlossesDe": [
+        "Tennisplatz",
+        "Volleyballplatz"
+      ],
+      "reason": "Glossen von コート (court) eingemischt; gemeint sind Mantel/Beschichtung."
+    },
+    "1065680": {
+      "word": "ジャム",
+      "removeGlossesDe": [
+        "Francis Jammes (franz. Schriftsteller; 1868-1938)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1067470": {
+      "word": "スカート",
+      "removeGlossesDe": [
+        "Skat"
+      ],
+      "reason": "Fremde Glosse (Kartenspiel Skat)."
+    },
+    "1086410": {
+      "word": "トランプ",
+      "removeGlossesDe": [
+        "Donald John Trump (amerik. Unternehmer; 1946-)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1103090": {
+      "word": "パン",
+      "dropDe": true,
+      "reason": "Die deutschen Glossen gehören zu anderen パン (Kameraschwenk, Gott Pan, Pfanne); „Brot“ fehlt – daher Englisch."
+    },
+    "1110110": {
+      "word": "フォーク",
+      "removeGlossesDe": [
+        "Folklore",
+        "Folk"
+      ],
+      "reason": "Glossen von フォーク (Folk) eingemischt; gemeint ist die Gabel."
+    },
+    "1121380": {
+      "word": "ペン",
+      "removeGlossesDe": [
+        "Arthur Penn (amerik. Theater- und Filmregisseur; 1922-2010)",
+        "William Penn (engl. Quäker, Gründer von Pennsylvania; 1644-1718)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1132570": {
+      "word": "メートル",
+      "removeGlossesDe": [
+        "Maître",
+        "Lehrer",
+        "Meister",
+        "Oberkellner (Abk.)"
+      ],
+      "reason": "Glossen von メートル (maître) eingemischt; gemeint ist das Meter/Messgerät."
+    },
+    "1160790": {
+      "word": "一",
+      "removeGlossesDe": [
+        "f-Rauschen",
+        "f-Fluktuation"
+      ],
+      "reason": "Fremde Glossen („1/f-Rauschen“)."
+    },
+    "1182880": {
+      "word": "ボタン",
+      "useSeq": "1123880",
+      "removeGlossesDe": [
+        "Päonie",
+        "Riesenpäonie",
+        "Pfingstrose",
+        "Paeonia suffruticosa"
+      ],
+      "reason": "Die JLPT-Liste verweist auf 牡丹 (Pfingstrose) – gemeint ist der Knopf; im Knopf-Eintrag sind außerdem die Pfingstrosen-Glossen eingemischt."
+    },
+    "1214540": {
+      "word": "缶",
+      "removeGlossesDe": [
+        "Caen (Stadt in der Normandie, Frankreich)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1216250": {
+      "word": "丸/円",
+      "removeGlossesDe": [
+        "Louis Malle (franz. Filmregisseur; 1932-1995)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1219910": {
+      "word": "希望",
+      "removeGlossesDe": [
+        "Die Hoffnung (Roman von André Malraux; 1937)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1240825": {
+      "word": "務める",
+      "onlyFor": "務める",
+      "useSeq": "2872052",
+      "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. („arbeiten bei“ (勤める) statt „als … dienen“)"
+    },
+    "1260490": {
+      "word": "鍵",
+      "removeGlossesDe": [
+        "Der Schlüssel (Roman von Tanizaki Jun’ichirō; 1956)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1268060": {
+      "word": "五",
+      "keepGlossesDe": [
+        "fünf",
+        "5"
+      ],
+      "reason": "Fremde Glossen gleich ausgesprochener Wörter (wann, Binse, Gallenblase, Wildschwein …); nur die passenden behalten."
+    },
+    "1293700": {
+      "word": "最も",
+      "keepGlossesDe": [
+        "höchst",
+        "äußerst",
+        "am meisten (zur Bildung des Superlativs)"
+      ],
+      "reason": "Glossen von 尤も (aber; jedoch; plausibel) eingemischt."
+    },
+    "1295510": {
+      "word": "細い",
+      "removeGlossesDe": [
+        "Hosoi (ein Binsengewächs)",
+        "Juncus setchuensis"
+      ],
+      "reason": "Gleichnamige Pflanze (Binsengewächs) statt „dünn“."
+    },
+    "1319210": {
+      "word": "七",
+      "removeGlossesDe": [
+        "(arch.)Speisefisch",
+        "Fisch"
+      ],
+      "reason": "Fremde Glossen (Fisch)."
+    },
+    "1352130": {
+      "word": "上",
+      "removeGlossesDe": [
+        "Ue"
+      ],
+      "reason": "Bloße Umschrift „Ue“ statt Bedeutung."
+    },
+    "1378520": {
+      "word": "生きる",
+      "removeGlossesDe": [
+        "Ikiru - Einmal wirklich leben (Film von Kurosawa Akira; 1952)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1380840": {
+      "word": "西",
+      "removeGlossesDe": [
+        "Nishi (Stadtbezirk in Sapporo, Präf. Hokkaidō)",
+        "Nishi (Stadtbezirk in Saitama, Präf. Saitama)",
+        "Nishi (Stadtbezirk in Yokohama, Präf. Kanagawa)",
+        "Nishi (Stadtbezirk in Nagoya, Präf. Aichi)",
+        "Nishi (Stadtbezirk in Ōsaka, Präf. Ōsaka)",
+        "Nishi (Stadtbezirk in Kōbe, Präf. Hyōgo)",
+        "Nishi (Stadtbezirk in Hiroshima, Präf. Hiroshima)",
+        "Nishi (Stadtbezirk in Fukuoka, Präf. Fukuoka)",
+        "Nishi (Stadtbezirk in Sakai, Präf. Ōsaka)",
+        "Nishi (Stadtbezirk in Hamamatsu, Präf. Shizuoka)",
+        "Nishi (Stadtbezirk in Niigata, Präf. Niigata)",
+        "Nishi (Stadtbezirk in Kumamoto, Präf. Kumamoto)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1381380": {
+      "word": "青",
+      "removeGlossesDe": [
+        "Ao・hon (Genre illustrierter Geschichtenbücher mit Kabuki, Jōruri und Kriegsgeschichten)",
+        "Bronzemünze"
+      ],
+      "reason": "Glossen anderer Wörter (青本, 青銭) eingemischt."
+    },
+    "1388740": {
+      "word": "千",
+      "removeGlossesDe": [
+        "Sen"
+      ],
+      "reason": "Bloße Umschrift „Sen“ statt Bedeutung."
+    },
+    "1421700": {
+      "word": "池",
+      "removeGlossesDe": [
+        "Ike"
+      ],
+      "reason": "Bloße Umschrift „Ike“ statt Bedeutung."
+    },
+    "1423430": {
+      "word": "中央",
+      "removeGlossesDe": [
+        "Chūō (Stadt im Zentrum der Präf. Yamanashi)",
+        "Chūō (einer der 23 Verwaltungsbezirke von Tōkyō)",
+        "Chūō (Stadtbezirk in Sapporo, Präf. Hokkaidō)",
+        "Chūō (Stadtbezirk in Saitama, Präf. Saitama)",
+        "Chūō (Stadtbezirk in Chiba, Präf. Chiba)",
+        "Chūō (Stadtbezirk in Ōsaka, Präf. Ōsaka)",
+        "Chūō (Stadtbezirk in Kōbe, Präf. Hyōgo)",
+        "Chūō (Stadtbezirk in Fukuoka, Präf. Fukuoka)",
+        "Chūō (Stadtbezirk in Niigata, Präf. Niigata)",
+        "Chūō (Stadtbezirk in Sagamihara, Präf. Kanagawa)",
+        "Chūō (Stadtbezirk in Kumamoto, Präf. Kumamoto)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1446760": {
+      "word": "島",
+      "removeGlossesDe": [
+        "Streifen",
+        "Band",
+        "Markierung",
+        "Shima"
+      ],
+      "reason": "Glossen von 縞 (Streifen) eingemischt."
+    },
+    "1447440": {
+      "word": "東",
+      "removeGlossesDe": [
+        "Higashi (Stadtbezirk in Sapporo, Präf. Hokkaidō)",
+        "Higashi (Stadtbezirk in Nagoya, Präf. Aichi)",
+        "Higashi (Stadtbezirk in Hiroshima, Präf. Hiroshima)",
+        "Higashi (Stadtbezirk in Fukuoka, Präf. Fukuoka)",
+        "Higashi (ehem. Stadtbezirk in Ōsaka, Präf. Ōsaka; 1989 Zusammenlegung mit dem Bezirk Minami zum Bezirk Chūō)",
+        "Higashi (Stadtbezirk in Sakai, Präf. Ōsaka)",
+        "Higashi (Stadtbezirk in Hamamatsu, Präf. Shizuoka)",
+        "Higashi (Stadtbezirk in Niigata, Präf. Niigata)",
+        "Higashi (Stadtbezirk in Okayama, Präf. Okayama)",
+        "Higashi (Stadtbezirk in Kumamoto, Präf. Kumamoto)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1459870": {
+      "word": "南",
+      "removeGlossesDe": [
+        "Minami (Stadtbezirk in Sapporo, Präf. Hokkaidō)",
+        "Minami (Stadtbezirk in Saitama, Präf. Saitama)",
+        "Minami (Stadtbezirk in Yokohama, Präf. Kanagawa)",
+        "Minami (Stadtbezirk in Nagoya, Präf. Aichi)",
+        "Minami (Stadtbezirk in Kyōto, Präf. Kyōto)",
+        "Minami (Stadtbezirk in Hiroshima, Präf. Hiroshima)",
+        "Minami (Stadtbezirk in Fukuoka, Präf. Fukuoka)",
+        "Minami (ehem. Stadtbezirk in Ōsaka, Präf. Ōsaka; 1989 Zusammenlegung mit dem Bezirk Higashi zu Chūō)",
+        "Minami (Stadtbezirk in Sakai, Präf. Ōsaka)",
+        "Minami (Stadtbezirk in Niigata, Präf. Niigata)",
+        "Minami (Stadtbezirk in Okayama, Präf. Okayama)",
+        "Minami (Stadtbezirk in Sagamihara, Präf. Kanagawa)",
+        "Minami (Stadtbezirk in Kumamoto, Präf. Kumamoto)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1461140": {
+      "word": "二",
+      "keepGlossesDe": [
+        "zwei",
+        "2"
+      ],
+      "reason": "JMdict-ger (WaDoku) mischt Glossen gleich ausgesprochener Wörter ein (Kleie, Eingeweide, Todesanzeige …); nur die passenden behalten."
+    },
+    "1464030": {
+      "word": "日光",
+      "removeGlossesDe": [
+        "Nikkō (Stadt im Nordwesten der Präf. Tochigi; Zugang zum Nikkō-Nationalpark; 18.000 Ew.; buddh. Tempelanlagen, Schreine und Mausoleen für Tokugawa Ieyasu)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1486720": {
+      "word": "鼻",
+      "removeGlossesDe": [
+        "Die Nase (Roman von Akutagawa Ryūnosuke; 1916)",
+        "Die Nase (Oper von Dmitri Schostakowitsch nach Gogols; UA: 1930)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1510640": {
+      "word": "変",
+      "removeGlossesDe": [
+        "Henne"
+      ],
+      "reason": "Fremde Glosse („Henne“)."
+    },
+    "1520670": {
+      "word": "北",
+      "removeGlossesDe": [
+        "Kita (einer der 23 Verwaltungsbezirke von Tōkyō)",
+        "Kita (Stadtbezirk in Sapporo, Präf. Hokkaidō)",
+        "Kita (Stadtbezirk in Saitama, Präf. Saitama)",
+        "Kita (Stadtbezirk in Nagoya, Präf. Aichi)",
+        "Kita (Stadtbezirk in Kyōto, Präf. Kyōto)",
+        "Kita (Stadtbezirk in Ōsaka, Präf. Ōsaka)",
+        "Kita (Stadtbezirk in Kōbe, Präf. Hyōgo)",
+        "Kita (Stadtbezirk in Sakai, Präf. Ōsaka)",
+        "Kita (Stadtbezirk in Niigata, Präf. Niigata)",
+        "Kita (Stadtbezirk in Hamamatsu, Präf. Shizuoka)",
+        "Kita (Stadtbezirk in Okayama, Präf. Okayama)",
+        "Kita (Stadtbezirk in Kumamoto, Präf. Kumamoto)"
+      ],
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1534870": {
+      "word": "木綿",
+      "removeGlossesDe": [
+        "Kapokbaum",
+        "Bombax ceiba",
+        "Bombax malabaricum"
+      ],
+      "reason": "Kapokbaum gehört zur Lesung きわた, nicht もめん (Baumwolle)."
+    },
+    "1578150": {
+      "word": "九",
+      "keepGlossesDe": [
+        "neun",
+        "9"
+      ],
+      "reason": "Fremde Glossen gleich ausgesprochener Wörter (Moxa, Tragkorb, Verlassen der Heimat …); nur die passenden behalten."
+    },
+    "1579350": {
+      "word": "三",
+      "keepGlossesDe": [
+        "drei"
+      ],
+      "reason": "Fremde Glossen gleich ausgesprochener Wörter (Schlange, Worfschaufel, Funkeln …)."
+    },
+    "1579470": {
+      "word": "四",
+      "keepGlossesDe": [
+        "vier",
+        "4"
+      ],
+      "reason": "Sinn 1 enthält fremde Glossen (Ruine, Trompetenbaum, Essen …); nur die passenden behalten."
+    },
+    "1583090": {
+      "word": "八",
+      "keepGlossesDe": [
+        "acht",
+        "8"
+      ],
+      "reason": "Fremde Glossen gleich ausgesprochener Wörter (Biene, Speiche, 8-mm-Videorekorder …)."
+    },
+    "1584460": {
+      "word": "万",
+      "removeGlossesDe": [
+        "alles",
+        "alle Sachen",
+        "Yorozu"
+      ],
+      "reason": "Glossen der Lesung よろず (alles) – das Wort hier ist まん (zehntausend)."
+    },
+    "1587610": {
+      "word": "嫌",
+      "removeGlossesDe": [
+        "Ohr"
+      ],
+      "reason": "„Ohr“ gehört zu einem anderen Wort (mimi/iya)."
+    },
+    "2179090": {
+      "word": "しばしば",
+      "useSeq": "1005580",
+      "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. („blinzeln“ statt „oft“)"
+    },
+    "2216120": {
+      "word": "これ",
+      "useSeq": "1628530",
+      "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. (Ausruf „hey“ statt „dies“)"
+    },
+    "2216210": {
+      "word": "それ",
+      "useSeq": "1006970",
+      "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. (Ausruf „there!“ statt „das“)"
+    },
+    "2219590": {
+      "word": "元",
+      "useSeq": "1260670",
+      "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. (Präfix „ehemalig“ statt „Ursprung“)"
+    },
+    "2524270": {
+      "word": "こと",
+      "useSeq": "1313580",
+      "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. (Befehls-Partikel statt „Sache“)"
+    },
+    "2546180": {
+      "word": "だんだん",
+      "useSeq": "1597350",
+      "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. (Dialekt „danke“ statt „allmählich“)"
+    },
+    "2607730": {
+      "word": "もし",
+      "useSeq": "1012500",
+      "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. („Entschuldigung!“ statt „falls“)"
+    },
+    "2771700": {
+      "word": "やや",
+      "useSeq": "1570120",
+      "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. (Ausruf statt „etwas, ein wenig“)"
+    },
+    "2784220": {
+      "word": "マッチ",
+      "useSeq": "1128430",
+      "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. (Wettkampf statt Streichholz)"
+    },
+    "2846389": {
+      "word": "コップ",
+      "useSeq": "1050390",
+      "reason": "Die JLPT-Liste verweist auf den falschen JMdict-Eintrag („cop; police officer“) – gemeint ist das Trinkglas."
+    },
+    "2847612": {
+      "word": "あれ",
+      "useSeq": "1000580",
+      "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. (Ausruf „huh?“ statt „jenes“)"
+    }
   }
 }

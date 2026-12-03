@@ -37,7 +37,18 @@ interface Word {
   manual?: boolean;
 }
 
-interface Override { word?: string; keepGlossesDe?: string[]; removeGlossesDe?: string[]; reason: string }
+interface Override {
+  word?: string;
+  /** Only apply to this spelling (when one JMdict entry is listed with several spellings). */
+  onlyFor?: string;
+  /** The JLPT list points at the wrong JMdict entry – use this one instead. */
+  useSeq?: string;
+  keepGlossesDe?: string[];
+  removeGlossesDe?: string[];
+  /** German glosses are unusable – show English instead. */
+  dropDe?: boolean;
+  reason: string;
+}
 
 const args = process.argv.slice(2);
 const levels = (args.includes('--levels') ? args[args.indexOf('--levels') + 1] : '5,4,3,2,1')
@@ -124,9 +135,31 @@ function applyOverride(senses: string[][], o: Override, id: string): string[][] 
   for (const g of [...(o.keepGlossesDe ?? []), ...(o.removeGlossesDe ?? [])]) {
     if (!all.has(g)) throw new Error(`override ${id}: gloss "${g}" not found in source`);
   }
+  if (o.dropDe) return [];
   if (o.keepGlossesDe) return [o.keepGlossesDe];
   const remove = new Set(o.removeGlossesDe ?? []);
   return senses.map((s) => s.filter((g) => !remove.has(g))).filter((s) => s.length > 0);
+}
+
+/**
+ * German glosses that are clearly proper names instead of the word's meaning (WaDoku lists
+ * homographic places, people and works in the same entry), e.g. "Kita (Stadtbezirk in Sapporo,
+ * Präf. Hokkaidō)", "Arthur Penn (amerik. Theater- und Filmregisseur; 1922-2010)",
+ * "Die Nase (Roman von Akutagawa Ryūnosuke; 1916)". Deliberately narrow: "Angebot (engl. supply)"
+ * or era names like "Meiji-Zeit (1868-1912)" are kept.
+ */
+const PLACE = /\((?=[^)]*(Präf\.|Stadtbezirk|Verwaltungsbezirk|Stadt (in|im|an) |Gemeinde in|Provinz in))/;
+const PERSON = /\((amerik|engl|brit|franz|dt|ital|russ|span|österr|schweiz|niederl|poln|chin|korean|japan|schwed|norw|dän|griech|kanad|austral|ungar|tschech)\.[^)]*\b(1[0-9]{3}|20[0-9]{2})\b/;
+const PERSON2 = /^[A-ZÄÖÜ][\p{L}.'-]+( [A-ZÄÖÜ][\p{L}.'-]+)+ \([^)]*[a-zäöüß]{4,}[^)]*[;,] ?1[0-9]{3}-/u;
+const WORK = /\((Roman|Film|Oper|Gedicht|Theaterstück|Erzählung|Novelle|Manga|Anime) von /;
+const plain = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+
+/** Works are never a word's meaning; places/people only count as noise if the English doesn't name them too (関東 = Kantō). */
+export function isNameGloss(g: string, englishMeanings: string[]): boolean {
+  if (WORK.test(g)) return true;
+  if (!PLACE.test(g) && !PERSON.test(g) && !PERSON2.test(g)) return false;
+  const name = plain(g.split('(')[0]);
+  return !(name && plain(englishMeanings.join(' ')).includes(name));
 }
 
 const join2 = (senses: string[][]) => senses.map((s) => s.join('; ')).slice(0, MAX_SENSES);
@@ -177,8 +210,12 @@ async function main() {
     const rows = parseCsv(readFileSync(join(RAW, 'jlpt', `n${lvl}.csv`), 'utf8'));
     const words: Word[] = [];
     const seen = new Set<string>();
-    let missing = 0, spellingMismatch = 0, noGerman = 0;
+    let missing = 0, spellingMismatch = 0, noGerman = 0, nameGlosses = 0;
     for (const r of rows) {
+      const candidate = overrides[r.jmdict_seq];
+      const override = candidate && (!candidate.onlyFor || candidate.onlyFor === (r.kanji || r.kana)) ? candidate : undefined;
+      if (override) usedOverrides.add(r.jmdict_seq);
+      if (override?.useSeq) r.jmdict_seq = override.useSeq;
       const entry = engById.get(r.jmdict_seq);
       if (!entry) { missing++; continue; }
       const kanji = r.kanji || undefined;
@@ -192,8 +229,10 @@ async function main() {
       emitted.add(key);
       const en = join2(senseGlosses(entry, 'eng', kanji, kana));
       let deSenses = senseGlosses(gerById.get(r.jmdict_seq), 'ger', kanji, kana);
-      const override = overrides[r.jmdict_seq];
-      if (override) { deSenses = applyOverride(deSenses, override, r.jmdict_seq); usedOverrides.add(r.jmdict_seq); }
+      if (override && (override.keepGlossesDe || override.removeGlossesDe || override.dropDe)) deSenses = applyOverride(deSenses, override, r.jmdict_seq);
+      const before = deSenses.flat().length;
+      deSenses = deSenses.map((sense) => sense.filter((g) => !isNameGloss(g, en))).filter((sense) => sense.length > 0);
+      nameGlosses += before - deSenses.flat().length;
       const de = join2(deSenses);
       if (!override) de.forEach((s, i) => { if (s.length > 140) suspicious.push(`  ${r.jmdict_seq} ${kanji ?? kana} DE${i + 1}: ${s.slice(0, 100)}…`); });
       if (!de.length) noGerman++;
@@ -209,8 +248,8 @@ async function main() {
     }
     const file = `words-n${lvl}.json`;
     writeFileSync(join(OUT, file), JSON.stringify({ version: 1, jlpt: lvl, words }) + '\n');
-    summary[`n${lvl}`] = { file, words: words.length, missing, spellingMismatch, noGerman };
-    console.log(`  N${lvl}: ${words.length} words (missing in JMdict: ${missing}, spelling not in entry: ${spellingMismatch}, no German: ${noGerman})`);
+    summary[`n${lvl}`] = { file, words: words.length, missing, spellingMismatch, noGerman, nameGlosses };
+    console.log(`  N${lvl}: ${words.length} words (missing in JMdict: ${missing}, spelling not in entry: ${spellingMismatch}, no German: ${noGerman}, name glosses removed: ${nameGlosses})`);
   }
 
   if (duplicates) console.log(`Skipped ${duplicates} words already listed in an easier level.`);
