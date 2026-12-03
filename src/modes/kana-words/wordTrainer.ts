@@ -87,6 +87,10 @@ export interface WordTrainerOptions {
   progress: Map<string, Progress>;
   record?: (ev: AnswerEvent) => Promise<Progress | void>;
   rng?: () => number;
+  /** Custom word order (default: words with weak kana more often). */
+  nextTask?: () => WordTask;
+  /** Record every typed kana as kana progress (default true; off when the kana are not shown). */
+  recordUnits?: boolean;
 }
 
 export class WordTrainer {
@@ -218,6 +222,7 @@ export class WordTrainer {
 
   /** Words with weak kana come up more often; the last few words are avoided. */
   private pick(): WordTask {
+    if (this.opts.nextTask) return this.opts.nextTask();
     const now = Date.now();
     const avoid = Math.min(10, Math.floor(this.opts.tasks.length / 2));
     const candidates = this.opts.tasks.filter((t) => !this.recent.includes(t.word.id));
@@ -235,6 +240,7 @@ export class WordTrainer {
   }
 
   private save(kana: Kana, correct: boolean, given?: string): void {
+    if (this.opts.recordUnits === false) return;
     this.record({ itemId: kana.id, type: 'kana', correct, given })
       .then((p) => { if (p) this.progress.set(p.itemId, p); })
       .catch((e) => console.error('[progress]', e));

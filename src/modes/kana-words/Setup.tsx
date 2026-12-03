@@ -7,24 +7,34 @@ import type { ScriptChoice } from '../kana/pool';
 import { scriptFilter, type WordsConfig } from './config';
 import { buildTasks } from './wordTrainer';
 
-interface Props { all: Kana[]; words: Word[]; initial: WordsConfig; onStart: (c: WordsConfig) => void; onBack: () => void; }
+interface Props { all: Kana[]; words: Word[]; levels: number[]; initial: WordsConfig; onStart: (c: WordsConfig) => void; onBack: () => void; }
 
-export function Setup({ all, words, initial, onStart, onBack }: Props) {
+export function Setup({ all, words, levels, initial, onStart, onBack }: Props) {
   const [c, setC] = useState(initial);
   const settings = useSettings();
   const canSpeak = useCanSpeak();
-  const counts = useMemo(() => ({
-    hira: buildTasks(words, all, scriptFilter('hira')).length,
-    kata: buildTasks(words, all, scriptFilter('kata')).length,
-    mixed: buildTasks(words, all, scriptFilter('mixed')).length,
-  }), [words, all]);
-  const levels = [...new Set(words.map((w) => `N${w.jlpt}`))].join(', ');
+  const counts = useMemo(() => {
+    const lw = words.filter((w) => w.jlpt === c.level);
+    return {
+      hira: buildTasks(lw, all, scriptFilter('hira')).length,
+      kata: buildTasks(lw, all, scriptFilter('kata')).length,
+      mixed: buildTasks(lw, all, scriptFilter('mixed')).length,
+    };
+  }, [words, all, c.level]);
 
   return (
     <div class="ks-setup">
       <PageHeader title="Kana-Wörter" subtitle="Echte Wörter in Kana lesen und tippen." onBack={onBack} />
 
       <div class="card stack">
+        {levels.length > 1 && (
+          <Segmented<number>
+            label="Level"
+            options={levels.map((l) => ({ value: l, label: `N${l}` }))}
+            value={c.level}
+            onChange={(level) => setC({ ...c, level })}
+          />
+        )}
         <Segmented<ScriptChoice>
           label="Wörter"
           options={[
@@ -43,7 +53,7 @@ export function Setup({ all, words, initial, onStart, onBack }: Props) {
         )}
       </div>
 
-      <div class="ks-setup-info"><span>{counts[c.script]} Wörter aus {levels}</span></div>
+      <div class="ks-setup-info"><span>{counts[c.script]} Wörter aus N{c.level}</span></div>
 
       <button class="btn btn-primary btn-big" disabled={counts[c.script] === 0} onClick={() => onStart(c)}>Start</button>
 

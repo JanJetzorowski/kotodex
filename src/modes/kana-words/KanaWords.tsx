@@ -18,17 +18,17 @@ import { buildTasks, type WordTask } from './wordTrainer';
 export function KanaWordsPage() {
   const data = useAsync(async () => {
     const [kana, words] = await Promise.all([loadKana(), loadAllWords()]);
-    return { kana, words: words.words };
+    return { kana, words: words.words, levels: words.meta.levels };
   }, []);
   if (data.status === 'loading') return <Loading />;
   if (data.status === 'error') return <ErrorBox error={data.error} />;
-  return <KanaWords all={data.value.kana} words={data.value.words} onExit={() => navigate('/kana')} />;
+  return <KanaWords all={data.value.kana} words={data.value.words} levels={data.value.levels} onExit={() => navigate('/kana')} />;
 }
 
 type Phase = 'setup' | 'play' | 'summary';
 interface Session { id: number; config: WordsConfig; tasks: WordTask[]; progress: Map<string, Progress>; }
 
-function KanaWords({ all, words, onExit }: { all: Kana[]; words: Word[]; onExit: () => void }) {
+function KanaWords({ all, words, levels, onExit }: { all: Kana[]; words: Word[]; levels: number[]; onExit: () => void }) {
   const [phase, setPhase] = useState<Phase>('setup');
   const [config, setConfig] = useState<WordsConfig | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -37,7 +37,10 @@ function KanaWords({ all, words, onExit }: { all: Kana[]; words: Word[]; onExit:
   const input = useKanaInput({ active: phase === 'play', onEscape: () => endRef.current?.() });
 
   useEffect(() => {
-    getValue<Partial<WordsConfig>>(CONFIG_STORAGE_KEY, {}).then((c) => setConfig({ ...DEFAULT_CONFIG, ...c }));
+    getValue<Partial<WordsConfig>>(CONFIG_STORAGE_KEY, {}).then((c) => {
+      const merged = { ...DEFAULT_CONFIG, ...c };
+      setConfig({ ...merged, level: levels.includes(merged.level) ? merged.level : levels[0] });
+    });
   }, []);
 
   async function start(c: WordsConfig) {
@@ -46,7 +49,7 @@ function KanaWords({ all, words, onExit }: { all: Kana[]; words: Word[]; onExit:
     input.focus();
     setConfig(c);
     void setValue(CONFIG_STORAGE_KEY, c);
-    const tasks = buildTasks(words, all, scriptFilter(c.script));
+    const tasks = buildTasks(words.filter((w) => w.jlpt === c.level), all, scriptFilter(c.script));
     const progress = await loadProgressMap(all.map((k) => k.id));
     setSession({ id: Date.now(), config: c, tasks, progress });
     setPhase('play');
@@ -62,7 +65,7 @@ function KanaWords({ all, words, onExit }: { all: Kana[]; words: Word[]; onExit:
 
   return (
     <div class="kana-words">
-      {phase === 'setup' && config && <Setup all={all} words={words} initial={config} onStart={start} onBack={onExit} />}
+      {phase === 'setup' && config && <Setup all={all} words={words} levels={levels} initial={config} onStart={start} onBack={onExit} />}
       {phase === 'play' && session && (
         <Play
           key={session.id}

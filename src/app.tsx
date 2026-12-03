@@ -7,7 +7,10 @@ import { KanaSpeedPage } from './modes/kana-speed/KanaSpeed';
 import { WeakTrainingPage } from './modes/kana-weak/WeakTraining';
 import { KanaWordsPage } from './modes/kana-words/KanaWords';
 import { ComingSoon } from './pages/ComingSoon';
-import { KanadexPage } from './pages/kanadex/Kanadex';
+import { DexTab } from './pages/DexTab';
+import { WordsTab } from './pages/WordsTab';
+import { WordsQuizPage } from './modes/words-quiz/WordsQuiz';
+import { WordsReadingPage } from './modes/words-reading/WordsReading';
 import { DictionaryPage } from './pages/dictionary/Dictionary';
 import { KanaTab } from './pages/KanaTab';
 import { MoreTab } from './pages/MoreTab';
@@ -23,7 +26,7 @@ const TABS = [
 ];
 
 /** Routes that take the whole screen (no tab bar), e.g. running games. */
-const FULLSCREEN = ['/kana/speed', '/kana/endless', '/kana/weak', '/kana/words'];
+const FULLSCREEN = ['/kana/speed', '/kana/endless', '/kana/weak', '/kana/words', '/words/quiz', '/words/reading'];
 
 function Page({ route }: { route: string }) {
   const path = route.split('?')[0];
@@ -31,14 +34,14 @@ function Page({ route }: { route: string }) {
   if (path === '/kana/endless') return <KanaEndlessPage />;
   if (path === '/kana/weak') return <WeakTrainingPage route={route} />;
   if (path === '/kana/words') return <KanaWordsPage />;
+  if (path === '/words/quiz') return <WordsQuizPage />;
+  if (path === '/words/reading') return <WordsReadingPage />;
   if (route.startsWith('/kana')) return <KanaTab />;
-  if (route.startsWith('/words')) {
-    return <ComingSoon title="Wörter" items={['Bild → Wort (4 Optionen)', 'Wort ↔ Bedeutung', 'Hören → Wort', 'Lesung tippen']} />;
-  }
+  if (route.startsWith('/words')) return <WordsTab />;
   if (route.startsWith('/kanji')) {
     return <ComingSoon title="Kanji" items={['Bedeutung → Kanji', 'Kanji-Wort → Lesung tippen', 'Ähnliche Kanji unterscheiden', 'Aus Bausteinen zusammensetzen']} />;
   }
-  if (route.startsWith('/dex')) return <KanadexPage />;
+  if (route.startsWith('/dex')) return <DexTab route={route} />;
   if (route.startsWith('/dict')) return <DictionaryPage />;
   if (route.startsWith('/more')) return <MoreTab route={route} />;
   return <KanaTab />;

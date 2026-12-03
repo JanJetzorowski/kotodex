@@ -138,12 +138,15 @@ Freie Tabs, jeder Modus jederzeit spielbar, beliebig lange.
 
 ### Version 2+ (später, als eigene Module)
 
-- Wörter: Bild → Wort (4 Optionen), Wort ↔ Bedeutung, Hören → Wort, Lesung tippen.
+- ✅ Wörter (2026-12-03): Vokabel-Quiz (Wort ↔ Bedeutung, Hören → Wort, 4 Optionen, Verwechslungen als
+  Distraktoren) und „Lesung tippen“; alle Level N5–N1 in Kapiteln à 30 Wörter (feste, gemischte
+  Reihenfolge), neue Wörter dosiert (max. 8 „in Arbeit“). Offen: Bild → Wort (braucht `image`-Daten).
+- Später evtl.: wichtige Wörter außerhalb der JLPT-Listen (JMdict „common“, braucht gute Filterung).
 - ✅ Kana-Wörter lesen (eigener Modus „Kana-Wörter“, 2026-12-03): echte N5-Wörter in Kana tippen,
   っ/ー/erweiterte Katakana, danach Bedeutung + Kanji.
 - Kanji: Bild/Bedeutung → Kanji, Kanji-Wort → Lesung tippen, ähnliche Kanji
   unterscheiden, aus Bausteinen zusammensetzen, Merksätze. Speed-Modus für Kanji/Wörter.
-- Kanjidex und Wörterdex.
+- ✅ Wörterdex (im Dex-Tab, nach Kapiteln). Offen: Kanjidex.
 - ✅ Verwechslungs-Training (automatisch aus Fehlerdaten) – umgesetzt als „Schwächen-Training“
   (Problemzeichen abarbeiten + Verwechsler-Paare, „Üben“-Knopf im Kanadex), 2026-12-03.
 - Hör-Unterscheidung: lange Vokale und kleines っ (おばさん/おばあさん, きて/きって).

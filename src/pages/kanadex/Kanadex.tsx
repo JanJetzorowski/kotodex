@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
-import { ErrorBox, Loading, PageHeader, Segmented } from '../../components/ui';
+import { ErrorBox, Loading, Segmented } from '../../components/ui';
 import { loadKana } from '../../data/kana';
 import { db } from '../../db';
 import { useAsync } from '../../lib/useAsync';
@@ -41,7 +41,6 @@ function Kanadex({ all }: { all: Kana[] }) {
 
   return (
     <>
-      <PageHeader title="Kanadex" subtitle="Deine Kana-Sammlung. Antippen für Details." />
       <div class="dex-controls">
         <Segmented<KanaScript>
           options={[{ value: 'hira', label: 'Hiragana' }, { value: 'kata', label: 'Katakana' }]}
@@ -70,7 +69,7 @@ function Kanadex({ all }: { all: Kana[] }) {
         </section>
       ))}
 
-      <p class="muted small pad-top">Kanjidex und Wörterdex folgen in einer späteren Version.</p>
+      <p class="muted small pad-top">Der Kanjidex folgt in einer späteren Version.</p>
 
       {selected && (
         <KanaDetail k={selected} all={all} progress={progress} now={now} onClose={() => setSelected(null)} />

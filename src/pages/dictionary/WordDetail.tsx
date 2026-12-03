@@ -2,12 +2,14 @@ import { toRomaji } from 'wanakana';
 import { Sheet, SheetClose, useCanSpeak } from '../../components/Sheet';
 import type { WordsMeta } from '../../data/words';
 import { speak } from '../../lib/speech';
-import type { Word } from '../../types';
+import { effectiveStage, isGolden } from '../../services/progress';
+import type { Progress, Word } from '../../types';
+import { percent, relativeDay, STAGE_NAMES } from '../kanadex/labels';
 import { posLabels } from './pos';
 import { Headword } from './Ruby';
 
 /** Dictionary entry: spelling with furigana, reading, meanings DE (fallback EN) + EN, JLPT, audio. */
-export function WordDetail({ w, meta, onClose }: { w: Word; meta: WordsMeta; onClose: () => void }) {
+export function WordDetail({ w, meta, progress, onClose }: { w: Word; meta: WordsMeta; progress?: Progress; onClose: () => void }) {
   const canSpeak = useCanSpeak();
   const pos = posLabels(w.pos, meta.posTags);
 
@@ -32,6 +34,8 @@ export function WordDetail({ w, meta, onClose }: { w: Word; meta: WordsMeta; onC
         {canSpeak && <button class="btn btn-small" onClick={() => speak(w.kana)} aria-label="Aussprechen">🔊 Anhören</button>}
       </div>
 
+      <WordProgress p={progress} />
+
       <h3 class="sub-title">Deutsch</h3>
       {w.meaningsDe.length > 0 ? (
         <ol class="sense-list">{w.meaningsDe.map((m, i) => <li key={i}>{m}</li>)}</ol>
@@ -47,5 +51,20 @@ export function WordDetail({ w, meta, onClose }: { w: Word; meta: WordsMeta; onC
         {w.manual && <><br />Deutsche Bedeutungen von Hand bereinigt (data-manual/overrides.json) – bitte prüfen.</>}
       </p>
     </Sheet>
+  );
+}
+
+/** Dex stage + stats (shown in the Wörterdex; in the dictionary only once the word was practised). */
+function WordProgress({ p }: { p?: Progress }) {
+  if (!p?.seen) return null;
+  const now = Date.now();
+  const stage = effectiveStage(p, now);
+  return (
+    <div class="word-progress">
+      <span class={`dex-swatch stage-${stage}`} aria-hidden="true" />
+      <span class="small">
+        Stufe <strong>{STAGE_NAMES[stage]}</strong>{isGolden(p, now) && ' ★'} · {p.seen}× geübt · Fehlerquote {percent(p.wrong, p.seen)} · zuletzt {relativeDay(p.lastSeen, now)}
+      </span>
+    </div>
   );
 }

@@ -1,0 +1,72 @@
+import { useEffect, useMemo, useState } from 'preact/hooks';
+import { ErrorBox, Loading } from '../../components/ui';
+import { normalizeScope } from '../../data/chapters';
+import { loadAllWords } from '../../data/words';
+import { db } from '../../db';
+import { navigate } from '../../lib/router';
+import { unlockAudio } from '../../lib/sound';
+import { useAsync } from '../../lib/useAsync';
+import { useLiveQuery } from '../../lib/useLiveQuery';
+import { loadProgressMap } from '../../services/progress';
+import { getValue, setValue } from '../../services/settings';
+import type { Progress, Word } from '../../types';
+import { CONFIG_STORAGE_KEY, DEFAULT_CONFIG, type QuizConfig } from './config';
+import { Play, type QuizStats } from './Play';
+import { Setup } from './Setup';
+import { Summary } from './Summary';
+
+export function WordsQuizPage() {
+  const data = useAsync(loadAllWords, []);
+  if (data.status === 'loading') return <Loading />;
+  if (data.status === 'error') return <ErrorBox error={data.error} />;
+  return <WordsQuiz words={data.value.words} levels={data.value.meta.levels} posTags={data.value.meta.posTags} onExit={() => navigate('/words')} />;
+}
+
+type Phase = 'setup' | 'play' | 'summary';
+interface Session { id: number; config: QuizConfig; progress: Map<string, Progress>; }
+
+function WordsQuiz({ words, levels, posTags, onExit }: { words: Word[]; levels: number[]; posTags: Record<string, string>; onExit: () => void }) {
+  const [phase, setPhase] = useState<Phase>('setup');
+  const [config, setConfig] = useState<QuizConfig | null>(null);
+  const [session, setSession] = useState<Session | null>(null);
+  const [summary, setSummary] = useState<{ config: QuizConfig; stats: QuizStats } | null>(null);
+  const rows = useLiveQuery(() => db.progress.where('type').equals('word').toArray(), [], [] as Progress[]);
+  const live = useMemo(() => new Map(rows.map((p) => [p.itemId, p])), [rows]);
+
+  useEffect(() => {
+    getValue<Partial<QuizConfig>>(CONFIG_STORAGE_KEY, {}).then((c) => {
+      const merged = { ...DEFAULT_CONFIG, ...c };
+      setConfig({ ...merged, scope: normalizeScope(merged.scope, words, levels) });
+    });
+  }, []);
+
+  async function start(c: QuizConfig) {
+    unlockAudio();
+    // iOS only speaks after a user gesture: say "nothing" right inside the tap.
+    if (c.direction === 'audio' && typeof speechSynthesis !== 'undefined') speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+    setConfig(c);
+    void setValue(CONFIG_STORAGE_KEY, c);
+    const progress = await loadProgressMap(words.map((w) => w.id));
+    setSession({ id: Date.now(), config: c, progress });
+    setPhase('play');
+  }
+
+  function end(stats: QuizStats) {
+    if (!session) return;
+    if (stats.correct + stats.wrong === 0) { setPhase('setup'); return; }
+    setSummary({ config: session.config, stats });
+    setPhase('summary');
+  }
+
+  return (
+    <div class="words-quiz">
+      {phase === 'setup' && config && <Setup words={words} levels={levels} progress={live} initial={config} onStart={start} onBack={onExit} />}
+      {phase === 'play' && session && (
+        <Play key={session.id} words={words} posTags={posTags} progress={session.progress} config={session.config} onEnd={end} />
+      )}
+      {phase === 'summary' && summary && (
+        <Summary config={summary.config} stats={summary.stats} onAgain={() => start(summary.config)} onSetup={() => setPhase('setup')} onExit={onExit} />
+      )}
+    </div>
+  );
+}
