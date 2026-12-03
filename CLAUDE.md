@@ -139,12 +139,13 @@ Freie Tabs, jeder Modus jederzeit spielbar, beliebig lange.
 ### Version 2+ (später, als eigene Module)
 
 - Wörter: Bild → Wort (4 Optionen), Wort ↔ Bedeutung, Hören → Wort, Lesung tippen.
-- Kana-Wörter lesen: kurze echte N5-Wörter (aus der Pipeline) in Kana sehen → Romaji tippen,
-  als eigener Modus oder Schalter in Kana-Endlos.
+- ✅ Kana-Wörter lesen (eigener Modus „Kana-Wörter“, 2026-12-03): echte N5-Wörter in Kana tippen,
+  っ/ー/erweiterte Katakana, danach Bedeutung + Kanji.
 - Kanji: Bild/Bedeutung → Kanji, Kanji-Wort → Lesung tippen, ähnliche Kanji
   unterscheiden, aus Bausteinen zusammensetzen, Merksätze. Speed-Modus für Kanji/Wörter.
 - Kanjidex und Wörterdex.
-- Verwechslungs-Training (automatisch aus Fehlerdaten).
+- ✅ Verwechslungs-Training (automatisch aus Fehlerdaten) – umgesetzt als „Schwächen-Training“
+  (Problemzeichen abarbeiten + Verwechsler-Paare, „Üben“-Knopf im Kanadex), 2026-12-03.
 - Hör-Unterscheidung: lange Vokale und kleines っ (おばさん/おばあさん, きて/きって).
 - Zahlen, Uhrzeit, Datum.
 - Kurze Lesesätze nur aus bekannten Wörtern, mit Antippen zum Nachschlagen; Furigana nur
