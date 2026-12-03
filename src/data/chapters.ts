@@ -2,11 +2,12 @@
 // (by a hash of the word id, so word classes and sounds are spread out) but stable:
 // the same word stays in the same chapter across sessions and devices, and a data
 // update only moves the words around it.
-import type { Word } from '../types';
-
 export const CHAPTER_SIZE = 30;
+export const KANJI_CHAPTER_SIZE = 20;
 
-export interface Chapter { level: number; index: number; words: Word[]; }
+export interface Leveled { id: string; jlpt?: number; }
+export interface ChapterOpts { size?: number; order?: 'hash' | 'given'; }
+export interface Chapter<T extends Leveled = Leveled> { level: number; index: number; words: T[]; }
 export interface Scope { level: number; chapter: number | 'all'; }
 
 function fnv1a(s: string): number {
@@ -18,29 +19,31 @@ function fnv1a(s: string): number {
   return h;
 }
 
-const cache = new WeakMap<Word[], Map<number, Chapter[]>>();
+const cache = new WeakMap<object, Map<string, Chapter[]>>();
 
-export function chaptersFor(words: Word[], level: number): Chapter[] {
-  let byLevel = cache.get(words);
-  if (!byLevel) { byLevel = new Map(); cache.set(words, byLevel); }
-  const hit = byLevel.get(level);
-  if (hit) return hit;
-  const list = words
-    .filter((w) => w.jlpt === level)
-    .map((w) => ({ w, h: fnv1a(w.id) }))
-    .sort((a, b) => a.h - b.h || a.w.id.localeCompare(b.w.id))
-    .map((x) => x.w);
-  const chapters: Chapter[] = [];
-  for (let i = 0; i < list.length; i += CHAPTER_SIZE) {
-    chapters.push({ level, index: chapters.length + 1, words: list.slice(i, i + CHAPTER_SIZE) });
+export function chaptersFor<T extends Leveled>(items: T[], level: number, opts: ChapterOpts = {}): Chapter<T>[] {
+  const size = opts.size ?? CHAPTER_SIZE;
+  const order = opts.order ?? 'hash';
+  let byKey = cache.get(items);
+  if (!byKey) { byKey = new Map(); cache.set(items, byKey); }
+  const key = `${level}|${size}|${order}`;
+  const hit = byKey.get(key);
+  if (hit) return hit as Chapter<T>[];
+  let list = items.filter((w) => w.jlpt === level);
+  if (order === 'hash') {
+    list = list.map((w) => ({ w, h: fnv1a(w.id) })).sort((a, b) => a.h - b.h || a.w.id.localeCompare(b.w.id)).map((x) => x.w);
   }
-  byLevel.set(level, chapters);
+  const chapters: Chapter<T>[] = [];
+  for (let i = 0; i < list.length; i += size) {
+    chapters.push({ level, index: chapters.length + 1, words: list.slice(i, i + size) });
+  }
+  byKey.set(key, chapters);
   return chapters;
 }
 
-export function wordsInScope(words: Word[], scope: Scope): Word[] {
-  if (scope.chapter === 'all') return words.filter((w) => w.jlpt === scope.level);
-  return chaptersFor(words, scope.level)[scope.chapter - 1]?.words ?? [];
+export function wordsInScope<T extends Leveled>(items: T[], scope: Scope, opts: ChapterOpts = {}): T[] {
+  if (scope.chapter === 'all') return items.filter((w) => w.jlpt === scope.level);
+  return chaptersFor(items, scope.level, opts)[scope.chapter - 1]?.words ?? [];
 }
 
 export function scopeLabel(scope: Scope): string {
@@ -48,9 +51,9 @@ export function scopeLabel(scope: Scope): string {
 }
 
 /** Keeps a stored scope valid when levels/chapters change. */
-export function normalizeScope(scope: Scope, words: Word[], levels: number[]): Scope {
+export function normalizeScope(scope: Scope, items: Leveled[], levels: number[], opts: ChapterOpts = {}): Scope {
   const level = levels.includes(scope.level) ? scope.level : levels[0];
-  const count = chaptersFor(words, level).length;
+  const count = chaptersFor(items, level, opts).length;
   const chapter = scope.chapter === 'all' || (scope.chapter >= 1 && scope.chapter <= count) ? scope.chapter : 'all';
   return { level, chapter };
 }

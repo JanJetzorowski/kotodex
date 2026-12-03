@@ -42,6 +42,11 @@ export interface Kanji {
   parts?: string[];
   mnemonic?: string;
   manual?: boolean;
+  /** KANJIDIC newspaper frequency rank (1 = most frequent). */
+  freq?: number;
+  grade?: number;
+  /** Word IDs where this kanji alone is the word (水 → みず) – source of a German meaning. */
+  asWord?: string[];
 }
 
 export interface Progress {

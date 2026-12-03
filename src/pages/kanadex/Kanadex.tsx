@@ -69,7 +69,6 @@ function Kanadex({ all }: { all: Kana[] }) {
         </section>
       ))}
 
-      <p class="muted small pad-top">Der Kanjidex folgt in einer späteren Version.</p>
 
       {selected && (
         <KanaDetail k={selected} all={all} progress={progress} now={now} onClose={() => setSelected(null)} />

@@ -821,6 +821,32 @@ button { font: inherit; color: inherit; }
 .wd-tile .dex-sub { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
 .word-progress { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 12px; border-radius: 12px; background: var(--surface-2); }
 
+/* ---------- Kanji ---------- */
+.kq-kanji { font-size: 96px; line-height: 1.1; font-weight: 500; }
+.kq-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.kq-grid .wq-option { justify-content: center; min-height: 96px; position: relative; }
+.kq-grid .wq-key { position: absolute; top: 8px; left: 8px; }
+.kq-option-kanji { font-size: 52px; line-height: 1; }
+.kq-reading { font-size: 18px; }
+.kq-solution { flex-direction: row; gap: 14px; align-items: flex-start; }
+.kq-solution-kanji { font-size: 56px; line-height: 1; }
+.kq-solution-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kq-examples { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; font-size: 16px; }
+.kd-grid { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; margin-top: 6px; }
+.kd-cell { height: 66px; padding: 0 2px; }
+.kd-cell-char { font-size: 30px; line-height: 1.1; }
+.kd-cell .dex-sub { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; font-weight: 500; }
+.kd-char { font-size: 56px; }
+.kd-readings { display: flex; flex-direction: column; gap: 6px; font-size: 18px; }
+.kd-readings .pill { margin-left: 0; min-width: 40px; text-align: center; }
+.kd-meaning { margin-top: 0; }
+.kd-parts { display: flex; flex-wrap: wrap; gap: 8px; }
+.kd-part { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 8px; border-radius: 10px; background: var(--surface-2); font-size: 24px; border: 0; color: var(--text); }
+.kd-part.link { border: 1px solid var(--accent); cursor: pointer; }
+.kd-examples { padding: 0; }
+.word-kanji { padding: 0; }
+.word-kanji a { text-decoration: none; color: var(--accent); font-size: 28px; min-width: 44px; text-align: center; }
+
 /* ---------- Schwächen-Training ---------- */
 .weak-chips, .weak-pairs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .weak-chips li { display: flex; flex-direction: column; align-items: center; min-width: 52px; padding: 6px 8px; border-radius: 12px; background: var(--surface-2); }

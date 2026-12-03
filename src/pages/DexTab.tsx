@@ -1,24 +1,33 @@
 import { PageHeader, Segmented } from '../components/ui';
 import { navigate } from '../lib/router';
 import { KanadexPage } from './kanadex/Kanadex';
+import { KanjidexPage } from './kanjidex/Kanjidex';
 import { WordsdexPage } from './wordsdex/Wordsdex';
 
+type Sub = 'kana' | 'words' | 'kanji';
+const TITLES: Record<Sub, [string, string]> = {
+  kana: ['Kanadex', 'Deine Kana-Sammlung. Antippen für Details.'],
+  words: ['Wörterdex', 'Deine Vokabel-Sammlung, nach Kapiteln. Antippen für Details.'],
+  kanji: ['Kanjidex', 'Deine Kanji-Sammlung, nach Kapiteln. Antippen für Details.'],
+};
+
 export function DexTab({ route }: { route: string }) {
-  const sub = route.startsWith('/dex/words') ? 'words' : 'kana';
+  const path = route.split('?')[0];
+  const sub: Sub = path.startsWith('/dex/words') ? 'words' : path.startsWith('/dex/kanji') ? 'kanji' : 'kana';
+  const focus = new URLSearchParams(route.split('?')[1] ?? '').get('k') ?? undefined;
   return (
     <>
-      <PageHeader
-        title={sub === 'words' ? 'Wörterdex' : 'Kanadex'}
-        subtitle={sub === 'words' ? 'Deine Vokabel-Sammlung, nach Kapiteln. Antippen für Details.' : 'Deine Kana-Sammlung. Antippen für Details.'}
-      />
+      <PageHeader title={TITLES[sub][0]} subtitle={TITLES[sub][1]} />
       <div class="dex-switch">
-        <Segmented<'kana' | 'words'>
-          options={[{ value: 'kana', label: 'Kana' }, { value: 'words', label: 'Wörter' }]}
+        <Segmented<Sub>
+          options={[{ value: 'kana', label: 'Kana' }, { value: 'words', label: 'Wörter' }, { value: 'kanji', label: 'Kanji' }]}
           value={sub}
-          onChange={(v) => navigate(v === 'words' ? '/dex/words' : '/dex')}
+          onChange={(v) => navigate(v === 'kana' ? '/dex' : `/dex/${v}`)}
         />
       </div>
-      {sub === 'words' ? <WordsdexPage /> : <KanadexPage />}
+      {sub === 'words' && <WordsdexPage />}
+      {sub === 'kanji' && <KanjidexPage key={focus ?? 'all'} focus={focus} />}
+      {sub === 'kana' && <KanadexPage />}
     </>
   );
 }

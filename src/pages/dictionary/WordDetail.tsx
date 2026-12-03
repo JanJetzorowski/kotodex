@@ -7,6 +7,7 @@ import type { Progress, Word } from '../../types';
 import { percent, relativeDay, STAGE_NAMES } from '../kanadex/labels';
 import { posLabels } from './pos';
 import { Headword } from './Ruby';
+import { WordKanji } from './WordKanji';
 
 /** Dictionary entry: spelling with furigana, reading, meanings DE (fallback EN) + EN, JLPT, audio. */
 export function WordDetail({ w, meta, progress, onClose }: { w: Word; meta: WordsMeta; progress?: Progress; onClose: () => void }) {
@@ -42,6 +43,8 @@ export function WordDetail({ w, meta, progress, onClose }: { w: Word; meta: Word
       ) : (
         <p class="small muted">Keine deutsche Übersetzung in JMdict – siehe Englisch.</p>
       )}
+
+      <WordKanji w={w} />
 
       <h3 class="sub-title">Englisch</h3>
       <ol class="sense-list muted-list">{w.meaningsEn.map((m, i) => <li key={i}>{m}</li>)}</ol>

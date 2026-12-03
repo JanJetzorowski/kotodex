@@ -1,23 +1,24 @@
-import { chaptersFor, type Scope } from '../data/chapters';
+import { chaptersFor, type ChapterOpts, type Leveled, type Scope } from '../data/chapters';
 import { effectiveStage } from '../services/progress';
-import type { Progress, Word } from '../types';
+import type { Progress } from '../types';
 import { Segmented } from './ui';
 
-interface Props {
-  words: Word[];
+interface Props<T extends Leveled> {
+  words: T[];
+  chapterOpts?: ChapterOpts;
   levels: number[];
   progress: Map<string, Progress>;
   value: Scope;
   onChange: (s: Scope) => void;
   /** Only count words matching this filter (e.g. words with kanji for reading practice). */
-  filter?: (w: Word) => boolean;
+  filter?: (w: T) => boolean;
 }
 
 /** JLPT level + chapter choice with "x / 30 gelernt" per chapter. */
-export function ScopePicker({ words, levels, progress, value, onChange, filter }: Props) {
+export function ScopePicker<T extends Leveled>({ words, chapterOpts, levels, progress, value, onChange, filter }: Props<T>) {
   const now = Date.now();
-  const chapters = chaptersFor(words, value.level);
-  const learned = (list: Word[]) => list.filter((w) => effectiveStage(progress.get(w.id), now) >= 2).length;
+  const chapters = chaptersFor(words, value.level, chapterOpts);
+  const learned = (list: T[]) => list.filter((w) => effectiveStage(progress.get(w.id), now) >= 2).length;
   const levelWords = chapters.flatMap((c) => c.words).filter((w) => !filter || filter(w));
 
   return (

@@ -6,8 +6,9 @@ import { KanaEndlessPage } from './modes/kana-endless/KanaEndless';
 import { KanaSpeedPage } from './modes/kana-speed/KanaSpeed';
 import { WeakTrainingPage } from './modes/kana-weak/WeakTraining';
 import { KanaWordsPage } from './modes/kana-words/KanaWords';
-import { ComingSoon } from './pages/ComingSoon';
 import { DexTab } from './pages/DexTab';
+import { KanjiTab } from './pages/KanjiTab';
+import { KanjiQuizPage } from './modes/kanji-quiz/KanjiQuiz';
 import { WordsTab } from './pages/WordsTab';
 import { WordsQuizPage } from './modes/words-quiz/WordsQuiz';
 import { WordsReadingPage } from './modes/words-reading/WordsReading';
@@ -26,7 +27,7 @@ const TABS = [
 ];
 
 /** Routes that take the whole screen (no tab bar), e.g. running games. */
-const FULLSCREEN = ['/kana/speed', '/kana/endless', '/kana/weak', '/kana/words', '/words/quiz', '/words/reading'];
+const FULLSCREEN = ['/kana/speed', '/kana/endless', '/kana/weak', '/kana/words', '/words/quiz', '/words/reading', '/kanji/quiz'];
 
 function Page({ route }: { route: string }) {
   const path = route.split('?')[0];
@@ -36,11 +37,10 @@ function Page({ route }: { route: string }) {
   if (path === '/kana/words') return <KanaWordsPage />;
   if (path === '/words/quiz') return <WordsQuizPage />;
   if (path === '/words/reading') return <WordsReadingPage />;
+  if (path === '/kanji/quiz') return <KanjiQuizPage />;
   if (route.startsWith('/kana')) return <KanaTab />;
   if (route.startsWith('/words')) return <WordsTab />;
-  if (route.startsWith('/kanji')) {
-    return <ComingSoon title="Kanji" items={['Bedeutung → Kanji', 'Kanji-Wort → Lesung tippen', 'Ähnliche Kanji unterscheiden', 'Aus Bausteinen zusammensetzen']} />;
-  }
+  if (route.startsWith('/kanji')) return <KanjiTab />;
   if (route.startsWith('/dex')) return <DexTab route={route} />;
   if (route.startsWith('/dict')) return <DictionaryPage />;
   if (route.startsWith('/more')) return <MoreTab route={route} />;
