@@ -1,4 +1,5 @@
 import { Sheet, SheetClose, useCanSpeak } from '../../components/Sheet';
+import { navigate } from '../../lib/router';
 import { speak } from '../../lib/speech';
 import { effectiveStage, GOLDEN_STREAK, isGolden, STAGE_RULES } from '../../services/progress';
 import type { Kana, Progress, Stage } from '../../types';
@@ -46,6 +47,7 @@ export function KanaDetail({ k, all, progress, now, onClose }: Props) {
               {canSpeak && (
                 <button class="btn btn-small detail-audio" onClick={() => speak(k.char)} aria-label="Aussprechen">🔊 Anhören</button>
               )}
+              <button class="btn btn-small btn-primary detail-audio" onClick={() => navigate(`/kana/weak?k=${k.id}`)}>Üben</button>
             </span>
           </div>
           <SheetClose onClose={onClose} />

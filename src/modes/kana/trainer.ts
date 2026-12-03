@@ -21,6 +21,8 @@ export interface TrainerOptions {
   revealMs?: number;
   lookahead?: number;
   record?: (ev: AnswerEvent) => Promise<Progress | void>;
+  /** Custom selection strategy (default: central weighted picker over the pool). */
+  picker?: Picker<Kana>;
 }
 
 export interface TrainerHooks {
@@ -52,7 +54,7 @@ export class KanaTrainer {
 
   constructor(private readonly opts: TrainerOptions, private readonly hooks: TrainerHooks) {
     this.matcher = createMatcher(opts.all);
-    this.picker = createPicker(opts.pool, opts.progress, { avoidRecent: Math.min(5, Math.floor(opts.pool.length / 2)) });
+    this.picker = opts.picker ?? createPicker(opts.pool, opts.progress, { avoidRecent: Math.min(5, Math.floor(opts.pool.length / 2)) });
     this.queue = Array.from({ length: (opts.lookahead ?? 2) + 1 }, () => this.picker.next());
     this.revealMs = opts.revealMs ?? 900;
     this.record = opts.record ?? recordAnswer;
@@ -120,6 +122,14 @@ export class KanaTrainer {
     }
     this.hooks.onChange();
     return true;
+  }
+
+  /** Removes an item from the rest of the session; preview slots showing it get refilled. */
+  exclude(id: string): void {
+    this.picker.exclude?.(id);
+    for (let i = 1; i < this.queue.length; i++) {
+      if (this.queue[i].id === id) this.queue[i] = this.picker.next();
+    }
   }
 
   dispose(): void {

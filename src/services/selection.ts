@@ -16,6 +16,8 @@ export interface Picker<T> {
   next(): T;
   /** Feed fresh progress back in, so in-session mistakes raise the weight immediately. */
   update(p: Progress): void;
+  /** Take an item out of the running session (e.g. "done" in weakness training). */
+  exclude?(id: string): void;
 }
 
 export function createPicker<T extends { id: string }>(
@@ -28,12 +30,15 @@ export function createPicker<T extends { id: string }>(
   const now = opts.now ?? Date.now;
   const avoid = Math.min(opts.avoidRecent ?? 3, pool.length - 1);
   const recent: string[] = [];
+  const excluded = new Set<string>();
   const prog = new Map(progress);
 
   return {
     next() {
       const t = now();
-      const candidates = pool.filter((it) => !recent.includes(it.id));
+      let candidates = pool.filter((it) => !recent.includes(it.id) && !excluded.has(it.id));
+      if (!candidates.length) candidates = pool.filter((it) => !excluded.has(it.id));
+      if (!candidates.length) candidates = pool;
       const weights = candidates.map((it) => itemWeight(prog.get(it.id), t));
       const total = weights.reduce((a, b) => a + b, 0);
       let r = rng() * total;
@@ -48,6 +53,9 @@ export function createPicker<T extends { id: string }>(
     },
     update(p) {
       prog.set(p.itemId, p);
+    },
+    exclude(id) {
+      excluded.add(id);
     },
   };
 }

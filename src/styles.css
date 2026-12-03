@@ -287,6 +287,7 @@ button { font: inherit; color: inherit; }
   text-decoration: none;
 }
 .btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 .btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
 .btn-big { width: 100%; min-height: 58px; font-size: 19px; border-radius: 16px; }
@@ -649,6 +650,21 @@ button { font: inherit; color: inherit; }
 .confusions ul { list-style: none; margin: 6px 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .confusions li { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 12px; background: var(--surface-2); }
 .confusions .jp { font-size: 22px; }
+
+/* ---------- Schwächen-Training ---------- */
+.weak-chips, .weak-pairs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.weak-chips li { display: flex; flex-direction: column; align-items: center; min-width: 52px; padding: 6px 8px; border-radius: 12px; background: var(--surface-2); }
+.weak-chips .jp { font-size: 24px; line-height: 1.2; }
+.weak-pairs li { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 12px; background: var(--surface-2); }
+.weak-pairs .jp { font-size: 24px; }
+.weak-chips.result, .weak-pairs.result { padding: 12px; }
+.weak-chips.result li.done { background: var(--good-bg); color: var(--good); }
+.weak-pairs.result { flex-direction: column; align-items: stretch; }
+.weak-pairs.result .small { margin-left: auto; }
+.ks-timebar.goal div { background: var(--good); }
+.weak-streak { display: inline-flex; gap: 6px; }
+.weak-streak span { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--good); }
+.weak-streak span.on { background: var(--good); }
 
 /* ---------- Wörterbuch ---------- */
 ruby { ruby-position: over; }

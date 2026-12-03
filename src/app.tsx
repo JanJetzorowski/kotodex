@@ -4,6 +4,7 @@ import { setSoundEnabled } from './lib/sound';
 import { useRoute } from './lib/router';
 import { KanaEndlessPage } from './modes/kana-endless/KanaEndless';
 import { KanaSpeedPage } from './modes/kana-speed/KanaSpeed';
+import { WeakTrainingPage } from './modes/kana-weak/WeakTraining';
 import { ComingSoon } from './pages/ComingSoon';
 import { KanadexPage } from './pages/kanadex/Kanadex';
 import { DictionaryPage } from './pages/dictionary/Dictionary';
@@ -21,11 +22,13 @@ const TABS = [
 ];
 
 /** Routes that take the whole screen (no tab bar), e.g. running games. */
-const FULLSCREEN = ['/kana/speed', '/kana/endless'];
+const FULLSCREEN = ['/kana/speed', '/kana/endless', '/kana/weak'];
 
 function Page({ route }: { route: string }) {
-  if (route === '/kana/speed') return <KanaSpeedPage />;
-  if (route === '/kana/endless') return <KanaEndlessPage />;
+  const path = route.split('?')[0];
+  if (path === '/kana/speed') return <KanaSpeedPage />;
+  if (path === '/kana/endless') return <KanaEndlessPage />;
+  if (path === '/kana/weak') return <WeakTrainingPage route={route} />;
   if (route.startsWith('/kana')) return <KanaTab />;
   if (route.startsWith('/words')) {
     return <ComingSoon title="Wörter" items={['Bild → Wort (4 Optionen)', 'Wort ↔ Bedeutung', 'Hören → Wort', 'Lesung tippen']} />;
@@ -45,7 +48,7 @@ export function App() {
   useEffect(() => setSoundEnabled(settings.sound), [settings.sound]);
   useEffect(() => window.scrollTo(0, 0), [route]);
 
-  const fullscreen = FULLSCREEN.includes(route);
+  const fullscreen = FULLSCREEN.includes(route.split('?')[0]);
   const activeTab = TABS.find((t) => route.startsWith(t.path))?.path;
 
   return (

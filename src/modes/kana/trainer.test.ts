@@ -92,6 +92,14 @@ describe('KanaTrainer', () => {
     expect(t.current).not.toBe(k);
   });
 
+  it('exclude removes an item from the preview and from future picks', () => {
+    const { t } = setup(true);
+    const target = t.preview[0];
+    t.exclude(target.id);
+    expect(t.preview.some((k) => k.id === target.id)).toBe(false);
+    for (let i = 0; i < 60; i++) { t.input(t.current.romaji[0]); expect(t.current.id === target.id && i > 0).toBe(false); }
+  });
+
   it('locked trainer ignores input', () => {
     const { t, recorded } = setup(true);
     t.locked = true;
