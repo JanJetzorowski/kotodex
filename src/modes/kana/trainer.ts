@@ -51,6 +51,8 @@ export class KanaTrainer {
   private readonly revealMs: number;
   private readonly record: (ev: AnswerEvent) => Promise<Progress | void>;
   private revealTimer: ReturnType<typeof setTimeout> | undefined;
+  /** ん was just answered with a single "n": a leading "n" on the next kana may be the second n of "nn". */
+  private allowExtraN = false;
 
   constructor(private readonly opts: TrainerOptions, private readonly hooks: TrainerHooks) {
     this.matcher = createMatcher(opts.all);
@@ -72,14 +74,26 @@ export class KanaTrainer {
   input(raw: string): boolean {
     if (this.locked || this.phase === 'reveal') return true;
     const target = this.current;
-    const res = this.matcher.evaluate(target, raw);
+    let value = normalizeInput(raw);
+    if (this.allowExtraN && value.startsWith('n')) {
+      const canStartWithN = target.romaji.some((r) => r.startsWith('n'));
+      if (!canStartWithN || this.matcher.evaluate(target, value).status === 'wrong') value = value.slice(1);
+      if (!value) {
+        this.allowExtraN = false; // swallowed the extra n
+        this.buffer = '';
+        this.hooks.onChange();
+        return true;
+      }
+    }
+    const res = this.matcher.evaluate(target, value);
 
     if (res.status === 'pending') {
-      this.buffer = normalizeInput(raw);
+      this.buffer = value;
       this.hooks.onChange();
       return false;
     }
     this.buffer = '';
+    this.allowExtraN = res.status === 'correct' && value === 'n' && target.romaji[0] === 'n';
 
     if (this.phase === 'retype') {
       // No points, no extra error – just get it right once.
@@ -103,7 +117,7 @@ export class KanaTrainer {
       this.hooks.onCorrect?.(target);
       this.advance();
     } else {
-      const mistake: Mistake = { kana: target, typed: normalizeInput(raw), given: res.given };
+      const mistake: Mistake = { kana: target, typed: value, given: res.given };
       this.reveal = mistake;
       this.save(target, false, res.given?.id);
       this.hooks.onWrong?.(mistake);

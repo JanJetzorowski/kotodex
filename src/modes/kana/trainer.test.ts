@@ -100,6 +100,23 @@ describe('KanaTrainer', () => {
     for (let i = 0; i < 60; i++) { t.input(t.current.romaji[0]); expect(t.current.id === target.id && i > 0).toBe(false); }
   });
 
+  it('"nn" for ん does not spill into the next kana', () => {
+    const n = pool.find((x) => x.romaji[0] === 'n')!;
+    const to = pool.find((x) => x.romaji[0] === 'to')!;
+    const na = pool.find((x) => x.romaji[0] === 'na')!;
+    // Simulates the input field: keystrokes are appended, the field is cleared when input() says so.
+    for (const [next, keys] of [[to, 'nnto'], [to, 'nto'], [na, 'nnna'], [na, 'nna']] as const) {
+      const { t, log } = setup(true);
+      t.queue[0] = n;
+      t.queue[1] = next;
+      let field = '';
+      for (const ch of keys) { field += ch; if (t.input(field)) field = ''; }
+      expect(field).toBe('');
+      expect(log.wrong).toHaveLength(0);
+      expect(log.correct).toBe(2);
+    }
+  });
+
   it('locked trainer ignores input', () => {
     const { t, recorded } = setup(true);
     t.locked = true;
