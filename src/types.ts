@@ -25,6 +25,8 @@ export interface Word {
   pos: string[];
   image?: string;
   manual?: boolean;
+  /** JMdict "uk": usually written in kana alone (kanji spelling is shown as secondary). */
+  usuallyKana?: boolean;
 }
 
 export interface Kanji {

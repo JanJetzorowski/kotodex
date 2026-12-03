@@ -1,0 +1,11 @@
+{
+  "_info": "Manual corrections applied by scripts/build-data.ts. Only selection or removal of glosses that exist in the source - no invented text. Affected words get \"manual\": true so Jan can review them. Keys are JMdict sequence numbers.",
+  "entries": {
+    "1461140": { "word": "二", "keepGlossesDe": ["zwei", "2"], "reason": "JMdict-ger (WaDoku) mischt Glossen gleich ausgesprochener Wörter ein (Kleie, Eingeweide, Todesanzeige …); nur die passenden behalten." },
+    "1579470": { "word": "四", "keepGlossesDe": ["vier", "4"], "reason": "Sinn 1 enthält fremde Glossen (Ruine, Trompetenbaum, Essen …); nur die passenden behalten." },
+    "1268060": { "word": "五", "keepGlossesDe": ["fünf", "5"], "reason": "Fremde Glossen gleich ausgesprochener Wörter (wann, Binse, Gallenblase, Wildschwein …); nur die passenden behalten." },
+    "1578150": { "word": "九", "keepGlossesDe": ["neun", "9"], "reason": "Fremde Glossen gleich ausgesprochener Wörter (Moxa, Tragkorb, Verlassen der Heimat …); nur die passenden behalten." },
+    "1587610": { "word": "嫌", "removeGlossesDe": ["Ohr"], "reason": "„Ohr“ gehört zu einem anderen Wort (mimi/iya)." },
+    "1039140": { "word": "カレー", "removeGlossesDe": ["Calais (wichtige Hafenstadt in Nordfrankreich)", "Haskell Brooks Curry (US-amerik. Mathematiker und Logiker; 1900-1982)"], "reason": "Gleich geschriebene Namen (Calais, H. B. Curry) statt des Gerichts." }
+  }
+}

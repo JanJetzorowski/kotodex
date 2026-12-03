@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-03",
+  "levels": [
+    5
+  ],
+  "jmdict": {
+    "source": "https://github.com/scriptin/jmdict-simplified",
+    "release": "3.6.2+20261201004531",
+    "version": "3.6.2",
+    "dictDate": "2026-11-30"
+  },
+  "jlpt": {
+    "source": "https://github.com/stephenmk/yomitan-jlpt-vocab",
+    "commit": "b062d4e38c4bdd0950ae1d4ec55f04b176182e03"
+  },
+  "posTags": {
+    "adj-f": "noun or verb acting prenominally",
+    "adj-i": "adjective (keiyoushi)",
+    "adj-ix": "adjective (keiyoushi) - yoi/ii class",
+    "adj-na": "adjectival nouns or quasi-adjectives (keiyodoshi)",
+    "adj-no": "nouns which may take the genitive case particle 'no'",
+    "adj-pn": "pre-noun adjectival (rentaishi)",
+    "adv": "adverb (fukushi)",
+    "adv-to": "adverb taking the 'to' particle",
+    "conj": "conjunction",
+    "ctr": "counter",
+    "exp": "expressions (phrases, clauses, etc.)",
+    "int": "interjection (kandoushi)",
+    "n": "noun (common) (futsuumeishi)",
+    "n-pref": "noun, used as a prefix",
+    "n-suf": "noun, used as a suffix",
+    "num": "numeric",
+    "pn": "pronoun",
+    "pref": "prefix",
+    "prt": "particle",
+    "suf": "suffix",
+    "v1": "Ichidan verb",
+    "v5b": "Godan verb with 'bu' ending",
+    "v5g": "Godan verb with 'gu' ending",
+    "v5k": "Godan verb with 'ku' ending",
+    "v5k-s": "Godan verb - Iku/Yuku special class",
+    "v5m": "Godan verb with 'mu' ending",
+    "v5n": "Godan verb with 'nu' ending",
+    "v5r": "Godan verb with 'ru' ending",
+    "v5r-i": "Godan verb with 'ru' ending (irregular verb)",
+    "v5s": "Godan verb with 'su' ending",
+    "v5t": "Godan verb with 'tsu' ending",
+    "v5u": "Godan verb with 'u' ending",
+    "vi": "intransitive verb",
+    "vk": "Kuru verb - special class",
+    "vs": "noun or participle which takes the aux. verb suru",
+    "vs-i": "suru verb - included",
+    "vt": "transitive verb"
+  }
+}

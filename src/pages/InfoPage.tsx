@@ -1,4 +1,5 @@
 import { Section } from '../components/ui';
+import { loadWordsMeta } from '../data/words';
 import { getJapaneseVoices } from '../lib/speech';
 import { useAsync } from '../lib/useAsync';
 
@@ -12,9 +13,15 @@ const SOFTWARE: Source[] = [
   { name: 'Vite', use: 'Build-Werkzeug', license: 'MIT', url: 'https://vite.dev/' },
 ];
 
-const PLANNED: Source[] = [
-  { name: 'JMdict / KANJIDIC2 (EDRDG) über jmdict-simplified', use: 'Wörterbuch, Kanji-Infos (deutsche Bedeutungen aus WaDokuJT)', license: 'CC BY-SA 4.0', url: 'https://www.edrdg.org/', licenseUrl: 'https://www.edrdg.org/edrdg/licence.html' },
+const DATA: Source[] = [
+  { name: 'JMdict (EDRDG)', use: 'Wörterbuch: Schreibungen, Lesungen, Bedeutungen (deutsch aus WaDokuJT, englisch)', license: 'CC BY-SA 4.0', url: 'https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project', licenseUrl: 'https://www.edrdg.org/edrdg/licence.html' },
+  { name: 'jmdict-simplified (scriptin)', use: 'JMdict im JSON-Format', license: 'CC BY-SA 4.0', url: 'https://github.com/scriptin/jmdict-simplified' },
   { name: 'JLPT-Listen von Jonathan Waller', use: 'Einteilung N5–N1 (inoffiziell)', license: 'CC BY', url: 'http://www.tanos.co.uk/jlpt/' },
+  { name: 'yomitan-jlpt-vocab (stephenmk)', use: 'Wallers Listen mit JMdict-IDs', license: 'CC BY-SA 4.0', url: 'https://github.com/stephenmk/yomitan-jlpt-vocab' },
+];
+
+const PLANNED: Source[] = [
+  { name: 'KANJIDIC2 (EDRDG)', use: 'Kanji: Lesungen, Bedeutungen, Strichzahl', license: 'CC BY-SA 4.0', url: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project', licenseUrl: 'https://www.edrdg.org/edrdg/licence.html' },
   { name: 'Tatoeba', use: 'Beispielsätze', license: 'CC BY 2.0 FR', url: 'https://tatoeba.org/' },
   { name: 'KanjiVG', use: 'Strichfolge', license: 'CC BY-SA 3.0', url: 'https://kanjivg.tagaini.net/' },
 ];
@@ -35,6 +42,7 @@ function SourceList({ items }: { items: Source[] }) {
 
 export function InfoPage() {
   const voices = useAsync(() => getJapaneseVoices(), []);
+  const meta = useAsync(loadWordsMeta, []);
 
   return (
     <>
@@ -69,6 +77,18 @@ export function InfoPage() {
 
       <Section title="Quellen & Lizenzen">
         <p class="small"><strong>Kana-Tabelle:</strong> eigene Zusammenstellung (Hepburn-Umschrift mit gängigen Varianten).</p>
+        <h3 class="sub-title">Daten</h3>
+        <SourceList items={DATA} />
+        <p class="small">
+          This publication has included material from the JMdict (EDICT, etc.) dictionary files in accordance with the licence
+          provisions of the Electronic Dictionaries Research Group. See <a href="https://www.edrdg.org/" target="_blank" rel="noopener noreferrer">edrdg.org</a>.
+        </p>
+        <p class="small muted">
+          Die Wörterbuchdaten sind gekürzt und umgewandelt (nur JLPT-Wörter, ausgewählte Bedeutungen); einige offensichtlich
+          vertauschte deutsche Glossen wurden entfernt (markiert, siehe data-manual/overrides.json im Projekt). Die abgeleiteten
+          Datendateien stehen ebenfalls unter CC BY-SA 4.0.
+          {meta.status === 'ok' && <> Stand: JMdict {meta.value.jmdict.version} vom {new Date(meta.value.jmdict.dictDate).toLocaleDateString('de-DE')}.</>}
+        </p>
         <h3 class="sub-title">Software</h3>
         <SourceList items={SOFTWARE} />
         <h3 class="sub-title">Geplante Datenquellen</h3>
