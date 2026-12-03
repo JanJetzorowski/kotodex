@@ -1,0 +1,62 @@
+// Core data model (see CLAUDE.md → Datenmodell).
+
+export type ItemType = 'kana' | 'word' | 'kanji';
+export type Stage = 0 | 1 | 2 | 3 | 4;
+
+export type KanaScript = 'hira' | 'kata';
+export type KanaGroup = 'basic' | 'dakuten' | 'handakuten' | 'yoon' | 'extended';
+
+export interface Kana {
+  id: string;
+  char: string;
+  /** Accepted romaji spellings; the first one is canonical Hepburn. */
+  romaji: string[];
+  script: KanaScript;
+  group: KanaGroup;
+}
+
+export interface Word {
+  id: string;
+  kanji?: string;
+  kana: string;
+  meaningsDe: string[];
+  meaningsEn: string[];
+  jlpt: 5 | 4 | 3 | 2 | 1;
+  pos: string[];
+  image?: string;
+  manual?: boolean;
+}
+
+export interface Kanji {
+  id: string;
+  char: string;
+  on: string[];
+  kun: string[];
+  meaningsDe: string[];
+  meaningsEn: string[];
+  strokes: number;
+  jlpt?: number;
+  examples: string[]; // Word IDs
+  parts?: string[];
+  mnemonic?: string;
+  manual?: boolean;
+}
+
+export interface Progress {
+  itemId: string;
+  type: ItemType;
+  seen: number;
+  correct: number;
+  wrong: number;
+  streak: number;
+  bestStreak: number;
+  lastSeen: number;
+  lastCorrect: number;
+  stage: Stage;
+  /** Wrong answer (item ID) → count. */
+  confusions: Record<string, number>;
+  /** Number of distinct days with a correct answer during the current streak. */
+  streakDays?: number;
+  /** Local date (YYYY-MM-DD) of the last correct answer counted in streakDays. */
+  lastStreakDay?: string;
+}

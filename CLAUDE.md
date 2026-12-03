@@ -1,0 +1,155 @@
+# kotodex – Projektplan für Claude Code
+
+Japanisch-Lern-App für Jan (privat, nicht kommerziell). Spielerisch lernen wie bei
+einem Arcade-Trainer: freie Tabs, endlose Modi, Speed-Runs, Sammel-Dex – kein starrer
+Tagesplan, keine Paywall. Langfristiges Ziel: Nihondex vollständig ersetzen (N5 → N1).
+
+## Arbeitsregeln (immer gültig)
+
+- **Niemals den Rechner herunterfahren, neu starten oder abmelden** – auch nicht
+  angekündigt oder mit Timer. Nur wenn Jan es im jeweiligen Moment ausdrücklich sagt.
+- UI-Sprache: Deutsch. Code, Kommentare, Commit-Messages: Englisch.
+- **Keine japanischen Daten erfinden.** Wörter, Lesungen, Bedeutungen, Kanji-Infos kommen
+  aus den Datenquellen unten. Von Hand ergänzte Inhalte (z. B. fehlende deutsche
+  Bedeutungen, Merksätze) im Datensatz mit `"manual": true` markieren, damit Jan sie prüfen kann.
+- Kleine, funktionierende Schritte. Nach jedem Feature: im Browser im iPhone-Viewport
+  (390×844) testen, dann committen.
+- Vor dem Einbinden einer neuen Datenquelle oder Bibliothek die Lizenz prüfen und in
+  `LICENSES.md` + Info-Seite der App eintragen.
+
+## Nutzer & Stand
+
+- Jan, 25, CS-Hintergrund, Anfänger: Hiragana und Katakana kann er lesen, Wörter und
+  Kanji noch nicht.
+- Hauptgerät: iPhone (Safari, App auf dem Homescreen). Zweitgerät: PC-Browser.
+- Mochte am meisten: Kuuuube-Kana-Quiz (Zeichen sehen → tippen, endlos) und die
+  Nihondex-Minispiele (Kana-Speed). Mag keine unklaren Abläufe und keine erzwungenen
+  „Heute lernen“-Pfade.
+
+## Plattform & Technik
+
+- **PWA, offline-first.** Nach dem ersten Laden muss alles ohne Internet funktionieren
+  (Service Worker cacht App + Daten). Installation über Safari → „Zum Home-Bildschirm“.
+  Wichtig: Nur als Homescreen-App bleiben die Daten auf iOS dauerhaft erhalten.
+- Stack: **Vite + TypeScript + Preact**, `vite-plugin-pwa` (Manifest + Service Worker),
+  **Dexie** (IndexedDB) für den Lernfortschritt, **WanaKana** für Romaji → Kana.
+- Hosting: GitHub Pages (öffentliches Repo) per GitHub Action. Base-Path beachten.
+- Mobile-first: große Touch-Ziele (≥ 44 px), Safe-Area-Insets, Dark Mode als Standard,
+  Light Mode per System. Japanische Schrift über Systemfonts (iOS: Hiragino, Windows:
+  Yu Gothic / Meiryo) – keine Webfonts nötig, damit es offline klappt.
+- Audio: Web Speech API (`ja-JP`). Prüfen, ob eine japanische Stimme verfügbar ist;
+  sonst Audio-Knöpfe ausblenden. (Auf dem iPhone geht es offline, wenn die japanische
+  Stimme in den iOS-Einstellungen geladen ist – in der Info-Seite erklären.)
+- **Backup:** Fortschritt als JSON exportieren/importieren (Einstellungen).
+  `navigator.storage.persist()` beim Start anfragen.
+
+## Datenquellen (alle frei, für private Nutzung unproblematisch)
+
+| Quelle | Wofür | Lizenz |
+|---|---|---|
+| JMdict über `scriptin/jmdict-simplified` (JSON, Versionen `eng` + `ger`) | Wörterbuch, Lesungen, Bedeutungen DE/EN | CC BY-SA 4.0 (EDRDG) |
+| KANJIDIC2 über `jmdict-simplified` | Kanji: on/kun-Lesungen, Bedeutungen, Strichzahl | CC BY-SA 4.0 (EDRDG) |
+| JLPT-Listen von Jonathan Waller (tanos.co.uk, z. B. über ein GitHub-Repo) | Einteilung N5–N1 (inoffiziell) | CC BY – Lizenz des konkreten Repos prüfen |
+| Tatoeba (später) | Beispielsätze | CC BY 2.0 FR |
+| KanjiVG (später) | Strichfolge zum Nachzeichnen | CC BY-SA 3.0 |
+| WanaKana | Romaji ↔ Kana | MIT |
+
+- Deutsche Bedeutungen in JMdict stammen aus WaDokuJT. Nicht jeder Eintrag hat Deutsch →
+  dann Englisch anzeigen (mit kleinem „EN“-Hinweis).
+- **Datenpipeline:** `scripts/build-data.ts` lädt die Rohdaten nach `data-raw/` (in
+  `.gitignore`), verknüpft JLPT-Listen mit JMdict (über Schreibung + Lesung) und schreibt
+  kompakte JSON-Dateien nach `public/data/` (z. B. `words-n5.json`, `kanji-n5.json`,
+  pro Level getrennt). Neue JMdict-Version = Skript erneut laufen lassen.
+- **Info-Seite in der App** mit allen Quellen, Lizenzen und Links (EDRDG verlangt eine
+  sichtbare Quellenangabe).
+
+## Datenmodell
+
+```ts
+type ItemType = 'kana' | 'word' | 'kanji';
+
+interface Kana  { id: string; char: string; romaji: string[]; script: 'hira'|'kata';
+                  group: 'basic'|'dakuten'|'handakuten'|'yoon'|'extended'; }
+interface Word  { id: string; kanji?: string; kana: string; meaningsDe: string[];
+                  meaningsEn: string[]; jlpt: 5|4|3|2|1; pos: string[]; image?: string;
+                  manual?: boolean; }
+interface Kanji { id: string; char: string; on: string[]; kun: string[];
+                  meaningsDe: string[]; meaningsEn: string[]; strokes: number;
+                  jlpt?: number; examples: string[] /* Word-IDs */; parts?: string[];
+                  mnemonic?: string; manual?: boolean; }
+
+interface Progress { itemId: string; type: ItemType; seen: number; correct: number;
+                     wrong: number; streak: number; bestStreak: number;
+                     lastSeen: number; lastCorrect: number; stage: 0|1|2|3|4;
+                     confusions: Record<string, number>; /* falsche Antwort → Anzahl */ }
+```
+
+- Kana-Tabelle (Gojūon, Dakuten, Handakuten, Yōon, später erweiterte Katakana wie ファ,
+  ティ) darf von Hand als Datei angelegt werden. Romaji nach Hepburn, Varianten
+  akzeptieren: shi/si, chi/ti, tsu/tu, fu/hu, ji/zi, ja/jya/zya, wo/o (を), n/nn (ん).
+- **Bilder:** Feld `image` pro Wort (Emoji oder Pfad zu einer Datei in `public/img/`).
+  Bild-Modi nutzen nur Wörter, die ein Bild haben. Abstrakte Wörter nie im Bild-Modus.
+
+## Fortschritt, Dex & Fehler-Tracking
+
+- **Dex-Stufen:** 0 neu · 1 gesehen · 2 gelernt · 3 sicher · 4 gemeistert. Aufstieg über
+  richtige Antworten in Folge über mehrere Tage, Abstieg bei Fehlern. Ein Eintrag
+  **verblasst**, wenn er lange nicht richtig beantwortet wurde (Stufe sinkt). Bei langer
+  Fehlerfrei-Serie wird der Eintrag golden.
+- **Gewichtete Auswahl** in allen Modi: Items mit hoher Fehlerquote, niedriger Stufe oder
+  langer Pause kommen öfter dran.
+- **Verwechslungen** speichern (z. B. bei ツ „shi“ getippt → シ). Diese Paare dienen als
+  absichtlich ähnliche falsche Antworten im Multiple Choice und speisen das
+  Verwechslungs-Training.
+- Neue Items: Bei einem Fehler wird die Lösung kurz angezeigt (lernen durchs Spielen).
+
+## Tabs & Modi
+
+Freie Tabs, jeder Modus jederzeit spielbar, beliebig lange.
+
+**Kana** · **Wörter** · **Kanji** · **Dex** · **Wörterbuch** · Einstellungen/Info
+
+### Version 1 (zuerst bauen, in dieser Reihenfolge)
+
+1. **Projektgerüst:** Vite/TS/Preact, PWA (offline), Tab-Navigation, Dexie,
+   Einstellungen mit Backup-Export/-Import, Info-Seite mit Lizenzen.
+2. **Kana-Speed** (nach Jans Vorbild aus Nihondex):
+   - Vorher wählen: Hiragana / Katakana / Gemischt; optional Dakuten, Yōon.
+   - Vorher wählen: 15 / 30 / 60 / 120 Sekunden.
+   - Oben das aktuelle Zeichen groß, daneben die **nächsten 2** in einer Leiste.
+   - Eingabe in Romaji wird **live zu Kana** umgewandelt (WanaKana). Stimmt die Eingabe,
+     geht es sofort weiter, ohne Enter. Falsch: kurz rot, Lösung zeigen, Fehler zählen.
+     Sonderfall ん: „n“ akzeptieren, sobald das Zeichen ん gefragt ist.
+   - Ende: Punkte, Trefferquote, Zeichen pro Minute, Liste der Fehler, Highscore pro
+     Einstellung. Combo-Zähler während des Laufs. Sounds (abschaltbar).
+3. **Kana-Endlos** (wie Kuuuube): einzelne Zeichen, Zeichenfolgen und kurze Wörter,
+   ohne Timer, gewichtete Auswahl, laufende Trefferquote.
+4. **Kanadex:** Kana-Tabelle als Sammlung, jede Zelle zeigt die Dex-Stufe; Umschalter
+   auf **Fehler-Heatmap** (Färbung nach Fehlerquote). Antippen → Details und Verwechslungen.
+5. **Wörterbuch (N5):** Suche über Romaji, Kana, Kanji, Deutsch und Englisch. Eintrag:
+   Schreibung, Lesung (Furigana), Bedeutungen DE (Fallback EN), JLPT-Level, Audio-Knopf.
+   Filter nach Level. Nur Nachschlagen, keine Abfrage.
+
+### Version 2+ (später, als eigene Module)
+
+- Wörter: Bild → Wort (4 Optionen), Wort ↔ Bedeutung, Hören → Wort, Lesung tippen.
+- Kanji: Bild/Bedeutung → Kanji, Kanji-Wort → Lesung tippen, ähnliche Kanji
+  unterscheiden, aus Bausteinen zusammensetzen, Merksätze. Speed-Modus für Kanji/Wörter.
+- Kanjidex und Wörterdex.
+- Verwechslungs-Training (automatisch aus Fehlerdaten).
+- Hör-Unterscheidung: lange Vokale und kleines っ (おばさん/おばあさん, きて/きって).
+- Zahlen, Uhrzeit, Datum.
+- Kurze Lesesätze nur aus bekannten Wörtern, mit Antippen zum Nachschlagen; Furigana nur
+  über Kanji, die noch nicht „sicher“ sind.
+- Grammatik: Partikel-Lücken, Satzbau-Kacheln, Konjugation. Inhalte von Hand schreiben,
+  als `manual` markieren und von Jan gegen Tae Kims Guide prüfen lassen.
+- Kanji mit dem Finger nachzeichnen (KanjiVG).
+- N4 → N1: nur neue Daten-Dateien über die Pipeline, keine Code-Änderung nötig.
+
+## Architektur-Leitlinie für Erweiterbarkeit
+
+- Jeder Spielmodus ist ein eigenes Modul mit einheitlicher Schnittstelle: bekommt einen
+  Item-Pool + Einstellungen, liefert Antworten an einen zentralen `progress`-Service.
+- Inhalte liegen nur in `public/data/*.json`, nie im Code.
+- Auswahl-Logik (Gewichtung, Verwechslungen, Dex-Stufen) zentral in einem Service, damit
+  alle Modi davon profitieren.
