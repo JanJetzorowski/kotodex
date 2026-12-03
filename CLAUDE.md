@@ -62,6 +62,10 @@ Tagesplan, keine Paywall. Langfristiges Ziel: Nihondex vollständig ersetzen (N5
   pro Level getrennt). Neue JMdict-Version = Skript erneut laufen lassen.
 - **Info-Seite in der App** mit allen Quellen, Lizenzen und Links (EDRDG verlangt eine
   sichtbare Quellenangabe).
+- **Korrekturen an Quelldaten** nur über `data-manual/overrides.json` (Glossen aus der Quelle
+  auswählen/entfernen, mit Begründung) – nie still im Skript oder in `public/data/`. Betroffene
+  Einträge bekommen `manual: true`. Die Pipeline listet verdächtig lange deutsche Bedeutungen
+  zur Prüfung auf (JMdict-ger/WaDoku mischt z. B. bei Zahlwörtern fremde Glossen ein).
 
 ## Datenmodell
 
@@ -72,7 +76,7 @@ interface Kana  { id: string; char: string; romaji: string[]; script: 'hira'|'ka
                   group: 'basic'|'dakuten'|'handakuten'|'yoon'|'extended'; }
 interface Word  { id: string; kanji?: string; kana: string; meaningsDe: string[];
                   meaningsEn: string[]; jlpt: 5|4|3|2|1; pos: string[]; image?: string;
-                  manual?: boolean; }
+                  manual?: boolean; usuallyKana?: boolean /* JMdict „uk“ */; }
 interface Kanji { id: string; char: string; on: string[]; kun: string[];
                   meaningsDe: string[]; meaningsEn: string[]; strokes: number;
                   jlpt?: number; examples: string[] /* Word-IDs */; parts?: string[];
