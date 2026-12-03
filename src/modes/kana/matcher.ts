@@ -15,10 +15,14 @@ const isKanaText = (s: string) => /[぀-ヿ]/.test(s);
 
 export function createMatcher(allKana: Kana[]) {
   // romaji → kana per script. Canonical spellings win over variants
-  // ("o" → お, not を; "ji" → じ, not ぢ).
+  // ("o" → お, not を; "ji" → じ, not ぢ), and regular kana win over extended
+  // katakana ("ti" → チ, not ティ; "wo" → ヲ, not ウォ).
   const bySpelling: Record<KanaScript, Map<string, Kana>> = { hira: new Map(), kata: new Map() };
-  for (const pass of ['canonical', 'variants'] as const) {
-    for (const k of allKana) {
+  const core = allKana.filter((k) => k.group !== 'extended');
+  const extended = allKana.filter((k) => k.group === 'extended');
+  const passes = [[core, 'canonical'], [core, 'variants'], [extended, 'canonical'], [extended, 'variants']] as const;
+  for (const [list, pass] of passes) {
+    for (const k of list) {
       const spellings = pass === 'canonical' ? k.romaji.slice(0, 1) : k.romaji.slice(1);
       for (const r of spellings) {
         if (!bySpelling[k.script].has(r)) bySpelling[k.script].set(r, k);

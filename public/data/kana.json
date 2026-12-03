@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "note": "Hand-made kana table (Hepburn romaji, first entry = canonical). Order follows the gojuon table.",
+  "version": 2,
+  "note": "Hand-made kana table (Hepburn romaji, first entry = canonical). Order follows the gojuon table; \"extended\" = extended katakana for loanwords (modern Hepburn).",
   "kana": [
     {"id":"h-a","char":"あ","romaji":["a"],"script":"hira","group":"basic"},
     {"id":"h-i","char":"い","romaji":["i"],"script":"hira","group":"basic"},
@@ -209,6 +209,29 @@
     {"id":"k-byo","char":"ビョ","romaji":["byo"],"script":"kata","group":"yoon"},
     {"id":"k-pya","char":"ピャ","romaji":["pya"],"script":"kata","group":"yoon"},
     {"id":"k-pyu","char":"ピュ","romaji":["pyu"],"script":"kata","group":"yoon"},
-    {"id":"k-pyo","char":"ピョ","romaji":["pyo"],"script":"kata","group":"yoon"}
+    {"id":"k-pyo","char":"ピョ","romaji":["pyo"],"script":"kata","group":"yoon"},
+    {"id":"k-x-fa","char":"ファ","romaji":["fa"],"script":"kata","group":"extended"},
+    {"id":"k-x-fi","char":"フィ","romaji":["fi"],"script":"kata","group":"extended"},
+    {"id":"k-x-fe","char":"フェ","romaji":["fe"],"script":"kata","group":"extended"},
+    {"id":"k-x-fo","char":"フォ","romaji":["fo"],"script":"kata","group":"extended"},
+    {"id":"k-x-va","char":"ヴァ","romaji":["va"],"script":"kata","group":"extended"},
+    {"id":"k-x-vi","char":"ヴィ","romaji":["vi"],"script":"kata","group":"extended"},
+    {"id":"k-x-vu","char":"ヴ","romaji":["vu"],"script":"kata","group":"extended"},
+    {"id":"k-x-ve","char":"ヴェ","romaji":["ve"],"script":"kata","group":"extended"},
+    {"id":"k-x-vo","char":"ヴォ","romaji":["vo"],"script":"kata","group":"extended"},
+    {"id":"k-x-wi","char":"ウィ","romaji":["wi"],"script":"kata","group":"extended"},
+    {"id":"k-x-we","char":"ウェ","romaji":["we"],"script":"kata","group":"extended"},
+    {"id":"k-x-wo","char":"ウォ","romaji":["wo"],"script":"kata","group":"extended"},
+    {"id":"k-x-ti","char":"ティ","romaji":["ti","thi"],"script":"kata","group":"extended"},
+    {"id":"k-x-tu","char":"トゥ","romaji":["tu","twu"],"script":"kata","group":"extended"},
+    {"id":"k-x-di","char":"ディ","romaji":["di","dhi"],"script":"kata","group":"extended"},
+    {"id":"k-x-du","char":"ドゥ","romaji":["du","dwu"],"script":"kata","group":"extended"},
+    {"id":"k-x-she","char":"シェ","romaji":["she","sye"],"script":"kata","group":"extended"},
+    {"id":"k-x-je","char":"ジェ","romaji":["je","jye","zye"],"script":"kata","group":"extended"},
+    {"id":"k-x-che","char":"チェ","romaji":["che","tye","cye"],"script":"kata","group":"extended"},
+    {"id":"k-x-tsa","char":"ツァ","romaji":["tsa"],"script":"kata","group":"extended"},
+    {"id":"k-x-ye","char":"イェ","romaji":["ye"],"script":"kata","group":"extended"},
+    {"id":"k-x-dyu","char":"デュ","romaji":["dyu"],"script":"kata","group":"extended"},
+    {"id":"k-x-fyu","char":"フュ","romaji":["fyu"],"script":"kata","group":"extended"}
   ]
 }

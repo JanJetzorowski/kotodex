@@ -43,6 +43,13 @@ describe('matcher', () => {
     expect(r2.status === 'wrong' && r2.given?.char).toBe('お');
   });
 
+  it('extended katakana: own spellings, but regular kana keep their reverse mapping', () => {
+    expect(evaluate(get('ティ'), 'ti').status).toBe('correct');
+    expect(evaluate(get('ティ'), 'thi').status).toBe('correct');
+    const r = evaluate(get('ツ'), 'ti');
+    expect(r.status === 'wrong' && r.given?.char).toBe('チ');
+  });
+
   it('flags impossible input right away', () => {
     expect(evaluate(get('か'), 'kq')).toEqual({ status: 'wrong', given: null });
   });

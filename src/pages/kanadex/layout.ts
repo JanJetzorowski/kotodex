@@ -3,7 +3,7 @@
 import type { Kana, KanaScript } from '../../types';
 
 export interface GridSection {
-  id: 'basic' | 'voiced' | 'yoon';
+  id: 'basic' | 'voiced' | 'yoon' | 'extended';
   title: string;
   columns: number;
   rows: (Kana | null)[][];
@@ -39,13 +39,27 @@ export function layoutRows(items: Kana[], vowels: string[]): (Kana | null)[][] {
   return rows;
 }
 
+/** Plain rows of n in table order (for sets that do not fit the vowel grid). */
+function flowRows(items: Kana[], n: number): (Kana | null)[][] {
+  const rows: (Kana | null)[][] = [];
+  for (let i = 0; i < items.length; i += n) {
+    const row: (Kana | null)[] = items.slice(i, i + n);
+    while (row.length < n) row.push(null);
+    rows.push(row);
+  }
+  return rows;
+}
+
 export function buildSections(all: Kana[], script: KanaScript): GridSection[] {
   const of = (...groups: Kana['group'][]) => all.filter((k) => k.script === script && groups.includes(k.group));
-  return [
+  const sections: GridSection[] = [
     { id: 'basic', title: 'Grundzeichen', columns: 5, rows: layoutRows(of('basic'), FIVE) },
     { id: 'voiced', title: 'Dakuten & Handakuten', columns: 5, rows: layoutRows(of('dakuten', 'handakuten'), FIVE) },
     { id: 'yoon', title: 'Yōon', columns: 3, rows: layoutRows(of('yoon'), YOON) },
   ];
+  const ext = of('extended');
+  if (ext.length) sections.push({ id: 'extended', title: 'Erweiterte Katakana', columns: 5, rows: flowRows(ext, 5) });
+  return sections;
 }
 
 /** Error-rate buckets for the heatmap: 0 = no mistakes yet, 1–4 = ≤15 %, ≤30 %, ≤50 %, >50 %. */

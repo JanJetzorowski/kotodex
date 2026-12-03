@@ -651,6 +651,50 @@ button { font: inherit; color: inherit; }
 .confusions li { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 12px; background: var(--surface-2); }
 .confusions .jp { font-size: 22px; }
 
+/* ---------- Kana-Wörter ---------- */
+.seg-count { font-size: 12px; font-weight: 500; color: var(--muted); }
+.kw-board {
+  min-height: 176px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 8px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  cursor: text;
+  animation: pop 0.16s ease-out;
+}
+.ks-play.is-wrong .kw-board { border-color: var(--bad); }
+.kw-word { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; line-height: 1; }
+.kw-unit { display: inline-flex; flex-direction: column; align-items: center; padding: 4px 2px 0; border-radius: 10px; }
+.kw-char { font-weight: 500; }
+.size-l .kw-char { font-size: 72px; }
+.size-m .kw-char { font-size: 54px; }
+.size-s .kw-char { font-size: 40px; }
+.kw-sol { min-height: 1.4em; margin-top: 6px; font-family: var(--font-ui); font-size: 18px; font-weight: 700; color: var(--bad); }
+.kw-unit.ok .kw-char { color: var(--good); }
+.kw-unit.bad .kw-char { color: var(--bad); }
+.kw-unit.current { background: var(--surface-2); box-shadow: inset 0 -3px 0 var(--accent); }
+.kw-unit.current.bad { background: var(--bad-bg); box-shadow: inset 0 -3px 0 var(--bad); }
+.kw-unit.todo .kw-char { color: var(--text); }
+.kw-last {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--good-bg);
+  animation: slide-up 0.2s ease-out;
+}
+.kw-last.had-errors { background: var(--surface-2); }
+.kw-last-word { font-size: 22px; line-height: 1.5; flex: none; }
+.kw-last-meaning { font-size: 15px; color: var(--muted); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.kw-list { list-style: none; margin: 0; padding: 4px 16px; }
+.kw-list li { display: flex; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); }
+.kw-list li:first-child { border-top: 0; }
+.kw-list-word { font-size: 22px; line-height: 1.5; flex: none; }
+
 /* ---------- Schwächen-Training ---------- */
 .weak-chips, .weak-pairs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .weak-chips li { display: flex; flex-direction: column; align-items: center; min-width: 52px; padding: 6px 8px; border-radius: 12px; background: var(--surface-2); }

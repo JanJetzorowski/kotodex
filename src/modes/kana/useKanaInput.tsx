@@ -9,6 +9,8 @@ export function useKanaInput(opts: { active: boolean; onEscape?: () => void }) {
   const inputRef = useRef<HTMLInputElement>(null);
   /** Receives the raw value; returns true if the field should be cleared. */
   const handlerRef = useRef<((value: string) => boolean) | null>(null);
+  /** Optional raw key handler (e.g. Backspace on an empty field, which fires no input event). */
+  const keyRef = useRef<((e: KeyboardEvent) => void) | null>(null);
   const escapeRef = useRef(opts.onEscape);
   escapeRef.current = opts.onEscape;
   const [focused, setFocused] = useState(false);
@@ -52,10 +54,11 @@ export function useKanaInput(opts: { active: boolean; onEscape?: () => void }) {
         const el = e.currentTarget;
         if (handlerRef.current?.(el.value)) el.value = '';
       }}
+      onKeyDown={(e) => keyRef.current?.(e)}
       onFocus={() => setFocused(true)}
       onBlur={() => setFocused(false)}
     />
   );
 
-  return { handlerRef, focused, focus, blur, element };
+  return { handlerRef, keyRef, focused, focus, blur, element };
 }
