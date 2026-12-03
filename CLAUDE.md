@@ -216,6 +216,9 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
    Ersatzzeichen für Radikalformen (z. B. 化 für 亻 bei 休, analog 扎→扌, 汁→氵, 込→⻌) – vor der Anzeige
    auf die echte Radikalform abbilden. Jōyō: 1964 der 2136 Jōyō-Kanji sind in unseren Levels
    (KANJIDIC2 `grade` 1–8), 247 weitere sind Namens-Kanji (grade 9); 172 Jōyō fehlen in Wallers Listen.
+   Dazu (aus einem Video, das Jan gut fand): Feld „Meine Eselsbrücke“ pro Kanji – Jan schreibt seine Geschichte
+   selbst (Heisig-Kern; eigener Inhalt, in IndexedDB + Backup, kein `manual`-Datensatz nötig); Hör-Rätsel
+   „Wort hören → richtige Kanji-Schreibweise wählen“; Lesesätze mit Furigana über noch nicht sicheren Kanji.
 6. Fortschritt zwischen iPhone und PC (Jans Wunsch, 2026-12-03): zuerst Backup-Import „Zusammenführen“
    (pro Item gewinnt das spätere `lastSeen`, Rekorde = Maximum; `restoreBackup` ersetzt bisher alles), danach
    optional automatischer Abgleich über ein geheimes GitHub-Gist (Token nur mit gist-Recht, pro Gerät eingetragen).
