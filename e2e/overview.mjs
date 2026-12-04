@@ -107,7 +107,9 @@ try {
   // One group of the overview → exactly its kanji
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/dex/kanji' });
   await waitFor(`document.querySelector('.kd-group-cards')?.textContent.trim() === 'Diese 20 als Lernkarten'`);
-  check('group button under the open block', (await text('.kd-group-cards')) === 'Diese 20 als Lernkarten', await text('.kd-group-cards'));
+  await sleep(400); // the stored selection (Jōyō) is applied after the first render
+  const groupBtn = await q(`document.querySelector('.kd-group-cards')?.textContent.trim() ?? null`);
+  check('group button under the open block', groupBtn === 'Diese 20 als Lernkarten', JSON.stringify(groupBtn));
   await q(`document.querySelector('.kd-group-cards').click()`);
   await waitFor(`document.querySelector('.ks-setup')`);
   const from = await q(`[...document.querySelectorAll('.ks-setup p.small')].find((p) => p.textContent.includes('Aus der Kanji-Übersicht'))?.innerText ?? ''`);

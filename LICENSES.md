@@ -20,6 +20,8 @@ and on the in-app info page (Mehr → Info & Lizenzen).
 | [vite-plugin-pwa](https://github.com/vite-pwa/vite-plugin-pwa) | MIT |
 | [TypeScript](https://github.com/microsoft/TypeScript) | Apache-2.0 |
 | [Vitest](https://github.com/vitest-dev/vitest) | MIT |
+| [kuromojin](https://github.com/textlint/kuromojin) (tokenizer for the sentence pipeline; derived from [kuromoji.js](https://github.com/takuyaa/kuromoji.js), Apache-2.0) with the bundled dictionary mecab-ipadic-2.7.0-20070801 | MIT AND Apache-2.0; dictionary: NAIST/IPADIC licence (see below) |
+| [seek-bzip](https://github.com/cscott/seek-bzip) (unpacks the Tatoeba exports) | MIT |
 
 ## Data
 
@@ -31,6 +33,7 @@ and on the in-app info page (Mehr → Info & Lizenzen).
 | German translations of English glosses (`data-manual/translations/`) | Translated by Claude for kotodex from the JMdict/KANJIDIC2 English glosses; marked in the app | CC BY-SA 4.0 |
 | Manual corrections (`data-manual/overrides.json`) | Selection/removal of source glosses, re-linking of mislinked JLPT entries | CC BY-SA 4.0 |
 | Kanji (`public/data/kanji-n*.json`, `kanji-joyo.json`, `kanji-meta.json`) | [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) and [KRADFILE](https://www.edrdg.org/krad/kradinf.html) © EDRDG via jmdict-simplified; JLPT kanji levels from Jonathan Waller's lists (tanos.co.uk, CC BY), read from [davidluzgouveia/kanji-data](https://github.com/davidluzgouveia/kanji-data) (MIT) – only the `jlpt_new` field is used, none of its WaniKani content | CC BY-SA 4.0 |
+| Example sentences (`public/data/sentences-n*.json`, `sentences-meta.json`) | [Tatoeba](https://tatoeba.org/) (sentences, German/English translations, furigana transcriptions; Tanaka Corpus index for the checked "~" examples). Filtered, levelled and split into tiles by `scripts/build-sentences.ts`; every sentence keeps its Tatoeba id (https://tatoeba.org/de/sentences/show/<id>) | CC BY 2.0 FR |
 | Grammar explanations (`public/data/grammar.json`) | Written by Claude for kotodex (marked `manual`, for Jan to review); example tables are computed by `src/data/conjugation.ts` from JMdict part-of-speech tags. Each topic links to [Tae Kim's Guide to Learning Japanese](https://guidetojapanese.org/learn/grammar) (CC BY-NC-SA 3.0 US) – linked only, no content copied | – |
 | Reading of each kanji in its example words (`exampleReadings` in the kanji files) | Derived from [JmdictFurigana](https://github.com/Doublevil/JmdictFurigana) by Doublevil (furigana for JMdict entries; code MIT, data under the JMdict licence) | CC BY-SA |
 
@@ -45,5 +48,20 @@ the same license (CC BY-SA 4.0). Regenerate them with `npm run data` (raw downlo
 
 | Data | Source | License |
 |---|---|---|
-| Example sentences | [Tatoeba](https://tatoeba.org/) | CC BY 2.0 FR |
 | Stroke order | [KanjiVG](https://kanjivg.tagaini.net/) | CC BY-SA 3.0 |
+
+### IPADIC (used at build time by kuromojin; part-of-speech tags and readings in the sentence files derive from it)
+
+Copyright 2000, 2001, 2002, 2003 Nara Institute of Science and Technology. All Rights Reserved.
+
+Use, reproduction, and distribution of this software is permitted. Any copy of this software, whether in its original
+form or modified, must include both the above copyright notice and the following paragraphs.
+
+Nara Institute of Science and Technology (NAIST), the copyright holders, disclaims all warranties with regard to this
+software, including all implied warranties of merchantability and fitness, in no event shall NAIST be liable for any
+special, indirect or consequential damages or any damages whatsoever resulting from loss of use, data or profits,
+whether in an action of contract, negligence or other tortuous action, arising out of or in connection with the use or
+performance of this software.
+
+A large portion of the dictionary entries originate from ICOT Free Software; its conditions (free use and
+redistribution with the "NO WARRANTY" notice) apply as well. Full text: `node_modules/kuromojin/dict/NOTICE.md`.

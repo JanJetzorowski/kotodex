@@ -157,6 +157,8 @@ Freie Tabs, jeder Modus jederzeit spielbar, beliebig lange.
   Distraktoren) und „Lesung tippen“; alle Level N5–N1 in Kapiteln à 30 Wörter (feste, gemischte
   Reihenfolge), neue Wörter dosiert (max. 8 „in Arbeit“). Offen: Bild → Wort (braucht `image`-Daten).
 - Später evtl.: wichtige Wörter außerhalb der JLPT-Listen (JMdict „common“, braucht gute Filterung).
+  Auffällig (2026-12-05): Wallers Listen in stephenmk/yomitan-jlpt-vocab enthalten 顔, 父, 母, 日本語, 私たち nicht – gegen
+  tanos.co.uk prüfen, nichts von Hand ergänzen.
 - ✅ Kana-Wörter lesen (eigener Modus „Kana-Wörter“, 2026-12-03): echte N5-Wörter in Kana tippen,
   っ/ー/erweiterte Katakana, danach Bedeutung + Kanji.
 - Kanji: Bild/Bedeutung → Kanji, Kanji-Wort → Lesung tippen, ähnliche Kanji
@@ -251,7 +253,17 @@ Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → 
    て; Eingabe per WordTrainer-Slots; Fortschritt pro Regel als `type: 'grammar'`, gewichtete Auswahl nach Regel),
    Erklärkarten `public/data/grammar.json` (von Claude, `manual`, Beispieltabellen rechnet die Engine aus echten Wörtern
    „Schreibung【Lesung】“, Unit-Test prüft die Referenzen; Tae-Kim-Link je Thema), Seite `#/grammar/t/<id>` mit „Üben“-Preset.
-   **5b (als Nächstes): Tatoeba-Sätze → Satzbau-Kacheln + Partikel-Lücken.** Download mit Jan abgestimmt (2026-12-04, alles):
+   **5b Satzbau ✅ (2026-12-05):** `npm run data:sentences` (`scripts/build-sentences.ts`) → `sentences-n{L}.json` (≤ 1500 je Level,
+   zuerst mit Deutsch, dann kürzere; N5 307 / N4 740 Sätze, nur ~20 % mit deutscher Übersetzung) + `sentences-meta.json`. Nur Sätze mit
+   „~“ in der Tanaka-B-Zeile, ohne Problem-Tags, 4–24 Zeichen, ohne Latein/「」. Level = schwerstes Wort (B-Zeile → JMdict-Seq → unsere
+   Listen); Wörter außerhalb der Listen: Grammatik-/Ausdrucks-Einträge zählen nicht, sonst Level des schwersten Kanji (JLPT-Kanjilisten),
+   unbekannte Kanji → Satz fällt weg. Kacheln = Bunsetsu aus kuromojin-Token mit Typ je Kachel (a/x/m/v/e/o, siehe `Sentence.t`);
+   `judgeOrder` lässt andere Reihenfolgen nur ohne Nebensatz („v“) zu (a/x tauschen, m klebt am nächsten Teil). Modus
+   `src/modes/sentence-tiles/` (Route `#/grammar/tiles`, ≥ 3 Kacheln, Vorgabe Übersetzung oder Hören, Furigana-Schalter in der Runde,
+   Fortschritt je Satz `sent:<id>` als `grammar`). **Offen:** Partikel-Lücken (Daten `p` liegen schon vor; nur eindeutige Fälle
+   abfragen: は/も nie als Lücke oder Distraktor, Tauschpaare wie に/へ, に/と, に/から, を/が meiden; Knopf „passt auch – melden“);
+   deutsche Übersetzung der englischen Satz-Übersetzungen (N5/N4 ~900 Sätze) erst nach Rückfrage mit Jan.
+   Download mit Jan abgestimmt (2026-12-04, alles):
    per_language-Exporte unter downloads.tatoeba.org/exports/per_language/: jpn_sentences (3,4 MB), jpn-deu_links (0,4 MB),
    jpn-eng_links (1,5 MB), deu_sentences (12 MB), eng_sentences (25 MB), jpn_transcriptions (Furigana, 4,3 MB) + jpn_indices.tar.bz2
    (Tanaka-B-Zeilen, 2,9 MB; `~` = geprüftes gutes Beispiel). Links-Dateien sind ungefiltert → immer mit den Satzdateien joinen.

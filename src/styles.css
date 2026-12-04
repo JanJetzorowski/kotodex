@@ -1090,3 +1090,19 @@ rt { font-size: 0.5em; font-weight: 400; color: var(--muted); letter-spacing: 0;
 .cj-missed li { flex-direction: column; align-items: flex-start; gap: 2px; }
 .cj-missed-pair { display: flex; align-items: baseline; gap: 8px; }
 .mode-list + .section-title { margin-top: 24px; }
+
+/* sentence tiles */
+.st-prompt { min-height: 120px; }
+.st-translation { font-size: 19px; font-weight: 600; line-height: 1.4; }
+.st-answer { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; min-height: 76px; padding: 10px; border: 2px dashed var(--border); border-radius: 16px; }
+.st-answer.right { border-style: solid; border-color: var(--good); background: var(--good-bg); }
+.st-answer.wrong { border-style: solid; border-color: var(--bad); background: var(--bad-bg); }
+.st-placeholder { align-self: center; margin: 0 auto; color: var(--muted); font-size: 14px; }
+.st-pool { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.st-tile { min-height: 52px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: 22px; line-height: 1.6; cursor: pointer; }
+.st-tile:active:not(:disabled) { transform: scale(0.97); }
+.st-tile.placed { background: var(--surface-2); }
+.st-tile:disabled { cursor: default; }
+.st-tile rt, .st-solution rt { font-size: 0.5em; }
+.st-solution { font-size: 22px; line-height: 1.8; }
+.st-missed li { flex-direction: column; align-items: flex-start; gap: 2px; }

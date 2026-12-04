@@ -1,0 +1,38 @@
+{
+ "version": 1,
+ "generatedAt": "2026-12-04T22:59:15.831Z",
+ "levels": [
+  5,
+  4,
+  3,
+  2,
+  1
+ ],
+ "tatoeba": {
+  "source": "https://tatoeba.org",
+  "license": "CC BY 2.0 FR",
+  "downloaded": "2026-12-04"
+ },
+ "counts": {
+  "n5": {
+   "sentences": 307,
+   "german": 66
+  },
+  "n4": {
+   "sentences": 740,
+   "german": 138
+  },
+  "n3": {
+   "sentences": 1500,
+   "german": 623
+  },
+  "n2": {
+   "sentences": 1500,
+   "german": 405
+  },
+  "n1": {
+   "sentences": 1500,
+   "german": 804
+  }
+ }
+}

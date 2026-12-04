@@ -58,3 +58,24 @@ export async function jmdictRelease(): Promise<{ release: Release; asset: (prefi
   };
   return { release, asset };
 }
+
+/** bzip2 → plain bytes (Tatoeba exports). */
+export async function bunzip2(buf: Buffer): Promise<Buffer> {
+  const { default: Bunzip } = await import('seek-bzip');
+  return Bunzip.decode(buf);
+}
+
+/** Minimal tar reader for an already decompressed archive: first regular file whose name ends with `suffix`. */
+export function untarPlainFirst(tar: Buffer, suffix: string): Buffer {
+  for (let off = 0; off + 512 <= tar.length;) {
+    const header = tar.subarray(off, off + 512);
+    if (header.every((b) => b === 0)) break;
+    const name = header.subarray(0, 100).toString('utf8').replace(/\0.*$/s, '');
+    const size = parseInt(header.subarray(124, 136).toString('ascii').replace(/\0.*$/s, '').trim() || '0', 8);
+    const type = String.fromCharCode(header[156] || 48);
+    const start = off + 512;
+    if ((type === '0' || type === '\0') && name.endsWith(suffix)) return tar.subarray(start, start + size);
+    off = start + Math.ceil(size / 512) * 512;
+  }
+  throw new Error(`no *${suffix} in archive`);
+}

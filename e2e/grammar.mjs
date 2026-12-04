@@ -123,6 +123,46 @@ try {
   await sleep(400);
   t = await current();
   check('い-adjective negative', t.form === 'nai' && t.kana.endsWith('くない'), `${t.w.kana} → ${t.kana}`);
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(300);
+
+  // Satzbau: tiles from Tatoeba sentences
+  const sentences = new Map(JSON.parse(readFileSync(`${dataDir}/sentences-n5.json`, 'utf8')).sentences.map((x) => [String(x.id), x]));
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/grammar/tiles' });
+  await sleep(1500);
+  const usable = [...sentences.values()].filter((x) => x.c.length >= 3).length;
+  check('tiles setup: N5 sentences with 3+ tiles', (await text('.ks-setup-info'))?.startsWith(`${usable} Sätze`), await text('.ks-setup-info'));
+  await c.shot(`${shotsDir}/${scheme}-grammar-06-tiles-setup.png`, true);
+  await click('Start');
+  await sleep(800);
+  const sent = () => q(`document.querySelector('[data-target]')?.dataset.target`).then((id) => sentences.get(id));
+  let st = await sent();
+  check('tiles: translation + all tiles in the pool', !!(await text('.st-translation')) && (await q(`document.querySelectorAll('.st-pool .st-tile').length`)) === st.c.length, `${st.jp} (${st.c.length})`);
+  check('tiles: furigana on by default', st.f.length === 0 || (await q(`document.querySelectorAll('.st-pool rt').length`)) > 0);
+  await q(`document.querySelector('.reading-toggle').click()`);
+  await sleep(100);
+  check('tiles: switch hides furigana', (await q(`document.querySelectorAll('.st-tile rt').length`)) === 0);
+  await c.shot(`${shotsDir}/${scheme}-grammar-07-tiles.png`);
+  for (let i = 0; i < st.c.length; i++) { await q(`document.querySelector('.st-pool .st-tile[data-tile="${i}"]').click()`); await sleep(40); }
+  await sleep(100);
+  check('tiles: original order → Richtig', (await text('.wq-solution strong')) === 'Richtig!' && !!(await q(`document.querySelector('.st-answer.right')`)), await text('.wq-solution'));
+  await q(`document.querySelector('.wq-solution .fc-speak').click()`);
+  await sleep(50);
+  check('tiles: 🔊 reads the sentence in kana', !/[一-鿿]/.test((await q(`window.__spoken.at(-1)`)) ?? '一'), await q(`window.__spoken.at(-1)`));
+  await c.shot(`${shotsDir}/${scheme}-grammar-08-tiles-right.png`);
+  await click('Weiter');
+  await sleep(300);
+  st = await sent();
+  for (let i = st.c.length - 1; i >= 0; i--) { await q(`document.querySelector('.st-pool .st-tile[data-tile="${i}"]').click()`); await sleep(40); }
+  await sleep(100);
+  check('tiles: reversed → wrong + solution', (await text('.wq-solution strong')) === 'Richtige Reihenfolge:' && !!(await q(`document.querySelector('.st-answer.wrong')`)), st.jp);
+  await c.shot(`${shotsDir}/${scheme}-grammar-09-tiles-wrong.png`);
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(400);
+  check('tiles summary: 1 / 2, missed sentence listed', (await text('.big-score'))?.includes('1 / 2') && (await q(`document.querySelectorAll('.st-missed li').length`)) === 1, await text('.big-score'));
+  await click('Einstellungen');
+  await sleep(300);
+  check('furigana switch kept in setup', (await q(`[...document.querySelectorAll('.toggle')].find((b) => b.textContent.includes('Furigana zeigen'))?.getAttribute('aria-checked')`)) === 'false');
   c.close();
 } catch (e) {
   problems.push('SCRIPT ' + e.stack);
