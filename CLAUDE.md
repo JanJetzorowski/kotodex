@@ -51,6 +51,7 @@ Tagesplan, keine Paywall. Langfristiges Ziel: Nihondex vollständig ersetzen (N5
 | KANJIDIC2 über `jmdict-simplified` | Kanji: on/kun-Lesungen, Bedeutungen, Strichzahl | CC BY-SA 4.0 (EDRDG) |
 | JLPT-Listen von Jonathan Waller (tanos.co.uk, z. B. über ein GitHub-Repo) | Einteilung N5–N1 (inoffiziell) | CC BY – Lizenz des konkreten Repos prüfen |
 | Tatoeba (später) | Beispielsätze | CC BY 2.0 FR |
+| JmdictFurigana (Doublevil) | Welche Lesung ein Kanji in einem Beispielwort hat (Pipeline `build-kanji.ts`) | CC BY-SA (wie JMdict; Code MIT) |
 | KanjiVG (später) | Strichfolge zum Nachzeichnen | CC BY-SA 3.0 |
 | WanaKana | Romaji ↔ Kana | MIT |
 
@@ -189,15 +190,18 @@ Kana-Wörter (っ/ー/erweiterte Katakana), Vokabel-Quiz (JP→DE, DE→JP, Hör
 Kapitel (Wörter 30, Kanji 20) mit dosiertem Lernen (max. 8 „in Arbeit“), Wörterdex, Kanji-Tab,
 Kanji-Quiz (Bedeutung/Lesung, ähnliche Kanji als Distraktoren), Kanjidex, Einstellung
 „Englisch zusätzlich zeigen“, Kana-Speed-Vertipper zählen nicht für den Dex, Backup-Import „Zusammenführen“,
-Lernkarten für Kanji und Wörter (Durchblättern + Wiederholen).
+Lernkarten für Kanji und Wörter (Durchblättern + Wiederholen), Kanji-Übersicht (Kanjidex: N5–N1/Jōyō/Alle, nach Kapitel/
+Häufigkeit/Strichzahl, Detail mit Vor/Zurück, Audio und markierter Lesung je Beispielwort).
 
-**Daten:** Wörter N5–N1 (8275, Waller/JMdict), Kanji N5–N1 (2211, KANJIDIC2/KRADFILE/Waller).
+**Daten:** Wörter N5–N1 (8275, Waller/JMdict), Kanji N5–N1 (2211, KANJIDIC2/KRADFILE/Waller) + 172 Jōyō-Kanji ohne
+JLPT-Level (`kanji-joyo.json`, KANJIDIC2 grade ≤ 8) = alle 2136 Jōyō. Beispielwörter tragen `exampleReadings` (On/Kun/Sonderlesung,
+Codes in `src/data/kanjiReadings.ts`, aus JmdictFurigana; die Pipeline nimmt zuerst ein Beispiel pro Lesung).
 196 Korrekturen in `data-manual/overrides.json` – alle Level geprüft (N5/N4 von Hand; N3–N1 am 2026-12-04, siehe
 „Nächste Schritte“ Punkt 1). Deutsche Übersetzungen
 aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/translations/README.md`).
 
 **Arbeiten & Testen**
-- `npm test` (Unit, vitest) · `npm run build` · `npm run e2e` (11 Browser-Suites headless gegen
+- `npm test` (Unit, vitest) · `npm run build` · `npm run e2e` (12 Browser-Suites headless gegen
   `vite preview`, iPhone-Viewport; Chrome-Pfad per `CHROME_PATH`) · `npm run data` (Wörter + Kanji).
 - `node scripts/translations.mjs status|prepare|merge` für weitere Übersetzungen (parallel mit
   Subagents, danach Stichprobe selbst prüfen).
@@ -214,13 +218,14 @@ Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → 
    Umsetzung: Wiederholen = Runde (10/20/50/alle) nach `byUrgency` (selection.ts), „Nochmal“ legt die Karte 4 Plätze
    zurück (`ReviewQueue`). Wörter haben keine Häufigkeitsdaten → Sortierung dort nur Kapitel/Gemischt.
    Nach dem Aufdecken der Lesung zeigt die Wort-Vorderseite Furigana.
-3. **Kanji-Übersicht im Stil von kanjikana.com/de/kanji/all** (Jans Screenshots: Raster Kanji + Bedeutung, nach Häufigkeit;
+3. ✅ (2026-12-04, Kanjidex unter `#/dex/kanji`, Eintrag „Kanji-Übersicht“ im Kanji-Tab) **Kanji-Übersicht im Stil von kanjikana.com/de/kanji/all** (Jans Screenshots: Raster Kanji + Bedeutung, nach Häufigkeit;
    Detail mit Kun/On, JLPT, Radikale, häufige Wörter mit Lesung + Bedeutung, Vor/Zurück). Kanjidex hat Raster + Detail
    schon – ergänzen: Sortierung (Häufigkeit = KANJIDIC2 `freq`, Kapitel, Strichzahl), Auswahl „alle Jōyō“ (die 172 fehlenden
    Jōyō-Kanji über die Pipeline ergänzen: KANJIDIC2 grade ≤ 8 ohne JLPT-Level), Vor/Zurück im Detail, Beispielwörter mit
    markierter Lesung (Punkt 8), Audio (Punkt 9), Knopf „Lernkarten“ startet die aktuelle Auswahl als Karteikarten.
-   Nach dem Jōyō-Nachtrag den Hinweistext im Lernkarten-Setup (`cards/Setup.tsx`, „die übrigen … kommen mit der
-   Kanji-Übersicht dazu“) anpassen; Kanji ohne JLPT-Level landen in der Kapitel-Sortierung am Ende.
+   Offen (Daten): 7 häufige Kanji haben in kanji-data kein `jlpt_new` und stehen deshalb nur unter „Jōyō“: 分 的 無 可 身 韓 岡
+   (分 hat nur `jlpt_old` 4). Level nicht raten – gegen Wallers Originallisten (tanos.co.uk) prüfen, dann per Datei in
+   `data-manual/` mit Quelle nachtragen. Radikal-Ersatzzeichen aus KRADFILE (化 statt 亻) werden noch nicht abgebildet (Punkt 5).
    Nur das Layout ist Vorbild – keine Inhalte von kanjikana übernehmen.
 4. Lesung während der Runde ein-/ausblendbar + Audio in den Quizzen (Rest von Punkt 9).
 5. Verstehen / Grammatik (Jan: Genki kostet Geld → so viel wie möglich in die App): Themen einer Anfänger-Grammatik
@@ -268,7 +273,7 @@ Nach einem Schritt direkt mit dem nächsten weitermachen; eine frische Claude-In
    `bestStreak` = Maximum, Rekorde = höherer Score, lokale Einstellungen bleiben). Offen: optional automatischer
    Abgleich über ein geheimes GitHub-Gist (Token nur mit gist-Recht, pro Gerät eingetragen) – kann `planMerge` nutzen.
    PC nutzt https://janjetzorowski.github.io/kotodex/ (nicht localhost:4173 = Testserver).
-8. Lesungen bei Beispielwörtern markieren (Jans Wunsch, 2026-12-04): im Kanji-Detail zeigen, welche Lesung ein
+8. ✅ (2026-12-04, mit Schritt 3) Lesungen bei Beispielwörtern markieren (Jans Wunsch, 2026-12-04): im Kanji-Detail zeigen, welche Lesung ein
    Beispielwort nutzt (大学 → ダイ, 大切 → タイ, 大きい → おお), und im Kanji-Quiz „On“/„Kun“ beschriften statt nur
    „On / Kun“ mit Schrägstrich. Braucht eine Kanji↔Lesung-Zuordnung pro Wort: Datensatz JmdictFurigana
    (github.com/Doublevil/JmdictFurigana) – Lizenz vor Einbindung prüfen (vermutlich CC BY-SA wie JMdict), dann
@@ -276,7 +281,7 @@ Nach einem Schritt direkt mit dem nächsten weitermachen; eine frische Claude-In
    Hinweis: `src/pages/dictionary/furigana.ts` (alignFurigana) teilt schon Okurigana-Fälle (大きい → 大=おお) ohne
    Zusatzdaten; JmdictFurigana braucht es nur für Komposita (大学 → 大=だい, 学=がく).
 9. Anhören + Lesung einblenden, wo es nichts verrät (Jans Wunsch, 2026-12-04): Audio-Knopf ergänzen, wo er fehlt –
-   Kanji-Detail (Lesungen + Beispielwörter), Kanji-Quiz und „Lesung tippen“ jeweils erst nach der Antwort. Bei Kanji
+   Kanji-Detail (Lesungen + Beispielwörter; ✅ mit Schritt 3), Kanji-Quiz und „Lesung tippen“ jeweils erst nach der Antwort. Bei Kanji
    die Lesungen/Beispielwörter vorlesen, nicht das nackte Zeichen (TTS rät sonst irgendeine Lesung). Schalter
    „Lesung zeigen“ auch während der Runde umschaltbar (bisher nur im Setup des Wörter-Quiz), z. B. Furigana im
    Wörter-Quiz und On/Kun unter dem Kanji bei Kanji → Bedeutung. Nie in Modi, in denen die Lesung die Antwort ist
@@ -288,3 +293,6 @@ Nach einem Schritt direkt mit dem nächsten weitermachen; eine frische Claude-In
 - Dexie-liveQuery sieht direkte IndexedDB-Schreibzugriffe nicht (in Tests nach dem Seeden neu laden).
 - JSX schluckt Zeilenumbrüche zwischen `{…}` und Text → `{' '}`.
 - Regex in Shell-Heredocs/`node -e`/Template-Strings verliert gern Backslashes – lieber Dateien mit dem Write-Tool schreiben.
+- `node -e "…${x}…"` in Bash: die Shell ersetzt `${…}` – Code mit Template-Strings in Dateien schreiben.
+- Write/Edit-Tool machen aus Backslash-u-Escapes (Unicode) echte Zeichen (in Regex-Klassen harmlos, aber unlesbar) – vorhandene Helfer wie
+  `plain()` nutzen oder die Zeichen direkt schreiben (`[ァ-ヶ]`).
