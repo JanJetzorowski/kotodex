@@ -1,5 +1,6 @@
 import { useEffect } from 'preact/hooks';
 import { UpdateBanner } from './components/UpdateBanner';
+import { CardsPage } from './modes/cards/Cards';
 import { setSoundEnabled } from './lib/sound';
 import { useRoute } from './lib/router';
 import { KanaEndlessPage } from './modes/kana-endless/KanaEndless';
@@ -27,7 +28,7 @@ const TABS = [
 ];
 
 /** Routes that take the whole screen (no tab bar), e.g. running games. */
-const FULLSCREEN = ['/kana/speed', '/kana/endless', '/kana/weak', '/kana/words', '/words/quiz', '/words/reading', '/kanji/quiz'];
+const FULLSCREEN = ['/kana/speed', '/kana/endless', '/kana/weak', '/kana/words', '/words/quiz', '/words/reading', '/words/cards', '/kanji/quiz', '/kanji/cards'];
 
 function Page({ route }: { route: string }) {
   const path = route.split('?')[0];
@@ -38,6 +39,8 @@ function Page({ route }: { route: string }) {
   if (path === '/words/quiz') return <WordsQuizPage />;
   if (path === '/words/reading') return <WordsReadingPage />;
   if (path === '/kanji/quiz') return <KanjiQuizPage />;
+  if (path === '/kanji/cards') return <CardsPage kind="kanji" />;
+  if (path === '/words/cards') return <CardsPage kind="word" />;
   if (route.startsWith('/kana')) return <KanaTab />;
   if (route.startsWith('/words')) return <WordsTab />;
   if (route.startsWith('/kanji')) return <KanjiTab />;

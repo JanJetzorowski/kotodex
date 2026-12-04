@@ -8,6 +8,7 @@ import { effectiveStage } from '../services/progress';
 import type { Progress } from '../types';
 
 const MODES = [
+  { title: 'Lernkarten', text: 'Kanji kennenlernen und wiederholen: vorne das Kanji, Bedeutung, Lesung und Beispielwörter einzeln aufdecken.', icon: '覚', href: '#/kanji/cards' },
   { title: 'Kanji-Quiz', text: 'Kanji ↔ Bedeutung und Kanji → Lesung, 4 Antworten. Ähnlich aussehende Kanji als Falle.', icon: '字', href: '#/kanji/quiz' },
   { title: 'Lesung tippen', text: 'Wörter mit Kanji sehen und die Lesung tippen (im Wörter-Tab).', icon: '読', href: '#/words/reading' },
 ];

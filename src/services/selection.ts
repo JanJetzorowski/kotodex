@@ -12,6 +12,17 @@ export function itemWeight(p: Progress | undefined, now: number): number {
   return 0.5 + errorRate * 6 + (4 - stage) * 0.6 + daysAway * 0.15;
 }
 
+/**
+ * Deterministic variant of the weighting for card stacks: most urgent first (high error rate,
+ * low stage, long pause). Stable – items with equal weight (e.g. all new) keep their given order.
+ */
+export function byUrgency<T extends { id: string }>(items: T[], progress: Map<string, Progress>, now = Date.now()): T[] {
+  return items
+    .map((it, i) => ({ it, i, w: itemWeight(progress.get(it.id), now) }))
+    .sort((a, b) => b.w - a.w || a.i - b.i)
+    .map((x) => x.it);
+}
+
 export interface Picker<T> {
   next(): T;
   /** Feed fresh progress back in, so in-session mistakes raise the weight immediately. */

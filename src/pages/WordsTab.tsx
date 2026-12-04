@@ -8,6 +8,7 @@ import { effectiveStage } from '../services/progress';
 import type { Progress } from '../types';
 
 const MODES = [
+  { title: 'Lernkarten', text: 'Wörter kennenlernen und wiederholen: vorne das Wort, Bedeutung, Lesung und Kanji einzeln aufdecken.', icon: '覚', href: '#/words/cards' },
   { title: 'Vokabel-Quiz', text: 'Wort ↔ Bedeutung mit 4 Antworten, auch per Hören. Neue Wörter kommen dosiert.', icon: '語', href: '#/words/quiz' },
   { title: 'Lesung tippen', text: 'Wort mit Kanji sehen und die Lesung in Romaji tippen.', icon: '読', href: '#/words/reading' },
   { title: 'Kana-Wörter', text: 'Wörter in Kana lesen (im Kana-Tab) – gut als Einstieg.', icon: 'か', href: '#/kana/words' },

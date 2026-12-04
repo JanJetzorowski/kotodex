@@ -289,6 +289,9 @@ button { font: inherit; color: inherit; }
 .btn:active { transform: scale(0.98); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+/* Self-assessment in the flashcards: tinted, readable in both themes. */
+.btn-good { background: color-mix(in srgb, var(--good) 18%, var(--surface)); border-color: var(--good); color: var(--good); }
+.btn-again { background: color-mix(in srgb, var(--bad) 18%, var(--surface)); border-color: var(--bad); color: var(--bad); }
 /* Outlined, so a destructive action never looks like the (filled, reddish) primary one. */
 .btn-danger { background: transparent; border-color: var(--bad); color: var(--bad); }
 .btn-big { width: 100%; min-height: 58px; font-size: 19px; border-radius: 16px; }
@@ -847,6 +850,77 @@ button { font: inherit; color: inherit; }
 .kd-examples { padding: 0; }
 .word-kanji { padding: 0; }
 .word-kanji a { text-decoration: none; color: var(--accent); font-size: 28px; min-width: 44px; text-align: center; }
+
+/* ---------- Flashcards (Lernkarten) ---------- */
+.fc-play { display: flex; flex-direction: column; gap: 12px; min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 40px); }
+.fc-stage { display: flex; flex-direction: column; gap: 10px; touch-action: pan-y; }
+.fc-card {
+  position: relative;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 34px 14px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  animation: pop 0.16s ease-out;
+}
+/* Once open, the front shrinks so the back fits on the screen. */
+.fc-card.open { cursor: default; min-height: 0; padding-top: 30px; padding-bottom: 12px; }
+.fc-card.open .fc-front-kanji { font-size: 76px; }
+.fc-card.open .fc-front-word { font-size: 36px; }
+.fc-card.open .fc-front-word.long { font-size: 28px; }
+.fc-meta { position: absolute; top: 10px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+.fc-new { position: static; }
+.fc-front-kanji { font-size: 112px; line-height: 1.1; font-weight: 500; }
+.fc-front-word { font-size: 46px; line-height: 1.7; }
+.fc-front-word.long { font-size: 32px; }
+.fc-tap-hint { font-size: 12px; color: var(--muted); }
+.fc-sections { display: flex; flex-direction: column; gap: 8px; }
+.fc-section { padding: 10px 14px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); animation: slide-up 0.18s ease-out; }
+.fc-section h3 { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+button.fc-hidden { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 52px; background: transparent; border: 1.5px dashed var(--border); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; animation: none; }
+.fc-hidden small { font-weight: 400; color: var(--muted); }
+.fc-main { margin: 0; font-size: 20px; font-weight: 600; }
+.fc-more { margin: 6px 0 0; padding-left: 18px; }
+.fc-en { margin: 6px 0 0; }
+.fc-pos { margin: 8px 0 0; }
+.fc-pos .pill { margin: 0 4px 0 0; }
+.fc-readings { display: flex; flex-direction: column; gap: 6px; }
+.fc-reading-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fc-reading-row .pill { margin: 0 4px 0 0; min-width: 34px; text-align: center; }
+.fc-chip { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 4px 12px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 20px; cursor: pointer; }
+.fc-chip small { font-size: 12px; opacity: 0.7; }
+span.fc-chip { cursor: default; }
+.fc-list { list-style: none; margin: 0; padding: 0; }
+.fc-list li { display: flex; align-items: center; gap: 12px; padding: 6px 0; border-top: 1px solid var(--border); }
+.fc-list li:first-child { border-top: 0; }
+.fc-list-word { flex: none; font-size: 22px; line-height: 1.6; }
+.fc-list-text { flex: 1; min-width: 0; }
+.fc-speak { flex: none; width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--surface-2); font-size: 18px; cursor: pointer; }
+.fc-word-reading { display: flex; align-items: center; gap: 12px; }
+.fc-word-reading-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.fc-kana { font-size: 26px; }
+.fc-footer {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: 14px 0 calc(env(safe-area-inset-bottom) + 10px);
+  display: flex;
+  gap: 8px;
+  background: linear-gradient(to bottom, transparent, var(--bg) 14px);
+}
+.fc-footer .btn { flex: 1; min-height: 58px; font-size: 18px; border-radius: 16px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); }
+.fc-footer .fc-prev { flex: 0 0 68px; font-size: 26px; }
+.fc-mode-hint { margin: 8px 2px 0; }
+.fc-levels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
 
 /* ---------- Schwächen-Training ---------- */
 .weak-chips, .weak-pairs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
