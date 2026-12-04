@@ -214,8 +214,14 @@ Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → 
    markierter Lesung (Punkt 8), Audio (Punkt 9), Knopf „Lernkarten“ startet die aktuelle Auswahl als Karteikarten.
    Nur das Layout ist Vorbild – keine Inhalte von kanjikana übernehmen.
 4. Lesung während der Runde ein-/ausblendbar + Audio in den Quizzen (Rest von Punkt 9).
-5. Verstehen: Konjugations-Trainer, Tatoeba-Sätze (Hören/Lesen), kleine „Grundlagen“-Ecke mit kurzen Erklärungen
-   (On/Kun, Okurigana, Partikel-Überblick; als manuell markiert). Keine Lehrbuch-„Lehre“ nachbauen – dafür Genki/Tae Kim.
+5. Verstehen / Grammatik (Jan: Genki kostet Geld → so viel wie möglich in die App): Themen einer Anfänger-Grammatik
+   (Partikel, です/だ, い-/な-Adjektive, ます/ない/た/て-Form, ある/いる, か …) als Übungen: **Satzbau-Kacheln**
+   (Satz in Teile zerlegt → richtig anordnen; auch als Hör-Variante), **Partikel-Lücken**, **Konjugations-Trainer**
+   (regelbasiert aus JMdict-Wortarten). Sätze aus Tatoeba (CC BY 2.0 FR; nur geprüfte/gute Sätze, Übersetzung DE/EN),
+   in der Pipeline vorab zerlegt (Tokenizer z. B. kuromoji – Lizenz prüfen), damit offline. Kurze deutsche Erklärkarten
+   je Thema von Claude (manuell markiert) + Link „Mehr bei Tae Kim“ (guidetojapanese.org, kostenlos; Lizenz vor
+   Übernahme von Inhalten prüfen, vermutlich CC BY-NC-SA). Keine Genki-Inhalte (Texte/Dialoge/Übungen geschützt).
+   Freies Satzschreiben erst später (viele richtige Varianten). Dazu die „Grundlagen“-Ecke (On/Kun, Okurigana …).
 6. Später: Bausteine + eigene Eselsbrücken (Punkt 5), Sync per Gist (Punkt 7, zweiter Teil), Datenqualität N3–N1 (Punkt 1).
    Ganz zuletzt und optional: Nachzeichnen (Punkt 2) – Jan schreibt digital, Erkennen ist wichtiger als Schreiben.
 Große Features möglichst in einer frischen Claude-Instanz starten („Mach Schritt N der Roadmap“).
