@@ -232,6 +232,14 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
    „On / Kun“ mit Schrägstrich. Braucht eine Kanji↔Lesung-Zuordnung pro Wort: Datensatz JmdictFurigana
    (github.com/Doublevil/JmdictFurigana) – Lizenz vor Einbindung prüfen (vermutlich CC BY-SA wie JMdict), dann
    LICENSES.md + Info-Seite. Sonderlesungen ganzer Wörter (大人 = おとな) als solche kennzeichnen.
+   Hinweis: `src/pages/dictionary/furigana.ts` (alignFurigana) teilt schon Okurigana-Fälle (大きい → 大=おお) ohne
+   Zusatzdaten; JmdictFurigana braucht es nur für Komposita (大学 → 大=だい, 学=がく).
+9. Anhören + Lesung einblenden, wo es nichts verrät (Jans Wunsch, 2026-12-04): Audio-Knopf ergänzen, wo er fehlt –
+   Kanji-Detail (Lesungen + Beispielwörter), Kanji-Quiz und „Lesung tippen“ jeweils erst nach der Antwort. Bei Kanji
+   die Lesungen/Beispielwörter vorlesen, nicht das nackte Zeichen (TTS rät sonst irgendeine Lesung). Schalter
+   „Lesung zeigen“ auch während der Runde umschaltbar (bisher nur im Setup des Wörter-Quiz), z. B. Furigana im
+   Wörter-Quiz und On/Kun unter dem Kanji bei Kanji → Bedeutung. Nie in Modi, in denen die Lesung die Antwort ist
+   (Lesung tippen, Kanji → Lesung, Hören).
 
 **Stolpersteine**
 - iOS: Tastatur öffnet nur bei `focus()` direkt im Tap → ein dauerhaftes verstecktes Input (`useKanaInput`).
