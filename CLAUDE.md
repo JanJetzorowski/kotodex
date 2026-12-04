@@ -190,8 +190,9 @@ Kana-Wörter (っ/ー/erweiterte Katakana), Vokabel-Quiz (JP→DE, DE→JP, Hör
 Kapitel (Wörter 30, Kanji 20) mit dosiertem Lernen (max. 8 „in Arbeit“), Wörterdex, Kanji-Tab,
 Kanji-Quiz (Bedeutung/Lesung, ähnliche Kanji als Distraktoren), Kanjidex, Einstellung
 „Englisch zusätzlich zeigen“, Kana-Speed-Vertipper zählen nicht für den Dex, Backup-Import „Zusammenführen“,
-Lernkarten für Kanji und Wörter (Durchblättern + Wiederholen), Kanji-Übersicht (Kanjidex: N5–N1/Jōyō/Alle, nach Kapitel/
-Häufigkeit/Strichzahl, Detail mit Vor/Zurück, Audio und markierter Lesung je Beispielwort).
+Lernkarten für Kanji und Wörter (Durchblättern + Wiederholen; bei Jōyō/Alle in Häufigkeits-Blöcken à 20), Kanji-Übersicht (Kanjidex: N5–N1/Jōyō/Alle, nach Kapitel/
+Häufigkeit/Strichzahl in 20er-Gruppen, „Diese 20 als Lernkarten“ je Gruppe, Detail mit Vor/Zurück, Audio und markierter Lesung je
+Beispielwort). Kapitel = Häufigkeit innerhalb eines Levels; nur bei Jōyō/Alle mischt „Häufigkeit“ die Level.
 
 **Daten:** Wörter N5–N1 (8275, Waller/JMdict), Kanji N5–N1 (2211, KANJIDIC2/KRADFILE/Waller) + 172 Jōyō-Kanji ohne
 JLPT-Level (`kanji-joyo.json`, KANJIDIC2 grade ≤ 8) = alle 2136 Jōyō. Beispielwörter tragen `exampleReadings` (On/Kun/Sonderlesung,

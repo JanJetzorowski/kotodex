@@ -31,12 +31,22 @@ describe('selectCards', () => {
     expect(selectCards(items, cfg({ source: 'levels', levels: [4] }), 'kanji')).toHaveLength(20);
   });
 
-  it('all: every item', () => {
-    expect(selectCards(items, cfg({ source: 'all' }), 'kanji')).toHaveLength(45);
+  it('all: every item, or one frequency block of 20', () => {
+    expect(selectCards(items, cfg({ source: 'all', block: 'all' }), 'kanji')).toHaveLength(45);
+    const b1 = selectCards(items, cfg({ source: 'all', block: 1 }), 'kanji');
+    expect(b1).toHaveLength(20);
+    expect(ids(b1.slice(0, 4))).toEqual(['k0', 'k25', 'k1', 'k26']); // N5 and N4 mixed by frequency
+    const b3 = selectCards(items, cfg({ source: 'all', block: 3 }), 'kanji');
+    expect(new Set(ids(b3).slice(-4))).toEqual(new Set(['k9', 'k19', 'k29', 'k39'])); // without frequency rank: last
+  });
+
+  it('custom: the ids from the overview, in their order', () => {
+    const c = cfg({ source: 'custom', custom: { label: 'N5 · 3 Striche', ids: ['k7', 'k2', 'gone', 'k30'] } });
+    expect(ids(selectCards(items, c, 'kanji'))).toEqual(['k7', 'k2', 'k30']);
   });
 
   it('joyo: grade 1–8 only', () => {
-    const joyo = selectCards(items, cfg({ source: 'joyo' }), 'kanji');
+    const joyo = selectCards(items, cfg({ source: 'joyo', block: 'all' }), 'kanji');
     expect(joyo).toHaveLength(30);
     expect(joyo.every((k) => k.grade === 2)).toBe(true);
   });
@@ -105,6 +115,14 @@ describe('normalizeConfig', () => {
     expect(c.order).toBe('chapter');
     expect(c.levels).toEqual([5]);
     expect(c.roundSize).toBe(20);
+  });
+
+  it('frequency block within range, custom only with ids', () => {
+    expect(normalizeConfig({ source: 'all', block: 3 }, items, levels, 'kanji').block).toBe(3);
+    expect(normalizeConfig({ source: 'all', block: 4 }, items, levels, 'kanji').block).toBe(1); // 45 → 3 blocks
+    expect(normalizeConfig({ source: 'joyo', block: 'all' }, items, levels, 'kanji').block).toBe('all');
+    expect(normalizeConfig({ source: 'custom' }, items, levels, 'kanji').source).toBe('chapter');
+    expect(normalizeConfig({ source: 'custom', custom: { label: 'x', ids: ['k1'] } }, items, levels, 'kanji').source).toBe('custom');
   });
 
   it('keeps valid choices and fixes chapters that no longer exist', () => {

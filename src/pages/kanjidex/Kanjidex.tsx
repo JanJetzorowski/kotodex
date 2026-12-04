@@ -10,8 +10,8 @@ import { db } from '../../db';
 import { navigate } from '../../lib/router';
 import { useAsync } from '../../lib/useAsync';
 import { useLiveQuery } from '../../lib/useLiveQuery';
-import { storageKey, type CardsConfig } from '../../modes/cards/config';
-import { isJoyo } from '../../modes/cards/deck';
+import { BLOCK_SIZE, storageKey, type CardsConfig } from '../../modes/cards/config';
+import { blockCount, frequencyBlock, isJoyo } from '../../modes/cards/deck';
 import { KANJI_CHAPTERS } from '../../modes/kanji-quiz/config';
 import { effectiveStage, isGolden } from '../../services/progress';
 import { getValue, setValue } from '../../services/settings';
@@ -25,7 +25,7 @@ export type Selection = number | 'joyo' | 'all';
 export type Sort = 'chapter' | 'freq' | 'strokes';
 interface Prefs { sel: Selection; sort: Sort; view: View; }
 const PREFS_KEY = 'kanjidex.prefs';
-const FREQ_BLOCK = 100;
+const selectionLabel = (sel: Selection) => (sel === 'all' ? 'Alle Kanji' : sel === 'joyo' ? 'Jōyō' : `N${sel}`);
 
 export interface Group { key: string; title: string; items: Kanji[]; }
 
@@ -47,13 +47,13 @@ export function buildGroups(kanji: Kanji[], levels: number[], sel: Selection, so
     return out;
   }
   if (sort === 'freq') {
-    const ranked = pool.filter((k) => k.freq).sort((a, b) => a.freq! - b.freq!);
-    for (let i = 0; i < ranked.length; i += FREQ_BLOCK) {
-      const items = ranked.slice(i, i + FREQ_BLOCK);
-      out.push({ key: `f${i}`, title: `Häufigste ${i + 1}–${i + items.length}`, items });
+    // The same blocks of 20 as in the flashcards ("Häufigkeits-Block"), so both always match.
+    for (let b = 1; b <= blockCount(pool.length); b++) {
+      const items = frequencyBlock(pool, b);
+      const from = (b - 1) * BLOCK_SIZE + 1;
+      const range = `${from}–${from + items.length - 1}`;
+      out.push({ key: `f${b}`, title: items.some((k) => k.freq) ? `Häufigste ${range}` : `Selten (ohne Häufigkeitsrang) ${range}`, items });
     }
-    const rest = pool.filter((k) => !k.freq).sort((a, b) => a.strokes - b.strokes);
-    if (rest.length) out.push({ key: 'f-rest', title: 'Ohne Häufigkeitsangabe (selten in Zeitungen)', items: rest });
     return out;
   }
   const byStrokes = new Map<number, Kanji[]>();
@@ -107,15 +107,15 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
     void setValue(PREFS_KEY, next);
   };
 
-  async function openCards() {
+  /** Whole selection, or one group (exactly its kanji, whatever the grouping) → flashcard setup. */
+  async function openCards(group?: Group) {
     const stored = await getValue<Partial<CardsConfig>>(storageKey('kanji'), {});
-    const source = prefs.sel === 'all' ? 'all' : prefs.sel === 'joyo' ? 'joyo' : 'levels';
-    await setValue(storageKey('kanji'), {
-      ...stored,
-      source,
-      ...(typeof prefs.sel === 'number' ? { levels: [prefs.sel] } : {}),
-      order: prefs.sort,
-    } satisfies Partial<CardsConfig>);
+    const patch: Partial<CardsConfig> = group
+      ? { source: 'custom', custom: { label: `${selectionLabel(prefs.sel)} · ${group.title}`, ids: group.items.map((k) => k.id) } }
+      : typeof prefs.sel === 'number'
+        ? { source: 'levels', levels: [prefs.sel] }
+        : { source: prefs.sel, block: 'all' };
+    await setValue(storageKey('kanji'), { ...stored, ...patch, order: prefs.sort } satisfies Partial<CardsConfig>);
     navigate('/kanji/cards');
   }
 
@@ -186,7 +186,7 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
             </ul>
           </>
         )}
-        <button class="btn kd-cards-btn" onClick={openCards} disabled={!ordered.length}>Als Lernkarten üben ({ordered.length})</button>
+        <button class="btn kd-cards-btn" onClick={() => openCards()} disabled={!ordered.length}>Alle {ordered.length} als Lernkarten</button>
       </div>
 
       {groups.map((g) => {
@@ -215,6 +215,7 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
                     </button>
                   );
                 })}
+                <button class="btn btn-small kd-group-cards" onClick={() => openCards(g)}>Diese {g.items.length} als Lernkarten</button>
               </div>
             )}
           </section>

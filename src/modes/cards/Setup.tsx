@@ -4,8 +4,8 @@ import { PageHeader, Segmented, Toggle } from '../../components/ui';
 import { effectiveStage } from '../../services/progress';
 import { setSetting, useSettings } from '../../services/settings';
 import type { Progress } from '../../types';
-import { chapterOpts, ROUND_SIZES, type CardKind, type CardMode, type CardOrder, type CardsConfig, type CardSource, type RoundSize } from './config';
-import { isJoyo, selectCards, type CardItem } from './deck';
+import { BLOCK_SIZE, chapterOpts, ROUND_SIZES, type CardKind, type CardMode, type CardOrder, type CardsConfig, type CardSource, type RoundSize } from './config';
+import { blockCount, frequencyBlock, isJoyo, selectCards, sourceItems, type CardItem } from './deck';
 
 /** Official number of Jōyō kanji (2010 list). */
 const JOYO_TOTAL = 2136;
@@ -61,6 +61,7 @@ export function Setup({ kind, items, levels, progress, initial, onStart, onBack 
         <Segmented<CardSource>
           label="Auswahl"
           options={[
+            ...(c.custom ? [{ value: 'custom' as const, label: 'Übersicht' }] : []),
             { value: 'chapter', label: 'Kapitel' },
             { value: 'levels', label: 'Level' },
             ...(kind === 'kanji' ? [{ value: 'joyo' as const, label: 'Jōyō' }, { value: 'all' as const, label: 'Alle' }] : []),
@@ -74,12 +75,18 @@ export function Setup({ kind, items, levels, progress, initial, onStart, onBack 
         {c.source === 'levels' && (
           <LevelChips items={items} levels={levels} progress={progress} value={c.levels} onChange={(l) => set({ levels: l })} />
         )}
+        {c.source === 'custom' && c.custom && (
+          <p class="small">Aus der Kanji-Übersicht: <strong>{c.custom.label}</strong> ({c.custom.ids.length} Kanji).</p>
+        )}
         {c.source === 'all' && <p class="small">Alle Kanji in kotodex: N5–N1 und die Jōyō-Kanji ohne JLPT-Level.</p>}
         {c.source === 'joyo' && (
           <p class="small">
             Die {JOYO_TOTAL} Jōyō-Kanji sind die amtlichen Kanji für den Alltag (Schule, Zeitung)
             {joyoCount < JOYO_TOTAL ? ` – ${joyoCount} davon sind in kotodex.` : ' – alle sind in kotodex, auch die ohne JLPT-Level.'}
           </p>
+        )}
+        {(c.source === 'joyo' || c.source === 'all') && (
+          <BlockPicker items={sourceItems(items, c.source)} progress={progress} value={c.block} onChange={(block) => set({ block })} />
         )}
       </div>
 
@@ -142,6 +149,42 @@ export function Setup({ kind, items, levels, progress, initial, onStart, onBack 
           <li>Am PC: Leertaste = aufdecken / weiter, ← → = blättern, 1 / 2 = Nochmal / Gewusst.</li>
         </ul>
       </details>
+    </div>
+  );
+}
+
+/** Frequency blocks of 20 (1 = the most frequent), like chapters – so "Jōyō" or "Alle" is not one endless stack. */
+function BlockPicker(props: { items: CardItem[]; progress: Map<string, Progress>; value: number | 'all'; onChange: (b: number | 'all') => void }) {
+  const { items, progress, value, onChange } = props;
+  const now = Date.now();
+  const learned = (list: CardItem[]) => list.filter((it) => effectiveStage(progress.get(it.id), now) >= 2).length;
+  const blocks = useMemo(() => Array.from({ length: blockCount(items.length) }, (_, i) => frequencyBlock(items, i + 1)), [items]);
+  return (
+    <div class="field">
+      <div class="field-label">Häufigkeits-Block (je {BLOCK_SIZE}, die häufigsten zuerst)</div>
+      <div class="chapter-grid" role="radiogroup" aria-label="Häufigkeits-Block">
+        <button role="radio" aria-checked={value === 'all'} class={`chapter all ${value === 'all' ? 'active' : ''}`} onClick={() => onChange('all')}>
+          <strong>Alle</strong>
+          <span>{learned(items)} / {items.length}</span>
+        </button>
+        {blocks.map((list, i) => {
+          const done = learned(list);
+          return (
+            <button
+              key={i}
+              role="radio"
+              aria-checked={value === i + 1}
+              aria-label={`Block ${i + 1}: Platz ${i * BLOCK_SIZE + 1} bis ${i * BLOCK_SIZE + list.length}, ${done} von ${list.length} gelernt`}
+              class={`chapter ${value === i + 1 ? 'active' : ''} ${done === list.length ? 'complete' : ''}`}
+              onClick={() => onChange(i + 1)}
+            >
+              <strong>{i + 1}</strong>
+              <span>{done}/{list.length}</span>
+              <i style={{ transform: `scaleX(${done / list.length})` }} aria-hidden="true" />
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

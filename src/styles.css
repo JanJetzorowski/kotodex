@@ -852,6 +852,7 @@ button { font: inherit; color: inherit; }
 .kd-nav .btn { min-width: 84px; min-height: 44px; font-size: 16px; }
 .kd-nav .jp { font-size: 20px; margin: 0 6px; }
 .kd-cards-btn { width: 100%; margin-top: 12px; }
+.kd-group-cards { grid-column: 1 / -1; width: 100%; margin-top: 4px; min-height: 44px; }
 /* "On ニチ・ジツ  Kun ひ・～び" in one line (quiz options, lists) */
 .kr-inline { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
 .kr-tag { display: inline-block; margin-right: 5px; padding: 0 5px; border-radius: 4px; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 700; vertical-align: 2px; }

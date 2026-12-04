@@ -138,7 +138,7 @@ try {
   await c.shot(S('09-setup-levels'), true);
   await click('Jōyō');
   await sleep(200);
-  check('Jōyō: all 2136 cards', (await text('.ks-setup-info'))?.startsWith('2136 Karten'), await text('.ks-setup-info'));
+  check('Jōyō: first frequency block = 20 cards', (await text('.ks-setup-info'))?.startsWith('20 Karten'), await text('.ks-setup-info'));
 
   // ---- Words ----
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/words' });

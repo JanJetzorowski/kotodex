@@ -38,7 +38,7 @@ try {
 
   await seg('Häufigkeit');
   await sleep(250);
-  check('sorted by frequency: 日 first', JSON.stringify(await titles()) === '["Häufigste 1–79"]' && (await text('.kd-cell .kd-cell-char')) === '日', JSON.stringify(await titles()));
+  check('sorted by frequency: blocks of 20, 日 first', JSON.stringify(await titles()) === '["Häufigste 1–20","Häufigste 21–40","Häufigste 41–60","Häufigste 61–79"]' && (await text('.kd-cell .kd-cell-char')) === '日', JSON.stringify(await titles()));
   await seg('Striche');
   await sleep(250);
   check('sorted by strokes: "1 Strich" group with 一', (await titles())[0] === '1 Strich' && (await text('.kd-cell .kd-cell-char')) === '一', (await titles()).slice(0, 3).join(', '));
@@ -103,6 +103,30 @@ try {
   const active = await q(`[...document.querySelectorAll('.segmented button.active')].map((b) => b.textContent.trim()).join()`);
   check('cards setup: Jōyō + Häufigkeit preselected', active.includes('Jōyō') && active.includes('Häufigkeit'), active);
   await c.shot(S('04-cards-setup'));
+
+  // One group of the overview → exactly its kanji
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/dex/kanji' });
+  await waitFor(`document.querySelector('.kd-group-cards')`);
+  check('group button under the open block', (await text('.kd-group-cards')) === 'Diese 20 als Lernkarten', await text('.kd-group-cards'));
+  await q(`document.querySelector('.kd-group-cards').click()`);
+  await waitFor(`document.querySelector('.ks-setup')`);
+  const from = await q(`[...document.querySelectorAll('.ks-setup p.small')].find((p) => p.textContent.includes('Aus der Kanji-Übersicht'))?.innerText ?? ''`);
+  const activeNow = await q(`[...document.querySelectorAll('.segmented button.active')].map((b) => b.textContent.trim()).join()`);
+  check('group → flashcards with exactly that group', (await text('.ks-setup-info'))?.startsWith('20 Karten') && activeNow.includes('Übersicht') && from.includes('Jōyō · Häufigste 1–20'), `${await text('.ks-setup-info')} | ${from}`);
+  await c.shot(S('05-cards-from-group'));
+
+  // Frequency blocks in the flashcard setup
+  await seg('Jōyō');
+  await sleep(250);
+  const blocks = await q(`document.querySelectorAll('.ks-setup .chapter-grid .chapter:not(.all)').length`);
+  check('Jōyō in flashcards: 107 frequency blocks', blocks === 107, String(blocks));
+  await q(`[...document.querySelectorAll('.ks-setup .chapter-grid .chapter:not(.all)')].find((b) => b.querySelector('strong').textContent === '2').click()`);
+  await sleep(200);
+  check('block 2 → 20 cards', (await text('.ks-setup-info'))?.startsWith('20 Karten'), await text('.ks-setup-info'));
+  await q(`document.querySelector('.ks-setup .chapter-grid .chapter.all').click()`);
+  await sleep(200);
+  check('"Alle" → 2136 cards', (await text('.ks-setup-info'))?.startsWith('2136 Karten'), await text('.ks-setup-info'));
+  await c.shot(S('06-cards-blocks'), true);
   c.close();
 } catch (e) {
   problems.push('SCRIPT ' + e.stack);

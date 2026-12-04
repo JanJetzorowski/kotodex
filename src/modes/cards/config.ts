@@ -4,8 +4,11 @@ import { KANJI_CHAPTERS } from '../kanji-quiz/config';
 export type CardKind = 'kanji' | 'word';
 /** browse = get to know the cards (no rating) · review = self-assessment that feeds the Dex. */
 export type CardMode = 'browse' | 'review';
-/** chapter = one chapter (or a whole level) · levels = several JLPT levels · joyo = all Jōyō kanji · all = every kanji (kanji only). */
-export type CardSource = 'chapter' | 'levels' | 'joyo' | 'all';
+/**
+ * chapter = one chapter (or a whole level) · levels = several JLPT levels · joyo = Jōyō kanji · all = every kanji
+ * (joyo/all: optionally one frequency block of 20) · custom = a group picked in the Kanji-Übersicht.
+ */
+export type CardSource = 'chapter' | 'levels' | 'joyo' | 'all' | 'custom';
 /** freq = KANJIDIC2 newspaper frequency · strokes = stroke count (both kanji only) · chapter = level + chapter order · shuffle = random. */
 export type CardOrder = 'freq' | 'strokes' | 'chapter' | 'shuffle';
 /** Cards per review round; 0 = all of the selection. */
@@ -21,7 +24,15 @@ export interface CardsConfig {
   roundSize: RoundSize;
   /** Browse: show the back right away instead of tapping each part. */
   revealAll: boolean;
+  /** joyo/all: frequency block (1 = the 20 most frequent, 2 = the next 20 …) or the whole selection. */
+  block: number | 'all';
+  /** source custom: the items of one group of the Kanji-Übersicht, in its order. */
+  custom?: { label: string; ids: string[] };
 }
+
+/** Size of a frequency block – the same as a kanji chapter. */
+export const BLOCK_SIZE = 20;
+export const blockLabel = (b: number) => `Häufigste ${(b - 1) * BLOCK_SIZE + 1}–${b * BLOCK_SIZE}`;
 
 export const ROUND_SIZES: RoundSize[] = [10, 20, 50, 0];
 
@@ -34,6 +45,7 @@ export function defaultConfig(kind: CardKind): CardsConfig {
     order: kind === 'kanji' ? 'freq' : 'chapter',
     roundSize: 20,
     revealAll: false,
+    block: 1,
   };
 }
 
@@ -45,8 +57,11 @@ export const chapterOpts = (kind: CardKind): ChapterOpts => (kind === 'kanji' ? 
 export const MODE_LABEL: Record<CardMode, string> = { browse: 'Durchblättern', review: 'Wiederholen' };
 
 export function selectionLabel(c: CardsConfig): string {
-  if (c.source === 'joyo') return 'Jōyō-Kanji';
-  if (c.source === 'all') return 'Alle Kanji';
+  if (c.source === 'custom') return c.custom?.label ?? 'Auswahl aus der Übersicht';
+  if (c.source === 'joyo' || c.source === 'all') {
+    const base = c.source === 'joyo' ? 'Jōyō-Kanji' : 'Alle Kanji';
+    return c.block === 'all' ? base : `${base} · ${blockLabel(c.block)}`;
+  }
   if (c.source === 'levels') return [...c.levels].sort((a, b) => b - a).map((l) => `N${l}`).join(' + ');
   return scopeLabel(c.scope);
 }

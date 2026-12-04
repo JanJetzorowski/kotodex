@@ -3,19 +3,44 @@
 import { chaptersFor, normalizeScope, wordsInScope, type Leveled } from '../../data/chapters';
 import { byUrgency } from '../../services/selection';
 import type { Progress } from '../../types';
-import { chapterOpts, defaultConfig, ROUND_SIZES, type CardKind, type CardOrder, type CardsConfig, type RoundSize } from './config';
+import { BLOCK_SIZE, chapterOpts, defaultConfig, ROUND_SIZES, type CardKind, type CardOrder, type CardsConfig, type RoundSize } from './config';
 
 export interface CardItem extends Leveled { freq?: number; grade?: number; strokes?: number; }
 
 /** Jōyō kanji = KANJIDIC2 grade 1–8 (grade 9/10 are name kanji). */
 export const isJoyo = (it: CardItem) => !!it.grade && it.grade <= 8;
 
+/** Most frequent first (KANJIDIC2 newspaper rank); kanji without a rank last, fewest strokes first. */
+export function freqOrder<T extends CardItem>(items: T[]): T[] {
+  const ranked = items.filter((it) => it.freq).sort((a, b) => a.freq! - b.freq!);
+  const rest = items.filter((it) => !it.freq).sort((a, b) => (a.strokes ?? 0) - (b.strokes ?? 0) || a.id.localeCompare(b.id));
+  return [...ranked, ...rest];
+}
+
+/** Number of frequency blocks of a selection. */
+export const blockCount = (n: number) => Math.ceil(n / BLOCK_SIZE);
+
+/** The items of frequency block b (1-based) of a selection. */
+export const frequencyBlock = <T extends CardItem>(items: T[], b: number): T[] => freqOrder(items).slice((b - 1) * BLOCK_SIZE, b * BLOCK_SIZE);
+
+/** joyo/all before a block is chosen. */
+export function sourceItems<T extends CardItem>(items: T[], source: 'joyo' | 'all'): T[] {
+  return source === 'joyo' ? items.filter(isJoyo) : items.slice();
+}
+
 export function selectCards<T extends CardItem>(items: T[], c: CardsConfig, kind: CardKind): T[] {
   switch (c.source) {
     case 'chapter': return wordsInScope(items, c.scope, chapterOpts(kind));
     case 'levels': return items.filter((it) => it.jlpt !== undefined && c.levels.includes(it.jlpt));
-    case 'joyo': return items.filter(isJoyo);
-    case 'all': return items.slice();
+    case 'joyo':
+    case 'all': {
+      const base = sourceItems(items, c.source);
+      return c.block === 'all' ? base : frequencyBlock(base, c.block);
+    }
+    case 'custom': {
+      const byId = new Map(items.map((it) => [it.id, it]));
+      return (c.custom?.ids ?? []).map((id) => byId.get(id)).filter((it): it is T => !!it);
+    }
   }
 }
 
@@ -63,14 +88,19 @@ export function normalizeConfig(stored: Partial<CardsConfig>, items: CardItem[],
   const d = defaultConfig(kind);
   const c = { ...d, ...stored };
   const levelsOk = (c.levels ?? []).filter((l) => levels.includes(l));
+  const custom = c.custom && typeof c.custom.label === 'string' && Array.isArray(c.custom.ids) && c.custom.ids.length ? c.custom : undefined;
+  const source = c.source === 'levels' || ((c.source === 'joyo' || c.source === 'all') && kind === 'kanji') || (c.source === 'custom' && custom) ? c.source : 'chapter';
+  const blocks = source === 'joyo' || source === 'all' ? blockCount(sourceItems(items, source).length) : 0;
   return {
     mode: c.mode === 'review' ? 'review' : 'browse',
-    source: c.source === 'levels' || ((c.source === 'joyo' || c.source === 'all') && kind === 'kanji') ? c.source : 'chapter',
+    source,
     scope: normalizeScope(c.scope ?? d.scope, items, levels, chapterOpts(kind)),
     levels: levelsOk.length ? levelsOk : [levels[0]],
     order: c.order === 'shuffle' || c.order === 'chapter' || ((c.order === 'freq' || c.order === 'strokes') && kind === 'kanji') ? c.order : d.order,
     roundSize: ROUND_SIZES.includes(c.roundSize) ? c.roundSize : d.roundSize,
     revealAll: !!c.revealAll,
+    block: c.block === 'all' || (Number.isInteger(c.block) && c.block >= 1 && c.block <= Math.max(1, blocks)) ? c.block : 1,
+    ...(custom ? { custom } : {}),
   };
 }
 
