@@ -43,7 +43,7 @@ try {
   let prev = await answer(true);
   await waitNext(prev);
   prev = await answer(false);
-  check('wrong → solution with readings + examples', !!(await q(`document.querySelector('.kq-solution-kanji')`)) && (await text('.kq-solution-text'))?.includes('/'), (await text('.kq-solution-text'))?.slice(0, 120));
+  check('wrong → solution with readings + examples', !!(await q(`document.querySelector('.kq-solution-kanji')`)) && (await q(`document.querySelectorAll('.kq-solution-text .kr-tag').length`)) >= 1, (await text('.kq-solution-text'))?.slice(0, 120));
   await c.shot(`${shotsDir}/${scheme}-kanji-03-wrong.png`);
   await enter();
   const seen = new Set([prev]);

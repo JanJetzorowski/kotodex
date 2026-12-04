@@ -46,7 +46,7 @@ try {
   await q(`document.querySelector('a.mode-card[href="#/kanji/cards"]').click()`);
   await sleep(1200);
   check('setup: browse + chapter 1 of N5 = 20 cards', (await text('.ks-setup-info'))?.startsWith('20 Karten'), await text('.ks-setup-info'));
-  check('setup: kanji order options', (await q(`[...document.querySelectorAll('.segmented')].map((s) => s.innerText.replace(/\\s+/g, ' ')).join(' | ')`)).includes('Häufigkeit Kapitel Gemischt'));
+  check('setup: kanji order options', (await q(`[...document.querySelectorAll('.segmented')].map((s) => s.innerText.replace(/\\s+/g, ' ')).join(' | ')`)).includes('Häufigkeit Striche Kapitel Gemischt'));
   await c.shot(S('01-setup'), true);
 
   // ---- Browse ----
@@ -138,7 +138,7 @@ try {
   await c.shot(S('09-setup-levels'), true);
   await click('Jōyō');
   await sleep(200);
-  check('Jōyō: 1964 cards', (await text('.ks-setup-info'))?.startsWith('1964 Karten'), await text('.ks-setup-info'));
+  check('Jōyō: all 2136 cards', (await text('.ks-setup-info'))?.startsWith('2136 Karten'), await text('.ks-setup-info'));
 
   // ---- Words ----
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/words' });

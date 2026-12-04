@@ -31,6 +31,10 @@ describe('selectCards', () => {
     expect(selectCards(items, cfg({ source: 'levels', levels: [4] }), 'kanji')).toHaveLength(20);
   });
 
+  it('all: every item', () => {
+    expect(selectCards(items, cfg({ source: 'all' }), 'kanji')).toHaveLength(45);
+  });
+
   it('joyo: grade 1–8 only', () => {
     const joyo = selectCards(items, cfg({ source: 'joyo' }), 'kanji');
     expect(joyo).toHaveLength(30);
@@ -57,6 +61,13 @@ describe('orderCards', () => {
     expect(ids(sorted.slice(0, 4))).toEqual(['k0', 'k25', 'k1', 'k26']);
     expect(ids(sorted.slice(-4))).toEqual(['k9', 'k19', 'k29', 'k39']);
     expect(sorted.filter((k) => k.freq !== undefined).every((k, i, a) => i === 0 || a[i - 1].freq! < k.freq!)).toBe(true);
+  });
+
+  it('strokes: fewest strokes first, ties by frequency', () => {
+    const withStrokes = items.map((k, i) => ({ ...k, strokes: (i % 3) + 1 }));
+    const sorted = orderCards(withStrokes, 'strokes', index);
+    expect(sorted.map((k) => k.strokes)).toEqual([...sorted.map((k) => k.strokes)].sort((a, b) => a - b));
+    expect(ids(sorted.slice(0, 3))).toEqual(['k0', 'k27', 'k3']); // 1 stroke: k0 (freq 1), k27 (freq 6), k3 (freq 7)
   });
 
   it('shuffle: same cards, other order', () => {
@@ -89,7 +100,7 @@ describe('reviewDeck', () => {
 
 describe('normalizeConfig', () => {
   it('drops kanji-only options for words and unknown levels', () => {
-    const c = normalizeConfig({ source: 'joyo', order: 'freq', levels: [3], roundSize: 7 as never }, items, levels, 'word');
+    const c = normalizeConfig({ source: 'joyo', order: 'strokes', levels: [3], roundSize: 7 as never }, items, levels, 'word');
     expect(c.source).toBe('chapter');
     expect(c.order).toBe('chapter');
     expect(c.levels).toEqual([5]);

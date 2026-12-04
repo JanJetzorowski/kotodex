@@ -1,22 +1,68 @@
+// Kanjidex / Kanji-Übersicht: every kanji as a grid (kanji + meaning, coloured by Dex stage or error rate),
+// by JLPT level, all Jōyō kanji or all kanji; grouped by chapter, frequency or stroke count.
+// Tap → detail sheet with previous/next in the current order; "Lernkarten" starts the selection as flashcards.
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { ErrorBox, Loading, Segmented } from '../../components/ui';
 import { chaptersFor } from '../../data/chapters';
 import { loadAllKanji } from '../../data/kanji';
 import { loadAllWords } from '../../data/words';
 import { db } from '../../db';
+import { navigate } from '../../lib/router';
 import { useAsync } from '../../lib/useAsync';
 import { useLiveQuery } from '../../lib/useLiveQuery';
+import { storageKey, type CardsConfig } from '../../modes/cards/config';
+import { isJoyo } from '../../modes/cards/deck';
+import { KANJI_CHAPTERS } from '../../modes/kanji-quiz/config';
 import { effectiveStage, isGolden } from '../../services/progress';
 import { getValue, setValue } from '../../services/settings';
 import type { Kanji, Progress, Stage, Word } from '../../types';
-import { KANJI_CHAPTERS } from '../../modes/kanji-quiz/config';
 import { HEAT_LABELS, percent, STAGE_NAMES } from '../kanadex/labels';
 import { heatBucket } from '../kanadex/layout';
 import { KanjiDetail } from './KanjiDetail';
 
 type View = 'dex' | 'heat';
-interface Prefs { level: number; view: View; }
+export type Selection = number | 'joyo' | 'all';
+export type Sort = 'chapter' | 'freq' | 'strokes';
+interface Prefs { sel: Selection; sort: Sort; view: View; }
 const PREFS_KEY = 'kanjidex.prefs';
+const FREQ_BLOCK = 100;
+
+export interface Group { key: string; title: string; items: Kanji[]; }
+
+/** Groups shown as collapsible sections, in display order (also the order for previous/next). */
+export function buildGroups(kanji: Kanji[], levels: number[], sel: Selection, sort: Sort): Group[] {
+  const pool = sel === 'all' ? kanji : sel === 'joyo' ? kanji.filter(isJoyo) : kanji.filter((k) => k.jlpt === sel);
+  const out: Group[] = [];
+  if (sort === 'chapter') {
+    for (const l of typeof sel === 'number' ? [sel] : levels) {
+      for (const c of chaptersFor(kanji, l, KANJI_CHAPTERS)) {
+        const items = sel === 'joyo' ? c.words.filter(isJoyo) : c.words;
+        if (items.length) out.push({ key: `c${l}-${c.index}`, title: typeof sel === 'number' ? `Kapitel ${c.index}` : `N${l} · Kapitel ${c.index}`, items });
+      }
+    }
+    const extra = pool.filter((k) => !k.jlpt); // file order = most frequent first
+    for (let i = 0; i < extra.length; i += KANJI_CHAPTERS.size) {
+      out.push({ key: `x${i}`, title: `Ohne JLPT-Level · Teil ${i / KANJI_CHAPTERS.size + 1}`, items: extra.slice(i, i + KANJI_CHAPTERS.size) });
+    }
+    return out;
+  }
+  if (sort === 'freq') {
+    const ranked = pool.filter((k) => k.freq).sort((a, b) => a.freq! - b.freq!);
+    for (let i = 0; i < ranked.length; i += FREQ_BLOCK) {
+      const items = ranked.slice(i, i + FREQ_BLOCK);
+      out.push({ key: `f${i}`, title: `Häufigste ${i + 1}–${i + items.length}`, items });
+    }
+    const rest = pool.filter((k) => !k.freq).sort((a, b) => a.strokes - b.strokes);
+    if (rest.length) out.push({ key: 'f-rest', title: 'Ohne Häufigkeitsangabe (selten in Zeitungen)', items: rest });
+    return out;
+  }
+  const byStrokes = new Map<number, Kanji[]>();
+  for (const k of pool) byStrokes.set(k.strokes, [...(byStrokes.get(k.strokes) ?? []), k]);
+  for (const n of [...byStrokes.keys()].sort((a, b) => a - b)) {
+    out.push({ key: `s${n}`, title: `${n} ${n === 1 ? 'Strich' : 'Striche'}`, items: byStrokes.get(n)!.sort((a, b) => (a.freq ?? 1e9) - (b.freq ?? 1e9)) });
+  }
+  return out;
+}
 
 export function KanjidexPage({ focus }: { focus?: string }) {
   const data = useAsync(async () => {
@@ -32,49 +78,79 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
   const kanjiByChar = useMemo(() => new Map(kanji.map((k) => [k.char, k])), [kanji]);
   const wordsById = useMemo(() => new Map(words.map((w) => [w.id, w])), [words]);
   const focused = focus ? kanjiByChar.get(focus) : undefined;
-  const [prefs, setPrefs] = useState<Prefs>({ level: focused?.jlpt ?? levels[0], view: 'dex' });
-  const [open, setOpen] = useState<Set<number>>(new Set([1]));
+  const [prefs, setPrefs] = useState<Prefs>({ sel: focused ? (focused.jlpt ?? (isJoyo(focused) ? 'joyo' : 'all')) : levels[0], sort: 'chapter', view: 'dex' });
   const [selected, setSelected] = useState<Kanji | null>(focused ?? null);
   const rows = useLiveQuery(() => db.progress.where('type').equals('kanji').toArray(), [], [] as Progress[]);
   const progress = useMemo(() => new Map(rows.map((p) => [p.itemId, p])), [rows]);
   const now = Date.now();
 
+  const groups = useMemo(() => buildGroups(kanji, levels, prefs.sel, prefs.sort), [kanji, levels, prefs.sel, prefs.sort]);
+  const ordered = useMemo(() => groups.flatMap((g) => g.items), [groups]);
+  const [open, setOpen] = useState<Set<string>>(new Set());
+  // First group open; with a deep link the group of the focused kanji.
   useEffect(() => {
-    if (focused) return; // a deep link decides the level
-    getValue<Partial<Prefs>>(PREFS_KEY, {}).then((p) => setPrefs((cur) => {
-      const next = { ...cur, ...p };
-      return levels.includes(next.level) ? next : { ...next, level: levels[0] };
+    const target = focused ? groups.find((g) => g.items.includes(focused)) : undefined;
+    setOpen(new Set([(target ?? groups[0])?.key].filter(Boolean) as string[]));
+  }, [groups]);
+
+  useEffect(() => {
+    if (focused) return; // a deep link decides the selection
+    getValue<Partial<Prefs> & { level?: number }>(PREFS_KEY, {}).then((p) => setPrefs((cur) => {
+      const sel = p.sel ?? p.level ?? cur.sel; // older versions stored { level }
+      const valid = typeof sel === 'number' ? levels.includes(sel) : sel === 'all' || sel === 'joyo';
+      return { sel: valid ? sel : levels[0], sort: p.sort ?? cur.sort, view: p.view ?? cur.view };
     }));
   }, []);
   const update = (patch: Partial<Prefs>) => {
     const next = { ...prefs, ...patch };
     setPrefs(next);
     void setValue(PREFS_KEY, next);
-    if (patch.level !== undefined) setOpen(new Set([1]));
   };
 
-  const chapters = chaptersFor(kanji, prefs.level, KANJI_CHAPTERS);
-  const all = chapters.flatMap((c) => c.words);
+  async function openCards() {
+    const stored = await getValue<Partial<CardsConfig>>(storageKey('kanji'), {});
+    const source = prefs.sel === 'all' ? 'all' : prefs.sel === 'joyo' ? 'joyo' : 'levels';
+    await setValue(storageKey('kanji'), {
+      ...stored,
+      source,
+      ...(typeof prefs.sel === 'number' ? { levels: [prefs.sel] } : {}),
+      order: prefs.sort,
+    } satisfies Partial<CardsConfig>);
+    navigate('/kanji/cards');
+  }
+
   const counts: Record<Stage, number> = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0 };
   let seen = 0;
   let wrong = 0;
-  for (const k of all) {
+  for (const k of ordered) {
     const p = progress.get(k.id);
     counts[effectiveStage(p, now)]++;
     seen += p?.seen ?? 0;
     wrong += p?.wrong ?? 0;
   }
   const order: Stage[] = [4, 3, 2, 1];
-  const toggle = (i: number) => setOpen((cur) => {
+  const toggle = (key: string) => setOpen((cur) => {
     const next = new Set(cur);
-    if (next.has(i)) next.delete(i); else next.add(i);
+    if (next.has(key)) next.delete(key); else next.add(key);
     return next;
   });
+  const pos = selected ? ordered.indexOf(selected) : -1;
 
   return (
     <>
       <div class="dex-controls">
-        <Segmented<number> options={levels.map((l) => ({ value: l, label: `N${l}` }))} value={prefs.level} onChange={(level) => update({ level })} />
+        <Segmented<Selection>
+          label="Auswahl"
+          options={[...levels.map((l) => ({ value: l, label: `N${l}` })), { value: 'joyo' as const, label: 'Jōyō' }, { value: 'all' as const, label: 'Alle' }]}
+          value={prefs.sel}
+          onChange={(sel) => update({ sel })}
+        />
+        <Segmented<Sort>
+          label="Sortierung"
+          options={[{ value: 'chapter', label: 'Kapitel' }, { value: 'freq', label: 'Häufigkeit' }, { value: 'strokes', label: 'Striche' }]}
+          value={prefs.sort}
+          onChange={(sort) => update({ sort })}
+        />
         <Segmented<View>
           options={[{ value: 'dex', label: 'Dex-Stufen' }, { value: 'heat', label: 'Fehler-Heatmap' }]}
           value={prefs.view}
@@ -86,7 +162,7 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
         {prefs.view === 'dex' ? (
           <>
             <div class="dex-summary-head">
-              <span><strong>{all.length - counts[0]}</strong> / {all.length} gesammelt</span>
+              <span><strong>{ordered.length - counts[0]}</strong> / {ordered.length} gesammelt</span>
               <span class="muted">{counts[2] + counts[3] + counts[4]} gelernt</span>
             </div>
             <div class="dex-bar" role="img" aria-label={order.map((s) => `${STAGE_NAMES[s]}: ${counts[s]}`).join(', ') + `, neu: ${counts[0]}`}>
@@ -102,7 +178,7 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
           <>
             <div class="dex-summary-head">
               <span>Fehlerquote gesamt <strong>{percent(wrong, seen)}</strong></span>
-              <span class="muted">{all.length - counts[0]} / {all.length} geübt</span>
+              <span class="muted">{ordered.length - counts[0]} / {ordered.length} geübt</span>
             </div>
             <ul class="dex-legend">
               <li><span class="dex-swatch heat-none" aria-hidden="true" />nicht geübt</li>
@@ -110,22 +186,23 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
             </ul>
           </>
         )}
+        <button class="btn kd-cards-btn" onClick={openCards} disabled={!ordered.length}>Als Lernkarten üben ({ordered.length})</button>
       </div>
 
-      {chapters.map((c) => {
-        const learned = c.words.filter((k) => effectiveStage(progress.get(k.id), now) >= 2).length;
-        const isOpen = open.has(c.index);
+      {groups.map((g) => {
+        const learned = g.items.filter((k) => effectiveStage(progress.get(k.id), now) >= 2).length;
+        const isOpen = open.has(g.key);
         return (
-          <section class="wd-chapter" key={`${prefs.level}-${c.index}`}>
-            <button class="wd-chapter-head" aria-expanded={isOpen} onClick={() => toggle(c.index)}>
+          <section class="wd-chapter" key={g.key}>
+            <button class="wd-chapter-head" aria-expanded={isOpen} onClick={() => toggle(g.key)}>
               <span class="wd-chevron" aria-hidden="true">{isOpen ? '▾' : '▸'}</span>
-              <strong>Kapitel {c.index}</strong>
-              <span class="level-bar" aria-hidden="true"><i style={{ transform: `scaleX(${learned / c.words.length})` }} /></span>
-              <span class="small muted">{learned} / {c.words.length}</span>
+              <strong>{g.title}</strong>
+              <span class="level-bar" aria-hidden="true"><i style={{ transform: `scaleX(${learned / g.items.length})` }} /></span>
+              <span class="small muted">{learned} / {g.items.length}</span>
             </button>
             {isOpen && (
               <div class="dex-grid cols-5 kd-grid">
-                {c.words.map((k) => {
+                {g.items.map((k) => {
                   const p = progress.get(k.id);
                   const stage = effectiveStage(p, now);
                   const golden = isGolden(p, now);
@@ -145,7 +222,15 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
       })}
 
       {selected && (
-        <KanjiDetail k={selected} kanjiByChar={kanjiByChar} wordsById={wordsById} progress={progress.get(selected.id)} onSelect={setSelected} onClose={() => setSelected(null)} />
+        <KanjiDetail
+          k={selected}
+          kanjiByChar={kanjiByChar}
+          wordsById={wordsById}
+          progress={progress.get(selected.id)}
+          nav={pos >= 0 ? { index: pos, total: ordered.length, prev: ordered[pos - 1], next: ordered[pos + 1] } : undefined}
+          onSelect={setSelected}
+          onClose={() => setSelected(null)}
+        />
       )}
     </>
   );

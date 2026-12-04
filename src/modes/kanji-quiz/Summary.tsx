@@ -1,5 +1,5 @@
 import { scopeLabel } from '../../data/chapters';
-import { readingsText } from '../../data/kanji';
+import { KanjiReadingsInline } from '../../components/KanjiReadings';
 import { kanjiMeaningDe, kanjiMeaningEn } from '../../data/kanjiMeaning';
 import type { Word } from '../../types';
 import { DIRECTION_LABEL, type KanjiQuizConfig } from './config';
@@ -46,7 +46,7 @@ export function Summary({ config, stats: s, onAgain, onSetup, onExit }: Props) {
           {missed.map((k) => (
             <li key={k.id}>
               <span class="kw-list-word jp" lang="ja">{k.char}</span>
-              <span class="muted small">{readingsText(k)} · {kanjiMeaningDe(k, 2) ?? kanjiMeaningEn(k, 2)}</span>
+              <span class="muted small"><KanjiReadingsInline k={k} /> · {kanjiMeaningDe(k, 2) ?? kanjiMeaningEn(k, 2)}</span>
             </li>
           ))}
         </ul>

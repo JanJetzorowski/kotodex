@@ -1,4 +1,4 @@
-import { readingsText } from '../../data/kanji';
+import { KanjiReadingsInline } from '../../components/KanjiReadings';
 import { kanjiMeaningDe, kanjiMeaningEn } from '../../data/kanjiMeaning';
 import { primaryDe, primaryEn } from '../../data/wordMeaning';
 import { Headword } from '../../pages/dictionary/Ruby';
@@ -84,7 +84,7 @@ function KanjiRow({ k }: { k: Kanji }) {
   return (
     <li>
       <span class="kw-list-word jp" lang="ja">{k.char}</span>
-      <span class="muted small"><span class="jp" lang="ja">{readingsText(k)}</span> · {kanjiMeaningDe(k, 2) ?? kanjiMeaningEn(k, 2)}</span>
+      <span class="muted small"><KanjiReadingsInline k={k} /> · {kanjiMeaningDe(k, 2) ?? kanjiMeaningEn(k, 2)}</span>
     </li>
   );
 }

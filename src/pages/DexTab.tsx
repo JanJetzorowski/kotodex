@@ -8,7 +8,7 @@ type Sub = 'kana' | 'words' | 'kanji';
 const TITLES: Record<Sub, [string, string]> = {
   kana: ['Kanadex', 'Deine Kana-Sammlung. Antippen für Details.'],
   words: ['Wörterdex', 'Deine Vokabel-Sammlung, nach Kapiteln. Antippen für Details.'],
-  kanji: ['Kanjidex', 'Deine Kanji-Sammlung, nach Kapiteln. Antippen für Details.'],
+  kanji: ['Kanjidex', 'Alle Kanji – nach Kapitel, Häufigkeit oder Strichzahl. Antippen für Details.'],
 };
 
 export function DexTab({ route }: { route: string }) {

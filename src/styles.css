@@ -848,6 +848,18 @@ button { font: inherit; color: inherit; }
 .kd-part { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0 8px; border-radius: 10px; background: var(--surface-2); font-size: 24px; border: 0; color: var(--text); }
 .kd-part.link { border: 1px solid var(--accent); cursor: pointer; }
 .kd-examples { padding: 0; }
+.kd-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 4px; }
+.kd-nav .btn { min-width: 84px; min-height: 44px; font-size: 16px; }
+.kd-nav .jp { font-size: 20px; margin: 0 6px; }
+.kd-cards-btn { width: 100%; margin-top: 12px; }
+/* "On ニチ・ジツ  Kun ひ・～び" in one line (quiz options, lists) */
+.kr-inline { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.kr-tag { display: inline-block; margin-right: 5px; padding: 0 5px; border-radius: 4px; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 700; vertical-align: 2px; }
+/* which reading an example word uses */
+.er-tag { display: inline-flex; align-items: baseline; gap: 5px; margin-top: 3px; padding: 1px 8px; border-radius: 999px; font-size: 12px; background: var(--surface-2); color: var(--text); }
+.er-tag b { font-size: 10px; letter-spacing: 0.03em; color: var(--muted); }
+.er-tag .jp { font-size: 14px; }
+.er-special { background: color-mix(in srgb, var(--gold) 22%, var(--surface)); }
 .word-kanji { padding: 0; }
 .word-kanji a { text-decoration: none; color: var(--accent); font-size: 28px; min-width: 44px; text-align: center; }
 

@@ -1,7 +1,8 @@
 // One flashcard: the front shows only the kanji / word; meaning, reading and examples
 // are revealed one by one (or all at once by tapping the front).
 import { toRomaji } from 'wanakana';
-import { formatKun, readingsText } from '../../data/kanji';
+import { ExampleReadingTag, KanjiReadings } from '../../components/KanjiReadings';
+import { readingsText } from '../../data/kanji';
 import { kanjiMeaningDe, kanjiMeaningEn } from '../../data/kanjiMeaning';
 import { primaryDe, primaryDeTranslated, primaryEn } from '../../data/wordMeaning';
 import { speak } from '../../lib/speech';
@@ -58,7 +59,7 @@ export function Card({ kind, item, ctx, revealed, onReveal, pos, stage, isNew }:
         data-card={item.id}
       >
         <span class="fc-meta">
-          <span>{pos ? `N${pos.level} · Kapitel ${pos.chapter}` : item.jlpt ? `N${item.jlpt}` : ''}</span>
+          <span>{pos ? `N${pos.level} · Kapitel ${pos.chapter}` : item.jlpt ? `N${item.jlpt}` : kind === 'kanji' ? 'Jōyō (ohne JLPT-Level)' : ''}</span>
           {isNew ? <span class="wq-new fc-new">Neu</span> : stage !== undefined && stage > 0 ? <span>{STAGE_NAMES[stage]}</span> : null}
         </span>
         {kind === 'kanji'
@@ -112,40 +113,26 @@ function KanjiSection({ id, k, ctx }: { id: SectionId; k: Kanji; ctx: CardCtx })
       </>
     );
   }
-  if (id === 'reading') {
-    // Speak the reading itself, never the bare kanji (TTS would guess one of its readings).
-    const kun = [...new Map(k.kun.map((r) => [formatKun(r), r.replace(/[.-]/g, '')])).entries()];
-    if (!k.on.length && !kun.length) return <p class="small muted">Keine Lesungen in KANJIDIC2.</p>;
-    return (
-      <div class="fc-readings">
-        {k.on.length > 0 && (
-          <div class="fc-reading-row"><span class="pill">On</span>{k.on.map((r) => <ReadingChip key={r} label={r} say={r} ctx={ctx} />)}</div>
-        )}
-        {kun.length > 0 && (
-          <div class="fc-reading-row"><span class="pill">Kun</span>{kun.map(([label, say]) => <ReadingChip key={label} label={label} say={say} ctx={ctx} />)}</div>
-        )}
-      </div>
-    );
-  }
-  const examples = k.examples.map((wid) => ctx.wordsById.get(wid)).filter((w): w is Word => !!w).slice(0, 4);
+  if (id === 'reading') return <KanjiReadings k={k} speakable={ctx.canSpeak} />;
+  const examples = k.examples
+    .map((wid, i) => ({ w: ctx.wordsById.get(wid), i }))
+    .filter((x): x is { w: Word; i: number } => !!x.w)
+    .slice(0, 4);
   if (!examples.length) return <p class="small muted">Kommt in keinem Wort der JLPT-Listen vor.</p>;
   return (
     <ul class="fc-list">
-      {examples.map((w) => (
+      {examples.map(({ w, i }) => (
         <li key={w.id}>
           <span class="fc-list-word"><Headword w={w} /></span>
-          <span class="fc-list-text small">{primaryDe(w) ?? primaryEn(w)} <span class="muted">· N{w.jlpt}</span></span>
+          <span class="fc-list-text small">
+            {primaryDe(w) ?? primaryEn(w)} <span class="muted">· N{w.jlpt}</span>
+            <br /><ExampleReadingTag k={k} index={i} />
+          </span>
           <SpeakButton text={w.kana} label={`${w.kana} anhören`} ctx={ctx} />
         </li>
       ))}
     </ul>
   );
-}
-
-function ReadingChip({ label, say, ctx }: { label: string; say: string; ctx: CardCtx }) {
-  return ctx.canSpeak
-    ? <button class="fc-chip jp" lang="ja" onClick={() => speak(say)} aria-label={`${label} anhören`}>{label}<small aria-hidden="true">🔊</small></button>
-    : <span class="fc-chip jp" lang="ja">{label}</span>;
 }
 
 // ---------- Word ----------

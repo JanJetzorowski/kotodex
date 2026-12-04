@@ -5,7 +5,7 @@ import { byUrgency } from '../../services/selection';
 import type { Progress } from '../../types';
 import { chapterOpts, defaultConfig, ROUND_SIZES, type CardKind, type CardOrder, type CardsConfig, type RoundSize } from './config';
 
-export interface CardItem extends Leveled { freq?: number; grade?: number; }
+export interface CardItem extends Leveled { freq?: number; grade?: number; strokes?: number; }
 
 /** Jōyō kanji = KANJIDIC2 grade 1–8 (grade 9/10 are name kanji). */
 export const isJoyo = (it: CardItem) => !!it.grade && it.grade <= 8;
@@ -15,6 +15,7 @@ export function selectCards<T extends CardItem>(items: T[], c: CardsConfig, kind
     case 'chapter': return wordsInScope(items, c.scope, chapterOpts(kind));
     case 'levels': return items.filter((it) => it.jlpt !== undefined && c.levels.includes(it.jlpt));
     case 'joyo': return items.filter(isJoyo);
+    case 'all': return items.slice();
   }
 }
 
@@ -45,6 +46,7 @@ export function orderCards<T extends CardItem>(cards: T[], order: CardOrder, ind
   }
   const rank = (it: T) => index.get(it.id)?.rank ?? Infinity;
   const freq = (it: T) => it.freq ?? Infinity; // kanji without a KANJIDIC2 frequency go last
+  if (order === 'strokes') return list.sort((a, b) => cmp(a.strokes ?? Infinity, b.strokes ?? Infinity) || cmp(freq(a), freq(b)) || cmp(rank(a), rank(b)));
   return list.sort((a, b) => (order === 'freq' ? cmp(freq(a), freq(b)) : 0) || cmp(rank(a), rank(b)));
 }
 
@@ -63,10 +65,10 @@ export function normalizeConfig(stored: Partial<CardsConfig>, items: CardItem[],
   const levelsOk = (c.levels ?? []).filter((l) => levels.includes(l));
   return {
     mode: c.mode === 'review' ? 'review' : 'browse',
-    source: c.source === 'levels' || (c.source === 'joyo' && kind === 'kanji') ? c.source : 'chapter',
+    source: c.source === 'levels' || ((c.source === 'joyo' || c.source === 'all') && kind === 'kanji') ? c.source : 'chapter',
     scope: normalizeScope(c.scope ?? d.scope, items, levels, chapterOpts(kind)),
     levels: levelsOk.length ? levelsOk : [levels[0]],
-    order: c.order === 'shuffle' || c.order === 'chapter' || (c.order === 'freq' && kind === 'kanji') ? c.order : d.order,
+    order: c.order === 'shuffle' || c.order === 'chapter' || ((c.order === 'freq' || c.order === 'strokes') && kind === 'kanji') ? c.order : d.order,
     roundSize: ROUND_SIZES.includes(c.roundSize) ? c.roundSize : d.roundSize,
     revealAll: !!c.revealAll,
   };

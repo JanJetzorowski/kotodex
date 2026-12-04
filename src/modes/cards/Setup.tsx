@@ -63,7 +63,7 @@ export function Setup({ kind, items, levels, progress, initial, onStart, onBack 
           options={[
             { value: 'chapter', label: 'Kapitel' },
             { value: 'levels', label: 'Level' },
-            ...(kind === 'kanji' ? [{ value: 'joyo' as const, label: 'Jōyō' }] : []),
+            ...(kind === 'kanji' ? [{ value: 'joyo' as const, label: 'Jōyō' }, { value: 'all' as const, label: 'Alle' }] : []),
           ]}
           value={c.source}
           onChange={(source) => set({ source })}
@@ -74,10 +74,11 @@ export function Setup({ kind, items, levels, progress, initial, onStart, onBack 
         {c.source === 'levels' && (
           <LevelChips items={items} levels={levels} progress={progress} value={c.levels} onChange={(l) => set({ levels: l })} />
         )}
+        {c.source === 'all' && <p class="small">Alle Kanji in kotodex: N5–N1 und die Jōyō-Kanji ohne JLPT-Level.</p>}
         {c.source === 'joyo' && (
           <p class="small">
-            Die Jōyō-Kanji sind die {JOYO_TOTAL} Kanji für den Alltag (Schule, Zeitung). {joyoCount} davon sind schon in kotodex,
-            die übrigen {JOYO_TOTAL - joyoCount} kommen mit der Kanji-Übersicht dazu.
+            Die {JOYO_TOTAL} Jōyō-Kanji sind die amtlichen Kanji für den Alltag (Schule, Zeitung)
+            {joyoCount < JOYO_TOTAL ? ` – ${joyoCount} davon sind in kotodex.` : ' – alle sind in kotodex, auch die ohne JLPT-Level.'}
           </p>
         )}
       </div>
@@ -88,7 +89,7 @@ export function Setup({ kind, items, levels, progress, initial, onStart, onBack 
             <Segmented<CardOrder>
               label="Reihenfolge"
               options={[
-                ...(kind === 'kanji' ? [{ value: 'freq' as const, label: 'Häufigkeit' }] : []),
+                ...(kind === 'kanji' ? [{ value: 'freq' as const, label: 'Häufigkeit' }, { value: 'strokes' as const, label: 'Striche' }] : []),
                 { value: 'chapter', label: 'Kapitel' },
                 { value: 'shuffle', label: 'Gemischt' },
               ]}

@@ -4,10 +4,10 @@ import { KANJI_CHAPTERS } from '../kanji-quiz/config';
 export type CardKind = 'kanji' | 'word';
 /** browse = get to know the cards (no rating) · review = self-assessment that feeds the Dex. */
 export type CardMode = 'browse' | 'review';
-/** chapter = one chapter (or a whole level) · levels = several JLPT levels · joyo = all Jōyō kanji in the data. */
-export type CardSource = 'chapter' | 'levels' | 'joyo';
-/** freq = KANJIDIC2 newspaper frequency (kanji only) · chapter = level + chapter order · shuffle = random. */
-export type CardOrder = 'freq' | 'chapter' | 'shuffle';
+/** chapter = one chapter (or a whole level) · levels = several JLPT levels · joyo = all Jōyō kanji · all = every kanji (kanji only). */
+export type CardSource = 'chapter' | 'levels' | 'joyo' | 'all';
+/** freq = KANJIDIC2 newspaper frequency · strokes = stroke count (both kanji only) · chapter = level + chapter order · shuffle = random. */
+export type CardOrder = 'freq' | 'strokes' | 'chapter' | 'shuffle';
 /** Cards per review round; 0 = all of the selection. */
 export type RoundSize = 10 | 20 | 50 | 0;
 
@@ -46,6 +46,7 @@ export const MODE_LABEL: Record<CardMode, string> = { browse: 'Durchblättern', 
 
 export function selectionLabel(c: CardsConfig): string {
   if (c.source === 'joyo') return 'Jōyō-Kanji';
+  if (c.source === 'all') return 'Alle Kanji';
   if (c.source === 'levels') return [...c.levels].sort((a, b) => b - a).map((l) => `N${l}`).join(' + ');
   return scopeLabel(c.scope);
 }

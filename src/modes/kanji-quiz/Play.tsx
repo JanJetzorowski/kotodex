@@ -1,6 +1,6 @@
 import { useEffect, useReducer, useRef } from 'preact/hooks';
 import { wordsInScope } from '../../data/chapters';
-import { readingsText } from '../../data/kanji';
+import { KanjiReadingsInline } from '../../components/KanjiReadings';
 import { kanjiConflict, kanjiGerman, kanjiMeaningDe, kanjiMeaningEn, kanjiSimilarity } from '../../data/kanjiMeaning';
 import { primaryDe, primaryEn } from '../../data/wordMeaning';
 import { sfx } from '../../lib/sound';
@@ -174,7 +174,7 @@ export function Play({ kanji, wordsById, progress, config, onEnd }: Props) {
             <span class="wq-key" aria-hidden="true">{i + 1}</span>
             {config.direction === 'k-m' && <KanjiMeaning k={k} wordsById={wordsById} />}
             {config.direction === 'm-k' && <span class="kq-option-kanji jp" lang="ja">{k.char}</span>}
-            {config.direction === 'k-r' && <span class="kq-reading jp" lang="ja">{readingsText(k)}</span>}
+            {config.direction === 'k-r' && <span class="kq-reading"><KanjiReadingsInline k={k} /></span>}
           </button>
         ))}
       </div>
@@ -184,7 +184,7 @@ export function Play({ kanji, wordsById, progress, config, onEnd }: Props) {
           <div class="wq-solution kq-solution">
             <span class="kq-solution-kanji jp" lang="ja">{q.target.char}</span>
             <span class="kq-solution-text">
-              <span class="jp small" lang="ja">{readingsText(q.target)}</span>
+              <span class="small"><KanjiReadingsInline k={q.target} /></span>
               <KanjiMeaning k={q.target} wordsById={wordsById} />
               {examples.length > 0 && (
                 <span class="kq-examples">
