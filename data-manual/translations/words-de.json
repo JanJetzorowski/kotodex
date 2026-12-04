@@ -4267,7 +4267,7 @@
    "short": "Ziel; Objekt; Zweck"
   },
   "jm-1448820-あて": {
-   "short": "Ziel; Objekt; Zweck"
+   "short": "adressiert an"
   },
   "jm-1448890": {
    "short": "Kanji als Lautzeichen statt nach der Bedeutung; lautgleiches Ersatzzeichen; Ateji"
@@ -5546,9 +5546,6 @@
   },
   "jm-2836356": {
    "short": "über sich nachdenken (eigenes Verhalten usw.); betrachten; prüfen; in sich gehen"
-  },
-  "jm-1512150-かえる": {
-   "short": "zurückkehren; zurückkommen; zurückgehen"
   },
   "jm-1217850": {
    "short": "Aussehen; Gesichtszüge; Gesicht; Gesichtsausdruck"
@@ -17102,7 +17099,7 @@
    "short": "hervorbringen; erzeugen; verursachen"
   },
   "jm-1348370": {
-   "short": "kleine Zahl; kleine Menge"
+   "short": "Bruch; Dezimalbruch"
   },
   "jm-1347180": {
    "short": "Laden; Geschäft; Firma"
@@ -20410,7 +20407,7 @@
    "short": "darstellen; bedeuten; stehen für"
   },
   "jm-1263490-あらわす": {
-   "short": "darstellen; bedeuten; stehen für"
+   "short": "enthüllen; zeigen; zur Schau stellen"
   },
   "jm-1610550": {
    "short": "Verkörperung; Erscheinungsform; Ausdruck; Anzeichen"
@@ -24762,7 +24759,7 @@
    "short": "Material; Substanz; Stoff"
   },
   "jm-1502790": {
-   "short": "Naturgesetze; physikalische Gesetze"
+   "short": "Physik"
   },
   "jm-1487770": {
    "short": "Schreibpinsel; Malpinsel; Stift"
@@ -25649,6 +25646,9 @@
    "senses": [
     "Transporter; Lkw; Lieferwagen"
    ]
+  },
+  "jm-1480170": {
+   "short": "sich verziehen; sich krümmen; sich wölben; sich biegen"
   }
  }
 }

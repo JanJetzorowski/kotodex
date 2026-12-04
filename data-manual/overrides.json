@@ -1,12 +1,51 @@
 {
   "_info": "Manual corrections applied by scripts/build-data.ts. Only selection or removal of glosses that exist in the source - no invented text. Affected words get \"manual\": true so Jan can review them. Keys are JMdict sequence numbers.",
   "entries": {
+    "1006450": {
+      "word": "ずれ",
+      "removeGlossesDe": [
+        "Lesbe",
+        "Lesbierin"
+      ],
+      "reason": "Gleich lautendes Slangwort ズレ (umgedrehtes レズ) eingemischt."
+    },
+    "1012530": {
+      "word": "もしかすると",
+      "removeGlossesDe": [
+        "wenn es Ihnen recht ist"
+      ],
+      "reason": "Falsche Übersetzung; もしかすると heißt 'vielleicht'. Falsche Übersetzung: もしかすると heißt „vielleicht“, nicht „wenn es Ihnen recht ist“ (eher もしよければ)."
+    },
+    "1019950": {
+      "word": "アンコール",
+      "removeGlossesDe": [
+        "Angkor (vom 9. bis 15. Jhd. Hptst. des Khmer-Reichs in Kambodscha)"
+      ],
+      "reason": "Ortsname (Angkor) statt Wortbedeutung."
+    },
+    "1022850": {
+      "word": "インターナショナル",
+      "removeGlossesDe": [
+        "die Internationale"
+      ],
+      "reason": "Eigenname (Lied bzw. Organisation „die Internationale“) statt Bedeutung „international“."
+    },
     "1036170": {
       "word": "カー",
       "removeGlossesDe": [
         "Edward H. Carr (engl. Diplomat und Politologe; 1892-1982)"
       ],
       "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1038500": {
+      "word": "カラー",
+      "removeGlossesDe": [
+        "Calla",
+        "Kalla",
+        "Zantedeschia",
+        "Kragen"
+      ],
+      "reason": "Gleich klingende Wörter カラー (Calla-Lilie) und カラー (Kragen, engl. collar) eingemischt."
     },
     "1039140": {
       "word": "カレー",
@@ -16,6 +55,21 @@
       ],
       "reason": "Gleich geschriebene Namen (Calais, H. B. Curry) statt des Gerichts."
     },
+    "1046430": {
+      "word": "グラス",
+      "removeGlossesDe": [
+        "Gras",
+        "Rasen"
+      ],
+      "reason": "Gleich gelesenes Lehnwort グラス (engl. grass, Gras) eingemischt."
+    },
+    "1047480": {
+      "word": "グレー",
+      "removeGlossesDe": [
+        "Gray (Energiedosis ionisierender Strahlung; Einheitenzeichen: Gy)"
+      ],
+      "reason": "Gleich gelesenes Wort グレイ (Gray, Einheit der Energiedosis) eingemischt."
+    },
     "1049000": {
       "word": "コート",
       "removeGlossesDe": [
@@ -24,12 +78,29 @@
       ],
       "reason": "Glossen von コート (court) eingemischt; gemeint sind Mantel/Beschichtung."
     },
+    "1049010": {
+      "word": "コード",
+      "removeGlossesDe": [
+        "Schnur",
+        "Leitung",
+        "Akkord"
+      ],
+      "reason": "Gleich gelesene Lehnwörter コード (engl. cord = Kabel/Schnur, engl. chord = Akkord) eingemischt; dieses Wort ist „code“."
+    },
     "1065680": {
       "word": "ジャム",
       "removeGlossesDe": [
         "Francis Jammes (franz. Schriftsteller; 1868-1938)"
       ],
       "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1065950": {
+      "word": "ジュース",
+      "removeGlossesDe": [
+        "Gleichstand",
+        "Einstand"
+      ],
+      "reason": "Gleich gelesenes Lehnwort ジュース (engl. deuce, Einstand im Tennis) eingemischt."
     },
     "1067470": {
       "word": "スカート",
@@ -38,12 +109,87 @@
       ],
       "reason": "Fremde Glosse (Kartenspiel Skat)."
     },
+    "1075270": {
+      "word": "ソース",
+      "removeGlossesDe": [
+        "Quelle",
+        "Informationsquelle",
+        "Source",
+        "Quelle (am Feldeffekttransistor)",
+        "Quellcode"
+      ],
+      "reason": "Gleich gelesenes Wort ソース (engl. source, Quelle) eingemischt; dieses Wort ist ソース = Soße."
+    },
+    "1076010": {
+      "word": "タイム",
+      "removeGlossesDe": [
+        "Thymian",
+        "Thymus vulgaris"
+      ],
+      "reason": "Gleich gelesenes Wort タイム (engl. thyme, Thymian) eingemischt."
+    },
+    "1076980": {
+      "word": "ダウン",
+      "removeGlossesDe": [
+        "Daunen",
+        "Flaum"
+      ],
+      "reason": "Gleich gelesenes Wort ダウン (Daunen, engl. down feathers) eingemischt."
+    },
     "1086410": {
       "word": "トランプ",
       "removeGlossesDe": [
         "Donald John Trump (amerik. Unternehmer; 1946-)"
       ],
       "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1091130": {
+      "word": "にこにこ",
+      "removeGlossesDe": [
+        "niconico (japan. Portalseite)"
+      ],
+      "reason": "Name einer Website statt Wortbedeutung."
+    },
+    "1096430": {
+      "word": "ハンガー",
+      "removeGlossesDe": [
+        "Hangar",
+        "Flugzeughalle",
+        "Hunger"
+      ],
+      "reason": "Gleich gelesene Wörter ハンガー (engl. hangar, Flugzeughalle; engl. hunger) eingemischt."
+    },
+    "1099100": {
+      "word": "バッグ",
+      "removeGlossesDe": [
+        "Hintergrund",
+        "hinten",
+        "Unterstützung",
+        "Unterstützer",
+        "Rückwärtsgehen",
+        "Rückwärtsfahren",
+        "Rückgabe"
+      ],
+      "reason": "Bedeutungen gehören zu バック (back), nicht zu バッグ (Tasche)."
+    },
+    "1099110": {
+      "word": "バッジ",
+      "removeGlossesDe": [
+        "Batch",
+        "Stapel",
+        "Charge",
+        "Los"
+      ],
+      "reason": "Bedeutung gehört zu バッチ (engl. batch), nicht zu バッジ (Abzeichen)."
+    },
+    "1099230": {
+      "word": "バット",
+      "removeGlossesDe": [
+        "Fledermaus",
+        "Wanne",
+        "Schale"
+      ],
+      "reason": "Gleich gelesene Wörter eingemischt: engl. bat (Fledermaus) und バット (engl. vat, Schale/Wanne); dieses Wort ist der Schläger."
     },
     "1100090": {
       "word": "バン",
@@ -55,6 +201,13 @@
       "dropDe": true,
       "reason": "Die deutschen Glossen gehören zu anderen パン (Kameraschwenk, Gott Pan, Pfanne); „Brot“ fehlt – daher Englisch."
     },
+    "1108540": {
+      "word": "ファン",
+      "removeGlossesDe": [
+        "Fächer"
+      ],
+      "reason": "Falsche Übersetzung von engl. fan: ファン ist Fan bzw. Ventilator, kein Handfächer (扇子)."
+    },
     "1110110": {
       "word": "フォーク",
       "removeGlossesDe": [
@@ -63,6 +216,20 @@
       ],
       "reason": "Glossen von フォーク (Folk) eingemischt; gemeint ist die Gabel."
     },
+    "1119530": {
+      "word": "ベスト",
+      "removeGlossesDe": [
+        "Weste"
+      ],
+      "reason": "Gleich gelesenes Wort ベスト (engl. vest, Weste) eingemischt."
+    },
+    "1120690": {
+      "word": "ペア",
+      "removeGlossesDe": [
+        "Birne"
+      ],
+      "reason": "Gleich gelesenes Wort ペア (engl. pear, Birne) eingemischt."
+    },
     "1121380": {
       "word": "ペン",
       "removeGlossesDe": [
@@ -70,6 +237,31 @@
         "William Penn (engl. Quäker, Gründer von Pennsylvania; 1644-1718)"
       ],
       "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1123440": {
+      "word": "ボート",
+      "removeGlossesDe": [
+        "Bolzen"
+      ],
+      "reason": "Bedeutung gehört zu ボルト (bolt), nicht zu ボート (Boot)."
+    },
+    "1123550": {
+      "word": "ボール",
+      "removeGlossesDe": [
+        "Pappe",
+        "Pappkarton",
+        "Karton",
+        "Schüssel"
+      ],
+      "reason": "Gleich geschriebene Wörter ボール (board = Pappe) und ボウル (bowl = Schüssel) eingemischt."
+    },
+    "1129290": {
+      "word": "マラソン",
+      "removeGlossesDe": [
+        "Malathon (Wz.)",
+        "Malathion (Insektizid)"
+      ],
+      "reason": "Gleich geschriebenes Lehnwort マラソン (Malathion, Insektizid) eingemischt."
     },
     "1132570": {
       "word": "メートル",
@@ -81,6 +273,64 @@
       ],
       "reason": "Glossen von メートル (maître) eingemischt; gemeint ist das Meter/Messgerät."
     },
+    "1137880": {
+      "word": "ライター",
+      "removeGlossesDe": [
+        "Autor",
+        "Schriftsteller",
+        "Verfasser",
+        "Schreiber"
+      ],
+      "reason": "Gleich geschriebenes Wort ライター (writer) eingemischt; hier nur Feuerzeug."
+    },
+    "1140100": {
+      "word": "ランチ",
+      "removeGlossesDe": [
+        "Barkasse"
+      ],
+      "reason": "Gleich gelesenes Lehnwort ランチ (engl. launch = Motorboot) eingemischt."
+    },
+    "1143920": {
+      "word": "ルール",
+      "removeGlossesDe": [
+        "Ruhr (rechter Nebenfluss des Rheins)"
+      ],
+      "reason": "Ortsname (Fluss Ruhr) statt Wortbedeutung."
+    },
+    "1150410": {
+      "word": "愛",
+      "removeGlossesDe": [
+        "Trauer"
+      ],
+      "reason": "Gleich gelesenes 哀 (あい, Trauer) eingemischt."
+    },
+    "1154780": {
+      "word": "案じる",
+      "removeGlossesDe": [
+        "etw. festhalten",
+        "mit der Hand über etwas streichen"
+      ],
+      "reason": "Bedeutung gehört zu 按じる (あんじる, mit der Hand drücken/streichen, Schwertgriff fassen), nicht zu 案じる."
+    },
+    "1155980": {
+      "word": "囲む",
+      "removeGlossesDe": [
+        "aufspeichern",
+        "einlagern",
+        "sich eine Konkubine halten"
+      ],
+      "reason": "Bedeutung gehört zu 囲う (かこう: Vorräte einlagern, Geliebte aushalten), nicht zu 囲む."
+    },
+    "1160540": {
+      "word": "育つ",
+      "removeGlossesDe": [
+        "aufziehen",
+        "großziehen",
+        "erziehen",
+        "ausbilden"
+      ],
+      "reason": "Transitive Bedeutung gehört zu 育てる (aufziehen), nicht zu 育つ (aufwachsen)."
+    },
     "1160790": {
       "word": "一",
       "removeGlossesDe": [
@@ -88,6 +338,28 @@
         "f-Fluktuation"
       ],
       "reason": "Fremde Glossen („1/f-Rauschen“)."
+    },
+    "1161170": {
+      "word": "一応",
+      "removeGlossesDe": [
+        "einfache Fahrt"
+      ],
+      "reason": "Wörtliche Deutung der Schreibung 一往 (einmal hin); als Bedeutung von 一応 irreführend."
+    },
+    "1173030": {
+      "word": "運命",
+      "removeGlossesDe": [
+        "Sinfonie Nummer 5 c-Moll Opus 67",
+        "Schicksalssymphonie (Ludwig van Beethoven; 1804-08)"
+      ],
+      "reason": "Werktitel (Beethovens 5. Sinfonie) statt Wortbedeutung."
+    },
+    "1179320": {
+      "word": "奥",
+      "removeGlossesDe": [
+        "Oku"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
     },
     "1182880": {
       "word": "ボタン",
@@ -99,6 +371,31 @@
         "Paeonia suffruticosa"
       ],
       "reason": "Die JLPT-Liste verweist auf 牡丹 (Pfingstrose) – gemeint ist der Knopf; im Knopf-Eintrag sind außerdem die Pfingstrosen-Glossen eingemischt."
+    },
+    "1183390": {
+      "word": "温室",
+      "removeGlossesDe": [
+        "Bad",
+        "Badezimmer"
+      ],
+      "reason": "Bedeutung gehört zur Lesung うんしつ (Badehaus im Tempel), nicht zu おんしつ (Gewächshaus)."
+    },
+    "1194480": {
+      "word": "ヶ月",
+      "removeGlossesDe": [
+        "März",
+        "dritter Monat im Mondkalender"
+      ],
+      "reason": "Gleich gelesenes Wort 嘉月 (かげつ, dritter Mondmonat) eingemischt; ヶ月 ist das Zählwort für Monate."
+    },
+    "1198180": {
+      "word": "遭う",
+      "removeGlossesDe": [
+        "passen",
+        "harmonieren",
+        "übereinstimmen"
+      ],
+      "reason": "Gleich gelesenes Wort 合う (passen, übereinstimmen) eingemischt."
     },
     "1202450": {
       "word": "明ける",
@@ -117,12 +414,35 @@
       ],
       "reason": "JMdict führt 明ける im gemeinsamen Eintrag mit 開ける/空ける; für 明ける sind „dämmern / zu Ende gehen / beginnen“ gemeint (Waller: „to dawn, to become daylight“), nicht „leeren“. Deutsch (WaDoku) ist ebenso zusammengelegt – nur die passenden Glossen behalten."
     },
+    "1206110": {
+      "word": "角",
+      "removeGlossesDe": [
+        "Kado"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1208520": {
+      "word": "渇く",
+      "removeGlossesDe": [
+        "den Reiz verlieren",
+        "kalt werden"
+      ],
+      "reason": "Bedeutung gehört zu 乾く (übertragen: gefühllos, nüchtern werden), nicht zu 渇く (durstig sein)."
+    },
     "1214540": {
       "word": "缶",
       "removeGlossesDe": [
         "Caen (Stadt in der Normandie, Frankreich)"
       ],
       "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1216010": {
+      "word": "関東",
+      "removeGlossesDe": [
+        "Guangdong",
+        "Kwantung (Prov. in Südost-China, am Südchinesischen Meer; früher Provinz der Mandschurei)"
+      ],
+      "reason": "Bedeutung gehört zu 広東 (Guangdong), nicht zu 関東."
     },
     "1216250": {
       "word": "丸/円",
@@ -131,18 +451,65 @@
       ],
       "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
     },
+    "1217040": {
+      "word": "岸",
+      "removeGlossesDe": [
+        "Kishi"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
     "1219910": {
       "word": "希望",
       "removeGlossesDe": [
-        "Die Hoffnung (Roman von André Malraux; 1937)"
+        "Die Hoffnung (Roman von André Malraux; 1937)",
+        "L’Espoir"
       ],
-      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung. Werktitel (Roman von André Malraux) statt Wortbedeutung."
+    },
+    "1227940": {
+      "word": "休息",
+      "removeGlossesDe": [
+        "Rast (zehntes Lied aus dem Liederzyklus Die Winterreise von Franz Schubert; 1827)"
+      ],
+      "reason": "Werktitel (Schubert-Lied) statt Wortbedeutung."
+    },
+    "1235950": {
+      "word": "境",
+      "removeGlossesDe": [
+        "Sakai"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1238070": {
+      "word": "脅す",
+      "removeGlossesDe": [
+        "die Plättchen einer Rüstung mit Fäden zusammenheften"
+      ],
+      "reason": "Gleich gelesenes Wort 縅す (おどす, Rüstung verschnüren) eingemischt."
     },
     "1240825": {
       "word": "務める",
       "onlyFor": "務める",
       "useSeq": "2872052",
       "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. („arbeiten bei“ (勤める) statt „als … dienen“)"
+    },
+    "1242520": {
+      "word": "近付ける",
+      "removeGlossesDe": [
+        "herankommen",
+        "sich nähern",
+        "in die Nähe kommen"
+      ],
+      "reason": "Bedeutung gehört zu 近付く (sich nähern); 近付ける heißt 'näher bringen'."
+    },
+    "1259710": {
+      "word": "見出し",
+      "removeGlossesDe": [
+        "Herausfinden",
+        "Finden",
+        "Auswahl"
+      ],
+      "reason": "Bedeutung gehört zu 見出し【みいだし】 (Auffinden, Auswahl), nicht zu みだし (Überschrift)."
     },
     "1260490": {
       "word": "鍵",
@@ -151,6 +518,53 @@
       ],
       "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
     },
+    "1261140": {
+      "word": "原",
+      "removeGlossesDe": [
+        "Hara"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1263360": {
+      "word": "源",
+      "removeGlossesDe": [
+        "Minamoto-Klan",
+        "Familie der Genji"
+      ],
+      "reason": "Familienname (Minamoto-Klan) statt Wortbedeutung."
+    },
+    "1263490": [
+      {
+        "word": "現す",
+        "onlyFor": "現す",
+        "leadSenses": [
+          "to reveal"
+        ],
+        "removeGlossesDe": [
+          "schreiben",
+          "herausgeben",
+          "veröffentlichen"
+        ],
+        "reason": "JMdict führt 現す im gemeinsamen Eintrag mit 表す; für 現す ist „zeigen; enthüllen; erscheinen lassen“ gemeint (Waller: to show, to indicate, to display), nicht „darstellen; bedeuten“. „schreiben; herausgeben; veröffentlichen“ gehören zum gleich gelesenen 著す (verfassen), das nicht in diesem JMdict-Eintrag steht."
+      },
+      {
+        "word": "表す",
+        "onlyFor": "表す",
+        "removeGlossesDe": [
+          "schreiben",
+          "herausgeben",
+          "veröffentlichen"
+        ],
+        "reason": "„schreiben; herausgeben; veröffentlichen“ gehören zum gleich gelesenen 著す (verfassen), das nicht in diesem JMdict-Eintrag steht."
+      }
+    ],
+    "1266850": {
+      "word": "孤独",
+      "removeGlossesDe": [
+        "Einsamkeit (zwölftes Lied aus dem Liederzyklus Die Winterreise von Franz Schubert; 1827)"
+      ],
+      "reason": "Werktitel (Schubert-Lied) statt Wortbedeutung."
+    },
     "1268060": {
       "word": "五",
       "keepGlossesDe": [
@@ -158,6 +572,49 @@
         "5"
       ],
       "reason": "Fremde Glossen gleich ausgesprochener Wörter (wann, Binse, Gallenblase, Wildschwein …); nur die passenden behalten."
+    },
+    "1271310": {
+      "word": "誤解",
+      "removeGlossesDe": [
+        "Le Malentendu",
+        "Das Missverständnis (Drama von Albert Camus; 1944)"
+      ],
+      "reason": "Werktitel (Drama von Albert Camus) statt Wortbedeutung."
+    },
+    "1279990": {
+      "word": "港",
+      "removeGlossesDe": [
+        "Minato"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1286170": {
+      "word": "国家",
+      "removeGlossesDe": [
+        "Politeia",
+        "Der Staat (staatstheoretisches Hauptwerk von Platon)"
+      ],
+      "reason": "Werktitel (Platons Politeia) statt Wortbedeutung."
+    },
+    "1289070": {
+      "word": "今回",
+      "removeGlossesDe": [
+        "jetzt kürzlich",
+        "nächstes Mal",
+        "das nächste Mal",
+        "bald",
+        "nächstens",
+        "neulich",
+        "kürzlich"
+      ],
+      "reason": "Bedeutung gehört zu 今度 (こんど: nächstes Mal, neulich), nicht zu 今回 (= diesmal)."
+    },
+    "1290800": {
+      "word": "左",
+      "removeGlossesDe": [
+        "Hidari"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
     },
     "1293700": {
       "word": "最も",
@@ -168,6 +625,17 @@
       ],
       "reason": "Glossen von 尤も (aber; jedoch; plausibel) eingemischt."
     },
+    "1294940": {
+      "word": "歳",
+      "removeGlossesDe": [
+        "Talent",
+        "Begabung",
+        "Genie",
+        "Fähigkeit",
+        "Sai (Hohlmaß von ein Zehntel Koku = ca. 28 lbzw. Holzmaß von 1 shaku mal 1 shaku mal 6 shakubzw. ein Zehntel Shaku = 0,0018 l)"
+      ],
+      "reason": "Gleich gelesenes Wort 才 (Talent; Maßeinheit) eingemischt."
+    },
     "1295510": {
       "word": "細い",
       "removeGlossesDe": [
@@ -175,6 +643,21 @@
         "Juncus setchuensis"
       ],
       "reason": "Gleichnamige Pflanze (Binsengewächs) statt „dünn“."
+    },
+    "1297950": {
+      "word": "作物",
+      "removeGlossesDe": [
+        "Werk",
+        "Kunstwerk"
+      ],
+      "reason": "Gleich geschriebenes 作物 (さくぶつ, Werk/Kunstwerk) eingemischt; さくもつ heißt nur Feldfrüchte."
+    },
+    "1316840": {
+      "word": "治安",
+      "removeGlossesDe": [
+        "Jian (Nebenlesung: Chian; Ärabez.: 2.2.1021-13.7.1024)"
+      ],
+      "reason": "Äraname (治安-Ära 1021–1024) statt Wortbedeutung."
     },
     "1319210": {
       "word": "七",
@@ -184,12 +667,78 @@
       ],
       "reason": "Fremde Glossen (Fisch)."
     },
+    "1325870": {
+      "word": "主題",
+      "removeGlossesDe": [
+        "Dateiname"
+      ],
+      "reason": "Passt nicht zu 主題 (Thema, Motiv); offenbar fehlerhafte Glosse."
+    },
+    "1338850": {
+      "word": "出口",
+      "removeGlossesDe": [
+        "Deguchi"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1343100": {
+      "word": "所",
+      "removeGlossesDe": [
+        "Tokoro"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1348370": {
+      "word": "小数",
+      "leadSenses": [
+        "fraction"
+      ],
+      "reason": "„kleine Zahl“ ist meist das gleich gelesene 少数; 小数 heißt vor allem Dezimalbruch (Waller: fraction, decimal)."
+    },
+    "1349860": {
+      "word": "松",
+      "removeGlossesDe": [
+        "Matsu"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
     "1352130": {
       "word": "上",
       "removeGlossesDe": [
         "Ue"
       ],
       "reason": "Bloße Umschrift „Ue“ statt Bedeutung."
+    },
+    "1362490": {
+      "word": "森",
+      "removeGlossesDe": [
+        "Mori"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1364110": {
+      "word": "真相",
+      "removeGlossesDe": [
+        "Shinsō",
+        "Sōami (Maler in der Muromachi-Zeit; ?-1525; Sohn des Geiami)"
+      ],
+      "reason": "Personenname (Maler Shinsō/Sōami) statt Wortbedeutung."
+    },
+    "1376310": {
+      "word": "星",
+      "removeGlossesDe": [
+        "Hoshi"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1376620": {
+      "word": "正しく",
+      "removeGlossesDe": [
+        "gerecht",
+        "ehrlich",
+        "aufrecht"
+      ],
+      "reason": "Bedeutung gehört zu 正しく【ただしく】 (gerecht, rechtschaffen), nicht zu まさしく (gewiss, genau)."
     },
     "1378520": {
       "word": "生きる",
@@ -212,9 +761,10 @@
         "Nishi (Stadtbezirk in Sakai, Präf. Ōsaka)",
         "Nishi (Stadtbezirk in Hamamatsu, Präf. Shizuoka)",
         "Nishi (Stadtbezirk in Niigata, Präf. Niigata)",
-        "Nishi (Stadtbezirk in Kumamoto, Präf. Kumamoto)"
+        "Nishi (Stadtbezirk in Kumamoto, Präf. Kumamoto)",
+        "Nishi"
       ],
-      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung. Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
     },
     "1381380": {
       "word": "青",
@@ -224,6 +774,25 @@
       ],
       "reason": "Glossen anderer Wörter (青本, 青銭) eingemischt."
     },
+    "1383800": {
+      "word": "切り",
+      "removeGlossesDe": [
+        "Bohrer",
+        "Ahle",
+        "Pfriem",
+        "Paulownie",
+        "Kaiserbaum",
+        "Paulownia tomentosa"
+      ],
+      "reason": "Gleich gelesenes Wort 錐 (Bohrer, Ahle) eingemischt. Gleich gelesenes Wort 桐 (Paulownie) eingemischt."
+    },
+    "1386500": {
+      "word": "雪",
+      "removeGlossesDe": [
+        "Yuki"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
     "1388740": {
       "word": "千",
       "removeGlossesDe": [
@@ -231,12 +800,56 @@
       ],
       "reason": "Bloße Umschrift „Sen“ statt Bedeutung."
     },
+    "1390780": {
+      "word": "泉",
+      "removeGlossesDe": [
+        "Izumi"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1397510": {
+      "word": "組み込む",
+      "removeGlossesDe": [
+        "hineinschöpfen",
+        "hereingießen"
+      ],
+      "reason": "Gleich gelesenes Wort 汲み込む (hineinschöpfen) eingemischt."
+    },
+    "1413140": {
+      "word": "大家",
+      "removeGlossesDe": [
+        "Ōya"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1415520": {
+      "word": "滝",
+      "removeGlossesDe": [
+        "Taki"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1421490": {
+      "word": "地味",
+      "removeGlossesDe": [
+        "Bodenbeschaffenheit",
+        "Bodenfruchtbarkeit"
+      ],
+      "reason": "Bedeutung gehört zu 地味【ちみ】 (Bodenqualität), nicht zu じみ (schlicht)."
+    },
     "1421700": {
       "word": "池",
       "removeGlossesDe": [
         "Ike"
       ],
       "reason": "Bloße Umschrift „Ike“ statt Bedeutung."
+    },
+    "1423310": {
+      "word": "中",
+      "removeGlossesDe": [
+        "Naka"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
     },
     "1423430": {
       "word": "中央",
@@ -251,9 +864,18 @@
         "Chūō (Stadtbezirk in Fukuoka, Präf. Fukuoka)",
         "Chūō (Stadtbezirk in Niigata, Präf. Niigata)",
         "Chūō (Stadtbezirk in Sagamihara, Präf. Kanagawa)",
-        "Chūō (Stadtbezirk in Kumamoto, Präf. Kumamoto)"
+        "Chūō (Stadtbezirk in Kumamoto, Präf. Kumamoto)",
+        "Chūō-Universität",
+        "Chūō・daigaku (private Universität in Tōkyō; Vorläufer gegründet 1885; jetziger Name seit 1905; seit 1920 rechtlich Universität; Hauptsitz ist Hachiōji)"
       ],
-      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung. Eigenname (Chūō-Universität) statt Wortbedeutung."
+    },
+    "1425710": {
+      "word": "仲",
+      "removeGlossesDe": [
+        "Naka"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
     },
     "1429700": {
       "word": "跳ぶ",
@@ -262,6 +884,50 @@
         "to jump"
       ],
       "reason": "JMdict führt 跳ぶ im gemeinsamen Eintrag mit 飛ぶ; für 跳ぶ ist „springen“ gemeint (Waller: „to jump, to fly, to leap“), nicht „fliegen“."
+    },
+    "1430220": {
+      "word": "頂上",
+      "removeGlossesDe": [
+        "Auftürmen",
+        "Stapeln"
+      ],
+      "reason": "Gleich gelesenes Wort 重畳 (aufeinandertürmen) eingemischt."
+    },
+    "1434040": {
+      "word": "釣",
+      "removeGlossesDe": [
+        "Tsuri"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1435490": {
+      "word": "定期",
+      "removeGlossesDe": [
+        "Formatlineal (bei Textverarbeitung)"
+      ],
+      "reason": "Bedeutung „Lineal“ gehört zu 定規, nicht zu 定期 (feste Frist)."
+    },
+    "1437340": {
+      "word": "適する",
+      "removeGlossesDe": [
+        "ebenbürtig sein",
+        "gewachsen sein"
+      ],
+      "reason": "Gleich gelesenes Wort 敵する (es aufnehmen mit, ebenbürtig sein) eingemischt."
+    },
+    "1442740": {
+      "word": "田園",
+      "removeGlossesDe": [
+        "Pastorale (6. Sinfonie F-Dur op. 68 von Ludwig van Beethoven; 1807-1808)"
+      ],
+      "reason": "Werktitel (Beethovens 6. Sinfonie) statt Wortbedeutung."
+    },
+    "1444950": {
+      "word": "都",
+      "removeGlossesDe": [
+        "Miyako"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
     },
     "1446760": {
       "word": "島",
@@ -289,6 +955,56 @@
       ],
       "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
     },
+    "1448820": [
+      {
+        "word": "宛",
+        "onlyFor": "宛",
+        "leadSenses": [
+          "addressed to"
+        ],
+        "reason": "JMdict führt 宛 im gemeinsamen Eintrag mit 当て („Ziel, Erwartung“); für 宛 ist „adressiert an“ gemeint (Waller: addressed to) – JMdict beschränkt diesen Sinn sogar auf 宛/宛て."
+      }
+    ],
+    "1449530": {
+      "word": "答え",
+      "removeGlossesDe": [
+        "Wirkung",
+        "Effekt"
+      ],
+      "reason": "Bedeutung gehört zu 応え (Wirkung, z. B. 手応え), nicht zu 答え (Antwort)."
+    },
+    "1450030": {
+      "word": "豆",
+      "removeGlossesDe": [
+        "Blase (an den Füßen, Händen o.Ä.)"
+      ],
+      "reason": "Gleich gelesenes Wort 肉刺 (まめ, Blase) eingemischt."
+    },
+    "1453900": {
+      "word": "瞳",
+      "removeGlossesDe": [
+        "Hitomi"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1457320": {
+      "word": "屯",
+      "removeGlossesDe": [
+        "Stationierung",
+        "Lagerung",
+        "Lager",
+        "Garnison",
+        "Kaserne"
+      ],
+      "reason": "Bedeutung gehört zu 屯 (たむろ/駐屯, Truppenlager), nicht zu 屯 = Tonne."
+    },
+    "1459720": {
+      "word": "鍋",
+      "removeGlossesDe": [
+        "Nabe"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
     "1459870": {
       "word": "南",
       "removeGlossesDe": [
@@ -304,9 +1020,10 @@
         "Minami (Stadtbezirk in Niigata, Präf. Niigata)",
         "Minami (Stadtbezirk in Okayama, Präf. Okayama)",
         "Minami (Stadtbezirk in Sagamihara, Präf. Kanagawa)",
-        "Minami (Stadtbezirk in Kumamoto, Präf. Kumamoto)"
+        "Minami (Stadtbezirk in Kumamoto, Präf. Kumamoto)",
+        "Minami"
       ],
-      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung. Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
     },
     "1461140": {
       "word": "二",
@@ -316,12 +1033,44 @@
       ],
       "reason": "JMdict-ger (WaDoku) mischt Glossen gleich ausgesprochener Wörter ein (Kleie, Eingeweide, Todesanzeige …); nur die passenden behalten."
     },
+    "1463840": {
+      "word": "日陰",
+      "removeGlossesDe": [
+        "Sonnenlicht"
+      ],
+      "reason": "Gleich gelesenes Wort 日影 (Sonnenlicht) eingemischt; 日陰 ist Schatten."
+    },
     "1464030": {
       "word": "日光",
       "removeGlossesDe": [
         "Nikkō (Stadt im Nordwesten der Präf. Tochigi; Zugang zum Nikkō-Nationalpark; 18.000 Ew.; buddh. Tempelanlagen, Schreine und Mausoleen für Tokugawa Ieyasu)"
       ],
       "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+    },
+    "1464050": {
+      "word": "日向",
+      "removeGlossesDe": [
+        "Hinata"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1476520": {
+      "word": "畑",
+      "removeGlossesDe": [
+        "Hata"
+      ],
+      "reason": "Nur Romaji/Familienname, keine Bedeutung."
+    },
+    "1478010": {
+      "word": "討つ",
+      "removeGlossesDe": [
+        "abfeuern",
+        "schießen",
+        "erschießen",
+        "totschießen",
+        "erlegen"
+      ],
+      "reason": "Bedeutung gehört zu 撃つ (schießen), nicht zu 討つ (angreifen, besiegen, rächen)."
     },
     "1486720": {
       "word": "鼻",
@@ -331,12 +1080,42 @@
       ],
       "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
     },
+    "1490710": {
+      "word": "浜",
+      "removeGlossesDe": [
+        "Hama"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1502790": {
+      "word": "物理",
+      "leadSenses": [
+        "physics"
+      ],
+      "reason": "JMdict nennt zuerst „laws of nature“; gemeint ist (wie im heutigen Japanisch üblich) „Physik“ (Waller: physics)."
+    },
     "1510640": {
       "word": "変",
       "removeGlossesDe": [
         "Henne"
       ],
       "reason": "Fremde Glosse („Henne“)."
+    },
+    "1512150": [
+      {
+        "word": "反る",
+        "onlyFor": "反る",
+        "useSeq": "1480170",
+        "kana": "そる",
+        "reason": "Wallers Liste paart 反る mit der Lesung かえる (= 返る „zurückkehren“), definiert es aber als „to warp, to curve“ – das ist 反る【そる】 (sich biegen, sich verziehen)."
+      }
+    ],
+    "1518130": {
+      "word": "豊か",
+      "removeGlossesDe": [
+        "Yutaka"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
     },
     "1520670": {
       "word": "北",
@@ -352,9 +1131,24 @@
         "Kita (Stadtbezirk in Niigata, Präf. Niigata)",
         "Kita (Stadtbezirk in Hamamatsu, Präf. Shizuoka)",
         "Kita (Stadtbezirk in Okayama, Präf. Okayama)",
-        "Kita (Stadtbezirk in Kumamoto, Präf. Kumamoto)"
+        "Kita (Stadtbezirk in Kumamoto, Präf. Kumamoto)",
+        "Kita"
       ],
-      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung."
+      "reason": "Name einer Person, eines Orts oder eines Werks statt der Wortbedeutung. Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1522060": {
+      "word": "濠",
+      "removeGlossesDe": [
+        "Hori"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1529880": {
+      "word": "無限",
+      "removeGlossesDe": [
+        "Mugen (Tōkyō)"
+      ],
+      "reason": "Eigenname (Tōkyō) statt Wortbedeutung."
     },
     "1534870": {
       "word": "木綿",
@@ -365,6 +1159,115 @@
       ],
       "reason": "Kapokbaum gehört zur Lesung きわた, nicht もめん (Baumwolle)."
     },
+    "1535350": {
+      "word": "目覚める",
+      "removeGlossesDe": [
+        "passieren",
+        "geschehen",
+        "vorkommen",
+        "ausbrechen"
+      ],
+      "reason": "Bedeutung gehört zu 起きる/起こる (geschehen), nicht zu 目覚める."
+    },
+    "1535910": {
+      "word": "貰う",
+      "removeGlossesDe": [
+        "adaptieren"
+      ],
+      "reason": "Falsche Übersetzung (gemeint wohl „adoptieren“, steht schon unter 2)."
+    },
+    "1537960": {
+      "word": "役",
+      "removeGlossesDe": [
+        "Nutzen",
+        "Position"
+      ],
+      "reason": "Bedeutungen gehören zu 益 (えき, Nutzen) bzw. 役 (やく, Posten), nicht zu 役 (えき, Feldzug/Frondienst)."
+    },
+    "1539390": {
+      "word": "優先",
+      "removeGlossesDe": [
+        "exzellent",
+        "ausgezeichnet"
+      ],
+      "reason": "Bedeutung gehört nicht zu 優先 (Vorrang), eher zu 優 (ausgezeichnet)."
+    },
+    "1546040": {
+      "word": "溶かす",
+      "removeGlossesDe": [
+        "kämmen",
+        "bürsten",
+        "frisieren",
+        "vornehm tun",
+        "sich fein machen"
+      ],
+      "reason": "Gleich gelesenes Wort 梳かす (kämmen) eingemischt. Passt nicht zu 溶かす (schmelzen, auflösen); stammt aus einem anderen Eintrag."
+    },
+    "1547710": {
+      "word": "来",
+      "removeGlossesDe": [
+        "Rai"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1549340": {
+      "word": "嵐",
+      "removeGlossesDe": [
+        "Arashi"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1549470": {
+      "word": "利益",
+      "removeGlossesDe": [
+        "heilige Gnade",
+        "göttliche Hilfe"
+      ],
+      "reason": "Bedeutung gehört zu 利益【りやく】 (ご利益, göttliche Gnade), nicht zu りえき."
+    },
+    "1552760": {
+      "word": "留守",
+      "removeGlossesDe": [
+        "Rusu"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1555440": {
+      "word": "林",
+      "removeGlossesDe": [
+        "Hayashi"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1559660": {
+      "word": "連帯",
+      "removeGlossesDe": [
+        "(poln.) Solidarność (polnische Gewerkschaft)"
+      ],
+      "reason": "Eigenname (polnische Gewerkschaft) statt Wortbedeutung."
+    },
+    "1569240": {
+      "word": "狡い",
+      "removeGlossesDe": [
+        "geizig",
+        "knauserig"
+      ],
+      "reason": "Bedeutung gehört zu 狡い【こすい】 (geizig), nicht zu ずるい."
+    },
+    "1575990": {
+      "word": "一言",
+      "removeGlossesDe": [
+        "Hitokoto"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1578130": {
+      "word": "金庫",
+      "removeGlossesDe": [
+        "Kinzō"
+      ],
+      "reason": "Umschrift einer anderen Lesung/eines Namens (金蔵 きんぞう) statt Wortbedeutung."
+    },
     "1578150": {
       "word": "九",
       "keepGlossesDe": [
@@ -372,6 +1275,13 @@
         "9"
       ],
       "reason": "Fremde Glossen gleich ausgesprochener Wörter (Moxa, Tragkorb, Verlassen der Heimat …); nur die passenden behalten."
+    },
+    "1578970": {
+      "word": "合併",
+      "removeGlossesDe": [
+        "Anschluss (Österreichs ans Deutsche Reich)"
+      ],
+      "reason": "Bezeichnung eines bestimmten historischen Ereignisses statt allgemeiner Wortbedeutung."
     },
     "1579350": {
       "word": "三",
@@ -388,6 +1298,35 @@
       ],
       "reason": "Sinn 1 enthält fremde Glossen (Ruine, Trompetenbaum, Essen …); nur die passenden behalten."
     },
+    "1579990": {
+      "word": "重宝",
+      "removeGlossesDe": [
+        "bequem",
+        "praktisch",
+        "annehmlich",
+        "nützlich",
+        "brauchbar",
+        "etw. für nützlich halten",
+        "etwas praktisch finden",
+        "Annehmlichkeit",
+        "Nützlichkeit"
+      ],
+      "reason": "Bedeutung gehört zu 重宝【ちょうほう】 (praktisch, nützlich), nicht zur Lesung じゅうほう (wertvoller Schatz)."
+    },
+    "1580555": {
+      "word": "誠",
+      "removeGlossesDe": [
+        "Makoto"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1581590": {
+      "word": "谷",
+      "removeGlossesDe": [
+        "Tani"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
     "1583090": {
       "word": "八",
       "keepGlossesDe": [
@@ -395,6 +1334,14 @@
         "8"
       ],
       "reason": "Fremde Glossen gleich ausgesprochener Wörter (Biene, Speiche, 8-mm-Videorekorder …)."
+    },
+    "1583460": {
+      "word": "描く",
+      "removeGlossesDe": [
+        "schreiben",
+        "verfassen"
+      ],
+      "reason": "Bedeutung gehört zu 書く (かく, schreiben), nicht zu 描く (zeichnen, schildern)."
     },
     "1584460": {
       "word": "万",
@@ -405,6 +1352,72 @@
       ],
       "reason": "Glossen der Lesung よろず (alles) – das Wort hier ist まん (zehntausend)."
     },
+    "1584530": {
+      "word": "万能",
+      "removeGlossesDe": [
+        "Egge"
+      ],
+      "reason": "Bedeutung gehört zu 万能【まんのう】 (Ackergerät, Egge), nicht zu ばんのう."
+    },
+    "1584930": [
+      {
+        "word": "あんまり",
+        "onlyFor": "あんまり",
+        "removeGlossesDe": [
+          "überschüssig",
+          "verbleibend",
+          "Rest",
+          "Überrest",
+          "Übriges",
+          "Übriggelassenes",
+          "Rest (bei der Division)",
+          "etwas mehr als …",
+          "über …"
+        ],
+        "reason": "Bedeutungen „Rest“ und „… und mehr“ gelten nur für 余り (あまり), nicht für die Form あんまり."
+      },
+      {
+        "word": "あんまり",
+        "onlyFor": "余り【あんまり】",
+        "removeGlossesDe": [
+          "überschüssig",
+          "verbleibend",
+          "Rest",
+          "Überrest",
+          "Übriges",
+          "Übriggelassenes",
+          "Rest (bei der Division)",
+          "etwas mehr als …",
+          "über …"
+        ],
+        "reason": "Bedeutungen „Rest“ und „… und mehr“ gelten nur für 余り (あまり), nicht für die Form あんまり."
+      }
+    ],
+    "1586730": {
+      "word": "粗",
+      "removeGlossesDe": [
+        "Ara"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1587180": {
+      "word": "生け花",
+      "removeGlossesDe": [
+        "lebende Blume",
+        "frische Blume"
+      ],
+      "reason": "Bedeutung gehört zu 生花【せいか】 (frische Blumen), nicht zu いけばな."
+    },
+    "1587190": {
+      "word": "活ける",
+      "removeGlossesDe": [
+        "lebendig",
+        "lebend",
+        "leibhaftig",
+        "wirklich"
+      ],
+      "reason": "Bedeutung gehört zu 生ける (attributiv \"lebend\", z. B. 生ける屍), nicht zum Verb \"Blumen arrangieren\"."
+    },
     "1587610": {
       "word": "嫌",
       "removeGlossesDe": [
@@ -412,10 +1425,130 @@
       ],
       "reason": "„Ohr“ gehört zu einem anderen Wort (mimi/iya)."
     },
+    "1587970": {
+      "word": "植木",
+      "removeGlossesDe": [
+        "Ueki"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1588920": {
+      "word": "丘",
+      "removeGlossesDe": [
+        "Seite",
+        "Platz neben einem",
+        "Oka"
+      ],
+      "reason": "Gleich gelesenes 傍/岡 (おか, „daneben, außenstehend“ wie in 岡目) eingemischt; dieses Wort heißt Hügel. Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1589820": {
+      "word": "香り",
+      "removeGlossesDe": [
+        "Kaori"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1590820": {
+      "word": "代る",
+      "removeGlossesDe": [
+        "sich ändern"
+      ],
+      "reason": "Bedeutung gehört zu 変わる (sich ändern), nicht zu 代わる (ersetzen, ablösen)."
+    },
+    "1591070": {
+      "word": "効き目",
+      "removeGlossesDe": [
+        "dominantes Auge"
+      ],
+      "reason": "Gleich gelesenes Wort 利き目 (ききめ, dominantes Auge) eingemischt."
+    },
+    "1591270": {
+      "word": "来る",
+      "removeGlossesDe": [
+        "alt und nutzlos werden",
+        "unbrauchbar werden",
+        "sich verlieben"
+      ],
+      "reason": "Umgangssprachliche Bedeutungen gehören zu 来る (くる), nicht zu きたる (kommend, bevorstehend)."
+    },
+    "1594530": [
+      {
+        "word": "仕舞い",
+        "onlyFor": "仕舞い",
+        "removeGlossesDe": [
+          "schlichter Nō-Tanz"
+        ],
+        "reason": "Gleich gelesenes 仕舞 (しまい, Nō-Tanz ohne Kostüm) eingemischt; 仕舞い heißt Ende."
+      }
+    ],
+    "1599640": {
+      "word": "並木",
+      "removeGlossesDe": [
+        "Namiki"
+      ],
+      "reason": "Nur die Umschrift eines gleich geschriebenen Namens (Familien-, Vor- oder Ortsname) statt einer Bedeutung."
+    },
+    "1604260": {
+      "word": "丸々",
+      "removeGlossesDe": [
+        "soundso",
+        "ein gewisser … (als Auslassungszeichen)",
+        "Auslassungszeichen für etw. Ungenanntes",
+        "Geld",
+        "Knödel"
+      ],
+      "reason": "Bedeutung gehört zu 〇〇【まるまる】 (Platzhalterzeichen), nicht zu 丸々 (rundlich; völlig)."
+    },
+    "1631970": {
+      "word": "しーん",
+      "removeGlossesDe": [
+        "Szene",
+        "Szenerie",
+        "Landschaft"
+      ],
+      "reason": "Gleich gelesenes Lehnwort シーン (Szene) eingemischt. Gleich klingendes Wort シーン (Szene, engl. scene) eingemischt."
+    },
+    "1956270": {
+      "word": "濠",
+      "removeGlossesDe": [
+        "Unterstand",
+        "Luftschutzraum"
+      ],
+      "reason": "Bedeutung gehört zu 壕 (Unterstand, Luftschutzbunker), nicht zu 濠 (Wassergraben)."
+    },
+    "2055530": {
+      "word": "だが",
+      "removeGlossesDe": [
+        "weil"
+      ],
+      "reason": "だが heißt „aber“, nicht „weil“."
+    },
+    "2069620": {
+      "word": "はあ",
+      "removeGlossesDe": [
+        "Joshi wa (Partikel zur Markierung des Satzthemas)"
+      ],
+      "reason": "Bedeutung gehört zur Themenpartikel は, nicht zum Ausruf はあ."
+    },
+    "2082450": {
+      "word": "大",
+      "removeGlossesDe": [
+        "Taishō (Ärabez.: 30.7.1912-25.12.1926)"
+      ],
+      "reason": "Ära-Name (Taishō, 大正) statt Wortbedeutung."
+    },
     "2179090": {
       "word": "しばしば",
       "useSeq": "1005580",
       "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. („blinzeln“ statt „oft“)"
+    },
+    "2197150": {
+      "word": "ｘ",
+      "removeGlossesDe": [
+        "Nachwort",
+        "Epilog"
+      ],
+      "reason": "Gleich gelesenes Wort 跋 (Nachwort) eingemischt."
     },
     "2216120": {
       "word": "これ",
@@ -456,6 +1589,13 @@
       "word": "マッチ",
       "useSeq": "1128430",
       "reason": "Die JLPT-Liste verweist auf einen seltenen JMdict-Eintrag mit anderer Bedeutung; der gebräuchliche Eintrag ist gemeint. (Wettkampf statt Streichholz)"
+    },
+    "2833293": {
+      "word": "大事",
+      "removeGlossesDe": [
+        "Ausbildung zum Priester und Erlangung der Erleuchtung"
+      ],
+      "reason": "Buddhistische Bedeutung gehört zu 大事 (だいじ), nicht zu おおごと (ernste Sache)."
     },
     "2846389": {
       "word": "コップ",

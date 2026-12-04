@@ -37,10 +37,13 @@ interface Translation { short: string; senses?: string[] }
 
 interface Override {
   word?: string;
-  /** Only apply to this spelling (when one JMdict entry is listed with several spellings). */
+  /** Only apply to this spelling (when one JMdict entry is listed with several spellings); "余り【あんまり】" = spelling + reading. */
   onlyFor?: string;
   /** The JLPT list points at the wrong JMdict entry – use this one instead. */
   useSeq?: string;
+  /** The JLPT list pairs the spelling with a reading that does not fit its definition (反る listed as かえる for
+   *  "to warp" = そる) – use this reading; it must exist in the (target) entry. */
+  kana?: string;
   /** Merged JMdict entries (開ける/明ける): move these English senses, given by their first gloss, to the front. */
   leadSenses?: string[];
   keepGlossesDe?: string[];
@@ -165,7 +168,8 @@ async function main() {
   const gerById = new Map(ger.words.map((w) => [w.id, w]));
   console.log(`  eng ${eng.version} (${eng.dictDate}): ${eng.words.length} entries · ger: ${ger.words.length} entries`);
 
-  const overrides = (JSON.parse(readFileSync(join(ROOT, 'data-manual', 'overrides.json'), 'utf8')) as { entries: Record<string, Override> }).entries;
+  // One override per JMdict entry, or a list with one per spelling (onlyFor) when an entry is listed with several.
+  const overrides = (JSON.parse(readFileSync(join(ROOT, 'data-manual', 'overrides.json'), 'utf8')) as { entries: Record<string, Override | Override[]> }).entries;
   const usedOverrides = new Set<string>();
   const translations = (JSON.parse(readFileSync(join(ROOT, 'data-manual', 'translations', 'words-de.json'), 'utf8')) as { words: Record<string, Translation> }).words;
   const usedTranslations = new Set<string>();
@@ -182,14 +186,14 @@ async function main() {
     const seen = new Set<string>();
     let missing = 0, spellingMismatch = 0, noGerman = 0, nameGlosses = 0;
     for (const r of rows) {
-      const candidate = overrides[r.jmdict_seq];
-      const override = candidate && (!candidate.onlyFor || candidate.onlyFor === (r.kanji || r.kana)) ? candidate : undefined;
+      const override = [overrides[r.jmdict_seq] ?? []].flat().find((o) => !o.onlyFor || o.onlyFor === (r.kanji || r.kana) || o.onlyFor === `${r.kanji}【${r.kana}】`);
       if (override) usedOverrides.add(r.jmdict_seq);
       if (override?.useSeq) r.jmdict_seq = override.useSeq;
       const entry = engById.get(r.jmdict_seq);
       if (!entry) { missing++; continue; }
       const kanji = r.kanji || undefined;
-      const kana = r.kana;
+      if (override?.kana && !entry.kana.some((k) => k.text === override.kana)) throw new Error(`override ${r.jmdict_seq}: reading "${override.kana}" not in entry ${entry.id}`);
+      const kana = override?.kana ?? r.kana;
       if ((kanji && !entry.kanji.some((k) => k.text === kanji)) || !entry.kana.some((k) => k.text === kana)) spellingMismatch++;
       const id = `jm-${r.jmdict_seq}`;
       const key = `${id}|${kanji ?? ''}|${kana}`;

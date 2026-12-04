@@ -59,7 +59,7 @@ for (const lvl of levels) {
   const rows = parseCsv(readFileSync(join(ROOT, 'data-raw/jlpt', `n${lvl}.csv`), 'utf8'));
   const out: string[] = [];
   for (const r of rows) {
-    if (overrides[r.jmdict_seq]?.useSeq) continue;
+    if ([overrides[r.jmdict_seq] ?? []].flat().some((o: any) => o.useSeq || o.leadSenses)) continue;
     const linked = byId.get(r.jmdict_seq);
     if (!linked) continue;
     const kanji = r.kanji || undefined;
