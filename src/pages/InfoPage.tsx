@@ -80,6 +80,12 @@ export function InfoPage() {
 
       <Section title="Quellen & Lizenzen">
         <p class="small"><strong>Kana-Tabelle:</strong> eigene Zusammenstellung (Hepburn-Umschrift mit gängigen Varianten).</p>
+        <p class="small">
+          <strong>Grammatik:</strong> Erklärungen von Claude geschrieben (zum Prüfen markiert); die Beispielformen berechnet die App
+          regelbasiert aus den JMdict-Wortarten. Jedes Thema verlinkt auf{' '}
+          <a href="https://guidetojapanese.org/learn/grammar" target="_blank" rel="noopener noreferrer">Tae Kims Guide to Learning Japanese</a>{' '}
+          (CC BY-NC-SA 3.0 US) – nur verlinkt, keine Inhalte übernommen.
+        </p>
         <h3 class="sub-title">Daten</h3>
         <SourceList items={DATA} />
         <p class="small">

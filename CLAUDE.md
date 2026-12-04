@@ -82,7 +82,7 @@ Tagesplan, keine Paywall. Langfristiges Ziel: Nihondex vollständig ersetzen (N5
 ## Datenmodell
 
 ```ts
-type ItemType = 'kana' | 'word' | 'kanji';
+type ItemType = 'kana' | 'word' | 'kanji' | 'grammar'; // grammar: eine Regel, z. B. "conj:te:v5-nu"
 
 interface Kana  { id: string; char: string; romaji: string[]; script: 'hira'|'kata';
                   group: 'basic'|'dakuten'|'handakuten'|'yoon'|'extended'; }
@@ -123,7 +123,7 @@ interface Progress { itemId: string; type: ItemType; seen: number; correct: numb
 
 Freie Tabs, jeder Modus jederzeit spielbar, beliebig lange.
 
-**Kana** · **Wörter** · **Kanji** · **Dex** · **Wörterbuch** · Einstellungen/Info
+**Kana** · **Wörter** · **Kanji** · **Grammatik** · **Dex** · **Wörterbuch** (Tab-Label „Suche“) · Mehr (Einstellungen/Info)
 
 ### Version 1 (zuerst bauen, in dieser Reihenfolge)
 
@@ -194,6 +194,7 @@ Lernkarten für Kanji und Wörter (Durchblättern + Wiederholen; bei Jōyō/Alle
 Häufigkeit/Strichzahl in 20er-Gruppen, „Diese 20 als Lernkarten“ je Gruppe, Detail mit Vor/Zurück, Audio und markierter Lesung je
 Beispielwort). Kapitel = Häufigkeit innerhalb eines Levels; nur bei Jōyō/Alle mischt „Häufigkeit“ die Level.
 Lesung-Schalter während der Runde (Vokabel-Quiz, Kanji → Bedeutung) und 🔊 nach der Antwort in Quiz, Lesung tippen, Kana-Wörter.
+Grammatik-Tab mit Konjugations-Trainer und 6 Erklärkarten (Verbgruppen, ます, ない, て/た, い-/な-Adjektive).
 
 **Daten:** Wörter N5–N1 (8275, Waller/JMdict), Kanji N5–N1 (2211, KANJIDIC2/KRADFILE/Waller) + 172 Jōyō-Kanji ohne
 JLPT-Level (`kanji-joyo.json`, KANJIDIC2 grade ≤ 8) = alle 2136 Jōyō. Beispielwörter tragen `exampleReadings` (On/Kun/Sonderlesung,
@@ -203,7 +204,7 @@ Codes in `src/data/kanjiReadings.ts`, aus JmdictFurigana; die Pipeline nimmt zue
 aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/translations/README.md`).
 
 **Arbeiten & Testen**
-- `npm test` (Unit, vitest) · `npm run build` · `npm run e2e` (12 Browser-Suites headless gegen
+- `npm test` (Unit, vitest) · `npm run build` · `npm run e2e` (13 Browser-Suites headless gegen
   `vite preview`, iPhone-Viewport; Chrome-Pfad per `CHROME_PATH`) · `npm run data` (Wörter + Kanji).
   Headless-Chrome hat keine japanische Stimme → `fakeJapaneseVoice(c)` aus `e2e/cdp.mjs` (vor der ersten Navigation)
   zeigt die 🔊-Knöpfe und protokolliert Gesprochenes in `window.__spoken`.
@@ -239,7 +240,23 @@ Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → 
    gelösten Worts in „Lesung tippen“ und „Kana-Wörter“ (Tastatur bleibt offen). Optional automatisch vorlesen: „Wort vorlesen“
    (Vokabel-Quiz), „Wörter vorlesen“ (Lesung tippen) und „Beispielwort vorlesen“ (Kanji-Quiz: erstes Beispielwort nach jeder
    Antwort), Standard aus.
-5. Verstehen / Grammatik (Jan: Genki kostet Geld → so viel wie möglich in die App): Themen einer Anfänger-Grammatik
+5. Verstehen / Grammatik (Jan: Genki kostet Geld → so viel wie möglich in die App). Eigener Tab „Grammatik“ (Jans Wahl,
+   2026-12-04; „Wörterbuch“ heißt in der Tab-Leiste „Suche“). Teilschritte:
+   **5a ✅ (2026-12-04) Konjugation:** `src/data/conjugation.ts` (Regeln aus JMdict-Wortarten v1/v5*/vk/vs-i/adj-i/adj-ix/adj-na,
+   Schreibung behält Kanji, 来る/いい-Sonderfälle; vs-s, vz, v2a-s und „Nomen + する“ bewusst noch nicht), Trainer
+   `src/modes/conjugation/` (Route `#/grammar/conj`, Formen ます/ません/ました/ませんでした/ない/た/なかった/て, Adjektive nur kurz +
+   て; Eingabe per WordTrainer-Slots; Fortschritt pro Regel als `type: 'grammar'`, gewichtete Auswahl nach Regel),
+   Erklärkarten `public/data/grammar.json` (von Claude, `manual`, Beispieltabellen rechnet die Engine aus echten Wörtern
+   „Schreibung【Lesung】“, Unit-Test prüft die Referenzen; Tae-Kim-Link je Thema), Seite `#/grammar/t/<id>` mit „Üben“-Preset.
+   **5b (als Nächstes): Tatoeba-Sätze → Satzbau-Kacheln + Partikel-Lücken.** Download mit Jan abgestimmt (2026-12-04, alles):
+   per_language-Exporte unter downloads.tatoeba.org/exports/per_language/: jpn_sentences (3,4 MB), jpn-deu_links (0,4 MB),
+   jpn-eng_links (1,5 MB), deu_sentences (12 MB), eng_sentences (25 MB), jpn_transcriptions (Furigana, 4,3 MB) + jpn_indices.tar.bz2
+   (Tanaka-B-Zeilen, 2,9 MB; `~` = geprüftes gutes Beispiel). Links-Dateien sind ungefiltert → immer mit den Satzdateien joinen.
+   Lizenz CC BY 2.0 FR (Angabe „Tatoeba, tatoeba.org, CC BY 2.0 FR“ + Satz-ID/Link). Tokenizer: `kuromojin` (MIT, aus kuromoji
+   Apache-2.0; IPADIC unter NAIST-Lizenz → Hinweis + Disclaimer in LICENSES/Info) nur im Build. IPADIC zerlegt fein (食べ/まし/た)
+   → für Kacheln zu Bunsetsu gruppieren. Partikel-Lücken nur, wo die Lösung eindeutig ist (は/が oft beide möglich).
+   **5c:** Grundlagen-Ecke (On/Kun, Okurigana …).
+   Ursprüngliche Idee: Themen einer Anfänger-Grammatik
    (Partikel, です/だ, い-/な-Adjektive, ます/ない/た/て-Form, ある/いる, か …) als Übungen: **Satzbau-Kacheln**
    (Satz in Teile zerlegt → richtig anordnen; auch als Hör-Variante), **Partikel-Lücken**, **Konjugations-Trainer**
    (regelbasiert aus JMdict-Wortarten). Sätze aus Tatoeba (CC BY 2.0 FR; nur geprüfte/gute Sätze, Übersetzung DE/EN),

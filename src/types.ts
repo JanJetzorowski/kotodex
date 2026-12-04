@@ -1,6 +1,6 @@
 // Core data model (see CLAUDE.md → Datenmodell).
 
-export type ItemType = 'kana' | 'word' | 'kanji';
+export type ItemType = 'kana' | 'word' | 'kanji' | 'grammar';
 export type Stage = 0 | 1 | 2 | 3 | 4;
 
 export type KanaScript = 'hira' | 'kata';

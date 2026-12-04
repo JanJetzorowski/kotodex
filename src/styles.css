@@ -1055,3 +1055,38 @@ rt { font-size: 0.5em; font-weight: 400; color: var(--muted); letter-spacing: 0;
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Grammar ---------- */
+.topic-list { padding: 4px 16px; }
+.topic-row { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 0; border-top: 1px solid var(--border); color: var(--text); text-decoration: none; }
+.topic-row:first-child { border-top: 0; }
+.topic-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.topic-text strong { font-size: 17px; }
+.grammar-note { margin: 14px 2px 0; }
+.gt-body { line-height: 1.6; }
+.gt-body > p { margin: 0 0 12px; }
+.gt-body > :last-child { margin-bottom: 0; }
+.gt-body .jp { font-size: 1.05em; }
+.gt-list { margin: 0 0 12px; padding-left: 20px; }
+.gt-list li { margin: 4px 0; }
+.gt-table-wrap { margin: 4px -16px 14px; padding: 0 16px; overflow-x: auto; }
+.gt-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.gt-table th { padding: 4px 6px 6px; text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); }
+.gt-table td { padding: 4px 6px; border-top: 1px solid var(--border); font-size: 19px; line-height: 1.7; white-space: nowrap; }
+.gt-table td:first-child, .gt-table th:first-child { padding-left: 0; }
+.gt-table rt { font-size: 0.5em; }
+.gt-practice { display: flex; align-items: center; justify-content: center; margin-top: 14px; text-decoration: none; }
+
+/* conjugation trainer */
+.cj-chips { margin-top: 0; }
+.cj-chips .chip { min-height: 44px; }
+.cj-word { font-size: 40px; line-height: 1.5; }
+.cj-kanji-note { font-size: 18px; color: var(--muted); }
+.cj-class { margin: 0; }
+.cj-form { display: inline-flex; align-items: baseline; gap: 8px; padding: 4px 12px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); font-weight: 700; font-size: 16px; }
+.cj-form .jp { font-size: 18px; }
+.cj-last { align-items: center; }
+.cj-last-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cj-missed li { flex-direction: column; align-items: flex-start; gap: 2px; }
+.cj-missed-pair { display: flex; align-items: baseline; gap: 8px; }
+.mode-list + .section-title { margin-top: 24px; }

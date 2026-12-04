@@ -28,6 +28,7 @@ const suites = [
   ['kanji', ['kanji.mjs', SHOTS, tmp('kanji'), 'dark'], 'kanji'],
   ['cards', ['cards.mjs', SHOTS, tmp('cards'), 'dark'], 'cards'],
   ['overview', ['overview.mjs', SHOTS, tmp('overview'), 'dark'], 'overview'],
+  ['grammar', ['grammar.mjs', SHOTS, DATA, tmp('grammar'), 'dark'], 'grammar'],
 ];
 
 async function reachable() {

@@ -1,6 +1,8 @@
 import { useEffect } from 'preact/hooks';
 import { UpdateBanner } from './components/UpdateBanner';
 import { CardsPage } from './modes/cards/Cards';
+import { ConjugationPage } from './modes/conjugation/Conjugation';
+import { GrammarTab } from './pages/grammar/GrammarTab';
 import { setSoundEnabled } from './lib/sound';
 import { useRoute } from './lib/router';
 import { KanaEndlessPage } from './modes/kana-endless/KanaEndless';
@@ -22,13 +24,14 @@ const TABS = [
   { path: '/kana', label: 'Kana', icon: 'あ' },
   { path: '/words', label: 'Wörter', icon: '語' },
   { path: '/kanji', label: 'Kanji', icon: '字' },
+  { path: '/grammar', label: 'Grammatik', icon: '文' },
   { path: '/dex', label: 'Dex', icon: '図' },
-  { path: '/dict', label: 'Wörterbuch', icon: '辞' },
+  { path: '/dict', label: 'Suche', icon: '辞' },
   { path: '/more', label: 'Mehr', icon: '⋯' },
 ];
 
 /** Routes that take the whole screen (no tab bar), e.g. running games. */
-const FULLSCREEN = ['/kana/speed', '/kana/endless', '/kana/weak', '/kana/words', '/words/quiz', '/words/reading', '/words/cards', '/kanji/quiz', '/kanji/cards'];
+const FULLSCREEN = ['/kana/speed', '/kana/endless', '/kana/weak', '/kana/words', '/words/quiz', '/words/reading', '/words/cards', '/kanji/quiz', '/kanji/cards', '/grammar/conj'];
 
 function Page({ route }: { route: string }) {
   const path = route.split('?')[0];
@@ -41,9 +44,11 @@ function Page({ route }: { route: string }) {
   if (path === '/kanji/quiz') return <KanjiQuizPage />;
   if (path === '/kanji/cards') return <CardsPage kind="kanji" />;
   if (path === '/words/cards') return <CardsPage kind="word" />;
+  if (path === '/grammar/conj') return <ConjugationPage route={route} />;
   if (route.startsWith('/kana')) return <KanaTab />;
   if (route.startsWith('/words')) return <WordsTab />;
   if (route.startsWith('/kanji')) return <KanjiTab />;
+  if (route.startsWith('/grammar')) return <GrammarTab route={route} />;
   if (route.startsWith('/dex')) return <DexTab route={route} />;
   if (route.startsWith('/dict')) return <DictionaryPage />;
   if (route.startsWith('/more')) return <MoreTab route={route} />;

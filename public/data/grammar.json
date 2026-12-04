@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "manual": true,
+  "note": "Explanations written by Claude (manual) – Jan checks them against Tae Kim's guide. Example tables are computed by src/data/conjugation.ts from real words (spelling【reading】 must exist in words-n*.json).",
+  "topics": [
+    {
+      "id": "verb-groups",
+      "title": "Verbgruppen",
+      "subtitle": "る-Verben, う-Verben und zwei unregelmäßige",
+      "taeKim": "https://guidetojapanese.org/learn/grammar/verbs",
+      "practice": { "kinds": ["verb"], "forms": ["polite", "nai"] },
+      "blocks": [
+        { "p": "Japanische Verben stehen im Wörterbuch in der Grundform und enden immer auf einen u-Laut: う, く, ぐ, す, つ, ぬ, ぶ, む oder る. Zum Beugen gibt es nur drei Gruppen:" },
+        { "list": [
+          "**る-Verben** (Ichidan): enden auf -iru oder -eru, z. B. 食べる oder 見る. Beim Beugen fällt einfach る weg.",
+          "**う-Verben** (Godan): alle anderen. Der letzte Laut wandert in eine andere Spalte der Kana-Tabelle (書く → 書き, 書か …).",
+          "**Unregelmäßig**: nur する (machen) und 来る (kommen). Dazu kommen kleine Ausnahmen wie 行く bei der て-Form."
+        ] },
+        { "p": "**Achtung:** Nicht jedes Verb auf -iru/-eru ist ein る-Verb. 帰る (zurückkehren), 入る (hineingehen), 知る (wissen) und 走る (rennen) sind う-Verben. Deshalb zeigt kotodex die Gruppe beim Üben an (abschaltbar) – sie kommt direkt aus dem Wörterbuch JMdict." },
+        { "conj": { "words": ["食べる【たべる】", "見る【みる】", "帰る【かえる】", "書く【かく】", "する", "来る【くる】"], "forms": ["masu", "nai"] } }
+      ]
+    },
+    {
+      "id": "masu",
+      "title": "Höfliche Form ～ます",
+      "subtitle": "ます, ません, ました, ませんでした",
+      "taeKim": "https://guidetojapanese.org/learn/grammar/polite",
+      "practice": { "kinds": ["verb"], "forms": ["polite"] },
+      "blocks": [
+        { "p": "Die ます-Form ist die höfliche Standardform – so sprichst du mit Fremden, Kollegen oder Lehrern. Sie besteht aus dem Verbstamm und einer von vier Endungen:" },
+        { "list": [
+          "～ます: Gegenwart und Zukunft (ich esse / ich werde essen)",
+          "～ません: verneint",
+          "～ました: Vergangenheit",
+          "～ませんでした: verneinte Vergangenheit"
+        ] },
+        { "p": "**Den Stamm bilden:** bei **る-Verben** fällt る weg (食べる → 食べ). Bei **う-Verben** wandert der letzte Laut von der u- in die i-Spalte (書く → 書き, 飲む → 飲み, 買う → 買い). する wird zu し, 来る zu き." },
+        { "conj": { "words": ["食べる【たべる】", "書く【かく】", "飲む【のむ】", "買う【かう】", "する", "来る【くる】"], "forms": ["masu", "masen"] } },
+        { "conj": { "words": ["食べる【たべる】", "書く【かく】", "来る【くる】"], "forms": ["mashita", "masendeshita"] } },
+        { "p": "**Typischer Fehler:** 来ます spricht man „kimasu“, nicht „kumasu“ – 来る ändert seine Lesung je nach Form." }
+      ]
+    },
+    {
+      "id": "nai",
+      "title": "Verneinung ～ない",
+      "subtitle": "Die kurze Verneinung und ihre Vergangenheit ～なかった",
+      "taeKim": "https://guidetojapanese.org/learn/grammar/negativeverbs",
+      "practice": { "kinds": ["verb"], "forms": ["nai", "nakatta"] },
+      "blocks": [
+        { "p": "Die ない-Form ist die kurze, umgangssprachliche Verneinung – unter Freunden und in Nebensätzen. Höflich wäre ～ません." },
+        { "list": [
+          "**る-Verben:** る weg, dann ない (食べる → 食べない).",
+          "**う-Verben:** letzter Laut in die a-Spalte, dann ない (書く → 書かない, 飲む → 飲まない).",
+          "Endet das Verb auf う, wird daraus **わ**, nicht あ: 買う → 買わない.",
+          "する → しない, 来る → こない.",
+          "ある (es gibt / vorhanden sein) → einfach ない."
+        ] },
+        { "conj": { "words": ["食べる【たべる】", "書く【かく】", "買う【かう】", "待つ【まつ】", "する", "来る【くる】", "ある"], "forms": ["nai", "nakatta"] } },
+        { "p": "Für die verneinte Vergangenheit wird aus ない einfach なかった (食べなかった = habe nicht gegessen)." }
+      ]
+    },
+    {
+      "id": "te-ta",
+      "title": "て-Form und た-Form",
+      "subtitle": "Verbinden und Vergangenheit – mit Lautänderungen",
+      "taeKim": "https://guidetojapanese.org/learn/grammar/compound",
+      "practice": { "kinds": ["verb"], "forms": ["te", "ta"] },
+      "blocks": [
+        { "p": "Die て-Form verbindet Handlungen („… und dann …“), steckt in Bitten (～てください) und in der Verlaufsform (～ている). Die た-Form ist die kurze Vergangenheit. Beide haben **dieselben Lautänderungen** – nur mit た/だ statt て/で." },
+        { "list": [
+          "**る-Verben:** る → て / た (食べて, 食べた).",
+          "**う, つ, る** → って / った (買って, 待って, 帰って).",
+          "**む, ぶ, ぬ** → んで / んだ (飲んで, 遊んで, 死んで).",
+          "**く** → いて / いた (書いて), **ぐ** → いで / いだ (泳いで).",
+          "**す** → して / した (話して).",
+          "**Ausnahme 行く:** 行って / 行った (nicht 行いて).",
+          "する → して, 来る → 来て (きて)."
+        ] },
+        { "conj": { "words": ["食べる【たべる】", "買う【かう】", "待つ【まつ】", "帰る【かえる】", "飲む【のむ】", "遊ぶ【あそぶ】", "死ぬ【しぬ】", "書く【かく】", "泳ぐ【およぐ】", "話す【はなす】", "行く【いく】", "する", "来る【くる】"], "forms": ["te", "ta"] } },
+        { "p": "**Merkhilfe:** Die Endung entscheidet, nicht die Bedeutung. Lerne die Gruppen als Reihen: う・つ・る → って, む・ぶ・ぬ → んで, く → いて, ぐ → いで, す → して." }
+      ]
+    },
+    {
+      "id": "adj-i",
+      "title": "い-Adjektive",
+      "subtitle": "Adjektive, die sich selbst beugen",
+      "taeKim": "https://guidetojapanese.org/learn/grammar/adjectives",
+      "practice": { "kinds": ["adj-i"], "forms": ["nai", "ta", "nakatta", "te"] },
+      "blocks": [
+        { "p": "い-Adjektive enden auf い und werden selbst gebeugt – fast wie Verben. Dabei ersetzt du das letzte い:" },
+        { "list": [
+          "**verneint:** い → くない",
+          "**Vergangenheit:** い → かった",
+          "**verneinte Vergangenheit:** い → くなかった",
+          "**て-Form** (… und …): い → くて",
+          "**höflich:** einfach です anhängen – 高いです, 高くないです, 高かったです."
+        ] },
+        { "conj": { "words": ["高い【たかい】", "新しい【あたらしい】", "いい"], "forms": ["nai", "ta"] } },
+        { "conj": { "words": ["高い【たかい】", "新しい【あたらしい】", "いい"], "forms": ["nakatta", "te"] } },
+        { "p": "**Ausnahme いい (gut):** Gebeugt wird die ältere Form よい – also よくない, よかった. „いくない“ ist falsch." },
+        { "p": "**Achtung:** きれい (schön) und 嫌い (unbeliebt) enden auf い, sind aber な-Adjektive." }
+      ]
+    },
+    {
+      "id": "adj-na",
+      "title": "な-Adjektive",
+      "subtitle": "Adjektive, die wie Nomen funktionieren",
+      "taeKim": "https://guidetojapanese.org/learn/grammar/adjectives",
+      "practice": { "kinds": ["adj-na"], "forms": ["nai", "ta", "nakatta", "te"] },
+      "blocks": [
+        { "p": "な-Adjektive verhalten sich wie Nomen: Sie selbst ändern sich nicht, gebeugt wird das „ist“ dahinter (だ, kurz / です, höflich). Vor einem Nomen steht な – daher der Name. Im Wörterbuch stehen sie ohne な (静か)." },
+        { "list": [
+          "**ist:** ～だ / ～です",
+          "**verneint:** ～じゃない (förmlicher: ～ではない)",
+          "**Vergangenheit:** ～だった / ～でした",
+          "**verneinte Vergangenheit:** ～じゃなかった",
+          "**て-Form** (… und …): ～で"
+        ] },
+        { "conj": { "words": ["静か【しずか】", "元気【げんき】", "好き【すき】", "きれい"], "forms": ["nai", "ta"] } },
+        { "p": "Genauso funktionieren Nomen: 学生じゃない heißt „ist kein Student“." }
+      ]
+    }
+  ]
+}
