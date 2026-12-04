@@ -6,6 +6,8 @@ export interface Sentence {
   id: number;
   jp: string;
   de?: string;
+  /** German translated by Claude (Tatoeba has none); `en` is kept for comparison. */
+  dc?: boolean;
   en?: string;
   /** Furigana: [start, length, reading] over jp (character offsets). */
   f: [number, number, string][];
@@ -20,7 +22,7 @@ export interface Sentence {
 export interface SentencesMeta {
   levels: number[];
   tatoeba: { source: string; license: string; downloaded: string };
-  counts: Record<string, { sentences: number; german: number }>;
+  counts: Record<string, { sentences: number; german: number; translated?: number }>;
 }
 
 const base = () => import.meta.env.BASE_URL;

@@ -1,5 +1,5 @@
 import { ErrorBox, Loading, PageHeader } from '../../components/ui';
-import { loadGrammar } from '../../data/grammar';
+import { GROUP_TITLE, loadGrammar, type GrammarGroup } from '../../data/grammar';
 import { useAsync } from '../../lib/useAsync';
 import { TopicPage } from './TopicPage';
 
@@ -32,19 +32,21 @@ export function GrammarTab({ route }: { route: string }) {
         ))}
       </div>
 
-      <h2 class="section-title">Erklärungen</h2>
       {data.status === 'loading' && <Loading />}
       {data.status === 'error' && <ErrorBox error={data.error} />}
-      {data.status === 'ok' && (
-        <div class="card topic-list">
-          {data.value.topics.map((t) => (
-            <a key={t.id} class="topic-row" href={`#/grammar/t/${t.id}`} data-topic={t.id}>
-              <span class="topic-text"><strong>{t.title}</strong><span class="small muted">{t.subtitle}</span></span>
-              <span class="chevron" aria-hidden="true">›</span>
-            </a>
-          ))}
-        </div>
-      )}
+      {data.status === 'ok' && (['basics', 'sentences', 'forms'] as GrammarGroup[]).map((group) => (
+        <section key={group} class="topic-group" data-group={group}>
+          <h2 class="section-title">{GROUP_TITLE[group]}</h2>
+          <div class="card topic-list">
+            {data.value.topics.filter((t) => t.group === group).map((t) => (
+              <a key={t.id} class="topic-row" href={`#/grammar/t/${t.id}`} data-topic={t.id}>
+                <span class="topic-text"><strong>{t.title}</strong><span class="small muted">{t.subtitle}</span></span>
+                <span class="chevron" aria-hidden="true">›</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
       <p class="small muted grammar-note">
         Die Erklärungen hat Claude geschrieben (zum Abgleichen gibt es bei jedem Thema einen Link zu Tae Kims Grammatik-Guide).
         Die Beispielformen berechnet die App aus den Wortarten im Wörterbuch.

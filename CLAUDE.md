@@ -266,7 +266,13 @@ Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → 
    Distraktoren (`CONFLICTS` in `plan.ts`: に/へ, に/と, に/から, を/が, を/から, で/から, まで/に, まで/へ, が/の). Fortschritt je
    Partikel `prt:<p>` (Verwechslungen → Distraktoren). Knopf „Passt … hier auch? Melden“ speichert in den Einstellungen
    (`particles.reports`, im Backup) – **bei Gelegenheit Jan nach einem Backup fragen und die Meldungen prüfen** (ggf. Paar in
-   `CONFLICTS` ergänzen). **Offen:** deutsche Übersetzung der englischen Satz-Übersetzungen (N5/N4 ~900 Sätze) – mit Jan klären.
+   `CONFLICTS` ergänzen). Satz-Übersetzungen ✅ (2026-12-05, Jans OK): alle N5/N4-Sätze ohne Tatoeba-Deutsch (843) von Claude aus dem
+   Japanischen übersetzt (`data-manual/translations/sentences-de.json`, im Satz `dc: true`, App zeigt „übers.“ + bei „Englisch
+   zusätzlich“ die englische Zeile). Kaputte Quellsätze über `data-manual/sentences-exclude.json` (mit Grund). N3–N1 noch englisch.
+   **5c Grundlagen ✅ (2026-12-05):** 7 weitere Karten in `grammar.json` – Gruppe `basics` (Drei Schriften, On/Kun, Okurigana &
+   Furigana, Lange Vokale/っ/ん, Höflich oder kurz) und `sentences` (Satzbau, Partikeln im Überblick); neue Blocktypen `kanji`
+   (Kanji-Daten mit Lesungs-Markierung), `words` (Wörter mit 🔊), `sentences` (Tatoeba-Sätze „Level:ID“, Partikeln markiert);
+   `practice: { href, label }` je Karte; der Grammatik-Tab gruppiert nach Grundlagen / Sätze & Partikeln / Formen.
    Download mit Jan abgestimmt (2026-12-04, alles):
    per_language-Exporte unter downloads.tatoeba.org/exports/per_language/: jpn_sentences (3,4 MB), jpn-deu_links (0,4 MB),
    jpn-eng_links (1,5 MB), deu_sentences (12 MB), eng_sentences (25 MB), jpn_transcriptions (Furigana, 4,3 MB) + jpn_indices.tar.bz2

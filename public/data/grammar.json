@@ -1,124 +1,586 @@
 {
-  "version": 1,
+  "version": 2,
   "manual": true,
   "note": "Explanations written by Claude (manual) – Jan checks them against Tae Kim's guide. Example tables are computed by src/data/conjugation.ts from real words (spelling【reading】 must exist in words-n*.json).",
   "topics": [
+    {
+      "id": "scripts",
+      "group": "basics",
+      "title": "Drei Schriften",
+      "subtitle": "Hiragana, Katakana und Kanji – oft im selben Satz",
+      "practice": {
+        "href": "#/kana",
+        "label": "Kana üben"
+      },
+      "blocks": [
+        {
+          "p": "Japanisch mischt drei Schriften, oft im selben Satz:"
+        },
+        {
+          "list": [
+            "**Hiragana** (あ, か, さ …): Endungen, Partikeln und Wörter, die man ohne Kanji schreibt – z. B. die Grammatik in 食べます.",
+            "**Katakana** (ア, カ, サ …): Fremdwörter und ausländische Namen (サッカー, ネクタイ), außerdem Lautmalerei und Betonung.",
+            "**Kanji** (日, 本, 人 …): die Teile, die die Bedeutung tragen – Nomen und die Stämme von Verben und Adjektiven. Jedes Kanji hat eine Bedeutung und meist mehrere Lesungen.",
+            "**Romaji** (lateinische Buchstaben) brauchst du in kotodex nur zum Tippen – Japaner lesen keine Romaji."
+          ]
+        },
+        {
+          "p": "Hier stehen Kanji (健, 毎日), Katakana (サッカー) und Hiragana (は, を, する) zusammen:"
+        },
+        {
+          "sentences": {
+            "refs": [
+              "5:175551"
+            ]
+          }
+        },
+        {
+          "p": "Leerzeichen gibt es nicht. Wo ein Wort endet, erkennst du an den Partikeln und am Wechsel der Schrift – deshalb helfen Kanji beim Lesen, auch wenn sie anfangs Arbeit machen."
+        }
+      ]
+    },
+    {
+      "id": "on-kun",
+      "group": "basics",
+      "title": "On- und Kun-Lesung",
+      "subtitle": "Warum ein Kanji mehrere Lesungen hat",
+      "practice": {
+        "href": "#/kanji/cards",
+        "label": "Kanji-Lernkarten"
+      },
+      "blocks": [
+        {
+          "p": "Die Kanji kommen aus China. Deshalb haben die meisten zwei Arten von Lesungen:"
+        },
+        {
+          "list": [
+            "**On-Lesung** (音読み): die aus dem Chinesischen übernommene Aussprache. In Wörterbüchern – und in kotodex – steht sie in Katakana, z. B. ニチ für 日.",
+            "**Kun-Lesung** (訓読み): das japanische Wort, das man dem Kanji zugeordnet hat, in Hiragana, z. B. ひ für 日 (Sonne, Tag)."
+          ]
+        },
+        {
+          "p": "**Faustregel:** Steht ein Kanji allein oder mit Hiragana dahinter, liest man es meist kun (人 = ひと, 大きい = おおきい). In Wörtern aus mehreren Kanji meist on (大学 = だいがく, 毎日 = まいにち). Ausnahmen sind Sonderlesungen ganzer Wörter wie 大人 (おとな, Erwachsener)."
+        },
+        {
+          "kanji": [
+            "日",
+            "大",
+            "人"
+          ]
+        },
+        {
+          "p": "Bei jedem Beispielwort zeigt kotodex, welche Lesung es nutzt. So lernst du die Lesungen gleich im echten Wort – einzeln auswendig lernen musst du sie nicht."
+        }
+      ]
+    },
+    {
+      "id": "okurigana",
+      "group": "basics",
+      "title": "Okurigana und Furigana",
+      "subtitle": "Die Kana hinter und über den Kanji",
+      "practice": {
+        "href": "#/words/reading",
+        "label": "Lesung tippen"
+      },
+      "blocks": [
+        {
+          "p": "Viele Wörter bestehen aus Kanji und Hiragana. Die Hiragana dahinter heißen **Okurigana** (送り仮名). Das Kanji trägt die Bedeutung, die Okurigana die Grammatik – beim Beugen ändern sich nur sie:"
+        },
+        {
+          "conj": {
+            "words": [
+              "食べる【たべる】",
+              "高い【たかい】",
+              "書く【かく】"
+            ],
+            "forms": [
+              "nai",
+              "ta"
+            ]
+          }
+        },
+        {
+          "p": "Okurigana zeigen auch, welche Lesung gemeint ist: 上がる (あがる, steigen) und 上る (のぼる, hinaufgehen) haben dasselbe Kanji."
+        },
+        {
+          "p": "**Furigana** sind kleine Kana über einem Kanji, die seine Lesung angeben – in Büchern für Kinder und Lernende. In kotodex schaltest du sie mit „あ Lesung“ ein und aus. Versuch nach und nach, ohne sie auszukommen."
+        }
+      ]
+    },
+    {
+      "id": "sounds",
+      "group": "basics",
+      "title": "Lange Vokale, っ und ん",
+      "subtitle": "Kleine Zeichen, andere Bedeutung",
+      "practice": {
+        "href": "#/kana/words",
+        "label": "Kana-Wörter"
+      },
+      "blocks": [
+        {
+          "p": "Im Japanischen ist jede Silbe gleich lang. Ob ein Laut lang oder kurz ist, ändert deshalb die Bedeutung:"
+        },
+        {
+          "list": [
+            "**Lange Vokale** schreibt man in Hiragana mit einem zusätzlichen Vokal (おばあさん), in Katakana mit dem Strich ー (ビール).",
+            "**Kleines っ** verdoppelt den folgenden Konsonanten – eine kurze Pause vor dem Laut: 切手 (きって, Briefmarke).",
+            "**ん** ist eine eigene Silbe und wird mitgezählt: こんにちは = こ・ん・に・ち・は."
+          ]
+        },
+        {
+          "words": [
+            "おばさん",
+            "おばあさん",
+            "おじさん",
+            "おじいさん",
+            "ビル",
+            "ビール",
+            "切手【きって】"
+          ]
+        },
+        {
+          "p": "Hör dir die Paare mit 🔊 an. Beim Tippen verdoppelst du für っ den Konsonanten (kitte) und schreibst für ー den Vokal noch einmal oder einen Bindestrich (biiru oder bi-ru)."
+        }
+      ]
+    },
+    {
+      "id": "politeness",
+      "group": "basics",
+      "title": "Höflich oder kurz",
+      "subtitle": "です/ます und die Grundform",
+      "taeKim": "https://guidetojapanese.org/learn/grammar/polite",
+      "practice": {
+        "href": "#/grammar/conj?kinds=verb&forms=polite,nai",
+        "label": "Konjugation üben"
+      },
+      "blocks": [
+        {
+          "p": "Japanisch hat zwei Sprechstile, die du von Anfang an brauchst:"
+        },
+        {
+          "list": [
+            "**Höflich** (です/ます): mit Fremden, im Laden, gegenüber Älteren oder Kollegen. Lehrbücher fangen hier an.",
+            "**Kurz** (Grundform, だ): unter Freunden und in der Familie – und in Nebensätzen, auch mitten in höflicher Rede."
+          ]
+        },
+        {
+          "conj": {
+            "words": [
+              "食べる【たべる】",
+              "行く【いく】"
+            ],
+            "forms": [
+              "masu",
+              "nai",
+              "masen"
+            ]
+          }
+        },
+        {
+          "p": "Bei Adjektiven und Nomen ist だ die kurze und です die höfliche Form: 静かだ / 静かです, 学生だ / 学生です."
+        },
+        {
+          "p": "Im Konjugations-Trainer sind die ます-Formen „höflich“, alle anderen die kurzen Formen."
+        }
+      ]
+    },
+    {
+      "id": "word-order",
+      "group": "sentences",
+      "title": "Satzbau: das Verb am Ende",
+      "subtitle": "Wie ein japanischer Satz aufgebaut ist",
+      "taeKim": "https://guidetojapanese.org/learn/grammar/particlesintro",
+      "practice": {
+        "href": "#/grammar/tiles",
+        "label": "Satzbau üben"
+      },
+      "blocks": [
+        {
+          "p": "Die Grundregel: **Das Verb (oder Adjektiv, だ/です) steht am Ende.** Davor stehen die Satzteile, jeder mit einer Partikel, die seine Rolle zeigt:"
+        },
+        {
+          "sentences": {
+            "refs": [
+              "5:152773",
+              "5:156991"
+            ],
+            "mark": [
+              "は",
+              "に",
+              "を"
+            ]
+          }
+        },
+        {
+          "list": [
+            "Weil die Partikeln die Rollen anzeigen, ist die Reihenfolge der Satzteile ziemlich frei. Üblich ist: Thema (は) – Zeit – Ort – Objekt – Verb.",
+            "Was ein Nomen näher beschreibt, steht direkt davor: 新しい背広 (ein neuer Anzug), 隣の部屋 (das Zimmer nebenan).",
+            "Das Subjekt fällt oft weg, wenn klar ist, wer gemeint ist – „ich“ steht viel seltener als im Deutschen."
+          ]
+        },
+        {
+          "p": "Im Satzbau-Training zählen deshalb auch andere Reihenfolgen als richtig, wenn nur Satzteile mit Partikel getauscht sind."
+        }
+      ]
+    },
+    {
+      "id": "particles",
+      "group": "sentences",
+      "title": "Partikeln im Überblick",
+      "subtitle": "は, が, を, に, で, へ, と, の, も, から, まで",
+      "taeKim": "https://guidetojapanese.org/learn/grammar/verbparticles",
+      "practice": {
+        "href": "#/grammar/particles",
+        "label": "Partikeln üben"
+      },
+      "blocks": [
+        {
+          "p": "Partikeln stehen **hinter** dem Wort, zu dem sie gehören, und zeigen seine Rolle im Satz – ähnlich wie im Deutschen die Fälle oder Präpositionen. Die wichtigsten:"
+        },
+        {
+          "list": [
+            "**は** (gesprochen „wa“): das Thema – worüber man spricht, „was … betrifft“.",
+            "**が**: das Subjekt, besonders wenn es neu oder betont ist; außerdem bei 好き, ある/いる und 分かる.",
+            "**を** (gesprochen „o“): das direkte Objekt.",
+            "**に**: Ziel, Zeitpunkt, Empfänger und der Ort, an dem etwas ist.",
+            "**で**: Ort einer Handlung und Mittel („mit“).",
+            "**へ** (gesprochen „e“): Richtung.",
+            "**と**: „und“ zwischen Nomen, „mit“ bei Personen.",
+            "**の**: verbindet Nomen, oft wie „von“ oder ein Genitiv.",
+            "**も**: „auch“ – steht statt は, が oder を.",
+            "**から** / **まで**: „von, ab, aus“ – „bis“."
+          ]
+        },
+        {
+          "sentences": {
+            "refs": [
+              "5:161168",
+              "5:175551",
+              "5:152773",
+              "5:189149",
+              "4:91856",
+              "4:171440",
+              "5:217034",
+              "5:77761",
+              "5:151205",
+              "5:170005"
+            ],
+            "mark": [
+              "は",
+              "が",
+              "を",
+              "に",
+              "で",
+              "へ",
+              "と",
+              "の",
+              "から",
+              "まで"
+            ]
+          }
+        },
+        {
+          "p": "**は oder が?** Faustregel: は stellt das Thema vor („Was mich betrifft …“), が hebt hervor, *wer oder was* es ist. Oft passen beide mit leicht anderer Nuance – deshalb fragt das Partikel-Training は nie ab."
+        }
+      ]
+    },
     {
       "id": "verb-groups",
       "title": "Verbgruppen",
       "subtitle": "る-Verben, う-Verben und zwei unregelmäßige",
       "taeKim": "https://guidetojapanese.org/learn/grammar/verbs",
-      "practice": { "kinds": ["verb"], "forms": ["polite", "nai"] },
+      "practice": {
+        "href": "#/grammar/conj?kinds=verb&forms=polite,nai",
+        "label": "Konjugation üben"
+      },
       "blocks": [
-        { "p": "Japanische Verben stehen im Wörterbuch in der Grundform und enden immer auf einen u-Laut: う, く, ぐ, す, つ, ぬ, ぶ, む oder る. Zum Beugen gibt es nur drei Gruppen:" },
-        { "list": [
-          "**る-Verben** (Ichidan): enden auf -iru oder -eru, z. B. 食べる oder 見る. Beim Beugen fällt einfach る weg.",
-          "**う-Verben** (Godan): alle anderen. Der letzte Laut wandert in eine andere Spalte der Kana-Tabelle (書く → 書き, 書か …).",
-          "**Unregelmäßig**: nur する (machen) und 来る (kommen). Dazu kommen kleine Ausnahmen wie 行く bei der て-Form."
-        ] },
-        { "p": "**Achtung:** Nicht jedes Verb auf -iru/-eru ist ein る-Verb. 帰る (zurückkehren), 入る (hineingehen), 知る (wissen) und 走る (rennen) sind う-Verben. Deshalb zeigt kotodex die Gruppe beim Üben an (abschaltbar) – sie kommt direkt aus dem Wörterbuch JMdict." },
-        { "conj": { "words": ["食べる【たべる】", "見る【みる】", "帰る【かえる】", "書く【かく】", "する", "来る【くる】"], "forms": ["masu", "nai"] } }
-      ]
+        {
+          "p": "Japanische Verben stehen im Wörterbuch in der Grundform und enden immer auf einen u-Laut: う, く, ぐ, す, つ, ぬ, ぶ, む oder る. Zum Beugen gibt es nur drei Gruppen:"
+        },
+        {
+          "list": [
+            "**る-Verben** (Ichidan): enden auf -iru oder -eru, z. B. 食べる oder 見る. Beim Beugen fällt einfach る weg.",
+            "**う-Verben** (Godan): alle anderen. Der letzte Laut wandert in eine andere Spalte der Kana-Tabelle (書く → 書き, 書か …).",
+            "**Unregelmäßig**: nur する (machen) und 来る (kommen). Dazu kommen kleine Ausnahmen wie 行く bei der て-Form."
+          ]
+        },
+        {
+          "p": "**Achtung:** Nicht jedes Verb auf -iru/-eru ist ein る-Verb. 帰る (zurückkehren), 入る (hineingehen), 知る (wissen) und 走る (rennen) sind う-Verben. Deshalb zeigt kotodex die Gruppe beim Üben an (abschaltbar) – sie kommt direkt aus dem Wörterbuch JMdict."
+        },
+        {
+          "conj": {
+            "words": [
+              "食べる【たべる】",
+              "見る【みる】",
+              "帰る【かえる】",
+              "書く【かく】",
+              "する",
+              "来る【くる】"
+            ],
+            "forms": [
+              "masu",
+              "nai"
+            ]
+          }
+        }
+      ],
+      "group": "forms"
     },
     {
       "id": "masu",
       "title": "Höfliche Form ～ます",
       "subtitle": "ます, ません, ました, ませんでした",
       "taeKim": "https://guidetojapanese.org/learn/grammar/polite",
-      "practice": { "kinds": ["verb"], "forms": ["polite"] },
+      "practice": {
+        "href": "#/grammar/conj?kinds=verb&forms=polite",
+        "label": "Konjugation üben"
+      },
       "blocks": [
-        { "p": "Die ます-Form ist die höfliche Standardform – so sprichst du mit Fremden, Kollegen oder Lehrern. Sie besteht aus dem Verbstamm und einer von vier Endungen:" },
-        { "list": [
-          "～ます: Gegenwart und Zukunft (ich esse / ich werde essen)",
-          "～ません: verneint",
-          "～ました: Vergangenheit",
-          "～ませんでした: verneinte Vergangenheit"
-        ] },
-        { "p": "**Den Stamm bilden:** bei **る-Verben** fällt る weg (食べる → 食べ). Bei **う-Verben** wandert der letzte Laut von der u- in die i-Spalte (書く → 書き, 飲む → 飲み, 買う → 買い). する wird zu し, 来る zu き." },
-        { "conj": { "words": ["食べる【たべる】", "書く【かく】", "飲む【のむ】", "買う【かう】", "する", "来る【くる】"], "forms": ["masu", "masen"] } },
-        { "conj": { "words": ["食べる【たべる】", "書く【かく】", "来る【くる】"], "forms": ["mashita", "masendeshita"] } },
-        { "p": "**Typischer Fehler:** 来ます spricht man „kimasu“, nicht „kumasu“ – 来る ändert seine Lesung je nach Form." }
-      ]
+        {
+          "p": "Die ます-Form ist die höfliche Standardform – so sprichst du mit Fremden, Kollegen oder Lehrern. Sie besteht aus dem Verbstamm und einer von vier Endungen:"
+        },
+        {
+          "list": [
+            "～ます: Gegenwart und Zukunft (ich esse / ich werde essen)",
+            "～ません: verneint",
+            "～ました: Vergangenheit",
+            "～ませんでした: verneinte Vergangenheit"
+          ]
+        },
+        {
+          "p": "**Den Stamm bilden:** bei **る-Verben** fällt る weg (食べる → 食べ). Bei **う-Verben** wandert der letzte Laut von der u- in die i-Spalte (書く → 書き, 飲む → 飲み, 買う → 買い). する wird zu し, 来る zu き."
+        },
+        {
+          "conj": {
+            "words": [
+              "食べる【たべる】",
+              "書く【かく】",
+              "飲む【のむ】",
+              "買う【かう】",
+              "する",
+              "来る【くる】"
+            ],
+            "forms": [
+              "masu",
+              "masen"
+            ]
+          }
+        },
+        {
+          "conj": {
+            "words": [
+              "食べる【たべる】",
+              "書く【かく】",
+              "来る【くる】"
+            ],
+            "forms": [
+              "mashita",
+              "masendeshita"
+            ]
+          }
+        },
+        {
+          "p": "**Typischer Fehler:** 来ます spricht man „kimasu“, nicht „kumasu“ – 来る ändert seine Lesung je nach Form."
+        }
+      ],
+      "group": "forms"
     },
     {
       "id": "nai",
       "title": "Verneinung ～ない",
       "subtitle": "Die kurze Verneinung und ihre Vergangenheit ～なかった",
       "taeKim": "https://guidetojapanese.org/learn/grammar/negativeverbs",
-      "practice": { "kinds": ["verb"], "forms": ["nai", "nakatta"] },
+      "practice": {
+        "href": "#/grammar/conj?kinds=verb&forms=nai,nakatta",
+        "label": "Konjugation üben"
+      },
       "blocks": [
-        { "p": "Die ない-Form ist die kurze, umgangssprachliche Verneinung – unter Freunden und in Nebensätzen. Höflich wäre ～ません." },
-        { "list": [
-          "**る-Verben:** る weg, dann ない (食べる → 食べない).",
-          "**う-Verben:** letzter Laut in die a-Spalte, dann ない (書く → 書かない, 飲む → 飲まない).",
-          "Endet das Verb auf う, wird daraus **わ**, nicht あ: 買う → 買わない.",
-          "する → しない, 来る → こない.",
-          "ある (es gibt / vorhanden sein) → einfach ない."
-        ] },
-        { "conj": { "words": ["食べる【たべる】", "書く【かく】", "買う【かう】", "待つ【まつ】", "する", "来る【くる】", "ある"], "forms": ["nai", "nakatta"] } },
-        { "p": "Für die verneinte Vergangenheit wird aus ない einfach なかった (食べなかった = habe nicht gegessen)." }
-      ]
+        {
+          "p": "Die ない-Form ist die kurze, umgangssprachliche Verneinung – unter Freunden und in Nebensätzen. Höflich wäre ～ません."
+        },
+        {
+          "list": [
+            "**る-Verben:** る weg, dann ない (食べる → 食べない).",
+            "**う-Verben:** letzter Laut in die a-Spalte, dann ない (書く → 書かない, 飲む → 飲まない).",
+            "Endet das Verb auf う, wird daraus **わ**, nicht あ: 買う → 買わない.",
+            "する → しない, 来る → こない.",
+            "ある (es gibt / vorhanden sein) → einfach ない."
+          ]
+        },
+        {
+          "conj": {
+            "words": [
+              "食べる【たべる】",
+              "書く【かく】",
+              "買う【かう】",
+              "待つ【まつ】",
+              "する",
+              "来る【くる】",
+              "ある"
+            ],
+            "forms": [
+              "nai",
+              "nakatta"
+            ]
+          }
+        },
+        {
+          "p": "Für die verneinte Vergangenheit wird aus ない einfach なかった (食べなかった = habe nicht gegessen)."
+        }
+      ],
+      "group": "forms"
     },
     {
       "id": "te-ta",
       "title": "て-Form und た-Form",
       "subtitle": "Verbinden und Vergangenheit – mit Lautänderungen",
       "taeKim": "https://guidetojapanese.org/learn/grammar/compound",
-      "practice": { "kinds": ["verb"], "forms": ["te", "ta"] },
+      "practice": {
+        "href": "#/grammar/conj?kinds=verb&forms=te,ta",
+        "label": "Konjugation üben"
+      },
       "blocks": [
-        { "p": "Die て-Form verbindet Handlungen („… und dann …“), steckt in Bitten (～てください) und in der Verlaufsform (～ている). Die た-Form ist die kurze Vergangenheit. Beide haben **dieselben Lautänderungen** – nur mit た/だ statt て/で." },
-        { "list": [
-          "**る-Verben:** る → て / た (食べて, 食べた).",
-          "**う, つ, る** → って / った (買って, 待って, 帰って).",
-          "**む, ぶ, ぬ** → んで / んだ (飲んで, 遊んで, 死んで).",
-          "**く** → いて / いた (書いて), **ぐ** → いで / いだ (泳いで).",
-          "**す** → して / した (話して).",
-          "**Ausnahme 行く:** 行って / 行った (nicht 行いて).",
-          "する → して, 来る → 来て (きて)."
-        ] },
-        { "conj": { "words": ["食べる【たべる】", "買う【かう】", "待つ【まつ】", "帰る【かえる】", "飲む【のむ】", "遊ぶ【あそぶ】", "死ぬ【しぬ】", "書く【かく】", "泳ぐ【およぐ】", "話す【はなす】", "行く【いく】", "する", "来る【くる】"], "forms": ["te", "ta"] } },
-        { "p": "**Merkhilfe:** Die Endung entscheidet, nicht die Bedeutung. Lerne die Gruppen als Reihen: う・つ・る → って, む・ぶ・ぬ → んで, く → いて, ぐ → いで, す → して." }
-      ]
+        {
+          "p": "Die て-Form verbindet Handlungen („… und dann …“), steckt in Bitten (～てください) und in der Verlaufsform (～ている). Die た-Form ist die kurze Vergangenheit. Beide haben **dieselben Lautänderungen** – nur mit た/だ statt て/で."
+        },
+        {
+          "list": [
+            "**る-Verben:** る → て / た (食べて, 食べた).",
+            "**う, つ, る** → って / った (買って, 待って, 帰って).",
+            "**む, ぶ, ぬ** → んで / んだ (飲んで, 遊んで, 死んで).",
+            "**く** → いて / いた (書いて), **ぐ** → いで / いだ (泳いで).",
+            "**す** → して / した (話して).",
+            "**Ausnahme 行く:** 行って / 行った (nicht 行いて).",
+            "する → して, 来る → 来て (きて)."
+          ]
+        },
+        {
+          "conj": {
+            "words": [
+              "食べる【たべる】",
+              "買う【かう】",
+              "待つ【まつ】",
+              "帰る【かえる】",
+              "飲む【のむ】",
+              "遊ぶ【あそぶ】",
+              "死ぬ【しぬ】",
+              "書く【かく】",
+              "泳ぐ【およぐ】",
+              "話す【はなす】",
+              "行く【いく】",
+              "する",
+              "来る【くる】"
+            ],
+            "forms": [
+              "te",
+              "ta"
+            ]
+          }
+        },
+        {
+          "p": "**Merkhilfe:** Die Endung entscheidet, nicht die Bedeutung. Lerne die Gruppen als Reihen: う・つ・る → って, む・ぶ・ぬ → んで, く → いて, ぐ → いで, す → して."
+        }
+      ],
+      "group": "forms"
     },
     {
       "id": "adj-i",
       "title": "い-Adjektive",
       "subtitle": "Adjektive, die sich selbst beugen",
       "taeKim": "https://guidetojapanese.org/learn/grammar/adjectives",
-      "practice": { "kinds": ["adj-i"], "forms": ["nai", "ta", "nakatta", "te"] },
+      "practice": {
+        "href": "#/grammar/conj?kinds=adj-i&forms=nai,ta,nakatta,te",
+        "label": "Konjugation üben"
+      },
       "blocks": [
-        { "p": "い-Adjektive enden auf い und werden selbst gebeugt – fast wie Verben. Dabei ersetzt du das letzte い:" },
-        { "list": [
-          "**verneint:** い → くない",
-          "**Vergangenheit:** い → かった",
-          "**verneinte Vergangenheit:** い → くなかった",
-          "**て-Form** (… und …): い → くて",
-          "**höflich:** einfach です anhängen – 高いです, 高くないです, 高かったです."
-        ] },
-        { "conj": { "words": ["高い【たかい】", "新しい【あたらしい】", "いい"], "forms": ["nai", "ta"] } },
-        { "conj": { "words": ["高い【たかい】", "新しい【あたらしい】", "いい"], "forms": ["nakatta", "te"] } },
-        { "p": "**Ausnahme いい (gut):** Gebeugt wird die ältere Form よい – also よくない, よかった. „いくない“ ist falsch." },
-        { "p": "**Achtung:** きれい (schön) und 嫌い (unbeliebt) enden auf い, sind aber な-Adjektive." }
-      ]
+        {
+          "p": "い-Adjektive enden auf い und werden selbst gebeugt – fast wie Verben. Dabei ersetzt du das letzte い:"
+        },
+        {
+          "list": [
+            "**verneint:** い → くない",
+            "**Vergangenheit:** い → かった",
+            "**verneinte Vergangenheit:** い → くなかった",
+            "**て-Form** (… und …): い → くて",
+            "**höflich:** einfach です anhängen – 高いです, 高くないです, 高かったです."
+          ]
+        },
+        {
+          "conj": {
+            "words": [
+              "高い【たかい】",
+              "新しい【あたらしい】",
+              "いい"
+            ],
+            "forms": [
+              "nai",
+              "ta"
+            ]
+          }
+        },
+        {
+          "conj": {
+            "words": [
+              "高い【たかい】",
+              "新しい【あたらしい】",
+              "いい"
+            ],
+            "forms": [
+              "nakatta",
+              "te"
+            ]
+          }
+        },
+        {
+          "p": "**Ausnahme いい (gut):** Gebeugt wird die ältere Form よい – also よくない, よかった. „いくない“ ist falsch."
+        },
+        {
+          "p": "**Achtung:** きれい (schön) und 嫌い (unbeliebt) enden auf い, sind aber な-Adjektive."
+        }
+      ],
+      "group": "forms"
     },
     {
       "id": "adj-na",
       "title": "な-Adjektive",
       "subtitle": "Adjektive, die wie Nomen funktionieren",
       "taeKim": "https://guidetojapanese.org/learn/grammar/adjectives",
-      "practice": { "kinds": ["adj-na"], "forms": ["nai", "ta", "nakatta", "te"] },
+      "practice": {
+        "href": "#/grammar/conj?kinds=adj-na&forms=nai,ta,nakatta,te",
+        "label": "Konjugation üben"
+      },
       "blocks": [
-        { "p": "な-Adjektive verhalten sich wie Nomen: Sie selbst ändern sich nicht, gebeugt wird das „ist“ dahinter (だ, kurz / です, höflich). Vor einem Nomen steht な – daher der Name. Im Wörterbuch stehen sie ohne な (静か)." },
-        { "list": [
-          "**ist:** ～だ / ～です",
-          "**verneint:** ～じゃない (förmlicher: ～ではない)",
-          "**Vergangenheit:** ～だった / ～でした",
-          "**verneinte Vergangenheit:** ～じゃなかった",
-          "**て-Form** (… und …): ～で"
-        ] },
-        { "conj": { "words": ["静か【しずか】", "元気【げんき】", "好き【すき】", "きれい"], "forms": ["nai", "ta"] } },
-        { "p": "Genauso funktionieren Nomen: 学生じゃない heißt „ist kein Student“." }
-      ]
+        {
+          "p": "な-Adjektive verhalten sich wie Nomen: Sie selbst ändern sich nicht, gebeugt wird das „ist“ dahinter (だ, kurz / です, höflich). Vor einem Nomen steht な – daher der Name. Im Wörterbuch stehen sie ohne な (静か)."
+        },
+        {
+          "list": [
+            "**ist:** ～だ / ～です",
+            "**verneint:** ～じゃない (förmlicher: ～ではない)",
+            "**Vergangenheit:** ～だった / ～でした",
+            "**verneinte Vergangenheit:** ～じゃなかった",
+            "**て-Form** (… und …): ～で"
+          ]
+        },
+        {
+          "conj": {
+            "words": [
+              "静か【しずか】",
+              "元気【げんき】",
+              "好き【すき】",
+              "きれい"
+            ],
+            "forms": [
+              "nai",
+              "ta"
+            ]
+          }
+        },
+        {
+          "p": "Genauso funktionieren Nomen: 学生じゃない heißt „ist kein Student“."
+        }
+      ],
+      "group": "forms"
     }
   ]
 }

@@ -1,4 +1,5 @@
 import { rubyParts, type Sentence } from '../data/sentences';
+import { useSettings } from '../services/settings';
 
 /** Part of a sentence (characters [from, to)), with furigana over kanji if wanted. */
 export function SentenceText({ s, from, to, furigana = true }: { s: Sentence; from?: number; to?: number; furigana?: boolean }) {
@@ -11,7 +12,15 @@ export function SentenceText({ s, from, to, furigana = true }: { s: Sentence; fr
   );
 }
 
-/** The translation (German, or English with an "EN" tag). */
+/** The translation: German (marked if Claude translated it), or English with an "EN" tag. */
 export function Translation({ s }: { s: Sentence }) {
-  return s.de ? <span>{s.de}</span> : <span><span class="tag-en">EN</span>{s.en}</span>;
+  const { showEnglish } = useSettings();
+  if (!s.de) return <span><span class="tag-en">EN</span>{s.en}</span>;
+  return (
+    <span class="tr-de">
+      <span>{s.de}</span>
+      {s.dc && <span class="tag-tr" title="Von Claude übersetzt (Tatoeba hat keine deutsche Übersetzung)">übers.</span>}
+      {s.dc && showEnglish && s.en && <span class="tr-en"><span class="tag-en">EN</span>{s.en}</span>}
+    </span>
+  );
 }

@@ -55,8 +55,28 @@ try {
   check('7 tabs, none cut off', tabs.length === 7 && !tabs.some((t) => t.endsWith('…')), tabs.join(' | '));
   check('Grammatik tab active', (await text('.tab[aria-current="page"] .tab-label')) === 'Grammatik');
   const topics = await q(`[...document.querySelectorAll('.topic-row')].map((a) => a.dataset.topic)`);
-  check('mode card + 6 explanation topics', !!(await q(`document.querySelector('a.mode-card[href="#/grammar/conj"]')`)) && topics.length === 6, topics.join());
+  const groups = await q(`[...document.querySelectorAll('.topic-group')].map((g) => g.dataset.group + ':' + g.querySelectorAll('.topic-row').length).join()`);
+  check('3 mode cards + 13 topics in 3 groups', (await q(`document.querySelectorAll('a.mode-card').length`)) === 3 && topics.length === 13 && groups === 'basics:5,sentences:2,forms:6', `${topics.length} | ${groups}`);
   await c.shot(`${shotsDir}/${scheme}-grammar-00-tab.png`, true);
+
+  // Basics cards with examples from the data
+  await q(`document.querySelector('.topic-row[data-topic="on-kun"]').click()`);
+  await sleep(1500);
+  check('on-kun: 3 kanji cards with readings + tagged example words', (await q(`document.querySelectorAll('.gt-kanji-card').length`)) === 3 && (await q(`document.querySelectorAll('.gt-kanji-card .er-tag').length`)) >= 3, await text('.gt-kanji-card'));
+  await c.shot(`${shotsDir}/${scheme}-grammar-00b-onkun.png`, true);
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/grammar/t/sounds' });
+  await sleep(1200);
+  check('sounds: 7 words with 🔊', (await q(`document.querySelectorAll('.gt-words li').length`)) === 7 && (await q(`document.querySelectorAll('.gt-words .fc-speak').length`)) === 7);
+  await q(`document.querySelectorAll('.gt-words .fc-speak')[1].click()`);
+  await sleep(50);
+  check('sounds: 🔊 reads おばあさん', (await q(`window.__spoken.at(-1)`)) === 'おばあさん', await q(`window.__spoken.at(-1)`));
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/grammar/t/particles' });
+  await sleep(1500);
+  check('particles card: 10 sentences, particles highlighted, German', (await q(`document.querySelectorAll('.gt-sentences li').length`)) === 10 && (await q(`document.querySelectorAll('.gt-mark').length`)) >= 10 && (await q(`document.querySelectorAll('.gt-sentences .tr-de').length`)) === 10, await text('.gt-sentences li'));
+  check('particles card: practice link', (await q(`document.querySelector('.gt-practice')?.getAttribute('href')`)) === '#/grammar/particles');
+  await c.shot(`${shotsDir}/${scheme}-grammar-00c-particles-card.png`, true);
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/grammar' });
+  await sleep(1000);
 
   // Explanation: て-Form with an example table computed from real words
   await q(`document.querySelector('.topic-row[data-topic="te-ta"]').click()`);

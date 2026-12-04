@@ -1121,3 +1121,14 @@ rt { font-size: 0.5em; font-weight: 400; color: var(--muted); letter-spacing: 0;
 .pg-option .wq-key { position: absolute; top: 8px; left: 8px; }
 .link-btn { align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; cursor: pointer; text-align: left; }
 .link-btn:disabled { color: var(--muted); text-decoration: none; cursor: default; }
+.tag-tr { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 4px; border: 1px dashed var(--border); font-size: 11px; font-weight: 600; color: var(--muted); vertical-align: 2px; }
+.tr-en { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: var(--muted); }
+.topic-group .section-title { margin-top: 24px; }
+.gt-mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 4px; padding: 0 1px; }
+.gt-sentences, .gt-words { margin: 4px 0 14px; }
+.gt-sentence-tr { display: block; }
+.gt-kanji { display: flex; flex-direction: column; gap: 12px; margin: 4px 0 14px; }
+.gt-kanji-card { padding: 10px 12px; border-radius: 14px; background: var(--surface-2); }
+.gt-kanji-card .fc-chip, .gt-kanji-card .fc-speak { background: var(--surface); }
+.gt-kanji-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.gt-kanji-char { font-size: 44px; line-height: 1; }

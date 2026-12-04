@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { tokenize, type KuromojiToken } from 'kuromojin';
 import { toHiragana } from 'wanakana';
 import { alignFurigana } from '../src/pages/dictionary/furigana.ts';
-import { bunzip2, download, OUT, RAW, untarFirst, untarPlainFirst } from './lib.ts';
+import { bunzip2, download, OUT, RAW, ROOT, untarFirst, untarPlainFirst } from './lib.ts';
 
 const T = 'https://downloads.tatoeba.org/exports';
 const DIR = join(RAW, 'tatoeba');
@@ -47,6 +47,8 @@ export interface Sentence {
   id: number;
   jp: string;
   de?: string;
+  /** German translated by Claude (data-manual/translations/sentences-de.json) – the English is kept for comparison. */
+  dc?: boolean;
   en?: string;
   /** Furigana: [start, length, reading] over jp. */
   f: [number, number, string][];
@@ -244,6 +246,10 @@ async function main() {
   };
   const de = translations(deLinks, deText);
   const en = translations(enLinks, enText);
+  const excludeFile = join(ROOT, 'data-manual', 'sentences-exclude.json');
+  const excluded = new Set(Object.keys(existsSync(excludeFile) ? JSON.parse(readFileSync(excludeFile, 'utf8')).exclude : {}));
+  const manualFile = join(ROOT, 'data-manual', 'translations', 'sentences-de.json');
+  const manualDe: Record<string, string> = existsSync(manualFile) ? JSON.parse(readFileSync(manualFile, 'utf8')).sentences : {};
   const transcription = new Map(rows(await plain('jpn_transcriptions.tsv.bz2')).filter((r) => r[2] === 'Hrkt').map((r) => [r[0], r[4]]));
 
   const stats = { checked: good.size, bad: 0, length: 0, noTranslation: 0, latin: 0, quotes: 0, unknownWords: 0, kept: 0, furiganaTatoeba: 0, furiganaTokenizer: 0 };
@@ -252,7 +258,7 @@ async function main() {
   for (const [id, bline] of good) {
     const jp = jpn.get(id);
     if (!jp) continue;
-    if (bad.has(id)) { stats.bad++; continue; }
+    if (bad.has(id) || excluded.has(id)) { stats.bad++; continue; }
     const len = [...jp].length;
     if (len < MIN_LEN || len > MAX_LEN) { stats.length++; continue; }
     if (/[A-Za-zＡ-Ｚａ-ｚ\s]/.test(jp)) { stats.latin++; continue; }
@@ -283,19 +289,23 @@ async function main() {
     else { f = furiganaFromTokens(tokens); stats.furiganaTokenizer++; }
 
     byLevel.get(level)!.push({
-      id: Number(id), jp, ...(de.has(id) ? { de: de.get(id) } : { en: en.get(id) }), f, c, p, t,
+      id: Number(id), jp,
+      ...(de.has(id) ? { de: de.get(id) } : manualDe[id] ? { de: manualDe[id], dc: true, en: en.get(id) } : { en: en.get(id) }),
+      f, c, p, t,
     });
     stats.kept++;
   }
 
-  const counts: Record<string, { sentences: number; german: number }> = {};
+  /** Tatoeba German first, then Claude's translations, then English only. */
+  const rank = (s: Sentence) => (s.de && !s.dc ? 0 : s.dc ? 1 : 2);
+  const counts: Record<string, { sentences: number; german: number; translated: number }> = {};
   for (const [lvl, all] of byLevel) {
     const list = all
-      .sort((a, b) => Number(!a.de) - Number(!b.de) || a.jp.length - b.jp.length || a.id - b.id)
+      .sort((a, b) => rank(a) - rank(b) || a.jp.length - b.jp.length || a.id - b.id)
       .slice(0, MAX_PER_LEVEL)
       .sort((a, b) => a.id - b.id);
     writeFileSync(join(OUT, `sentences-n${lvl}.json`), JSON.stringify({ version: 1, jlpt: lvl, sentences: list }) + '\n');
-    counts[`n${lvl}`] = { sentences: list.length, german: list.filter((s) => s.de).length };
+    counts[`n${lvl}`] = { sentences: list.length, german: list.filter((s) => s.de && !s.dc).length, translated: list.filter((s) => s.dc).length };
   }
   const exportDate = statSync(join(DIR, 'jpn_sentences.tsv.bz2')).mtime.toISOString().slice(0, 10);
   writeFileSync(join(OUT, 'sentences-meta.json'), JSON.stringify({

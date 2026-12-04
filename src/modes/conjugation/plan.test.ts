@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { conjClass, formsFor, VERB_FORMS, ADJ_FORMS } from '../../data/conjugation';
-import { findWordRef, type GrammarFile } from '../../data/grammar';
+import { findWordRef, parseSentenceRef, type GrammarFile } from '../../data/grammar';
 import { emptyProgress } from '../../services/progress';
 import type { Kana, Progress, Word } from '../../types';
 import { GROUP_LABEL, KIND_LABEL } from './config';
@@ -73,11 +73,35 @@ describe('grammar.json', () => {
       }
     }
   });
-  it('practice presets use known kinds and forms; ids are unique', () => {
+  it('words, kanji and sentences referenced in the cards exist', () => {
+    const kanji = new Set([5, 4, 3, 2, 1].flatMap((l) => JSON.parse(readFileSync(`public/data/kanji-n${l}.json`, 'utf8')).kanji.map((k: { char: string }) => k.char)));
+    const sentences = new Map([5, 4, 3, 2, 1].flatMap((l) => JSON.parse(readFileSync(`public/data/sentences-n${l}.json`, 'utf8')).sentences.map((s: { id: number }) => [`${l}:${s.id}`, s])));
     for (const t of grammar.topics) {
-      for (const k of t.practice?.kinds ?? []) expect(Object.keys(KIND_LABEL)).toContain(k);
-      for (const f of t.practice?.forms ?? []) expect(Object.keys(GROUP_LABEL)).toContain(f);
-      expect(t.taeKim ?? '').toMatch(/^https:\/\/guidetojapanese\.org\/learn\/grammar\//);
+      for (const b of t.blocks) {
+        if ('words' in b) for (const ref of b.words) expect(findWordRef(ref, words, false), `${t.id}: ${ref}`).toBeDefined();
+        if ('kanji' in b) for (const ch of b.kanji) expect(kanji.has(ch), `${t.id}: ${ch}`).toBe(true);
+        if ('sentences' in b) {
+          for (const ref of b.sentences.refs) {
+            const s = sentences.get(ref) as { p: [number, string, string][]; de?: string } | undefined;
+            expect(s, `${t.id}: ${ref}`).toBeDefined();
+            expect(parseSentenceRef(ref).id).toBeGreaterThan(0);
+          }
+          // every highlighted particle occurs in at least one of the sentences
+          for (const m of b.sentences.mark ?? []) expect(b.sentences.refs.some((r) => (sentences.get(r) as { p: [number, string][] }).p.some(([, x]) => x === m)), `${t.id}: ${m}`).toBe(true);
+        }
+      }
+    }
+  });
+  it('practice links, groups, Tae Kim links; ids are unique', () => {
+    for (const t of grammar.topics) {
+      expect(['basics', 'sentences', 'forms']).toContain(t.group);
+      if (t.practice) {
+        expect(t.practice.href).toMatch(/^#\/(kana|words|kanji|grammar)/);
+        const q = new URLSearchParams(t.practice.href.split('?')[1] ?? '');
+        for (const k of q.get('kinds')?.split(',') ?? []) expect(Object.keys(KIND_LABEL)).toContain(k);
+        for (const f of q.get('forms')?.split(',') ?? []) expect(Object.keys(GROUP_LABEL)).toContain(f);
+      }
+      if (t.taeKim) expect(t.taeKim).toMatch(/^https:\/\/guidetojapanese\.org\/learn\/grammar\//);
     }
     expect(new Set(grammar.topics.map((t) => t.id)).size).toBe(grammar.topics.length);
   });

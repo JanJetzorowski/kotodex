@@ -61,6 +61,8 @@ export function createConjPicker(tasks: ConjTask[], progress: Map<string, Progre
         list = byRule.get(rulePicker.next().id)!;
         fresh = list.filter((t) => !recentWords.includes(t.word.id));
       }
+      // Still nothing new (only single-word rules came up): any task with a word that was not used recently.
+      if (!fresh.length) fresh = tasks.filter((t) => !recentWords.includes(t.word.id));
       const pool = fresh.length ? fresh : list;
       const task = pool[Math.floor(rng() * pool.length)];
       recentWords.push(task.word.id);

@@ -23,7 +23,7 @@ const DATA: Source[] = [
   { name: 'KRADFILE (EDRDG)', use: 'Bausteine der Kanji', license: 'CC BY-SA 4.0', url: 'https://www.edrdg.org/krad/kradinf.html', licenseUrl: 'https://www.edrdg.org/edrdg/licence.html' },
   { name: 'kanji-data (David Gouveia)', use: 'Wallers JLPT-Kanji-Level (nur dieses Feld; keine WaniKani-Inhalte)', license: 'MIT', url: 'https://github.com/davidluzgouveia/kanji-data' },
   { name: 'JmdictFurigana (Doublevil)', use: 'Welche Lesung ein Kanji in einem Beispielwort hat (大学 → ダイ)', license: 'CC BY-SA', url: 'https://github.com/Doublevil/JmdictFurigana' },
-  { name: 'Tatoeba', use: 'Beispielsätze mit deutscher/englischer Übersetzung und Furigana (nur geprüfte Sätze; Satz-ID bleibt erhalten)', license: 'CC BY 2.0 FR', url: 'https://tatoeba.org/', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/fr/' },
+  { name: 'Tatoeba', use: 'Beispielsätze mit deutscher/englischer Übersetzung und Furigana (nur geprüfte Sätze; Satz-ID bleibt erhalten). Wo Tatoeba kein Deutsch hat, hat Claude übersetzt (markiert „übers.“)', license: 'CC BY 2.0 FR', url: 'https://tatoeba.org/', licenseUrl: 'https://creativecommons.org/licenses/by/2.0/fr/' },
 ];
 
 const PLANNED: Source[] = [

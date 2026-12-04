@@ -1,0 +1,7 @@
+{
+  "_info": "Tatoeba sentences left out of public/data/sentences-*.json, with the reason (broken or mistyped Japanese source). Read by scripts/build-sentences.ts.",
+  "exclude": {
+    "106129": "Typo in the Japanese source (私にをタイプ instead of 私にタイプを) – tiles would teach a wrong particle order.",
+    "230461": "Japanese is incomplete (あの方たちに大変うれしいです – the verb 会えて is missing)."
+  }
+}
