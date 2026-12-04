@@ -6,6 +6,7 @@ import { loadAllWords } from '../../data/words';
 import { db } from '../../db';
 import { navigate } from '../../lib/router';
 import { unlockAudio } from '../../lib/sound';
+import { unlockSpeech } from '../../lib/speech';
 import { useAsync } from '../../lib/useAsync';
 import { useLiveQuery } from '../../lib/useLiveQuery';
 import { loadProgressMap } from '../../services/progress';
@@ -51,6 +52,7 @@ function WordsReading({ all, words, levels, onExit }: { all: Kana[]; words: Word
   async function start(c: ReadingConfig) {
     // Must stay synchronous until focus() → keyboard opens on iOS.
     unlockAudio();
+    unlockSpeech();
     input.focus();
     setConfig(c);
     void setValue(CONFIG_STORAGE_KEY, c);

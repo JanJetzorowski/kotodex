@@ -5,7 +5,7 @@ import { ExampleReadingTag, KanjiReadings } from '../../components/KanjiReadings
 import { readingsText } from '../../data/kanji';
 import { kanjiMeaningDe, kanjiMeaningEn } from '../../data/kanjiMeaning';
 import { primaryDe, primaryDeTranslated, primaryEn } from '../../data/wordMeaning';
-import { speak } from '../../lib/speech';
+import { SpeakButton as Speak } from '../../components/QuizAudio';
 import { Headword } from '../../pages/dictionary/Ruby';
 import { posLabels } from '../../pages/dictionary/pos';
 import { STAGE_NAMES } from '../../pages/kanadex/labels';
@@ -99,7 +99,7 @@ function WordFront({ w, furigana }: { w: Word; furigana: boolean }) {
 
 function SpeakButton({ text, label, ctx }: { text: string; label: string; ctx: CardCtx }) {
   if (!ctx.canSpeak) return null;
-  return <button class="fc-speak" onClick={() => speak(text)} aria-label={label}>🔊</button>;
+  return <Speak text={text} label={label} />;
 }
 
 // ---------- Kanji ----------

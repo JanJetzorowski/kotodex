@@ -5,6 +5,7 @@ import { loadAllWords } from '../../data/words';
 import { db } from '../../db';
 import { navigate } from '../../lib/router';
 import { unlockAudio } from '../../lib/sound';
+import { unlockSpeech } from '../../lib/speech';
 import { useAsync } from '../../lib/useAsync';
 import { useLiveQuery } from '../../lib/useLiveQuery';
 import { loadProgressMap } from '../../services/progress';
@@ -42,13 +43,19 @@ function WordsQuiz({ words, levels, posTags, onExit }: { words: Word[]; levels: 
 
   async function start(c: QuizConfig) {
     unlockAudio();
-    // iOS only speaks after a user gesture: say "nothing" right inside the tap.
-    if (c.direction === 'audio' && typeof speechSynthesis !== 'undefined') speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+    if (c.direction === 'audio' || c.speakAfter) unlockSpeech();
     setConfig(c);
     void setValue(CONFIG_STORAGE_KEY, c);
     const progress = await loadProgressMap(words.map((w) => w.id));
     setSession({ id: Date.now(), config: c, progress });
     setPhase('play');
+  }
+
+  /** In-round display switch: keep it for this session ("Nochmal") and the next setup. */
+  function changeConfig(c: QuizConfig) {
+    setConfig(c);
+    void setValue(CONFIG_STORAGE_KEY, c);
+    setSession((s) => (s ? { ...s, config: c } : s));
   }
 
   function end(stats: QuizStats) {
@@ -62,7 +69,7 @@ function WordsQuiz({ words, levels, posTags, onExit }: { words: Word[]; levels: 
     <div class="words-quiz">
       {phase === 'setup' && config && <Setup words={words} levels={levels} progress={live} initial={config} onStart={start} onBack={onExit} />}
       {phase === 'play' && session && (
-        <Play key={session.id} words={words} posTags={posTags} progress={session.progress} config={session.config} onEnd={end} />
+        <Play key={session.id} words={words} posTags={posTags} progress={session.progress} config={session.config} onConfigChange={changeConfig} onEnd={end} />
       )}
       {phase === 'summary' && summary && (
         <Summary config={summary.config} stats={summary.stats} onAgain={() => start(summary.config)} onSetup={() => setPhase('setup')} onExit={onExit} />

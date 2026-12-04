@@ -5,6 +5,8 @@ import { primaryDe, primaryEn, wordsConflict, wordSimilarity } from '../../data/
 import { sfx } from '../../lib/sound';
 import { useSettings } from '../../services/settings';
 import { speak } from '../../lib/speech';
+import { ReadingToggle, SpeakButton } from '../../components/QuizAudio';
+import { useCanSpeak } from '../../components/Sheet';
 import { pickDistractors, shuffle } from '../../services/distractors';
 import { createLearningPicker, type LearningPicker } from '../../services/learning';
 import { effectiveStage, recordAnswer } from '../../services/progress';
@@ -12,7 +14,7 @@ import type { Progress, Word } from '../../types';
 import { CloseButton } from '../kana/KanaBoard';
 import { Headword } from '../../pages/dictionary/Ruby';
 import { posLabels } from '../../pages/dictionary/pos';
-import { MAX_LEARNING, type QuizConfig } from './config';
+import { MAX_LEARNING, showsFurigana, type QuizConfig } from './config';
 
 export interface QuizStats {
   correct: number;
@@ -38,7 +40,15 @@ interface State {
   ended: boolean;
 }
 
-interface Props { words: Word[]; posTags: Record<string, string>; progress: Map<string, Progress>; config: QuizConfig; onEnd: (s: QuizStats) => void; }
+interface Props {
+  words: Word[];
+  posTags: Record<string, string>;
+  progress: Map<string, Progress>;
+  config: QuizConfig;
+  /** Display options switched during the round (furigana) – stored for the next round too. */
+  onConfigChange: (c: QuizConfig) => void;
+  onEnd: (s: QuizStats) => void;
+}
 
 function Meaning({ w, big }: { w: Word; big?: boolean }) {
   const { showEnglish } = useSettings();
@@ -51,8 +61,10 @@ function Meaning({ w, big }: { w: Word; big?: boolean }) {
   );
 }
 
-export function Play({ words, posTags, progress, config, onEnd }: Props) {
+export function Play({ words, posTags, progress, config, onConfigChange, onEnd }: Props) {
   const [, rerender] = useReducer((x: number) => x + 1, 0);
+  const canSpeak = useCanSpeak();
+  const furigana = showsFurigana(config);
   const latest = useRef(onEnd);
   latest.current = onEnd;
   const timer = useRef<number | undefined>(undefined);
@@ -98,6 +110,7 @@ export function Play({ words, posTags, progress, config, onEnd }: Props) {
         if (before < 2 && effectiveStage(p, Date.now()) >= 2) s.newlyLearned.add(p.itemId);
       })
       .catch((e) => console.error('[progress]', e));
+    if (config.speakAfter && config.direction !== 'audio') void speak(target.kana);
     if (correct) {
       s.correct++;
       s.streak++;
@@ -160,10 +173,13 @@ export function Play({ words, posTags, progress, config, onEnd }: Props) {
         <div class="ks-score"><strong>{s.streak}</strong><small>Serie</small></div>
       </div>
 
-      <div class="wq-prompt" key={`p${s.turn}`} data-target={q.target.id}>
+      <div class={`wq-prompt ${config.direction !== 'audio' ? 'with-toggle' : ''}`} key={`p${s.turn}`} data-target={q.target.id}>
         {q.isNew && <span class="wq-new">Neues Wort</span>}
+        {config.direction !== 'audio' && (
+          <ReadingToggle on={furigana} onChange={(v) => onConfigChange({ ...config, furigana: v })} />
+        )}
         {config.direction === 'jp-de' && (
-          <span class="wq-word"><Headword w={q.target} furigana={config.furigana} /></span>
+          <span class="wq-word"><Headword w={q.target} furigana={furigana} /></span>
         )}
         {config.direction === 'de-jp' && <Meaning w={q.target} big />}
         {config.direction === 'audio' && (
@@ -180,17 +196,20 @@ export function Play({ words, posTags, progress, config, onEnd }: Props) {
             <span class="wq-key" aria-hidden="true">{i + 1}</span>
             {config.direction === 'jp-de'
               ? <Meaning w={w} />
-              : <span class="wq-word small"><Headword w={w} furigana={config.furigana} /></span>}
+              : <span class="wq-word small"><Headword w={w} furigana={furigana} /></span>}
           </button>
         ))}
       </div>
 
       {answered && !answered.correct && (
         <div class="wq-feedback">
-          <div class="wq-solution">
-            <span class="wq-word small"><Headword w={q.target} /></span>
-            <span class="muted small">{q.target.kana} · {toRomaji(q.target.kana)} · {posLabels(q.target.pos, posTags)[0] ?? ''}</span>
-            <Meaning w={q.target} />
+          <div class="wq-solution wq-solution-row">
+            <div class="wq-solution-text">
+              <span class="wq-word small"><Headword w={q.target} /></span>
+              <span class="muted small">{q.target.kana} · {toRomaji(q.target.kana)} · {posLabels(q.target.pos, posTags)[0] ?? ''}</span>
+              <Meaning w={q.target} />
+            </div>
+            {canSpeak && <SpeakButton text={q.target.kana} label={`${q.target.kana} anhören`} />}
           </div>
           <button class="btn btn-primary btn-big wq-next" onClick={next}>Weiter</button>
         </div>

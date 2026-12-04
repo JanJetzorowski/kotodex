@@ -6,6 +6,7 @@ import { loadAllWords } from '../../data/words';
 import { db } from '../../db';
 import { navigate } from '../../lib/router';
 import { unlockAudio } from '../../lib/sound';
+import { unlockSpeech } from '../../lib/speech';
 import { useAsync } from '../../lib/useAsync';
 import { useLiveQuery } from '../../lib/useLiveQuery';
 import { loadProgressMap } from '../../services/progress';
@@ -48,11 +49,19 @@ function KanjiQuiz({ kanji, levels, words, onExit }: { kanji: Kanji[]; levels: n
 
   async function start(c: KanjiQuizConfig) {
     unlockAudio();
+    unlockSpeech();
     setConfig(c);
     void setValue(CONFIG_STORAGE_KEY, c);
     const progress = await loadProgressMap(kanji.map((k) => k.id));
     setSession({ id: Date.now(), config: c, progress });
     setPhase('play');
+  }
+
+  /** In-round display switch: keep it for this session ("Nochmal") and the next setup. */
+  function changeConfig(c: KanjiQuizConfig) {
+    setConfig(c);
+    void setValue(CONFIG_STORAGE_KEY, c);
+    setSession((s) => (s ? { ...s, config: c } : s));
   }
 
   function end(stats: KanjiQuizStats) {
@@ -66,7 +75,7 @@ function KanjiQuiz({ kanji, levels, words, onExit }: { kanji: Kanji[]; levels: n
     <div class="kanji-quiz">
       {phase === 'setup' && config && <Setup kanji={kanji} levels={levels} progress={live} initial={config} onStart={start} onBack={onExit} />}
       {phase === 'play' && session && (
-        <Play key={session.id} kanji={kanji} wordsById={wordsById} progress={session.progress} config={session.config} onEnd={end} />
+        <Play key={session.id} kanji={kanji} wordsById={wordsById} progress={session.progress} config={session.config} onConfigChange={changeConfig} onEnd={end} />
       )}
       {phase === 'summary' && summary && (
         <Summary config={summary.config} stats={summary.stats} wordsById={wordsById} onAgain={() => start(summary.config)} onSetup={() => setPhase('setup')} onExit={onExit} />

@@ -1,6 +1,8 @@
 import { useEffect, useReducer, useRef } from 'preact/hooks';
 import { wordsInScope } from '../../data/chapters';
-import { KanjiReadingsInline } from '../../components/KanjiReadings';
+import { ExampleReadingTag, KanjiReadingsInline } from '../../components/KanjiReadings';
+import { ReadingToggle, SpeakButton } from '../../components/QuizAudio';
+import { useCanSpeak } from '../../components/Sheet';
 import { kanjiConflict, kanjiGerman, kanjiMeaningDe, kanjiMeaningEn, kanjiSimilarity } from '../../data/kanjiMeaning';
 import { primaryDe, primaryEn } from '../../data/wordMeaning';
 import { sfx } from '../../lib/sound';
@@ -11,7 +13,7 @@ import { effectiveStage, recordAnswer } from '../../services/progress';
 import type { Kanji, Progress, Word } from '../../types';
 import { CloseButton } from '../kana/KanaBoard';
 import { Headword } from '../../pages/dictionary/Ruby';
-import { KANJI_CHAPTERS, type KanjiQuizConfig } from './config';
+import { canShowReadings, KANJI_CHAPTERS, type KanjiQuizConfig } from './config';
 
 export interface KanjiQuizStats {
   correct: number;
@@ -37,7 +39,15 @@ interface State {
   ended: boolean;
 }
 
-interface Props { kanji: Kanji[]; wordsById: Map<string, Word>; progress: Map<string, Progress>; config: KanjiQuizConfig; onEnd: (s: KanjiQuizStats) => void; }
+interface Props {
+  kanji: Kanji[];
+  wordsById: Map<string, Word>;
+  progress: Map<string, Progress>;
+  config: KanjiQuizConfig;
+  /** Display options switched during the round (readings) – stored for the next round too. */
+  onConfigChange: (c: KanjiQuizConfig) => void;
+  onEnd: (s: KanjiQuizStats) => void;
+}
 
 export function KanjiMeaning({ k, wordsById, big }: { k: Kanji; wordsById: Map<string, Word>; big?: boolean }) {
   const { showEnglish } = useSettings();
@@ -54,8 +64,10 @@ export function KanjiMeaning({ k, wordsById, big }: { k: Kanji; wordsById: Map<s
   );
 }
 
-export function Play({ kanji, wordsById, progress, config, onEnd }: Props) {
+export function Play({ kanji, wordsById, progress, config, onConfigChange, onEnd }: Props) {
   const [, rerender] = useReducer((x: number) => x + 1, 0);
+  const canSpeak = useCanSpeak();
+  const readingSwitch = canShowReadings(config.direction);
   const latest = useRef(onEnd);
   latest.current = onEnd;
   const timer = useRef<number | undefined>(undefined);
@@ -148,7 +160,10 @@ export function Play({ kanji, wordsById, progress, config, onEnd }: Props) {
     if (k.id === answered.chosen.id) return 'wrong';
     return 'dim';
   };
-  const examples = q.target.examples.slice(0, 3).map((id) => wordsById.get(id)).filter((w): w is Word => !!w);
+  const examples = q.target.examples
+    .map((id, i) => ({ w: wordsById.get(id), i }))
+    .filter((x): x is { w: Word; i: number } => !!x.w)
+    .slice(0, 3);
 
   return (
     <div class="wq-play">
@@ -161,11 +176,13 @@ export function Play({ kanji, wordsById, progress, config, onEnd }: Props) {
         <div class="ks-score"><strong>{s.streak}</strong><small>Serie</small></div>
       </div>
 
-      <div class="wq-prompt" key={`p${s.turn}`} data-target={q.target.id}>
+      <div class={`wq-prompt ${readingSwitch ? 'with-toggle' : ''}`} key={`p${s.turn}`} data-target={q.target.id}>
         {q.isNew && <span class="wq-new">Neues Kanji</span>}
+        {readingSwitch && <ReadingToggle on={config.readings} onChange={(v) => onConfigChange({ ...config, readings: v })} />}
         {config.direction === 'm-k'
           ? <KanjiMeaning k={q.target} wordsById={wordsById} big />
           : <span class="kq-kanji jp" lang="ja">{q.target.char}</span>}
+        {readingSwitch && config.readings && <span class="kq-prompt-readings"><KanjiReadingsInline k={q.target} /></span>}
       </div>
 
       <div class={`wq-options ${config.direction === 'm-k' ? 'kq-grid' : ''}`}>
@@ -182,18 +199,27 @@ export function Play({ kanji, wordsById, progress, config, onEnd }: Props) {
       {answered && !answered.correct && (
         <div class="wq-feedback">
           <div class="wq-solution kq-solution">
-            <span class="kq-solution-kanji jp" lang="ja">{q.target.char}</span>
-            <span class="kq-solution-text">
-              <span class="small"><KanjiReadingsInline k={q.target} /></span>
-              <KanjiMeaning k={q.target} wordsById={wordsById} />
-              {examples.length > 0 && (
-                <span class="kq-examples">
-                  {examples.map((w) => (
-                    <span key={w.id}><Headword w={w} /> <span class="muted small">{primaryDe(w) ?? primaryEn(w)}</span></span>
-                  ))}
-                </span>
-              )}
-            </span>
+            <div class="kq-solution-head">
+              <span class="kq-solution-kanji jp" lang="ja">{q.target.char}</span>
+              <span class="kq-solution-text">
+                <span class="small"><KanjiReadingsInline k={q.target} /></span>
+                <KanjiMeaning k={q.target} wordsById={wordsById} />
+              </span>
+            </div>
+            {examples.length > 0 && (
+              <ul class="kq-examples">
+                {examples.map(({ w, i }) => (
+                  <li key={w.id}>
+                    <span class="kq-example-word"><Headword w={w} /></span>
+                    <span class="kq-example-text small">
+                      <span class="kq-example-meaning">{primaryDe(w) ?? primaryEn(w)}</span>
+                      <ExampleReadingTag k={q.target} index={i} />
+                    </span>
+                    {canSpeak && <SpeakButton text={w.kana} label={`${w.kana} anhören`} />}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <button class="btn btn-primary btn-big wq-next" onClick={next}>Weiter</button>
         </div>

@@ -29,3 +29,8 @@ export async function speak(text: string): Promise<void> {
   u.rate = 0.9;
   speechSynthesis.speak(u);
 }
+
+/** iOS only speaks after a user gesture: call this synchronously inside the "Start" tap (says nothing). */
+export function unlockSpeech(): void {
+  if (typeof speechSynthesis !== 'undefined') speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+}

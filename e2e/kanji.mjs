@@ -1,5 +1,5 @@
 import { spawn } from 'node:child_process';
-import { CHROME, connect, sleep } from './cdp.mjs';
+import { CHROME, connect, fakeJapaneseVoice, sleep } from './cdp.mjs';
 
 const [, , shotsDir, profileDir, scheme = 'dark'] = process.argv;
 const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=9345', `--user-data-dir=${profileDir}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
@@ -13,6 +13,7 @@ try {
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') problems.push('ERR ' + m.params.args.map((a) => a.value ?? a.description).join(' '));
   });
   await c.send('Runtime.enable'); await c.send('Page.enable');
+  await fakeJapaneseVoice(c);
   await c.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await c.send('Emulation.setFocusEmulationEnabled', { enabled: true });
   await c.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] });
@@ -40,10 +41,26 @@ try {
   check('prompt shows a big kanji', (await q(`document.querySelector('.kq-kanji')?.textContent.length`)) === 1, await text('.kq-kanji'));
   check('options show EN meanings', (await q(`document.querySelectorAll('.wq-option .tag-en').length`)) === 4);
   await c.shot(`${shotsDir}/${scheme}-kanji-02-question.png`);
+  const switchState = () => q(`document.querySelector('.reading-toggle')?.getAttribute('aria-pressed') ?? null`);
+  const toggleState = (label) => q(`[...document.querySelectorAll('.toggle')].find((b) => b.textContent.includes(${JSON.stringify(label)}))?.getAttribute('aria-checked') ?? null`);
+  check('k-m: reading switch, off by default', (await switchState()) === 'false' && !(await q(`document.querySelector('.kq-prompt-readings')`)));
+  await q(`document.querySelector('.reading-toggle').click()`);
+  await sleep(100);
+  check('switch on → On/Kun under the kanji', (await switchState()) === 'true' && (await q(`document.querySelectorAll('.kq-prompt-readings .kr-tag').length`)) >= 1, await text('.kq-prompt-readings'));
+  await c.shot(`${shotsDir}/${scheme}-kanji-02b-readings.png`);
+  const spokenBefore = await q(`window.__spoken.length`);
   let prev = await answer(true);
   await waitNext(prev);
+  check('readings stay on for the next kanji', !!(await q(`document.querySelector('.kq-prompt-readings .kr-tag')`)));
   prev = await answer(false);
   check('wrong → solution with readings + examples', !!(await q(`document.querySelector('.kq-solution-kanji')`)) && (await q(`document.querySelectorAll('.kq-solution-text .kr-tag').length`)) >= 1, (await text('.kq-solution-text'))?.slice(0, 120));
+  const exRows = await q(`document.querySelectorAll('.kq-examples li').length`);
+  check('examples with which reading + 🔊 each', exRows >= 1 && (await q(`document.querySelectorAll('.kq-examples .fc-speak').length`)) === exRows && (await q(`document.querySelectorAll('.kq-examples .er-tag').length`)) >= 1, String(exRows));
+  check('nothing spoken before 🔊', (await q(`window.__spoken.length`)) === spokenBefore);
+  await q(`document.querySelector('.kq-examples .fc-speak').click()`);
+  await sleep(50);
+  const said = await q(`window.__spoken.at(-1) ?? ''`);
+  check('🔊 reads the example word in kana (not the bare kanji)', /^[ぁ-ゖァ-ヺー]+$/.test(said) && (await q(`document.querySelector('.kq-examples .fc-speak').getAttribute('aria-label')`)) === `${said} anhören`, said);
   await c.shot(`${shotsDir}/${scheme}-kanji-03-wrong.png`);
   await enter();
   const seen = new Set([prev]);
@@ -65,10 +82,14 @@ try {
   // Bedeutung → Kanji (look-alikes) and Kanji → Lesung
   await click('Einstellungen');
   await sleep(300);
+  check('switch from the round is kept in the setup', (await toggleState('Lesung zeigen')) === 'true');
   await q(`[...document.querySelectorAll('.segmented button')].find((b) => b.textContent.includes('Abc')).click()`);
+  await sleep(100);
+  check('m-k: no reading option in setup', (await toggleState('Lesung zeigen')) === null);
   await click('Start');
   await sleep(500);
   check('m-k: 4 kanji options in a grid', (await q(`document.querySelectorAll('.kq-grid .kq-option-kanji').length`)) === 4);
+  check('m-k: no reading switch', (await switchState()) === null);
   await c.shot(`${shotsDir}/${scheme}-kanji-04-mk.png`);
   await q(`document.querySelector('.ks-top .icon-btn').click()`);
   await sleep(300);
@@ -76,6 +97,7 @@ try {
   await click('Start');
   await sleep(500);
   check('k-r: reading options', (await q(`document.querySelectorAll('.kq-reading').length`)) === 4, await text('.wq-options'));
+  check('k-r: no reading switch, no readings in the prompt', (await switchState()) === null && !(await q(`document.querySelector('.kq-prompt-readings')`)));
   await c.shot(`${shotsDir}/${scheme}-kanji-05-kr.png`);
   await q(`document.querySelector('.ks-top .icon-btn').click()`);
   await sleep(300);

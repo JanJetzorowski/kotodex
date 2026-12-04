@@ -45,3 +45,20 @@ export async function connect(port) {
 }
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Pretend a Japanese text-to-speech voice exists (headless Chrome has none) so audio buttons
+ * show up. Every spoken text is recorded in `window.__spoken`. Call before the first navigation.
+ */
+export async function fakeJapaneseVoice(c) {
+  await c.send('Page.addScriptToEvaluateOnNewDocument', {
+    source: `(() => {
+      window.__spoken = [];
+      const voice = { lang: 'ja-JP', name: 'Test (ja-JP)', voiceURI: 'test-ja', localService: true, default: false };
+      window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+      speechSynthesis.getVoices = () => [voice];
+      speechSynthesis.speak = (u) => { if (u.text) window.__spoken.push(u.text); };
+      speechSynthesis.cancel = () => {};
+    })();`,
+  });
+}

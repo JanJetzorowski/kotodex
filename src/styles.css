@@ -790,6 +790,16 @@ button { font: inherit; color: inherit; }
 .wq-feedback { display: flex; flex-direction: column; gap: 10px; animation: slide-up 0.2s ease-out; }
 .wq-solution { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); }
 .wq-right { margin: 0; text-align: center; color: var(--good); font-weight: 700; }
+.wq-solution-row { flex-direction: row; align-items: center; gap: 12px; }
+.wq-solution-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.wq-solution .fc-speak, .kw-last .fc-speak { background: var(--surface); }
+.kw-last .fc-speak { margin-left: auto; align-self: center; }
+/* in-round switch "あ Lesung" in the top-right corner of the prompt card */
+.wq-prompt.with-toggle { padding-top: 46px; }
+.reading-toggle { position: absolute; top: 2px; right: 2px; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 14px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+.reading-toggle .jp { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: var(--surface-2); color: var(--muted); font-size: 15px; }
+.reading-toggle.on { color: var(--accent); }
+.reading-toggle.on .jp { background: var(--accent); color: var(--accent-text); }
 
 .wr-board { flex-direction: column; gap: 8px; }
 .wr-kanji { font-size: 56px; line-height: 1.2; }
@@ -832,10 +842,18 @@ button { font: inherit; color: inherit; }
 .kq-grid .wq-key { position: absolute; top: 8px; left: 8px; }
 .kq-option-kanji { font-size: 52px; line-height: 1; }
 .kq-reading { font-size: 18px; }
-.kq-solution { flex-direction: row; gap: 14px; align-items: flex-start; }
+.kq-solution { gap: 8px; }
+.kq-solution-head { display: flex; gap: 14px; align-items: flex-start; }
 .kq-solution-kanji { font-size: 56px; line-height: 1; }
-.kq-solution-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.kq-examples { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; font-size: 16px; }
+.kq-solution-text { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.kq-examples { list-style: none; margin: 0; padding: 0; }
+.kq-examples li { display: flex; align-items: center; gap: 10px; padding: 4px 0; border-top: 1px solid var(--border); }
+.kq-example-word { flex: none; font-size: 20px; line-height: 1.6; }
+.kq-example-text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.kq-example-meaning { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.kq-example-text .er-tag { margin-top: 2px; }
+.kq-prompt-readings { font-size: 17px; }
+.kq-prompt-readings .kr-inline { justify-content: center; }
 .kd-grid { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; margin-top: 6px; }
 .kd-cell { height: 66px; padding: 0 2px; }
 .kd-cell-char { font-size: 30px; line-height: 1.1; }

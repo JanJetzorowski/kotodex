@@ -193,6 +193,7 @@ Kanji-Quiz (Bedeutung/Lesung, ähnliche Kanji als Distraktoren), Kanjidex, Einst
 Lernkarten für Kanji und Wörter (Durchblättern + Wiederholen; bei Jōyō/Alle in Häufigkeits-Blöcken à 20), Kanji-Übersicht (Kanjidex: N5–N1/Jōyō/Alle, nach Kapitel/
 Häufigkeit/Strichzahl in 20er-Gruppen, „Diese 20 als Lernkarten“ je Gruppe, Detail mit Vor/Zurück, Audio und markierter Lesung je
 Beispielwort). Kapitel = Häufigkeit innerhalb eines Levels; nur bei Jōyō/Alle mischt „Häufigkeit“ die Level.
+Lesung-Schalter während der Runde (Vokabel-Quiz, Kanji → Bedeutung) und 🔊 nach der Antwort in Quiz, Lesung tippen, Kana-Wörter.
 
 **Daten:** Wörter N5–N1 (8275, Waller/JMdict), Kanji N5–N1 (2211, KANJIDIC2/KRADFILE/Waller) + 172 Jōyō-Kanji ohne
 JLPT-Level (`kanji-joyo.json`, KANJIDIC2 grade ≤ 8) = alle 2136 Jōyō. Beispielwörter tragen `exampleReadings` (On/Kun/Sonderlesung,
@@ -204,6 +205,8 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 **Arbeiten & Testen**
 - `npm test` (Unit, vitest) · `npm run build` · `npm run e2e` (12 Browser-Suites headless gegen
   `vite preview`, iPhone-Viewport; Chrome-Pfad per `CHROME_PATH`) · `npm run data` (Wörter + Kanji).
+  Headless-Chrome hat keine japanische Stimme → `fakeJapaneseVoice(c)` aus `e2e/cdp.mjs` (vor der ersten Navigation)
+  zeigt die 🔊-Knöpfe und protokolliert Gesprochenes in `window.__spoken`.
 - `node scripts/translations.mjs status|prepare|merge` für weitere Übersetzungen (parallel mit
   Subagents, danach Stichprobe selbst prüfen).
 - Vor jedem Commit: Typecheck, Unit-Tests, Build, betroffene E2E-Suites.
@@ -228,7 +231,14 @@ Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → 
    (分 hat nur `jlpt_old` 4). Level nicht raten – gegen Wallers Originallisten (tanos.co.uk) prüfen, dann per Datei in
    `data-manual/` mit Quelle nachtragen. Radikal-Ersatzzeichen aus KRADFILE (化 statt 亻) werden noch nicht abgebildet (Punkt 5).
    Nur das Layout ist Vorbild – keine Inhalte von kanjikana übernehmen.
-4. Lesung während der Runde ein-/ausblendbar + Audio in den Quizzen (Rest von Punkt 9).
+4. ✅ (2026-12-04) Lesung während der Runde ein-/ausblendbar + Audio in den Quizzen (Rest von Punkt 9): Schalter „あ Lesung“
+   oben rechts in der Frage-Karte (`ReadingToggle` in `src/components/QuizAudio.tsx`) – Vokabel-Quiz JP→DE/DE→JP (Furigana),
+   Kanji-Quiz nur Kanji → Bedeutung (On/Kun unter dem Kanji, Standard aus); Änderung gilt sofort und wird in der Mode-Config
+   gespeichert (`onConfigChange`). Bei „Hören → Wort“ nie Furigana (vorher galt dort die Furigana-Einstellung). 🔊 nach der
+   Antwort: Lösungsfeld im Vokabel-Quiz, Beispielwörter im Kanji-Lösungsfeld (Wort in Kana, nie das nackte Kanji), Karte des
+   gelösten Worts in „Lesung tippen“ und „Kana-Wörter“ (Tastatur bleibt offen). Optional automatisch vorlesen: „Wort vorlesen“
+   (Vokabel-Quiz) und „Wörter vorlesen“ (Lesung tippen), Standard aus. Nach richtigen Antworten im Kanji-Quiz gibt es kein
+   Audio (Runde geht nach 650 ms weiter).
 5. Verstehen / Grammatik (Jan: Genki kostet Geld → so viel wie möglich in die App): Themen einer Anfänger-Grammatik
    (Partikel, です/だ, い-/な-Adjektive, ます/ない/た/て-Form, ある/いる, か …) als Übungen: **Satzbau-Kacheln**
    (Satz in Teile zerlegt → richtig anordnen; auch als Hör-Variante), **Partikel-Lücken**, **Konjugations-Trainer**
@@ -281,7 +291,7 @@ Nach einem Schritt direkt mit dem nächsten weitermachen; eine frische Claude-In
    LICENSES.md + Info-Seite. Sonderlesungen ganzer Wörter (大人 = おとな) als solche kennzeichnen.
    Hinweis: `src/pages/dictionary/furigana.ts` (alignFurigana) teilt schon Okurigana-Fälle (大きい → 大=おお) ohne
    Zusatzdaten; JmdictFurigana braucht es nur für Komposita (大学 → 大=だい, 学=がく).
-9. Anhören + Lesung einblenden, wo es nichts verrät (Jans Wunsch, 2026-12-04): Audio-Knopf ergänzen, wo er fehlt –
+9. ✅ (2026-12-04, Roadmap-Schritt 4) Anhören + Lesung einblenden, wo es nichts verrät (Jans Wunsch, 2026-12-04): Audio-Knopf ergänzen, wo er fehlt –
    Kanji-Detail (Lesungen + Beispielwörter; ✅ mit Schritt 3), Kanji-Quiz und „Lesung tippen“ jeweils erst nach der Antwort. Bei Kanji
    die Lesungen/Beispielwörter vorlesen, nicht das nackte Zeichen (TTS rät sonst irgendeine Lesung). Schalter
    „Lesung zeigen“ auch während der Runde umschaltbar (bisher nur im Setup des Wörter-Quiz), z. B. Furigana im

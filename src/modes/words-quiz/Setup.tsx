@@ -44,10 +44,18 @@ export function Setup({ words, levels, progress, initial, onStart, onBack }: Pro
           value={direction}
           onChange={(d) => setC({ ...c, direction: d })}
         />
-        <div class="field">
-          <div class="field-label">Anzeige</div>
-          <Toggle label="Furigana zeigen" hint="Lesung in Kana über den Kanji" checked={c.furigana} onChange={(furigana) => setC({ ...c, furigana })} />
-        </div>
+        {direction !== 'audio' && (
+          <div class="field">
+            <div class="field-label">Anzeige</div>
+            <Toggle label="Furigana zeigen" hint="Lesung in Kana über den Kanji – auch während der Runde umschaltbar" checked={c.furigana} onChange={(furigana) => setC({ ...c, furigana })} />
+          </div>
+        )}
+        {direction !== 'audio' && canSpeak && (
+          <div class="field">
+            <div class="field-label">Audio</div>
+            <Toggle label="Wort vorlesen" hint="Nach jeder Antwort (japanische Stimme)" checked={c.speakAfter} onChange={(speakAfter) => setC({ ...c, speakAfter })} />
+          </div>
+        )}
       </div>
 
       <div class="ks-setup-info">
@@ -68,6 +76,8 @@ export function Setup({ words, levels, progress, initial, onStart, onBack }: Pro
           <li>Gelernte Wörter kommen zur Wiederholung, vor allem nach Fehlern oder langer Pause.</li>
           <li>Falsche Antworten kommen bevorzugt aus deinen echten Verwechslungen.</li>
           <li>Unter der deutschen Bedeutung steht klein das Englische (die deutschen Bedeutungen aus JMdict sind nicht immer nach Häufigkeit sortiert).</li>
+          <li>Der Knopf „あ Lesung“ oben rechts blendet die Furigana auch mitten in der Runde ein oder aus. Bei „Hören → Wort“ gibt es keine Furigana – dort ist die Lesung die Antwort.</li>
+          <li>Nach einer falschen Antwort kannst du das Wort mit 🔊 anhören.</li>
           <li>Am PC: Tasten 1–4 wählen, Enter für Weiter, R spielt das Wort noch einmal ab.</li>
         </ul>
       </details>

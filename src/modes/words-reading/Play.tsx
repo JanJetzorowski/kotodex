@@ -3,6 +3,9 @@ import { toHiragana } from 'wanakana';
 import { wordsInScope } from '../../data/chapters';
 import { primaryDe, primaryEn } from '../../data/wordMeaning';
 import { sfx } from '../../lib/sound';
+import { speak } from '../../lib/speech';
+import { SpeakButton } from '../../components/QuizAudio';
+import { useCanSpeak } from '../../components/Sheet';
 import { createLearningPicker } from '../../services/learning';
 import { recordAnswer } from '../../services/progress';
 import type { Kana, Progress, Word } from '../../types';
@@ -38,6 +41,7 @@ interface State { words: number; wrongUnits: number; perfect: number; streak: nu
 export function Play(props: Props) {
   const { config, focused, onFocusRequest } = props;
   const [, rerender] = useReducer((x: number) => x + 1, 0);
+  const canSpeak = useCanSpeak();
   const latest = useRef(props);
   latest.current = props;
 
@@ -67,6 +71,7 @@ export function Play(props: Props) {
             s.streak = 0;
             s.missed.push(task.word);
           }
+          if (latest.current.config.speak) void speak(task.word.kana);
           recordAnswer({ itemId: task.word.id, type: 'word', correct: errors === 0 })
             .then((p) => { prog.set(p.itemId, p); picker.update(p); })
             .catch((e) => console.error('[progress]', e));
@@ -138,6 +143,9 @@ export function Play(props: Props) {
         <div class={`kw-last ${t.last.errors ? 'had-errors' : ''}`} key={`l${t.turn}`}>
           <span class="kw-last-word"><Headword w={t.last.task.word} /></span>
           <span class="kw-last-meaning">{primaryDe(t.last.task.word) ?? primaryEn(t.last.task.word)}</span>
+          {canSpeak && (
+            <SpeakButton text={t.last.task.word.kana} label={`${t.last.task.word.kana} anhören`} onAfter={focused ? onFocusRequest : undefined} />
+          )}
         </div>
       )}
 

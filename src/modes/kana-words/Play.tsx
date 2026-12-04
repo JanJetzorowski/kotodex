@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useReducer, useRef } from 'preact/hooks';
 import { toKana, toKatakana } from 'wanakana';
 import { sfx } from '../../lib/sound';
 import { speak } from '../../lib/speech';
+import { SpeakButton } from '../../components/QuizAudio';
+import { useCanSpeak } from '../../components/Sheet';
 import type { Kana, Progress, Word } from '../../types';
 import { CloseButton, KeyboardHint } from '../kana/KanaBoard';
 import type { Mistake } from '../kana/trainer';
@@ -52,6 +54,7 @@ function liveKana(buffer: string, kata: boolean): string {
 export function Play(props: Props) {
   const { focused, onFocusRequest } = props;
   const [, rerender] = useReducer((x: number) => x + 1, 0);
+  const canSpeak = useCanSpeak();
   const latest = useRef(props);
   latest.current = props;
 
@@ -152,6 +155,9 @@ export function Play(props: Props) {
           <span class="kw-last-meaning">
             {primaryDe(last.task.word) ?? <><span class="tag-en">EN</span>{last.task.word.meaningsEn[0]}</>}
           </span>
+          {canSpeak && (
+            <SpeakButton text={last.task.word.kana} label={`${last.task.word.kana} anhören`} onAfter={focused ? onFocusRequest : undefined} />
+          )}
         </div>
       )}
 

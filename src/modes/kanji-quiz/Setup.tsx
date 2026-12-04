@@ -5,7 +5,7 @@ import { wordsInScope } from '../../data/chapters';
 import { effectiveStage } from '../../services/progress';
 import { setSetting, useSettings } from '../../services/settings';
 import type { Kanji, Progress } from '../../types';
-import { KANJI_CHAPTERS, type KanjiDirection, type KanjiQuizConfig } from './config';
+import { canShowReadings, KANJI_CHAPTERS, type KanjiDirection, type KanjiQuizConfig } from './config';
 
 interface Props { kanji: Kanji[]; levels: number[]; progress: Map<string, Progress>; initial: KanjiQuizConfig; onStart: (c: KanjiQuizConfig) => void; onBack: () => void; }
 
@@ -41,6 +41,12 @@ export function Setup({ kanji, levels, progress, initial, onStart, onBack }: Pro
           value={c.direction}
           onChange={(direction) => setC({ ...c, direction })}
         />
+        {canShowReadings(c.direction) && (
+          <div class="field">
+            <div class="field-label">Anzeige</div>
+            <Toggle label="Lesung zeigen" hint="On/Kun unter dem Kanji – auch während der Runde umschaltbar" checked={c.readings} onChange={(readings) => setC({ ...c, readings })} />
+          </div>
+        )}
       </div>
 
       <div class="ks-setup-info">
@@ -61,6 +67,8 @@ export function Setup({ kanji, levels, progress, initial, onStart, onBack }: Pro
           <li>Bei „Bedeutung → Kanji“ sind die falschen Antworten bewusst ähnlich aussehende Kanji (gleiche Bausteine, ähnliche Strichzahl).</li>
           <li>Kanji-Bedeutungen gibt es in den Quelldaten nur auf Englisch. Ist ein Kanji allein auch ein Wort (水 → みず), steht die deutsche Wortbedeutung dabei.</li>
           <li>Lesungen: On-Lesung in Katakana, Kun-Lesung in Hiragana; in Klammern die Okurigana (み(る) = 見る).</li>
+          <li>Bei „Kanji → Bedeutung“ blendet „あ Lesung“ oben rechts die Lesungen auch mitten in der Runde ein oder aus.</li>
+          <li>Nach einer falschen Antwort kannst du die Beispielwörter mit 🔊 anhören – so hörst du die Lesungen im echten Wort.</li>
         </ul>
       </details>
     </div>
