@@ -57,7 +57,8 @@ export function Play(props: Props) {
       correct: 0, wrong: 0, combo: 0, bestCombo: 0, score: 0, mistakes: [],
     };
     const t = new KanaTrainer(
-      { all: props.all, pool: props.pool, progress: props.progress, retype: config.retype },
+      // Typos only count for the run (score, combo, mistake list), not for the Dex.
+      { all: props.all, pool: props.pool, progress: props.progress, retype: config.retype, recordTypos: false },
       {
         onChange: () => rerender(0),
         onCorrect: () => {

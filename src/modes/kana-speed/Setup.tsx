@@ -56,6 +56,7 @@ export function Setup({ all, initial, onStart, onBack }: Props) {
           <li>Rekorde werden pro Einstellung gespeichert – auch getrennt nach „Fehler nachtippen“.</li>
           <li>Varianten wie <em>si/shi</em>, <em>tu/tsu</em>, <em>hu/fu</em> zählen auch. Für <span class="jp">ん</span> reicht ein „n“.</li>
           <li>Zeichen, die du oft falsch hast, kommen häufiger dran.</li>
+          <li>Für den Dex zählen nur echte Verwechslungen (z. B. <span class="jp">ツ</span> → „shi“ = <span class="jp">シ</span>). Vertipper, die zu keinem Zeichen passen (z. B. „kq“), zählen nur für die Runde.</li>
         </ul>
       </details>
     </div>

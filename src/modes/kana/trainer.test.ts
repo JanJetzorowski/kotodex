@@ -8,11 +8,11 @@ import { KanaTrainer, type Mistake } from './trainer';
 const all: Kana[] = JSON.parse(readFileSync('public/data/kana.json', 'utf8')).kana;
 const pool = buildPool(all, { script: 'hira', dakuten: false, yoon: false });
 
-function setup(retype: boolean) {
+function setup(retype: boolean, extra: { recordTypos?: boolean } = {}) {
   const recorded: AnswerEvent[] = [];
   const log = { correct: 0, wrong: [] as Mistake[], retypeMiss: 0, retypeDone: 0, changes: 0 };
   const t = new KanaTrainer(
-    { all, pool, progress: new Map(), retype, revealMs: 900, record: async (ev) => { recorded.push(ev); } },
+    { all, pool, progress: new Map(), retype, revealMs: 900, record: async (ev) => { recorded.push(ev); }, ...extra },
     {
       onChange: () => log.changes++,
       onCorrect: () => log.correct++,
@@ -77,6 +77,31 @@ describe('KanaTrainer', () => {
     t.queue[0] = tsu;
     t.input('shi');
     expect(recorded[0]).toMatchObject({ itemId: tsu.id, correct: false, given: 'h-shi' });
+  });
+
+  it('typos are recorded by default', () => {
+    const { t, recorded, log } = setup(true);
+    const k = t.current;
+    t.input('kq');
+    expect(log.wrong).toHaveLength(1);
+    expect(log.wrong[0].given).toBeNull();
+    expect(recorded).toEqual([{ itemId: k.id, type: 'kana', correct: false, given: undefined }]);
+  });
+
+  it('recordTypos: false skips typos for the progress service but keeps them in the run', () => {
+    const { t, recorded, log } = setup(true, { recordTypos: false });
+    const tsu = pool.find((x) => x.romaji[0] === 'tsu')!;
+    const ka = pool.find((x) => x.romaji[0] === 'ka')!;
+    t.queue[0] = tsu;
+    t.queue[1] = ka;
+    t.input('kq'); // typo → mistake in the run, nothing recorded
+    expect(log.wrong).toHaveLength(1);
+    expect(t.phase).toBe('retype');
+    expect(recorded).toHaveLength(0);
+    t.input('tsu'); // retype → next kana
+    t.input('shi'); // real confusion (ka → し) is still recorded
+    expect(log.wrong).toHaveLength(2);
+    expect(recorded).toEqual([{ itemId: ka.id, type: 'kana', correct: false, given: 'h-shi' }]);
   });
 
   it('no retype: shows the solution, ignores input, then moves on by itself', () => {

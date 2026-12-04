@@ -23,6 +23,12 @@ export interface TrainerOptions {
   record?: (ev: AnswerEvent) => Promise<Progress | void>;
   /** Custom selection strategy (default: central weighted picker over the pool). */
   picker?: Picker<Kana>;
+  /**
+   * Report typos (input that maps to no kana, e.g. "kq") to the progress service (default true).
+   * Kana-Speed turns this off: under time pressure most of them are slips, not knowledge gaps.
+   * Real confusions (ツ → "shi" = シ) are always reported.
+   */
+  recordTypos?: boolean;
 }
 
 export interface TrainerHooks {
@@ -119,7 +125,7 @@ export class KanaTrainer {
     } else {
       const mistake: Mistake = { kana: target, typed: value, given: res.given };
       this.reveal = mistake;
-      this.save(target, false, res.given?.id);
+      if (res.given || this.opts.recordTypos !== false) this.save(target, false, res.given?.id);
       this.hooks.onWrong?.(mistake);
       if (this.opts.retype) {
         this.phase = 'retype';

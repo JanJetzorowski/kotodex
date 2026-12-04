@@ -15,9 +15,13 @@ function groupMistakes(mistakes: Mistake[]): MistakeGroup[] {
   return [...groups.values()].sort((a, b) => b.count - a.count);
 }
 
-/** Mistakes of a session, grouped by kana, most frequent first. */
-export function MistakeList({ mistakes }: { mistakes: Mistake[] }) {
+/**
+ * Mistakes of a session, grouped by kana, most frequent first.
+ * typosExcluded: the mode did not report typos to the Dex (Kana-Speed) – explain that below the list.
+ */
+export function MistakeList({ mistakes, typosExcluded = false }: { mistakes: Mistake[]; typosExcluded?: boolean }) {
   const groups = groupMistakes(mistakes);
+  const typos = typosExcluded ? mistakes.filter((m) => !m.given).length : 0;
   return (
     <>
       <h2 class="section-title">{groups.length ? `Fehler (${mistakes.length})` : 'Keine Fehler – stark!'}</h2>
@@ -36,6 +40,12 @@ export function MistakeList({ mistakes }: { mistakes: Mistake[] }) {
             </li>
           ))}
         </ul>
+      )}
+      {typos > 0 && (
+        <p class="muted small" role="note">
+          {typos} Vertipper (Eingabe ohne passendes Zeichen) {typos === 1 ? 'zählt' : 'zählen'} nur für diese Runde,
+          nicht für den Dex. Verwechslungen mit einem anderen Zeichen zählen weiter.
+        </p>
       )}
     </>
   );

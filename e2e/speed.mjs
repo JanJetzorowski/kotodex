@@ -73,6 +73,9 @@ try {
   await c.shot(S('04-wrong'));
   await sleep(1000);
   await typeCorrect(11);
+  await c.type('q'); // typo (no kana) – counts for the run only
+  await sleep(150);
+  await typeCorrect(1); // retype
   await sleep(100);
   log('stats:', await c.evaluate(`document.querySelector('.ks-stats').innerText.replace(/\\n/g,' ')`), '| score', await c.evaluate(`document.querySelector('.ks-score strong').textContent`));
   await c.shot(S('05-combo'));
@@ -81,6 +84,9 @@ try {
   for (let i = 0; i < 40 && !(await c.evaluate(`!!document.querySelector('.ks-result')`)); i++) await sleep(500);
   await sleep(400);
   log('result:', await c.evaluate(`document.querySelector('.ks-result').innerText.slice(0,260).replace(/\\n/g,' | ')`));
+  const typoNote = await c.evaluate(`document.querySelector('.ks-result [role=note]')?.innerText ?? ''`);
+  log('typo note:', typoNote);
+  if (!typoNote.startsWith('1 Vertipper')) problems.push('SCRIPT typo note missing on the result screen');
   await c.shot(S('06-result'));
   await c.shot(S('06-result-full'), true);
 

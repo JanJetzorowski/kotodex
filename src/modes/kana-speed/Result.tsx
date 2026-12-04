@@ -40,7 +40,7 @@ export function Result({ result: r, onAgain, onSetup, onExit }: Props) {
         </div>
       </div>
 
-      <MistakeList mistakes={r.mistakes} />
+      <MistakeList mistakes={r.mistakes} typosExcluded />
     </div>
   );
 }

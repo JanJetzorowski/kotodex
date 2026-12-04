@@ -77,6 +77,24 @@ try {
   await c.evaluate(`document.querySelector('.ks-top .icon-btn').click()`);
   await sleep(300);
   check('setup label after abort', !!(await c.evaluate(`document.querySelector('.ks-setup')`)));
+
+  // ---- Typos only count for the run, real confusions for the Dex ----
+  const dbWrong = () => c.evaluate(`new Promise((r) => { const o = indexedDB.open('kotodex'); o.onsuccess = () => { const a = o.result.transaction('progress').objectStore('progress').getAll(); a.onsuccess = () => { o.result.close(); r(Object.fromEntries(a.result.map((p) => [p.itemId, p.wrong]))); }; }; })`);
+  const sum = (m) => Object.values(m).reduce((a, b) => a + b, 0);
+  const before = await dbWrong();
+  await startRun(true);
+  k = byChar.get(await current());
+  await c.type('q'); await sleep(150); // typo: maps to no kana
+  check('typo counts in the run', (await stats()).includes('✗ 1'), await stats());
+  await c.type(k.romaji[0]); await sleep(150); // retype
+  const k2 = byChar.get(await current());
+  await c.type(wrongFor(k2)); await sleep(150); // real confusion
+  check('confusion counts in the run', (await stats()).includes('✗ 2'), await stats());
+  await c.type(k2.romaji[0]); await sleep(300);
+  const after = await dbWrong();
+  check('only the confusion reaches the Dex', sum(after) - sum(before) === 1 && (after[k2.id] ?? 0) === (before[k2.id] ?? 0) + 1, `wrong ${sum(before)} → ${sum(after)} (typo on ${k.char}, confusion on ${k2.char})`);
+  await c.evaluate(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(300);
   c.close();
 } catch (e) {
   problems.push('SCRIPT ' + e.stack);
