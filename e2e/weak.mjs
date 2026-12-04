@@ -47,7 +47,9 @@ try {
   await q(`new Promise((r) => { const o = indexedDB.open('kotodex'); o.onsuccess = () => { const tx = o.result.transaction('progress', 'readwrite'); for (const p of ${JSON.stringify(seed)}) tx.objectStore('progress').put(p); tx.oncomplete = () => { o.result.close(); r(); }; }; })`);
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/kana' });
   await c.send('Page.reload');
-  await sleep(1500);
+  await sleep(500);
+  // wait for the tab instead of a fixed delay (navigate + reload can take longer when all suites run)
+  for (let i = 0; i < 40 && !(await q(`document.querySelectorAll('a.mode-card').length`)); i++) await sleep(150);
   check('Kana tab has the card', (await q(`[...document.querySelectorAll('a.mode-card')].map((a) => a.getAttribute('href')).join(',')`)).includes('#/kana/weak'));
   await c.shot(`${shotsDir}/${scheme}-weak-00-tab.png`);
   await q(`[...document.querySelectorAll('a.mode-card')].find((a) => a.getAttribute('href') === '#/kana/weak').click()`);
