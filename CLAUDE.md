@@ -219,11 +219,11 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
    Dazu (aus einem Video, das Jan gut fand): Feld „Meine Eselsbrücke“ pro Kanji – Jan schreibt seine Geschichte
    selbst (Heisig-Kern; eigener Inhalt, in IndexedDB + Backup, kein `manual`-Datensatz nötig); Hör-Rätsel
    „Wort hören → richtige Kanji-Schreibweise wählen“; Lesesätze mit Furigana über noch nicht sicheren Kanji.
-7. Kana-Speed fairer für den Dex (Jans Idee, 2026-12-03): unter Zeitdruck sind viele Fehler Vertipper. Der Matcher
+6. Kana-Speed fairer für den Dex (Jans Idee, 2026-12-03): unter Zeitdruck sind viele Fehler Vertipper. Der Matcher
    unterscheidet schon `given: Kana` (echte Verwechslung, z. B. ツ → „shi“ = シ) und `given: null` (Vertipper wie „kq“).
    Plan: in Kana-Speed zählen Vertipper nur für die Runde (Fehlerliste/Trefferquote/Combo), nicht für Dex-Serie/-Stufe;
    echte Verwechslungen zählen weiter. Endlos/Schwächen-Training unverändert.
-6. Fortschritt zwischen iPhone und PC (Jans Wunsch, 2026-12-03): zuerst Backup-Import „Zusammenführen“
+7. Fortschritt zwischen iPhone und PC (Jans Wunsch, 2026-12-03): zuerst Backup-Import „Zusammenführen“
    (pro Item gewinnt das spätere `lastSeen`, Rekorde = Maximum; `restoreBackup` ersetzt bisher alles), danach
    optional automatischer Abgleich über ein geheimes GitHub-Gist (Token nur mit gist-Recht, pro Gerät eingetragen).
    PC nutzt https://janjetzorowski.github.io/kotodex/ (nicht localhost:4173 = Testserver).
