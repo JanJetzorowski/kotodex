@@ -6,6 +6,7 @@ import { useCanSpeak } from '../../components/Sheet';
 import { kanjiConflict, kanjiGerman, kanjiMeaningDe, kanjiMeaningEn, kanjiSimilarity } from '../../data/kanjiMeaning';
 import { primaryDe, primaryEn } from '../../data/wordMeaning';
 import { sfx } from '../../lib/sound';
+import { speak } from '../../lib/speech';
 import { useSettings } from '../../services/settings';
 import { pickDistractors, shuffle } from '../../services/distractors';
 import { createLearningPicker, type LearningPicker } from '../../services/learning';
@@ -117,6 +118,11 @@ export function Play({ kanji, wordsById, progress, config, onConfigChange, onEnd
         if (before < 2 && effectiveStage(p, Date.now()) >= 2) s.newlyLearned.add(p.itemId);
       })
       .catch((e) => console.error('[progress]', e));
+    if (config.speakAfter) {
+      // The kanji's first example word in kana – never the bare kanji (TTS would guess a reading).
+      const example = target.examples.map((id) => wordsById.get(id)).find((w) => !!w);
+      if (example) void speak(example.kana);
+    }
     if (correct) {
       s.correct++;
       s.streak++;

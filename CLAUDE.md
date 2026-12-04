@@ -237,8 +237,8 @@ Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → 
    gespeichert (`onConfigChange`). Bei „Hören → Wort“ nie Furigana (vorher galt dort die Furigana-Einstellung). 🔊 nach der
    Antwort: Lösungsfeld im Vokabel-Quiz, Beispielwörter im Kanji-Lösungsfeld (Wort in Kana, nie das nackte Kanji), Karte des
    gelösten Worts in „Lesung tippen“ und „Kana-Wörter“ (Tastatur bleibt offen). Optional automatisch vorlesen: „Wort vorlesen“
-   (Vokabel-Quiz) und „Wörter vorlesen“ (Lesung tippen), Standard aus. Nach richtigen Antworten im Kanji-Quiz gibt es kein
-   Audio (Runde geht nach 650 ms weiter).
+   (Vokabel-Quiz), „Wörter vorlesen“ (Lesung tippen) und „Beispielwort vorlesen“ (Kanji-Quiz: erstes Beispielwort nach jeder
+   Antwort), Standard aus.
 5. Verstehen / Grammatik (Jan: Genki kostet Geld → so viel wie möglich in die App): Themen einer Anfänger-Grammatik
    (Partikel, です/だ, い-/な-Adjektive, ます/ない/た/て-Form, ある/いる, か …) als Übungen: **Satzbau-Kacheln**
    (Satz in Teile zerlegt → richtig anordnen; auch als Hör-Variante), **Partikel-Lücken**, **Konjugations-Trainer**

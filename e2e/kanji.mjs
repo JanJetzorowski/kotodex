@@ -86,12 +86,20 @@ try {
   await q(`[...document.querySelectorAll('.segmented button')].find((b) => b.textContent.includes('Abc')).click()`);
   await sleep(100);
   check('m-k: no reading option in setup', (await toggleState('Lesung zeigen')) === null);
+  check('vorlesen off by default', (await toggleState('Beispielwort vorlesen')) === 'false');
+  await q(`[...document.querySelectorAll('.toggle')].find((b) => b.textContent.includes('Beispielwort vorlesen')).click()`);
   await click('Start');
   await sleep(500);
   check('m-k: 4 kanji options in a grid', (await q(`document.querySelectorAll('.kq-grid .kq-option-kanji').length`)) === 4);
   check('m-k: no reading switch', (await switchState()) === null);
+  const spokenMk = await q(`window.__spoken.length`);
+  await answer(true);
+  const saidMk = await q(`window.__spoken.at(-1) ?? ''`);
+  check('m-k: example word read aloud after the answer', (await q(`window.__spoken.length`)) === spokenMk + 1 && /^[ぁ-ゖァ-ヺー]+$/.test(saidMk), saidMk);
   await c.shot(`${shotsDir}/${scheme}-kanji-04-mk.png`);
   await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(300);
+  await click('Einstellungen'); // one answer given → summary first
   await sleep(300);
   await q(`[...document.querySelectorAll('.segmented button')].find((b) => b.textContent.includes('Lesung')).click()`);
   await click('Start');

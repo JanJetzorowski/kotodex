@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import { ScopePicker } from '../../components/ScopePicker';
+import { useCanSpeak } from '../../components/Sheet';
 import { PageHeader, Segmented, Toggle } from '../../components/ui';
 import { wordsInScope } from '../../data/chapters';
 import { effectiveStage } from '../../services/progress';
@@ -12,6 +13,7 @@ interface Props { kanji: Kanji[]; levels: number[]; progress: Map<string, Progre
 export function Setup({ kanji, levels, progress, initial, onStart, onBack }: Props) {
   const [c, setC] = useState(initial);
   const settings = useSettings();
+  const canSpeak = useCanSpeak();
   const now = Date.now();
   const scoped = wordsInScope(kanji, c.scope, KANJI_CHAPTERS);
   let learned = 0;
@@ -45,6 +47,12 @@ export function Setup({ kanji, levels, progress, initial, onStart, onBack }: Pro
           <div class="field">
             <div class="field-label">Anzeige</div>
             <Toggle label="Lesung zeigen" hint="On/Kun unter dem Kanji – auch während der Runde umschaltbar" checked={c.readings} onChange={(readings) => setC({ ...c, readings })} />
+          </div>
+        )}
+        {canSpeak && (
+          <div class="field">
+            <div class="field-label">Audio</div>
+            <Toggle label="Beispielwort vorlesen" hint="Nach jeder Antwort das erste Beispielwort (japanische Stimme)" checked={c.speakAfter} onChange={(speakAfter) => setC({ ...c, speakAfter })} />
           </div>
         )}
       </div>

@@ -6,8 +6,10 @@ export interface KanjiQuizConfig {
   scope: Scope;
   /** On/Kun under the kanji in "Kanji → Bedeutung" (switchable during the round). */
   readings: boolean;
+  /** Read the first example word aloud after each answer (only if a Japanese voice exists). */
+  speakAfter: boolean;
 }
-export const DEFAULT_CONFIG: KanjiQuizConfig = { direction: 'k-m', scope: { level: 5, chapter: 'all' }, readings: false };
+export const DEFAULT_CONFIG: KanjiQuizConfig = { direction: 'k-m', scope: { level: 5, chapter: 'all' }, readings: false, speakAfter: false };
 /** Only where the reading is not the answer and the kanji is the prompt. */
 export const canShowReadings = (d: KanjiDirection) => d === 'k-m';
 export const CONFIG_STORAGE_KEY = 'kanjiQuiz.lastConfig';
