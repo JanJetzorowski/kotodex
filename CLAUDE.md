@@ -260,9 +260,13 @@ Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → 
    unbekannte Kanji → Satz fällt weg. Kacheln = Bunsetsu aus kuromojin-Token mit Typ je Kachel (a/x/m/v/e/o, siehe `Sentence.t`);
    `judgeOrder` lässt andere Reihenfolgen nur ohne Nebensatz („v“) zu (a/x tauschen, m klebt am nächsten Teil). Modus
    `src/modes/sentence-tiles/` (Route `#/grammar/tiles`, ≥ 3 Kacheln, Vorgabe Übersetzung oder Hören, Furigana-Schalter in der Runde,
-   Fortschritt je Satz `sent:<id>` als `grammar`). **Offen:** Partikel-Lücken (Daten `p` liegen schon vor; nur eindeutige Fälle
-   abfragen: は/も nie als Lücke oder Distraktor, Tauschpaare wie に/へ, に/と, に/から, を/が meiden; Knopf „passt auch – melden“);
-   deutsche Übersetzung der englischen Satz-Übersetzungen (N5/N4 ~900 Sätze) erst nach Rückfrage mit Jan.
+   Fortschritt je Satz `sent:<id>` als `grammar`).
+   **5b Partikel ✅ (2026-12-05):** `src/modes/particles/` (Route `#/grammar/particles`): Lücke = Partikel aus `Sentence.p`
+   (を に で が へ から まで, と als 格/並立, の nur 連体化); nie は/も, keine Doppelpartikeln (には, では, への …), keine Tauschpaare als
+   Distraktoren (`CONFLICTS` in `plan.ts`: に/へ, に/と, に/から, を/が, を/から, で/から, まで/に, まで/へ, が/の). Fortschritt je
+   Partikel `prt:<p>` (Verwechslungen → Distraktoren). Knopf „Passt … hier auch? Melden“ speichert in den Einstellungen
+   (`particles.reports`, im Backup) – **bei Gelegenheit Jan nach einem Backup fragen und die Meldungen prüfen** (ggf. Paar in
+   `CONFLICTS` ergänzen). **Offen:** deutsche Übersetzung der englischen Satz-Übersetzungen (N5/N4 ~900 Sätze) – mit Jan klären.
    Download mit Jan abgestimmt (2026-12-04, alles):
    per_language-Exporte unter downloads.tatoeba.org/exports/per_language/: jpn_sentences (3,4 MB), jpn-deu_links (0,4 MB),
    jpn-eng_links (1,5 MB), deu_sentences (12 MB), eng_sentences (25 MB), jpn_transcriptions (Furigana, 4,3 MB) + jpn_indices.tar.bz2

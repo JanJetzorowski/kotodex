@@ -5,6 +5,7 @@ import { TopicPage } from './TopicPage';
 
 const MODES = [
   { title: 'Satzbau', text: 'Echte Sätze aus Kacheln zusammensetzen – nach Übersetzung oder nach Gehör.', icon: '並', href: '#/grammar/tiles' },
+  { title: 'Partikel', text: 'Die fehlende Partikel im echten Satz finden: を, に, で, が, の …', icon: 'を', href: '#/grammar/particles' },
   { title: 'Konjugation', text: 'Verben und Adjektive beugen: ます, ない, た, て … – Form in Romaji tippen.', icon: '活', href: '#/grammar/conj' },
 ];
 

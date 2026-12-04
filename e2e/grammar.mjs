@@ -163,6 +163,40 @@ try {
   await click('Einstellungen');
   await sleep(300);
   check('furigana switch kept in setup', (await q(`[...document.querySelectorAll('.toggle')].find((b) => b.textContent.includes('Furigana zeigen'))?.getAttribute('aria-checked')`)) === 'false');
+
+  // Partikel: gaps in the same sentences
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/grammar/particles' });
+  await sleep(1500);
+  check('particles setup: gaps counted', /^\d+ Lücken in \d+ Sätzen/.test((await text('.ks-setup-info')) ?? ''), await text('.ks-setup-info'));
+  await c.shot(`${shotsDir}/${scheme}-grammar-10-particles-setup.png`, true);
+  await click('Start');
+  await sleep(800);
+  const gapNow = async () => {
+    const [id, off] = (await q(`document.querySelector('[data-target]')?.dataset.target`)).split(':');
+    const sen = sentences.get(id);
+    return { sen, particle: sen.p.find((x) => x[0] === Number(off))[1] };
+  };
+  let g = await gapNow();
+  const opts = await q(`[...document.querySelectorAll('.pg-option')].map((b) => b.dataset.particle)`);
+  check('particles: 4 options incl. the answer, never は/も', opts.length === 4 && opts.includes(g.particle) && !opts.some((o) => o === 'は' || o === 'も'), `${g.sen.jp} → ${g.particle} | ${opts.join(' ')}`);
+  await c.shot(`${shotsDir}/${scheme}-grammar-11-particles.png`);
+  await q(`document.querySelector('.pg-option[data-particle="${g.particle}"]').click()`);
+  await sleep(100);
+  check('particles: right → Richtig + gap filled', (await text('.wq-right')) === 'Richtig!' && (await text('.pg-gap')) === g.particle);
+  const prev = g.sen.id;
+  for (let i = 0; i < 30 && (await gapNow()).sen.id === prev; i++) await sleep(100);
+  g = await gapNow();
+  await q(`[...document.querySelectorAll('.pg-option')].find((b) => b.dataset.particle !== ${JSON.stringify(g.particle)}).click()`);
+  await sleep(150);
+  check('particles: wrong → solution + report button', !!(await q(`document.querySelector('.wq-feedback .pg-report')`)) && (await text('.pg-gap'))?.endsWith(g.particle), await text('.pg-gap'));
+  await q(`document.querySelector('.pg-report').click()`);
+  await sleep(300);
+  const reports = await q(`new Promise((res) => { const r = indexedDB.open('kotodex'); r.onsuccess = () => { const g = r.result.transaction('settings').objectStore('settings').get('particles.reports'); g.onsuccess = () => res(g.result?.value ?? []); }; })`);
+  check('particles: report stored (for review)', reports.length === 1 && reports[0].id === g.sen.id && reports[0].expected === g.particle && (await text('.pg-report'))?.startsWith('Gemeldet'), JSON.stringify(reports));
+  await c.shot(`${shotsDir}/${scheme}-grammar-12-particles-wrong.png`);
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(400);
+  check('particles summary: 1 / 2', (await text('.big-score'))?.includes('1 / 2'), await text('.big-score'));
   c.close();
 } catch (e) {
   problems.push('SCRIPT ' + e.stack);
