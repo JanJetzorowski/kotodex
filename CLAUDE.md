@@ -245,7 +245,7 @@ Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → 
    gelösten Worts in „Lesung tippen“ und „Kana-Wörter“ (Tastatur bleibt offen). Optional automatisch vorlesen: „Wort vorlesen“
    (Vokabel-Quiz), „Wörter vorlesen“ (Lesung tippen) und „Beispielwort vorlesen“ (Kanji-Quiz: erstes Beispielwort nach jeder
    Antwort), Standard aus.
-5. Verstehen / Grammatik (Jan: Genki kostet Geld → so viel wie möglich in die App). Eigener Tab „Grammatik“ (Jans Wahl,
+5. ✅ (2026-12-05, Teile 5a–5c) Verstehen / Grammatik (Jan: Genki kostet Geld → so viel wie möglich in die App). Eigener Tab „Grammatik“ (Jans Wahl,
    2026-12-04; „Wörterbuch“ heißt in der Tab-Leiste „Suche“). Teilschritte:
    **5a ✅ (2026-12-04) Konjugation:** `src/data/conjugation.ts` (Regeln aus JMdict-Wortarten v1/v5*/vk/vs-i/adj-i/adj-ix/adj-na,
    Schreibung behält Kanji, 来る/いい-Sonderfälle; vs-s, vz, v2a-s und „Nomen + する“ bewusst noch nicht), Trainer
