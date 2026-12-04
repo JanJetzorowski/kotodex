@@ -43,11 +43,14 @@ export interface Kanji {
   strokes: number;
   jlpt?: number;
   examples: string[]; // Word IDs
+  /** Reading each example word uses (codes, see data/kanjiReadings.ts), parallel to examples. */
+  exampleReadings?: string[];
   parts?: string[];
   mnemonic?: string;
   manual?: boolean;
   /** KANJIDIC newspaper frequency rank (1 = most frequent). */
   freq?: number;
+  /** KANJIDIC2 school grade: 1–6 Kyōiku, 8 rest of Jōyō, 9/10 name kanji. */
   grade?: number;
   /** Word IDs where this kanji alone is the word (水 → みず) – source of a German meaning. */
   asWord?: string[];

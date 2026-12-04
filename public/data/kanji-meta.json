@@ -25,5 +25,10 @@
     "n3": 367,
     "n2": 367,
     "n1": 1232
+  },
+  "joyoExtra": 172,
+  "furigana": {
+    "source": "https://github.com/Doublevil/JmdictFurigana",
+    "release": "2.3.1+2026-11-25"
   }
 }

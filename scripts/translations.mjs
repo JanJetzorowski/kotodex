@@ -4,6 +4,7 @@
 //   node scripts/translations.mjs status
 //   node scripts/translations.mjs prepare words 3 [--chunk 450]   → data-raw/translate/words-n3-01.input.json …
 //   node scripts/translations.mjs prepare kanji 3 [--chunk 400]   → data-raw/translate/kanji-n3-01.input.json …
+//   node scripts/translations.mjs prepare kanji joyo               → Jōyō kanji without JLPT level (kanji-joyo.json)
 //   (translate each *.input.json into a matching *.de.json, e.g. with parallel subagents)
 //   node scripts/translations.mjs merge                           → validates and merges into data-manual/translations
 //   npm run data                                                  → rebuild public/data with the translations
@@ -30,6 +31,8 @@ function status() {
     const k = existsSync(join(DATA, `kanji-n${l}.json`)) ? readJson(join(DATA, `kanji-n${l}.json`)).kanji : [];
     console.log(`N${l}: words ${w.filter((x) => wordsDe[x.id]).length}/${w.length} · kanji ${k.filter((x) => kanjiDe[x.char]).length}/${k.length}`);
   }
+  const joyo = existsSync(join(DATA, 'kanji-joyo.json')) ? readJson(join(DATA, 'kanji-joyo.json')).kanji : [];
+  if (joyo.length) console.log(`Jōyō (no JLPT level): kanji ${joyo.filter((x) => kanjiDe[x.char]).length}/${joyo.length}`);
   if (existsSync(WORK)) {
     for (const f of readdirSync(WORK).filter((x) => x.endsWith('.input.json')).sort()) {
       console.log(`  ${f}: ${existsSync(join(WORK, f.replace('.input.json', '.de.json'))) ? 'translated' : 'open'}`);
@@ -38,8 +41,8 @@ function status() {
 }
 
 function prepare() {
-  const level = Number(levelArg);
-  if (!['words', 'kanji'].includes(kind) || ![1, 2, 3, 4, 5].includes(level)) throw new Error('usage: prepare <words|kanji> <level>');
+  const level = levelArg === 'joyo' && kind === 'kanji' ? 'joyo' : Number(levelArg);
+  if (!['words', 'kanji'].includes(kind) || ![1, 2, 3, 4, 5, 'joyo'].includes(level)) throw new Error('usage: prepare <words|kanji> <level|joyo>');
   const size = chunkArg > 0 ? Number(process.argv[chunkArg + 1]) : kind === 'words' ? 450 : 400;
   mkdirSync(WORK, { recursive: true });
   let items;
@@ -53,14 +56,14 @@ function prepare() {
       });
   } else {
     const done = readJson(kanjiDeFile).kanji;
-    items = readJson(join(DATA, `kanji-n${level}.json`)).kanji
+    items = readJson(join(DATA, level === 'joyo' ? 'kanji-joyo.json' : `kanji-n${level}.json`)).kanji
       .filter((k) => !done[k.char])
       .map((k) => ({ char: k.char, readings: [k.on.join('・'), k.kun.join('・')].filter(Boolean).join(' / '), en: k.meaningsEn }));
   }
   let n = 0;
   for (let i = 0; i < items.length; i += size) {
     n++;
-    const file = join(WORK, `${kind}-n${level}-${String(n).padStart(2, '0')}.input.json`);
+    const file = join(WORK, `${kind}-${level === 'joyo' ? 'joyo' : `n${level}`}-${String(n).padStart(2, '0')}.input.json`);
     writeFileSync(file, '[' + items.slice(i, i + size).map((x) => JSON.stringify(x)).join(',\n') + ']\n');
     console.log(`wrote ${file} (${Math.min(size, items.length - i)} entries)`);
   }

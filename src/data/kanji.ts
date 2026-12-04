@@ -7,6 +7,9 @@ export interface KanjiMeta {
   kanjidic: { source: string; release: string; version: string; dictDate: string };
   jlpt: { source: string; commit: string; origin: string };
   counts: Record<string, number>;
+  /** Jōyō kanji without a JLPT level, in kanji-joyo.json (0/missing in older data). */
+  joyoExtra?: number;
+  furigana?: { source: string; release: string };
 }
 
 const base = () => import.meta.env.BASE_URL;
@@ -19,11 +22,12 @@ async function getJson<T>(path: string): Promise<T> {
 
 let cache: Promise<{ meta: KanjiMeta; kanji: Kanji[] }> | null = null;
 
-/** All kanji of all available levels (N5 first, most frequent first within a level). */
+/** All kanji of all available levels (N5 first, most frequent first within a level), then the Jōyō kanji without JLPT level. */
 export function loadAllKanji(): Promise<{ meta: KanjiMeta; kanji: Kanji[] }> {
   cache ??= (async () => {
     const meta = await getJson<KanjiMeta>('data/kanji-meta.json');
-    const lists = await Promise.all(meta.levels.map((l) => getJson<{ kanji: Kanji[] }>(`data/kanji-n${l}.json`).then((f) => f.kanji)));
+    const files = [...meta.levels.map((l) => `data/kanji-n${l}.json`), ...(meta.joyoExtra ? ['data/kanji-joyo.json'] : [])];
+    const lists = await Promise.all(files.map((f) => getJson<{ kanji: Kanji[] }>(f).then((x) => x.kanji)));
     return { meta, kanji: lists.flat() };
   })().catch((e) => { cache = null; throw e; });
   return cache;

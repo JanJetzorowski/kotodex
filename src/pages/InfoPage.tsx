@@ -21,6 +21,7 @@ const DATA: Source[] = [
   { name: 'KANJIDIC2 (EDRDG)', use: 'Kanji: Lesungen, Bedeutungen (englisch), Strichzahl, Häufigkeit', license: 'CC BY-SA 4.0', url: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project', licenseUrl: 'https://www.edrdg.org/edrdg/licence.html' },
   { name: 'KRADFILE (EDRDG)', use: 'Bausteine der Kanji', license: 'CC BY-SA 4.0', url: 'https://www.edrdg.org/krad/kradinf.html', licenseUrl: 'https://www.edrdg.org/edrdg/licence.html' },
   { name: 'kanji-data (David Gouveia)', use: 'Wallers JLPT-Kanji-Level (nur dieses Feld; keine WaniKani-Inhalte)', license: 'MIT', url: 'https://github.com/davidluzgouveia/kanji-data' },
+  { name: 'JmdictFurigana (Doublevil)', use: 'Welche Lesung ein Kanji in einem Beispielwort hat (大学 → ダイ)', license: 'CC BY-SA', url: 'https://github.com/Doublevil/JmdictFurigana' },
 ];
 
 const PLANNED: Source[] = [
