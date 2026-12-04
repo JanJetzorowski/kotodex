@@ -213,15 +213,15 @@ try {
   check('open second chapter', (await q(`document.querySelectorAll('.wd-grid').length`)) === 2);
   await q(`[...document.querySelectorAll('.dex-controls .segmented button')].find((b) => b.textContent === 'N1').click()`);
   await sleep(300);
-  check('N1: 114 chapters, 0 collected', (await q(`document.querySelectorAll('.wd-chapter').length`)) === 114 && (await text('.dex-summary-head'))?.startsWith('0 / 3409'), await text('.dex-summary-head'));
+  check('N1: 113 chapters, 0 collected', (await q(`document.querySelectorAll('.wd-chapter').length`)) === 113 && (await text('.dex-summary-head'))?.startsWith('0 / 3389'), await text('.dex-summary-head'));
 
   // Dictionary now has level chips
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/dict' });
   await sleep(1800);
-  check('dictionary: all levels', (await text('.page-header p'))?.includes('N5, N4, N3, N2, N1 · 8275'), await text('.page-header p'));
+  check('dictionary: all levels', (await text('.page-header p'))?.includes('N5, N4, N3, N2, N1 · 8241'), await text('.page-header p'));
   await q(`[...document.querySelectorAll('.chip')].find((b) => b.textContent === 'N1').click()`);
   await sleep(200);
-  check('dictionary: N1 filter', (await text('.dict-count'))?.includes('(3409)'), await text('.dict-count'));
+  check('dictionary: N1 filter', (await text('.dict-count'))?.includes('(3389)'), await text('.dict-count'));
   await c.shot(`${shotsDir}/${scheme}-vocab-09-dict.png`);
 
   // Kana-Wörter level filter

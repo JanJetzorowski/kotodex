@@ -27,9 +27,9 @@ try {
 
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/dict' });
   await sleep(1500);
-  check('header', (await text('.page-header'))?.includes('N5, N4, N3, N2, N1 · 8275 Wörter'), await text('.page-header p'));
-  check('default list', (await text('.dict-count'))?.includes('Alle Wörter (8275)'), JSON.stringify(await items(3)));
-  check('50 shown + more button', (await q(`document.querySelectorAll('.dict-item').length`)) === 50 && (await text('.dict-more'))?.includes('8225 weitere'));
+  check('header', (await text('.page-header'))?.includes('N5, N4, N3, N2, N1 · 8241 Wörter'), await text('.page-header p'));
+  check('default list', (await text('.dict-count'))?.includes('Alle Wörter (8241)'), JSON.stringify(await items(3)));
+  check('50 shown + more button', (await q(`document.querySelectorAll('.dict-item').length`)) === 50 && (await text('.dict-more'))?.includes('8191 weitere'));
   check('level chips Alle + N5..N1', (await q(`document.querySelectorAll('.chip').length`)) === 6);
   const chip = (label) => q(`[...document.querySelectorAll('.chip')].find((b) => b.innerText.trim() === ${JSON.stringify(label)}).click()`);
   const activeChips = () => q(`[...document.querySelectorAll('.chip.active')].map((b) => b.innerText.trim()).join(',')`);
@@ -39,9 +39,9 @@ try {
   check('toggle N5 off → only N4', (await text('.dict-count'))?.includes('N4 (640)') && (await activeChips()) === 'N4', await text('.dict-count'));
   for (const l of ['N5', 'N3', 'N2', 'N1']) await chip(l);
   await sleep(200);
-  check('all levels picked → "Alle"', (await text('.dict-count'))?.includes('Alle Wörter (8275)') && (await activeChips()) === 'Alle', await activeChips());
+  check('all levels picked → "Alle"', (await text('.dict-count'))?.includes('Alle Wörter (8241)') && (await activeChips()) === 'Alle', await activeChips());
   await chip('N3'); await chip('Alle'); await sleep(200);
-  check('"Alle" resets the selection', (await text('.dict-count'))?.includes('Alle Wörter (8275)') && (await activeChips()) === 'Alle', await activeChips());
+  check('"Alle" resets the selection', (await text('.dict-count'))?.includes('Alle Wörter (8241)') && (await activeChips()) === 'Alle', await activeChips());
   await c.shot(`${shotsDir}/${scheme}-dict-01-list.png`);
 
   await setQuery('taberu');
@@ -101,7 +101,7 @@ try {
   await c.send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/dict' });
   await sleep(1500);
-  check('offline dictionary', (await text('.page-header p'))?.includes('8275 Wörter'), await text('.page-header p'));
+  check('offline dictionary', (await text('.page-header p'))?.includes('8241 Wörter'), await text('.page-header p'));
   await c.send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
   c.close();
 } catch (e) {

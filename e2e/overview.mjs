@@ -106,7 +106,7 @@ try {
 
   // One group of the overview → exactly its kanji
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/dex/kanji' });
-  await waitFor(`document.querySelector('.kd-group-cards')`);
+  await waitFor(`document.querySelector('.kd-group-cards')?.textContent.trim() === 'Diese 20 als Lernkarten'`);
   check('group button under the open block', (await text('.kd-group-cards')) === 'Diese 20 als Lernkarten', await text('.kd-group-cards'));
   await q(`document.querySelector('.kd-group-cards').click()`);
   await waitFor(`document.querySelector('.ks-setup')`);

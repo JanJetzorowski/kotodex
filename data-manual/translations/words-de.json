@@ -4131,14 +4131,8 @@
   "jm-1383280": {
    "short": "rot werden; sich röten; erröten"
   },
-  "jm-1532350-あかるい": {
-   "short": "hell; licht; gut beleuchtet"
-  },
   "jm-1352190": {
    "short": "Anstieg; Zunahme; Aufstieg"
-  },
-  "jm-1352290-あがる": {
-   "short": "steigen; hinaufgehen; heraufkommen; erhöht werden"
   },
   "jm-1580270-あきうど": {
    "short": "Kaufmann; Händler; Ladenbesitzer"
@@ -4253,9 +4247,6 @@
   },
   "jm-1153430": {
    "short": "Behandlung; Bedienung; Umgang (mit); Handhabung"
-  },
-  "jm-1333550-あつまる": {
-   "short": "sich versammeln; sich sammeln; zusammenkommen"
   },
   "jm-1572680": {
    "short": "bestellen; einen Auftrag erteilen; anfertigen lassen"
@@ -4578,9 +4569,6 @@
   "jm-1560240": {
    "short": "Mitleid haben mit; mitfühlen mit; trösten; freundlich sein zu"
   },
-  "jm-1587310-いち": {
-   "short": "Ort; Position; Lage"
-  },
   "jm-1587320-いちいち": {
    "short": "eins nach dem anderen; einzeln"
   },
@@ -4771,9 +4759,6 @@
   "jm-1352700": {
    "short": "oben und unten; auf und ab; hoch und niedrig; oberes und unteres Ende"
   },
-  "jm-1497430-うかぶ": {
-   "short": "treiben; schwimmen; schweben"
-  },
   "jm-1329580": {
    "short": "(eine Prüfung) bestehen"
   },
@@ -4908,9 +4893,6 @@
   },
   "jm-1481920-うるさい-2": {
    "short": "laut; lärmend"
-  },
-  "jm-1588590-うれゆき": {
-   "short": "Absatz; Nachfrage"
   },
   "jm-1497450": {
    "short": "außerehelicher Sex; Affäre; Fremdgehen"
@@ -5248,9 +5230,6 @@
   "jm-1585070": {
    "short": "abgefallene Blätter; Laubstreu; fallende Blätter"
   },
-  "jm-1548550-おちる": {
-   "short": "fallen; herunterfallen; abstürzen; einstürzen"
-  },
   "jm-1001330": {
    "short": "furchterregend; unheimlich"
   },
@@ -5265,9 +5244,6 @@
   },
   "jm-1002080": {
    "short": "erledigt sein; Aufgeben; aussichtslose Lage; nicht weiterwissen"
-  },
-  "jm-1002100-おてあらい": {
-   "short": "Toilette; WC; Waschraum; Bad"
   },
   "jm-2837087": {
    "short": "jüngerer Bruder (eines älteren Bruders); jüngere Schwester (einer älteren Schwester)",
@@ -6346,9 +6322,6 @@
   },
   "jm-1254160": {
    "short": "verlegen; beschämt"
-  },
-  "jm-1591420-きまる": {
-   "short": "entschieden werden; festgelegt werden; feststehen; vereinbart werden"
   },
   "jm-1223430": {
    "short": "Unterschrift; Unterzeichnung; Namenseintrag; Registrierung (einer Anleihe)"
@@ -7712,17 +7685,11 @@
   "jm-1227250": {
    "short": "Handstand; Kopfstand"
   },
-  "jm-1397830-さかのぼる": {
-   "short": "flussaufwärts fahren; (einen Fluss) hinauffahren"
-  },
   "jm-1379730": {
    "short": "kräftig werden; an Kraft gewinnen; aktiver werden"
   },
   "jm-1291370": {
    "short": "Restbetrag; Differenz (Preis, Kosten); Spanne"
-  },
-  "jm-1184160-さがる": {
-   "short": "herunterkommen; hinuntergehen; fallen; sinken"
   },
   "jm-1576030-さきおととい": {
    "short": "vorvorgestern; vor drei Tagen"
@@ -8543,9 +8510,6 @@
   },
   "jm-1429050": {
    "short": "Untersuchung; Prüfung; Inspektion"
-  },
-  "jm-1595070-しりあい": {
-   "short": "Bekannte(r)"
   },
   "jm-1595084": {
    "short": "zurücktreten; zurückweichen; sich zurückziehen"
@@ -9525,9 +9489,6 @@
   "jm-1596550": {
    "short": "kalt; kurz angebunden; schroff; unverblümt"
   },
-  "jm-1596570-そっちょく": {
-   "short": "offen; freimütig; geradlinig; direkt"
-  },
   "jm-1204110": {
    "short": "die andere Richtung"
   },
@@ -9815,9 +9776,6 @@
   },
   "jm-1580300": {
    "short": "Handfläche"
-  },
-  "jm-1207270-たのしむ": {
-   "short": "genießen; Freude haben an; Spaß haben; sich amüsieren"
   },
   "jm-1610270": {
    "short": "Bitte; Gefallen"
@@ -10201,9 +10159,6 @@
   "jm-1429260": {
    "short": "Vermittlung; Schlichtung; Intervention"
   },
-  "jm-1427340-ちょうど": {
-   "short": "genau; exakt; gerade; gelegen"
-  },
   "jm-1430110": {
    "short": "langes Werk; Roman (in voller Länge); Spielfilm; langes Gedicht"
   },
@@ -10314,9 +10269,6 @@
   },
   "jm-1583630": {
    "short": "ausgestattet mit; einschließlich"
-  },
-  "jm-1597790-つきあう": {
-   "short": "Umgang haben mit; Gesellschaft leisten; sich verstehen mit"
   },
   "jm-1255810": {
    "short": "jeden Monat"
@@ -11675,9 +11627,6 @@
   "jm-1600660": {
    "short": "planen; versuchen; ersinnen"
   },
-  "jm-1600670-はがす": {
-   "short": "abreißen; abziehen; herunterreißen; ablösen"
-  },
   "jm-1471300": {
    "short": "Zerreißen und Wegwerfen (z. B. Dokumente); Vernichtung"
   },
@@ -11829,9 +11778,6 @@
   },
   "jm-1601030": {
    "short": "passen; hineinkommen; hineingehen; versehen sein mit (z. B. Tür mit Fenster)"
-  },
-  "jm-1601040-はみがき": {
-   "short": "Zähneputzen"
   },
   "jm-1566420-はめる": {
    "short": "einpassen (z. B. Scheibe in einen Rahmen); hineinstecken (z. B. Korken); zuknöpfen"
@@ -12015,9 +11961,6 @@
   },
   "jm-1551210": {
    "short": "führen; anführen (eine Gruppe); befehligen (Truppen)"
-  },
-  "jm-1601520-ひきうける": {
-   "short": "übernehmen; auf sich nehmen; annehmen; die Verantwortung übernehmen für"
   },
   "jm-1168880": {
    "short": "verursachen; auslösen; herbeiführen; provozieren"
@@ -13426,9 +13369,6 @@
   },
   "jm-2219600": {
    "short": "Grundlage; Fundament; Ursprung; Quelle"
-  },
-  "jm-1502690-ものおき": {
-   "short": "Abstellraum; Lagerraum; Rumpelkammer"
   },
   "jm-1502500": {
    "short": "(müßige) Neugier; Schrulligkeit; Exzentrik; ausgefallener Geschmack"
@@ -16679,15 +16619,6 @@
   "jm-1291050": {
    "short": "auf Wiedersehen; leb wohl; tschüss"
   },
-  "jm-1293640-さらいげつ": {
-   "short": "übernächster Monat"
-  },
-  "jm-1293650-さらいしゅう": {
-   "short": "übernächste Woche"
-  },
-  "jm-1293660-さらいねん": {
-   "short": "übernächstes Jahr"
-  },
   "jm-1057960": {
    "short": "Büroangestellte(r); Firmenangestellte(r)"
   },
@@ -17350,9 +17281,6 @@
   "jm-1070320": {
    "short": "Bühne"
   },
-  "jm-1322320-すてる": {
-   "short": "wegwerfen; fortwerfen; entsorgen"
-  },
   "jm-1071000": {
    "short": "Strümpfe; Nylonstrümpfe"
   },
@@ -17652,9 +17580,6 @@
   },
   "jm-1596570": {
    "short": "offen; aufrichtig; geradeheraus; direkt"
-  },
-  "jm-1244960-そなえる": {
-   "short": "ausstatten mit; ausrüsten mit; versehen; installieren"
   },
   "jm-1006880": {
    "short": "außerdem; darüber hinaus"
@@ -18589,9 +18514,6 @@
   "jm-1611000": {
    "short": "Früchte tragen"
   },
-  "jm-1212670-なれる": {
-   "short": "sich gewöhnen an; vertraut werden mit"
-  },
   "jm-1460180": {
    "short": "Südpol"
   },
@@ -18991,9 +18913,6 @@
   "jm-1601610": {
    "short": "Subtraktion; Minusrechnen"
   },
-  "jm-1601660-ひきだす": {
-   "short": "herausziehen; herausnehmen; herausholen"
-  },
   "jm-1601750": {
    "short": "aufhalten; zurückhalten; abhalten"
   },
@@ -19278,9 +19197,6 @@
    "short": "Fuß (eines Berges oder Hügels); unteres Ende; Basis"
   },
   "jm-1602880": {
-   "short": "erhöhen; vermehren; hinzufügen; steigern"
-  },
-  "jm-1602880-ふやす": {
    "short": "erhöhen; vermehren; hinzufügen; steigern"
   },
   "jm-1111160": {
@@ -19681,9 +19597,6 @@
   },
   "jm-1611770": {
    "short": "Route; Weg; Strecke; Wegbeschreibung"
-  },
-  "jm-1604550-みつかる": {
-   "short": "gefunden werden; entdeckt werden"
   },
   "jm-1604570-みつける": {
    "short": "finden; entdecken; stoßen auf; (jmdn. bei etw.) ertappen"
@@ -20111,12 +20024,6 @@
   },
   "jm-1606020": {
    "short": "auferstehen; wiederbelebt werden; wiederhergestellt werden; sich erholen"
-  },
-  "jm-1606140-よろこび": {
-   "short": "Freude; Entzücken; Vergnügen; Glückwünsche"
-  },
-  "jm-1218760-よろこぶ": {
-   "short": "sich freuen; froh sein; erfreut sein; jubeln"
   },
   "jm-1548200": {
    "short": "Kommen nach Japan; Japanbesuch; Ankunft in Japan"
@@ -20724,9 +20631,6 @@
   "jm-1319750": {
    "short": "verlieren"
   },
-  "jm-1269410-うしろ": {
-   "short": "Rückseite; hinten; hinter"
-  },
   "jm-1225510": {
    "short": "zweifeln; misstrauen; verdächtigen"
   },
@@ -20987,9 +20891,6 @@
   },
   "jm-1589580-おろす": {
    "short": "herunternehmen; herunterbringen; senken (Hand, Flagge, Rollladen usw.); herablassen"
-  },
-  "jm-1589590-おわり": {
-   "short": "Ende; Schluss; Abschluss"
   },
   "jm-2859161": {
    "short": "Klang; Geräusch"
@@ -24143,9 +24044,6 @@
    "short": "sich Sorgen machen; geplagt sein; beunruhigt sein"
   },
   "jm-1375610-なる": {
-   "short": "werden; erreichen; gelangen (zu)"
-  },
-  "jm-1375610-なる-2": {
    "short": "werden; erreichen; gelangen (zu)"
   },
   "jm-1459830": {

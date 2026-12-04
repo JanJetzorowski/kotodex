@@ -70,6 +70,9 @@ Tagesplan, keine Paywall. Langfristiges Ziel: Nihondex vollständig ersetzen (N5
   Bedeutungen nach vorn holen (dann `short` in `words-de.json` von Hand an den neuen ersten Sinn anpassen), `kana` = Wallers
   Lesung passt nicht zu seiner Definition (反る als かえる statt そる); jeweils mit Begründung) – nie still im Skript oder in `public/data/`.
   Zusätzlich entfernt die Pipeline automatisch eindeutige Eigennamen-Glossen (Orte, Personen, Werke).
+  Schreibung: Listet Waller eine Form, die JMdict als veraltet/selten/unregelmäßig markiert (Tags io/oK/rK/sK/iK, z. B. 明い,
+  終る, 上る【あがる】, 不便【ふびん】), nimmt die Pipeline die reguläre JMdict-Schreibung derselben Lesung (73 Fälle, 2026-12-04,
+  im Log aufgelistet). Dadurch fielen 34 Dubletten weg (dasselbe Wort stand mit alter Schreibung in N5–N3 und mit neuer in N1/N2).
   Jan kann japanische Daten nicht selbst prüfen (Anfänger) – Datenqualität ist Claudes Aufgabe.
 - **Übersetzungen Englisch → Deutsch** (Jans Wunsch, 2026-12-03) liegen in `data-manual/translations/`
   (`words-de.json`: `short` = kurze deutsche Hauptbedeutung aus dem ersten englischen Sinn, `senses` für
@@ -196,7 +199,7 @@ Beispielwort). Kapitel = Häufigkeit innerhalb eines Levels; nur bei Jōyō/Alle
 Lesung-Schalter während der Runde (Vokabel-Quiz, Kanji → Bedeutung) und 🔊 nach der Antwort in Quiz, Lesung tippen, Kana-Wörter.
 Grammatik-Tab mit Konjugations-Trainer und 6 Erklärkarten (Verbgruppen, ます, ない, て/た, い-/な-Adjektive).
 
-**Daten:** Wörter N5–N1 (8275, Waller/JMdict), Kanji N5–N1 (2211, KANJIDIC2/KRADFILE/Waller) + 172 Jōyō-Kanji ohne
+**Daten:** Wörter N5–N1 (8241, Waller/JMdict), Kanji N5–N1 (2211, KANJIDIC2/KRADFILE/Waller) + 172 Jōyō-Kanji ohne
 JLPT-Level (`kanji-joyo.json`, KANJIDIC2 grade ≤ 8) = alle 2136 Jōyō. Beispielwörter tragen `exampleReadings` (On/Kun/Sonderlesung,
 Codes in `src/data/kanjiReadings.ts`, aus JmdictFurigana; die Pipeline nimmt zuerst ein Beispiel pro Lesung).
 196 Korrekturen in `data-manual/overrides.json` – alle Level geprüft (N5/N4 von Hand; N3–N1 am 2026-12-04, siehe

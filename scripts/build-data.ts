@@ -14,7 +14,12 @@ import { download, getJson, jmdictRelease, OUT, RAW, ROOT, untarFirst } from './
 const JLPT_REPO = 'stephenmk/yomitan-jlpt-vocab';
 interface JmGloss { lang: string; text: string; type?: string | null }
 interface JmSense { partOfSpeech: string[]; appliesToKanji: string[]; appliesToKana: string[]; misc: string[]; gloss: JmGloss[] }
-interface JmWord { id: string; kanji: { text: string }[]; kana: { text: string }[]; sense: JmSense[] }
+interface JmWord {
+  id: string;
+  kanji: { text: string; common: boolean; tags: string[] }[];
+  kana: { text: string; common: boolean; tags: string[]; appliesToKanji: string[] }[];
+  sense: JmSense[];
+}
 interface JmFile { version: string; dictDate: string; tags: Record<string, string>; words: JmWord[] }
 
 interface Word {
@@ -82,6 +87,22 @@ function parseCsv(text: string): Record<string, string>[] {
   if (field || row.length) { row.push(field); rows.push(row); }
   const [head, ...body] = rows;
   return body.map((r) => Object.fromEntries(head.map((h, i) => [h.trim(), (r[i] ?? '').trim()])));
+}
+
+/** JMdict tags that make a spelling a poor display form: irregular okurigana, outdated / rare / search-only / irregular kanji. */
+const POOR_SPELLING = new Set(['io', 'oK', 'rK', 'sK', 'iK']);
+
+/**
+ * Waller sometimes lists an outdated spelling (明い, 終る, 曲る, 不便 for ふびん). If JMdict marks it as such and has a
+ * regular spelling for the same reading, use that one (common first); otherwise keep the listed spelling.
+ */
+function standardSpelling(entry: JmWord, kanji: string | undefined, kana: string): string | undefined {
+  const listed = kanji && entry.kanji.find((k) => k.text === kanji);
+  if (!listed || !listed.tags.some((t) => POOR_SPELLING.has(t))) return kanji;
+  const reading = entry.kana.find((r) => r.text === kana);
+  const fits = (text: string) => !reading || reading.appliesToKanji.includes('*') || reading.appliesToKanji.includes(text);
+  const better = entry.kanji.filter((k) => !k.tags.some((t) => POOR_SPELLING.has(t)) && fits(k.text));
+  return (better.find((k) => k.common) ?? better[0])?.text ?? kanji;
 }
 
 function applies(list: string[], value: string | undefined): boolean {
@@ -174,6 +195,7 @@ async function main() {
   const translations = (JSON.parse(readFileSync(join(ROOT, 'data-manual', 'translations', 'words-de.json'), 'utf8')) as { words: Record<string, Translation> }).words;
   const usedTranslations = new Set<string>();
   const suspicious: string[] = [];
+  const spellingFixes: string[] = [];
   const usedPos = new Set<string>();
   const summary: Record<string, unknown> = {};
   /** A word belongs to the easiest level it appears in (levels are processed N5 → N1). */
@@ -191,9 +213,10 @@ async function main() {
       if (override?.useSeq) r.jmdict_seq = override.useSeq;
       const entry = engById.get(r.jmdict_seq);
       if (!entry) { missing++; continue; }
-      const kanji = r.kanji || undefined;
       if (override?.kana && !entry.kana.some((k) => k.text === override.kana)) throw new Error(`override ${r.jmdict_seq}: reading "${override.kana}" not in entry ${entry.id}`);
       const kana = override?.kana ?? r.kana;
+      const kanji = standardSpelling(entry, r.kanji || undefined, kana);
+      if (kanji !== (r.kanji || undefined)) spellingFixes.push(`N${lvl} ${r.kanji}【${kana}】 → ${kanji}`);
       if ((kanji && !entry.kanji.some((k) => k.text === kanji)) || !entry.kana.some((k) => k.text === kana)) spellingMismatch++;
       const id = `jm-${r.jmdict_seq}`;
       const key = `${id}|${kanji ?? ''}|${kana}`;
@@ -235,6 +258,10 @@ async function main() {
   const unusedTr = Object.keys(translations).filter((k) => !usedTranslations.has(k));
   console.log(`Translations: ${usedTranslations.size} used${unusedTr.length && levels.length === 5 ? `, ${unusedTr.length} unused (ids no longer exist): ${unusedTr.slice(0, 10).join(', ')}` : ''}`);
   if (duplicates) console.log(`Skipped ${duplicates} words already listed in an easier level.`);
+  if (spellingFixes.length) {
+    console.log(`Standard spelling instead of the listed outdated/rare one (${spellingFixes.length}):`);
+    spellingFixes.forEach((line) => console.log(`  ${line}`));
+  }
   if (suspicious.length > 40) {
     console.log(`Review: ${suspicious.length} very long German senses (possibly mixed-up glosses) – first 40:`);
     suspicious.slice(0, 40).forEach((line) => console.log(line));
