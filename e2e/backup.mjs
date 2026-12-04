@@ -51,6 +51,40 @@ try {
   await c.send('DOM.setFileInputFiles', { nodeId: await fileNode(), files: [winPath(bad)] });
   await sleep(400);
   console.log('invalid file:', await status());
+
+  // Merge: a second device's backup with one newer item, one older item, one new item and a higher record
+  const check = (label, ok, info = '') => { console.log(ok ? '✓' : '✗', label, info); if (!ok) problems.push(label); };
+  const now = Date.now();
+  const ids = new Set(b.progress.map((p) => p.itemId));
+  const newId = ['k-nu', 'k-ne', 'k-ho', 'k-me', 'k-yu'].find((id) => !ids.has(id));
+  const [p0, p1] = b.progress;
+  const other = {
+    ...b,
+    exportedAt: new Date(now).toISOString(),
+    progress: [
+      { ...p0, seen: p0.seen + 50, correct: p0.correct + 50, lastSeen: now + 60_000 },
+      { ...p1, correct: 999, lastSeen: 1 },
+      ...b.progress.slice(2),
+      { itemId: newId, type: 'kana', seen: 2, correct: 2, wrong: 0, streak: 2, bestStreak: 2, lastSeen: now, lastCorrect: now, stage: 1, confusions: {} },
+    ],
+    highscores: b.highscores.map((h, i) => (i === 0 ? { ...h, score: h.score + 100 } : h)),
+  };
+  const merged = backupPath.replace('.json', '-merge.json');
+  writeFileSync(merged, JSON.stringify(other));
+  await c.send('DOM.setFileInputFiles', { nodeId: await fileNode(), files: [winPath(merged)] });
+  await sleep(500);
+  await c.evaluate(`[...document.querySelectorAll('button')].find((b) => b.textContent === 'Zusammenführen').click()`);
+  await sleep(600);
+  const mergeMsg = await status();
+  console.log('after merge:', await count(), '|', mergeMsg);
+  check('merge message', mergeMsg.startsWith('Zusammengeführt: 2 Einträge aus der Sicherung übernommen (1 neu, 1 aktueller)') && mergeMsg.includes('1 Rekord übernommen'), mergeMsg);
+  const dbNow = await c.evaluate(`new Promise((r) => { const q = indexedDB.open('kotodex'); q.onsuccess = () => { const tx = q.result.transaction(['progress', 'highscores']); const a = tx.objectStore('progress').getAll(); const h = tx.objectStore('highscores').getAll(); tx.oncomplete = () => { q.result.close(); r({ progress: a.result, highscores: h.result }); }; }; })`);
+  const byId = new Map(dbNow.progress.map((p) => [p.itemId, p]));
+  check('newer item taken from the backup', byId.get(p0.itemId)?.correct === p0.correct + 50);
+  check('older item keeps the local state', byId.get(p1.itemId)?.correct === p1.correct);
+  check('new item added', byId.has(newId), newId);
+  check('item count', dbNow.progress.length === b.progress.length + 1, `${dbNow.progress.length}`);
+  check('higher record taken', dbNow.highscores.find((h) => h.key === b.highscores[0].key)?.score === b.highscores[0].score + 100);
   c.close();
 } catch (e) {
   problems.push(e.stack);

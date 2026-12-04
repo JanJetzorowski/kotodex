@@ -2,12 +2,25 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { Section, Segmented, Toggle } from '../components/ui';
 import { db } from '../db';
 import { useLiveQuery } from '../lib/useLiveQuery';
-import { exportBackup, parseBackup, restoreBackup, type BackupFile } from '../services/backup';
-import { setSetting, useSettings, type Theme } from '../services/settings';
+import { exportBackup, mergeBackup, parseBackup, restoreBackup, type BackupFile, type MergeSummary } from '../services/backup';
+import { applyTheme, getSetting, setSetting, useSettings, type Theme } from '../services/settings';
 
 type Msg = { kind: 'ok' | 'error'; text: string } | null;
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+function mergeMessage({ progress: p, highscores: h }: MergeSummary): string {
+  const taken = p.added + p.updated;
+  const parts = [
+    taken
+      ? `${plural(taken, 'Eintrag', 'Einträge')} aus der Sicherung übernommen (${p.added} neu, ${p.updated} aktueller)`
+      : 'Keine neueren Einträge in der Sicherung',
+    `${plural(p.unchanged, 'Eintrag war', 'Einträge waren')} hier schon aktuell`,
+  ];
+  const records = h.added + h.improved;
+  if (records) parts.push(`${plural(records, 'Rekord', 'Rekorde')} übernommen`);
+  return `Zusammengeführt: ${parts.join(', ')}.`;
+}
 
 export function SettingsPage() {
   const settings = useSettings();
@@ -47,13 +60,17 @@ export function SettingsPage() {
     }
   }
 
-  async function confirmImport() {
+  async function confirmImport(how: 'merge' | 'replace') {
     if (!pending) return;
     try {
-      await restoreBackup(pending);
-      const theme = pending.settings.find((s) => s.key === 'theme')?.value as Theme | undefined;
-      await setSetting('theme', theme ?? 'system');
-      setMsg({ kind: 'ok', text: `Wiederhergestellt: ${plural(pending.progress.length, 'Eintrag', 'Einträge')}, ${plural(pending.highscores.length, 'Rekord', 'Rekorde')}.` });
+      if (how === 'merge') {
+        const summary = await mergeBackup(pending);
+        setMsg({ kind: 'ok', text: mergeMessage(summary) });
+      } else {
+        await restoreBackup(pending);
+        setMsg({ kind: 'ok', text: `Wiederhergestellt: ${plural(pending.progress.length, 'Eintrag', 'Einträge')}, ${plural(pending.highscores.length, 'Rekord', 'Rekorde')}.` });
+      }
+      applyTheme(await getSetting('theme')); // mirror to localStorage for the first paint
     } catch (err) {
       setMsg({ kind: 'error', text: `Import fehlgeschlagen: ${(err as Error).message}` });
     }
@@ -86,6 +103,9 @@ export function SettingsPage() {
           <strong>{plural(counts.highscores, 'Rekord', 'Rekorde')}</strong>.
         </p>
         <p class="small muted">
+          iPhone und PC abgleichen: auf einem Gerät exportieren, auf dem anderen importieren und „Zusammenführen“ wählen.
+        </p>
+        <p class="small muted">
           Dauerhafter Speicher:{' '}
           {persisted === null ? 'unbekannt' : persisted ? '✓ vom Browser zugesichert' : 'nicht zugesichert – auf dem iPhone die App über „Zum Home-Bildschirm“ installieren und regelmäßig ein Backup machen.'}
         </p>
@@ -98,10 +118,15 @@ export function SettingsPage() {
           <div class="confirm-box">
             <p class="small">
               Sicherung vom <strong>{new Date(pending.exportedAt).toLocaleString('de-DE')}</strong> mit {plural(pending.progress.length, 'Eintrag', 'Einträgen')}{' '}
-              und {plural(pending.highscores.length, 'Rekord', 'Rekorden')}. <strong>Alle aktuellen Daten auf diesem Gerät werden ersetzt.</strong>
+              und {plural(pending.highscores.length, 'Rekord', 'Rekorden')}.
             </p>
+            <ul class="plain-list small">
+              <li><strong>Zusammenführen:</strong> Pro Zeichen, Wort und Kanji gilt der zuletzt geübte Stand, bei Rekorden der höhere. Einstellungen dieses Geräts bleiben.</li>
+              <li><strong>Ersetzen:</strong> Alle aktuellen Daten auf diesem Gerät werden durch die Sicherung überschrieben.</li>
+            </ul>
             <div class="btn-row">
-              <button class="btn btn-danger" onClick={confirmImport}>Ersetzen</button>
+              <button class="btn btn-primary" onClick={() => confirmImport('merge')}>Zusammenführen</button>
+              <button class="btn btn-danger" onClick={() => confirmImport('replace')}>Ersetzen</button>
               <button class="btn" onClick={() => setPending(null)}>Abbrechen</button>
             </div>
           </div>

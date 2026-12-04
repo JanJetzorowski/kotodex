@@ -63,7 +63,89 @@ export function parseBackup(text: string): BackupFile {
   if (!b.progress.every((p) => p && typeof p.itemId === 'string' && typeof p.type === 'string')) {
     throw new Error('Die Sicherung enthält ungültige Fortschrittsdaten.');
   }
+  if (!b.highscores.every((h) => h && typeof h.key === 'string') || !b.settings.every((s) => s && typeof s.key === 'string')) {
+    throw new Error('Die Sicherung enthält ungültige Rekorde oder Einstellungen.');
+  }
   return b as BackupFile;
+}
+
+export interface LocalData { progress: Progress[]; highscores: Highscore[]; settings: SettingRow[]; }
+
+export interface MergeSummary {
+  /** Items only in the backup / newer in the backup / already up to date here (same or newer). */
+  progress: { added: number; updated: number; unchanged: number };
+  /** Records only in the backup / higher in the backup. */
+  highscores: { added: number; improved: number };
+  /** Settings this device did not have yet. */
+  settings: { added: number };
+}
+
+export interface MergePlan { progress: Progress[]; highscores: Highscore[]; settings: SettingRow[]; summary: MergeSummary; }
+
+/**
+ * Combines local data with a backup (e.g. iPhone + PC). Pure – returns the rows to write.
+ * - Progress: per item the later `lastSeen` wins as a whole (counters, stage, confusions stay consistent);
+ *   `bestStreak` is the maximum of both. Summing counters would double-count shared history.
+ * - Highscores: per key the higher score wins.
+ * - Settings: this device keeps its own; keys it does not have yet are taken from the backup.
+ */
+export function planMerge(local: LocalData, incoming: BackupFile): MergePlan {
+  const summary: MergeSummary = {
+    progress: { added: 0, updated: 0, unchanged: 0 },
+    highscores: { added: 0, improved: 0 },
+    settings: { added: 0 },
+  };
+  const localProgress = new Map(local.progress.map((p) => [p.itemId, p]));
+  const progress: Progress[] = [];
+  for (const theirs of incoming.progress) {
+    const mine = localProgress.get(theirs.itemId);
+    if (!mine) {
+      progress.push(theirs);
+      summary.progress.added++;
+      continue;
+    }
+    const bestStreak = Math.max(mine.bestStreak ?? 0, theirs.bestStreak ?? 0);
+    if ((theirs.lastSeen ?? 0) > (mine.lastSeen ?? 0)) {
+      progress.push({ ...theirs, bestStreak });
+      summary.progress.updated++;
+    } else {
+      if (bestStreak > (mine.bestStreak ?? 0)) progress.push({ ...mine, bestStreak });
+      summary.progress.unchanged++;
+    }
+  }
+
+  const localScores = new Map(local.highscores.map((h) => [h.key, h]));
+  const highscores: Highscore[] = [];
+  for (const theirs of incoming.highscores) {
+    const mine = localScores.get(theirs.key);
+    if (!mine) {
+      highscores.push(theirs);
+      summary.highscores.added++;
+    } else if ((theirs.score ?? 0) > (mine.score ?? 0)) {
+      highscores.push(theirs);
+      summary.highscores.improved++;
+    }
+  }
+
+  const localKeys = new Set(local.settings.map((s) => s.key));
+  const settings = incoming.settings.filter((s) => !localKeys.has(s.key));
+  summary.settings.added = settings.length;
+
+  return { progress, highscores, settings, summary };
+}
+
+/** Merges the backup into the local data (one transaction – all or nothing). */
+export async function mergeBackup(b: BackupFile): Promise<MergeSummary> {
+  return db.transaction('rw', db.progress, db.highscores, db.settings, async () => {
+    const [progress, highscores, settings] = await Promise.all([
+      db.progress.toArray(), db.highscores.toArray(), db.settings.toArray(),
+    ]);
+    const plan = planMerge({ progress, highscores, settings }, b);
+    await db.progress.bulkPut(plan.progress);
+    await db.highscores.bulkPut(plan.highscores);
+    await db.settings.bulkPut(plan.settings);
+    return plan.summary;
+  });
 }
 
 /** Replaces all local data with the backup (one transaction – all or nothing). */

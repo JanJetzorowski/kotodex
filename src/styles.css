@@ -289,7 +289,8 @@ button { font: inherit; color: inherit; }
 .btn:active { transform: scale(0.98); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-.btn-danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+/* Outlined, so a destructive action never looks like the (filled, reddish) primary one. */
+.btn-danger { background: transparent; border-color: var(--bad); color: var(--bad); }
 .btn-big { width: 100%; min-height: 58px; font-size: 19px; border-radius: 16px; }
 .btn-small { min-height: 36px; padding: 6px 12px; font-size: 14px; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -315,7 +316,7 @@ button { font: inherit; color: inherit; }
 .source-list li { padding: 8px 0; border-top: 1px solid var(--border); }
 .source-list li:first-child { border-top: 0; }
 
-.confirm-box { margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--bad-bg); }
+.confirm-box { margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--surface-2); }
 .confirm-box p { margin-top: 0; }
 .error-box { padding: 12px; border-radius: 12px; background: var(--bad-bg); color: var(--bad); }
 
