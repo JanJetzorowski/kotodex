@@ -64,8 +64,10 @@ Tagesplan, keine Paywall. Langfristiges Ziel: Nihondex vollständig ersetzen (N5
   sichtbare Quellenangabe).
 - **Korrekturen an Quelldaten** nur über `data-manual/overrides.json` (Operationen: `keepGlossesDe`,
   `removeGlossesDe`, `dropDe`, `useSeq` = falsch verknüpften JMdict-Eintrag umleiten, `onlyFor` =
-  nur für eine Schreibung, `leadSenses` = bei zusammengelegten JMdict-Einträgen (開ける/明ける, 飛ぶ/跳ぶ)
-  die passenden englischen Bedeutungen nach vorn holen; jeweils mit Begründung) – nie still im Skript oder in `public/data/`.
+  nur für eine Schreibung (oder `"余り【あんまり】"` = Schreibung + Lesung; pro JMdict-Nummer auch eine Liste mit je einem
+  `onlyFor`), `leadSenses` = bei zusammengelegten JMdict-Einträgen (開ける/明ける, 飛ぶ/跳ぶ) die passenden englischen
+  Bedeutungen nach vorn holen (dann `short` in `words-de.json` von Hand an den neuen ersten Sinn anpassen), `kana` = Wallers
+  Lesung passt nicht zu seiner Definition (反る als かえる statt そる); jeweils mit Begründung) – nie still im Skript oder in `public/data/`.
   Zusätzlich entfernt die Pipeline automatisch eindeutige Eigennamen-Glossen (Orte, Personen, Werke).
   Jan kann japanische Daten nicht selbst prüfen (Anfänger) – Datenqualität ist Claudes Aufgabe.
 - **Übersetzungen Englisch → Deutsch** (Jans Wunsch, 2026-12-03) liegen in `data-manual/translations/`
@@ -190,7 +192,8 @@ Kanji-Quiz (Bedeutung/Lesung, ähnliche Kanji als Distraktoren), Kanjidex, Einst
 Lernkarten für Kanji und Wörter (Durchblättern + Wiederholen).
 
 **Daten:** Wörter N5–N1 (8275, Waller/JMdict), Kanji N5–N1 (2211, KANJIDIC2/KRADFILE/Waller).
-54 Korrekturen in `data-manual/overrides.json` (N5/N4 von Hand geprüft). Deutsche Übersetzungen
+196 Korrekturen in `data-manual/overrides.json` – alle Level geprüft (N5/N4 von Hand; N3–N1 am 2026-12-04, siehe
+„Nächste Schritte“ Punkt 1). Deutsche Übersetzungen
 aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/translations/README.md`).
 
 **Arbeiten & Testen**
@@ -228,15 +231,19 @@ Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → 
    je Thema von Claude (manuell markiert) + Link „Mehr bei Tae Kim“ (guidetojapanese.org, kostenlos; Lizenz vor
    Übernahme von Inhalten prüfen, vermutlich CC BY-NC-SA). Keine Genki-Inhalte (Texte/Dialoge/Übungen geschützt).
    Freies Satzschreiben erst später (viele richtige Varianten). Dazu die „Grundlagen“-Ecke (On/Kun, Okurigana …).
-6. Später: Bausteine + eigene Eselsbrücken (Punkt 5), Sync per Gist (Punkt 7, zweiter Teil), Datenqualität N3–N1 (Punkt 1).
+6. Später: Bausteine + eigene Eselsbrücken (Punkt 5), Sync per Gist (Punkt 7, zweiter Teil). (Datenqualität N3–N1 ✅ 2026-12-04.)
    Ganz zuletzt und optional: Nachzeichnen (Punkt 2) – Jan schreibt digital, Erkennen ist wichtiger als Schreiben.
 Nach einem Schritt direkt mit dem nächsten weitermachen; eine frische Claude-Instanz („Mach Schritt N der Roadmap“) nur, wenn der Kontext knapp wird.
 
 **Nächste Schritte (mit Jan besprochen)**
-1. Datenqualität N3–N1 (nur N5/N4 sind von Hand geprüft): `node --max-old-space-size=4096 scripts/scan-mislinks.ts 3 2 1`
-   listet Verdachtsfälle für falsch verknüpfte JLPT-Einträge (バン, 明ける, 跳ぶ sind korrigiert). Die meisten Treffer sind
-   Waller-Eigenheiten, bei denen das angezeigte Wort samt Bedeutung trotzdem stimmt – nur irreführende Paare korrigieren.
-   Nach `useSeq` die neuen IDs mit `translations.mjs prepare` nachübersetzen.
+1. ✅ Datenqualität N3–N1 (2026-12-04). (a) `node --max-old-space-size=4096 scripts/scan-mislinks.ts 3 2 1` (429 Verdachtsfälle)
+   von Hand durchgesehen: fast alles Waller-Eigenheiten mit trotzdem korrektem Wortpaar; korrigiert 現す, 物理, 小数, 宛
+   (`leadSenses`) und 反る (`useSeq` + `kana`). (b) WaDoku-Glossen aller 6760 N3–N1-Wörter mit deutschem WaDoku-Text
+   per 8 Subagents gegen das Englische geprüft (nur fremde Glossen: gleich gelesene Wörter wie ペア „Birne“, Namen, Werktitel);
+   jeder der 130 Funde gegen die Rohdaten verifiziert (2 verworfen: Ära steht auch im Englischen), dazu bloße Namens-Umschriften
+   („Tani“, „Mori“, „Nabe“ – auch in N5/N4). Vor dem Entfernen prüfen, ob der englische Sinn für *diese* Schreibung/Lesung gilt
+   (JMdict schränkt Sinne ein: 日陰 „sunlight“ gilt nur für 日影). Eine automatische Umschrift-Regel war zu grob (entfernte
+   „Kamera“, „Tennō“, „Nō“, „Taiko“) – Japanologie-Fachbegriffe bleiben. Nach `useSeq` die neuen IDs nachübersetzen.
 2. (Optional, ganz hinten) Kana + Kanji nachzeichnen mit KanjiVG (CC BY-SA 3.0): Lizenz in LICENSES/Info, Download vorher kurz
    mit Jan abstimmen (Dateiname, Quelle, Größe).
 3. Ideen: Beispielsätze/Lesesätze aus Tatoeba (CC BY 2.0 FR), Konjugations-Trainer (regelbasiert aus
