@@ -227,6 +227,11 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
    (pro Item gewinnt das spätere `lastSeen`, Rekorde = Maximum; `restoreBackup` ersetzt bisher alles), danach
    optional automatischer Abgleich über ein geheimes GitHub-Gist (Token nur mit gist-Recht, pro Gerät eingetragen).
    PC nutzt https://janjetzorowski.github.io/kotodex/ (nicht localhost:4173 = Testserver).
+8. Lesungen bei Beispielwörtern markieren (Jans Wunsch, 2026-12-04): im Kanji-Detail zeigen, welche Lesung ein
+   Beispielwort nutzt (大学 → ダイ, 大切 → タイ, 大きい → おお), und im Kanji-Quiz „On“/„Kun“ beschriften statt nur
+   „On / Kun“ mit Schrägstrich. Braucht eine Kanji↔Lesung-Zuordnung pro Wort: Datensatz JmdictFurigana
+   (github.com/Doublevil/JmdictFurigana) – Lizenz vor Einbindung prüfen (vermutlich CC BY-SA wie JMdict), dann
+   LICENSES.md + Info-Seite. Sonderlesungen ganzer Wörter (大人 = おとな) als solche kennzeichnen.
 
 **Stolpersteine**
 - iOS: Tastatur öffnet nur bei `focus()` direkt im Tap → ein dauerhaftes verstecktes Input (`useKanaInput`).
