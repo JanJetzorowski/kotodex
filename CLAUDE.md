@@ -186,7 +186,7 @@ Wörterbuch) plus: Schwächen-Training (Problemzeichen + Verwechsler, „Üben�
 Kana-Wörter (っ/ー/erweiterte Katakana), Vokabel-Quiz (JP→DE, DE→JP, Hören), Lesung tippen,
 Kapitel (Wörter 30, Kanji 20) mit dosiertem Lernen (max. 8 „in Arbeit“), Wörterdex, Kanji-Tab,
 Kanji-Quiz (Bedeutung/Lesung, ähnliche Kanji als Distraktoren), Kanjidex, Einstellung
-„Englisch zusätzlich zeigen“.
+„Englisch zusätzlich zeigen“, Kana-Speed-Vertipper zählen nicht für den Dex, Backup-Import „Zusammenführen“.
 
 **Daten:** Wörter N5–N1 (8275, Waller/JMdict), Kanji N5–N1 (2211, KANJIDIC2/KRADFILE/Waller).
 54 Korrekturen in `data-manual/overrides.json` (N5/N4 von Hand geprüft). Deutsche Übersetzungen
@@ -201,7 +201,7 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 
 **Roadmap – Reihenfolge (mit Jan, 2026-12-04; Details in „Nächste Schritte“ unten)**
 Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → Lernkarten haben Vorrang.
-1. Kleine Sachen: Kana-Speed-Vertipper zählen nicht für den Dex (Punkt 6) + Backup-Import „Zusammenführen“ (Punkt 7, erster Teil).
+1. ✅ (2026-12-04) Kleine Sachen: Kana-Speed-Vertipper zählen nicht für den Dex (Punkt 6) + Backup-Import „Zusammenführen“ (Punkt 7, erster Teil).
 2. **Lernkarten** (wie Anki) für Kanji und Wörter: Auswahl N5–N1 (Mehrfachauswahl), Jōyō, Kapitel; Sortierung Häufigkeit/
    Kapitel. Vorderseite nur Kanji bzw. Wort; per Tippen einzeln aufdecken: Bedeutung, Lesung (On/Kun bzw. Kana),
    Beispielwörter; 🔊 Aussprache. Zwei Arten: „Durchblättern“ (kennenlernen, ohne Bewertung) und „Wiederholen“
@@ -246,13 +246,14 @@ Große Features möglichst in einer frischen Claude-Instanz starten („Mach Sch
    Dazu (aus einem Video, das Jan gut fand): Feld „Meine Eselsbrücke“ pro Kanji – Jan schreibt seine Geschichte
    selbst (Heisig-Kern; eigener Inhalt, in IndexedDB + Backup, kein `manual`-Datensatz nötig); Hör-Rätsel
    „Wort hören → richtige Kanji-Schreibweise wählen“; Lesesätze mit Furigana über noch nicht sicheren Kanji.
-6. Kana-Speed fairer für den Dex (Jans Idee, 2026-12-03): unter Zeitdruck sind viele Fehler Vertipper. Der Matcher
-   unterscheidet schon `given: Kana` (echte Verwechslung, z. B. ツ → „shi“ = シ) und `given: null` (Vertipper wie „kq“).
-   Plan: in Kana-Speed zählen Vertipper nur für die Runde (Fehlerliste/Trefferquote/Combo), nicht für Dex-Serie/-Stufe;
-   echte Verwechslungen zählen weiter. Endlos/Schwächen-Training unverändert.
-7. Fortschritt zwischen iPhone und PC (Jans Wunsch, 2026-12-03): zuerst Backup-Import „Zusammenführen“
-   (pro Item gewinnt das spätere `lastSeen`, Rekorde = Maximum; `restoreBackup` ersetzt bisher alles), danach
-   optional automatischer Abgleich über ein geheimes GitHub-Gist (Token nur mit gist-Recht, pro Gerät eingetragen).
+6. ✅ (2026-12-04) Kana-Speed fairer für den Dex: Vertipper (`given: null`, z. B. „kq“) zählen nur für die Runde
+   (Fehlerliste/Trefferquote/Combo, Hinweis im Ergebnis), werden aber nicht an `recordAnswer` gemeldet
+   (`KanaTrainer`-Option `recordTypos: false`). Echte Verwechslungen (ツ → „shi“ = シ) zählen weiter.
+   Endlos/Schwächen-Training unverändert.
+7. Fortschritt zwischen iPhone und PC (Jans Wunsch, 2026-12-03): ✅ Backup-Import „Zusammenführen“ (2026-12-04,
+   `planMerge`/`mergeBackup` in `services/backup.ts`: pro Item gewinnt das spätere `lastSeen` als ganzer Datensatz,
+   `bestStreak` = Maximum, Rekorde = höherer Score, lokale Einstellungen bleiben). Offen: optional automatischer
+   Abgleich über ein geheimes GitHub-Gist (Token nur mit gist-Recht, pro Gerät eingetragen) – kann `planMerge` nutzen.
    PC nutzt https://janjetzorowski.github.io/kotodex/ (nicht localhost:4173 = Testserver).
 8. Lesungen bei Beispielwörtern markieren (Jans Wunsch, 2026-12-04): im Kanji-Detail zeigen, welche Lesung ein
    Beispielwort nutzt (大学 → ダイ, 大切 → タイ, 大きい → おお), und im Kanji-Quiz „On“/„Kun“ beschriften statt nur
