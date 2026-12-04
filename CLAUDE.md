@@ -199,12 +199,33 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
   Subagents, danach Stichprobe selbst prüfen).
 - Vor jedem Commit: Typecheck, Unit-Tests, Build, betroffene E2E-Suites.
 
+**Roadmap – Reihenfolge (mit Jan, 2026-12-04; Details in „Nächste Schritte“ unten)**
+Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → Lernkarten haben Vorrang.
+1. Kleine Sachen: Kana-Speed-Vertipper zählen nicht für den Dex (Punkt 6) + Backup-Import „Zusammenführen“ (Punkt 7, erster Teil).
+2. **Lernkarten** (wie Anki) für Kanji und Wörter: Auswahl N5–N1 (Mehrfachauswahl), Jōyō, Kapitel; Sortierung Häufigkeit/
+   Kapitel. Vorderseite nur Kanji bzw. Wort; per Tippen einzeln aufdecken: Bedeutung, Lesung (On/Kun bzw. Kana),
+   Beispielwörter; 🔊 Aussprache. Zwei Arten: „Durchblättern“ (kennenlernen, ohne Bewertung) und „Wiederholen“
+   (Selbsteinschätzung Nochmal/Gewusst → `recordAnswer`, fließt in Dex-Stufen). Kein „Heute fällig“-Zwang, sondern
+   Wiederholen-Auswahl nach Dringlichkeit (Stufe, Pause, Fehlerquote – zentraler Auswahl-Service).
+3. **Kanji-Übersicht im Stil von kanjikana.com/de/kanji/all** (Jans Screenshots: Raster Kanji + Bedeutung, nach Häufigkeit;
+   Detail mit Kun/On, JLPT, Radikale, häufige Wörter mit Lesung + Bedeutung, Vor/Zurück). Kanjidex hat Raster + Detail
+   schon – ergänzen: Sortierung (Häufigkeit = KANJIDIC2 `freq`, Kapitel, Strichzahl), Auswahl „alle Jōyō“ (die 172 fehlenden
+   Jōyō-Kanji über die Pipeline ergänzen: KANJIDIC2 grade ≤ 8 ohne JLPT-Level), Vor/Zurück im Detail, Beispielwörter mit
+   markierter Lesung (Punkt 8), Audio (Punkt 9), Knopf „Lernkarten“ startet die aktuelle Auswahl als Karteikarten.
+   Nur das Layout ist Vorbild – keine Inhalte von kanjikana übernehmen.
+4. Lesung während der Runde ein-/ausblendbar + Audio in den Quizzen (Rest von Punkt 9).
+5. Verstehen: Konjugations-Trainer, Tatoeba-Sätze (Hören/Lesen), kleine „Grundlagen“-Ecke mit kurzen Erklärungen
+   (On/Kun, Okurigana, Partikel-Überblick; als manuell markiert). Keine Lehrbuch-„Lehre“ nachbauen – dafür Genki/Tae Kim.
+6. Später: Bausteine + eigene Eselsbrücken (Punkt 5), Sync per Gist (Punkt 7, zweiter Teil), Datenqualität N3–N1 (Punkt 1).
+   Ganz zuletzt und optional: Nachzeichnen (Punkt 2) – Jan schreibt digital, Erkennen ist wichtiger als Schreiben.
+Große Features möglichst in einer frischen Claude-Instanz starten („Mach Schritt N der Roadmap“).
+
 **Nächste Schritte (mit Jan besprochen)**
 1. Datenqualität N3–N1 (nur N5/N4 sind von Hand geprüft): `node --max-old-space-size=4096 scripts/scan-mislinks.ts 3 2 1`
    listet Verdachtsfälle für falsch verknüpfte JLPT-Einträge (バン, 明ける, 跳ぶ sind korrigiert). Die meisten Treffer sind
    Waller-Eigenheiten, bei denen das angezeigte Wort samt Bedeutung trotzdem stimmt – nur irreführende Paare korrigieren.
    Nach `useSeq` die neuen IDs mit `translations.mjs prepare` nachübersetzen.
-2. Kana + Kanji nachzeichnen mit KanjiVG (CC BY-SA 3.0): Lizenz in LICENSES/Info, Download vorher kurz
+2. (Optional, ganz hinten) Kana + Kanji nachzeichnen mit KanjiVG (CC BY-SA 3.0): Lizenz in LICENSES/Info, Download vorher kurz
    mit Jan abstimmen (Dateiname, Quelle, Größe).
 3. Ideen: Beispielsätze/Lesesätze aus Tatoeba (CC BY 2.0 FR), Konjugations-Trainer (regelbasiert aus
    JMdict-Wortarten, gut testbar), Hör-Modus, Statistik-Seite ohne Streak-Druck, Zahlen/Uhrzeit.
