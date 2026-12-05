@@ -113,6 +113,9 @@ interface Progress { itemId: string; type: ItemType; seen: number; correct: numb
   akzeptieren: shi/si, chi/ti, tsu/tu, fu/hu, ji/zi, ja/jya/zya, wo/o (を), n/nn (ん).
 - **Bilder:** Feld `image` pro Wort (Emoji oder Pfad zu einer Datei in `public/img/`).
   Bild-Modi nutzen nur Wörter, die ein Bild haben. Abstrakte Wörter nie im Bild-Modus.
+  Stand: 259 Emoji für N5–N3 in `public/data/images.json` (von Claude, `manual`; Schlüssel „Schreibung【Lesung】“ oder Kana,
+  `loadAllWords` setzt `image`; Unit-Test prüft Eindeutigkeit). Regeln: jedes Emoji nur einmal, keine verwechselbaren Bilder im
+  selben Level (🚉/🚃, 🖊️/🖋️, 🍬/Süßigkeiten), keine Bilder, die zur deutschen Hauptbedeutung nicht passen (熱 = „Hitze“ ≠ 🤒).
 
 ## Fortschritt, Dex & Fehler-Tracking
 
@@ -229,7 +232,7 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 2 „Meine Eselsbrücke“ ✅ · 3 Gist-Sync ✅ · 4 Hör-Rätsel ✅
 (Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) ✅ · 6 Lesesätze aus bekannten Wörtern ✅ · 7 ✅ Zahlen/Uhrzeit/
 Datum · 8 Speed-Modus Kanji/Wörter ✅ · getrennter Fortschritt Bedeutung ↔ Lesung ✅
-(siehe unten) · 9 Bild → Wort · 10 mehr Konjugationsformen (ている, Potential, Willensform) · 11 Statistik-Seite
+· 9 Bild → Wort ✅ · 10 mehr Konjugationsformen (ている, Potential, Willensform) · 11 Statistik-Seite
 · 12 Nachzeichnen (optional). Nebenbei (Daten): 7 Kanji ohne Level und fehlende Waller-Wörter gegen tanos prüfen, Satz-Übersetzungen
 N3–N1, Partikel-Meldungen aus Jans Backup prüfen.
 Bedeutung ↔ Lesung ✅ (2026-12-05, Jans Entscheidungen: Dex mit Umschalter, Lernkarten-Fähigkeit vorher wählen, Alt-Fortschritt nur
@@ -239,6 +242,9 @@ nur mit Kanji-Schreibung). Dosierung („in Arbeit“), Gewichtung und Kapitel-Z
 (`SkillHint`). Kanjidex/Wörterdex: Anzeige Bedeutung · Lesung · Fehler (Heatmap über beide, `pages/dexView.ts`), Details zeigen beide
 Stufen (`SkillStages`), Kanji-/Wörter-Tab je ein Balken pro Fähigkeit (`LevelOverview`). Lesesätze: „bekannt“ = Bedeutung ≥ gelernt,
 Furigana „wo nötig“ = Lesung des Worts < sicher (außerhalb verknüpfter Wörter: Lesung der Kanji).
+Bild → Wort ✅ (2026-12-05): Richtung `image` im Vokabel-Quiz (Karte „Bilder-Quiz“ im Wörter-Tab → `#/words/quiz?d=image`, startet
+mit dem ganzen Level): Emoji groß, 4 Wörter mit Furigana-Schalter; Pool und falsche Antworten nur aus Wörtern mit Bild (`poolFilter`),
+nie zwei mit gleichem Bild; zählt für die Bedeutung. Daten siehe Datenmodell → Bilder. Idee für später: „Hören → Bild“.
 Kanji-/Wörter-Speed ✅ (2026-12-05): `src/modes/speed-quiz/SpeedQuiz.tsx` (Routen `#/kanji/speed`, `#/words/speed`, Karten im Kanji- und
 Wörter-Tab): Level + 15/30/60/120 s, Countdown verdeckt das erste Item, 4 Bedeutungen, Combo-Multiplikator (`multiplier` aus Kana-Speed),
 Rekord je Art/Level/Zeit (`speed-quiz:<kind>:n<L>:<s>`), Antworten zählen für den Dex.
