@@ -56,7 +56,7 @@ try {
   check('Grammatik tab active', (await text('.tab[aria-current="page"] .tab-label')) === 'Grammatik');
   const topics = await q(`[...document.querySelectorAll('.topic-row')].map((a) => a.dataset.topic)`);
   const groups = await q(`[...document.querySelectorAll('.topic-group')].map((g) => g.dataset.group + ':' + g.querySelectorAll('.topic-row').length).join()`);
-  check('3 mode cards + 13 topics in 3 groups', (await q(`document.querySelectorAll('a.mode-card').length`)) === 3 && topics.length === 13 && groups === 'basics:5,sentences:2,forms:6', `${topics.length} | ${groups}`);
+  check('3 mode cards + 16 topics in 3 groups', (await q(`document.querySelectorAll('a.mode-card').length`)) === 3 && topics.length === 16 && groups === 'basics:5,sentences:2,forms:9', `${topics.length} | ${groups}`);
   await c.shot(`${shotsDir}/${scheme}-grammar-00-tab.png`, true);
 
   // Basics cards with examples from the data
@@ -143,6 +143,46 @@ try {
   await sleep(400);
   t = await current();
   check('い-adjective negative', t.form === 'nai' && t.kana.endsWith('くない'), `${t.w.kana} → ${t.kana}`);
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(300);
+
+  // New forms: Potentialform card (table from real words) → trainer with preset
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/grammar/t/potential' });
+  await sleep(1200);
+  const potTable = await q(`document.querySelector('.gt-table tbody').textContent`);
+  check('potential card: 11 rows incl. 食べられる, 書ける, できる, 来られる', (await q(`document.querySelectorAll('.gt-table tbody tr').length`)) === 11 && ['食たべられる', '書かける', 'できる', '来こられる'].every((x) => potTable.includes(x)), potTable.slice(0, 120));
+  await c.shot(`${shotsDir}/${scheme}-grammar-06-potential.png`, true);
+  await q(`document.querySelector('.gt-practice').click()`);
+  await sleep(1500);
+  const potActive = await q(`[...document.querySelectorAll('.cj-chips .chip.active')].map((b) => b.textContent.trim())`);
+  check('potential: preset Verben + Potentialform', potActive.length === 2 && potActive.some((a) => a.startsWith('Verben')) && potActive.some((a) => a.startsWith('Potentialform')), potActive.join(' | '));
+  await click('Start');
+  await sleep(400);
+  t = await current();
+  check('potential: form label + kana answer', t.form === 'pot' && (await text('.cj-form'))?.includes('Potentialform'), `${t.w.kanji ?? t.w.kana} → ${t.kana} | ${await text('.cj-form')}`);
+  await c.type(romajiOf(t.kana));
+  await sleep(150);
+  check('potential: right form counted, rule shown', (await text('.ks-accuracy strong')) === '1' && /(Laut|られる|できる|unregelmäßig)/.test((await text('.kw-last .cj-last-text .small')) ?? ''), await text('.kw-last'));
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(300);
+  // ている + Willensform via URL preset; never a verb that happens by itself (咲く, 降る, 分かる)
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/grammar' });
+  await sleep(500);
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/grammar/conj?kinds=verb&forms=teiru,volitional' });
+  await sleep(1500);
+  await click('Start');
+  await sleep(400);
+  const seenForms = new Set();
+  let natural = true;
+  for (let i = 0; i < 12; i++) {
+    const n = await current();
+    seenForms.add(n.form);
+    if (n.form !== 'teiru' && n.form !== 'teimasu' && ['咲く', '降る', '分かる', '有る', '要る'].includes(n.w.kanji)) natural = false;
+    await c.type(romajiOf(n.kana));
+    await sleep(90);
+  }
+  check('ている/Willensform: forms asked, all typed right', [...seenForms].every((f) => ['teiru', 'teimasu', 'vol', 'mashou'].includes(f)) && seenForms.size >= 2 && (await text('.ks-accuracy strong')) === '12', `${[...seenForms].join(',')} | ${await text('.ks-accuracy strong')}`);
+  check('Willensform only for verbs you do on purpose', natural);
   await q(`document.querySelector('.ks-top .icon-btn').click()`);
   await sleep(300);
 

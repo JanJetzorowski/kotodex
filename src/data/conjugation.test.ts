@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Word } from '../types';
-import { conjClass, conjugateKana, conjugateWritten, formsFor, ruleHint, ruleId, type ConjClass, type Form } from './conjugation';
+import { conjClass, conjugateKana, conjugateWritten, formEnding, formsFor, NOT_VOLITIONAL, ruleHint, ruleId, supports, VOLITIONAL_VI, type ConjClass, type Form } from './conjugation';
 
 const w = (kanji: string | undefined, kana: string, pos: string[], usuallyKana = false): Word =>
   ({ id: kana, kanji, kana, pos, meaningsDe: [], meaningsEn: [], jlpt: 5, usuallyKana } as Word);
@@ -35,6 +35,19 @@ const CASES: [string, ConjClass, Form, string][] = [
   ['かっこいい', 'adj-ix', 'ta', 'かっこよかった'],
   ['しずか', 'adj-na', 'nai', 'しずかじゃない'], ['しずか', 'adj-na', 'ta', 'しずかだった'], ['しずか', 'adj-na', 'nakatta', 'しずかじゃなかった'], ['しずか', 'adj-na', 'te', 'しずかで'],
   ['きれい', 'adj-na', 'nai', 'きれいじゃない'],
+  // ている (て-Form + いる/います)
+  ['たべる', 'v1', 'teiru', 'たべている'], ['かく', 'v5k', 'teiru', 'かいている'], ['よむ', 'v5m', 'teiru', 'よんでいる'],
+  ['いく', 'v5k-s', 'teiru', 'いっている'], ['くる', 'vk', 'teiru', 'きている'], ['する', 'vs-i', 'teimasu', 'しています'],
+  ['およぐ', 'v5g', 'teimasu', 'およいでいます'],
+  // Potentialform
+  ['たべる', 'v1', 'pot', 'たべられる'], ['みる', 'v1', 'pot', 'みられる'], ['かく', 'v5k', 'pot', 'かける'], ['はなす', 'v5s', 'pot', 'はなせる'],
+  ['かう', 'v5u', 'pot', 'かえる'], ['まつ', 'v5t', 'pot', 'まてる'], ['よむ', 'v5m', 'pot', 'よめる'], ['あそぶ', 'v5b', 'pot', 'あそべる'],
+  ['かえる', 'v5r', 'pot', 'かえれる'], ['およぐ', 'v5g', 'pot', 'およげる'], ['いく', 'v5k-s', 'pot', 'いける'],
+  ['くる', 'vk', 'pot', 'こられる'], ['する', 'vs-i', 'pot', 'できる'],
+  // Willensform
+  ['たべる', 'v1', 'vol', 'たべよう'], ['かく', 'v5k', 'vol', 'かこう'], ['かう', 'v5u', 'vol', 'かおう'], ['まつ', 'v5t', 'vol', 'まとう'],
+  ['のむ', 'v5m', 'vol', 'のもう'], ['いく', 'v5k-s', 'vol', 'いこう'], ['くる', 'vk', 'vol', 'こよう'], ['する', 'vs-i', 'vol', 'しよう'],
+  ['たべる', 'v1', 'mashou', 'たべましょう'], ['かく', 'v5k', 'mashou', 'かきましょう'], ['くる', 'vk', 'mashou', 'きましょう'], ['する', 'vs-i', 'mashou', 'しましょう'],
 ];
 
 describe('conjugateKana', () => {
@@ -55,6 +68,14 @@ describe('conjugateWritten', () => {
     expect(conjugateWritten(w('来る', 'くる', ['vk']), 'vk', 'nai')).toBe('来ない');
     expect(conjugateWritten(w('来る', 'くる', ['vk']), 'vk', 'masu')).toBe('来ます');
     expect(conjugateWritten(w('格好いい', 'かっこいい', ['adj-ix']), 'adj-ix', 'nai')).toBe('格好よくない');
+  });
+  it('new forms keep the kanji too', () => {
+    expect(conjugateWritten(w('来る', 'くる', ['vk']), 'vk', 'pot')).toBe('来られる');
+    expect(conjugateWritten(w('来る', 'くる', ['vk']), 'vk', 'teiru')).toBe('来ている');
+    expect(conjugateWritten(w('来る', 'くる', ['vk']), 'vk', 'vol')).toBe('来よう');
+    expect(conjugateWritten(w('書く', 'かく', ['v5k']), 'v5k', 'pot')).toBe('書ける');
+    expect(conjugateWritten(w('食べる', 'たべる', ['v1']), 'v1', 'mashou')).toBe('食べましょう');
+    expect(conjugateWritten(w('為る', 'する', ['vs-i'], true), 'vs-i', 'pot')).toBe('できる');
   });
   it('kana for words usually written in kana, and ある → ない', () => {
     expect(conjugateWritten(w('為る', 'する', ['vs-i'], true), 'vs-i', 'te')).toBe('して');
@@ -78,6 +99,47 @@ describe('rules', () => {
     expect(ruleHint('v5u', 'nai')).toBe('う-Verb: う → わ (nicht あ), ＋ない');
     expect(ruleHint('v1', 'masu')).toBe('る-Verb: る weg, ＋ます');
     expect(ruleHint('v5k-s', 'te')).toBe('行く ist die Ausnahme: く → って (nicht いて)');
+    expect(ruleHint('v5k', 'pot')).toBe('う-Verb: く → け (e-Laut), ＋る');
+    expect(ruleHint('v5k-s', 'vol')).toBe('う-Verb: く → こ (o-Laut), ＋う');
+    expect(ruleHint('v1', 'pot')).toBe('る-Verb: る weg, ＋られる (nicht nur れる)');
+    expect(ruleHint('vs-i', 'pot')).toBe('する → できる (ein eigenes Verb)');
+    expect(ruleHint('v5m', 'teiru')).toBe('て-Form ＋ いる · う-Verb auf む: む → んで');
+    expect(formEnding('v5k', 'pot')).toBe('～える (e-Laut ＋ る)');
+    expect(formEnding('v1', 'vol')).toBe('～よう');
+  });
+  it('old rule IDs stay the same (stored progress)', () => {
+    expect(ruleId('v5u', 'nai')).toBe('conj:nai:v5u');
+    expect(ruleId('v5k', 'nai')).toBe('conj:nai:v5');
+    expect(ruleId('v5u-s', 'nai')).toBe('conj:nai:v5u');
+    expect(ruleId('v5u-s', 'masu')).toBe('conj:masu:v5');
+    expect(ruleId('v5k-s', 'masu')).toBe('conj:masu:v5');
+    expect(ruleId('v5k-s', 'te')).toBe('conj:te:v5k-s');
+    expect(ruleId('v5r-i', 'te')).toBe('conj:te:v5-tsu');
+    expect(ruleId('v5r-i', 'nai')).toBe('conj:nai:v5r-i');
+    expect(ruleId('v5aru', 'masu')).toBe('conj:masu:v5aru');
+  });
+  it('new forms: ている follows the て rules, Potential/Willensform one rule for all う-verbs', () => {
+    expect(ruleId('v5m', 'teiru')).toBe('conj:teiru:v5-nu');
+    expect(ruleId('v5k-s', 'teiru')).toBe('conj:teiru:v5k-s');
+    expect(ruleId('v5u', 'pot')).toBe(ruleId('v5k', 'pot'));
+    expect(ruleId('v5k-s', 'vol')).toBe('conj:vol:v5');
+    expect(ruleId('v1', 'pot')).toBe('conj:pot:v1');
+  });
+  it('Potential-/Willensform only where they make sense', () => {
+    const at = (word: Word, jlpt: 5 | 4 | 3) => ({ ...word, jlpt });
+    expect(supports(w('書く', 'かく', ['v5k', 'vt']), 'v5k', 'pot')).toBe(true);
+    expect(supports(w('行く', 'いく', ['v5k-s', 'vi']), 'v5k-s', 'vol')).toBe(true);
+    expect(supports(w('咲く', 'さく', ['v5k', 'vi']), 'v5k', 'pot')).toBe(false);
+    expect(supports(w('分かる', 'わかる', ['v5r', 'vi']), 'v5r', 'vol')).toBe(false);
+    expect(supports(w('知る', 'しる', ['v5r', 'vt']), 'v5r', 'pot')).toBe(false);
+    expect(supports(w('知る', 'しる', ['v5r', 'vt']), 'v5r', 'vol')).toBe(true);
+    expect(supports(w(undefined, 'する', ['vs-i']), 'vs-i', 'pot')).toBe(true);
+    expect(supports(at(w('含む', 'ふくむ', ['v5m', 'vt']), 3), 'v5m', 'pot')).toBe(false); // N3+: not checked by hand
+    expect(supports(w('在る', 'ある', ['v5r-i', 'vi']), 'v5r-i', 'teiru')).toBe(false);
+    expect(supports(w('居る', 'いる', ['v1', 'vi']), 'v1', 'teiru')).toBe(false);
+    expect(supports(w('居る', 'いる', ['v1', 'vi']), 'v1', 'vol')).toBe(true);
+    expect(supports(w('分かる', 'わかる', ['v5r', 'vi']), 'v5r', 'teiru')).toBe(true);
+    expect(supports(w('高い', 'たかい', ['adj-i']), 'adj-i', 'teiru')).toBe(false);
   });
   it('groups words that follow the same rule', () => {
     expect(ruleId('v5u', 'te')).toBe(ruleId('v5r', 'te'));
@@ -94,6 +156,19 @@ describe('real data (N5–N1)', () => {
   const conj = words.map((x) => ({ x, c: conjClass(x) })).filter((y) => y.c) as { x: Word; c: ConjClass }[];
   it('finds verbs and adjectives', () => {
     expect(conj.length).toBeGreaterThan(2000);
+  });
+  it('the hand-checked verb lists name real N5/N4 verbs of the right kind', () => {
+    const ref = (x: Word) => (x.kanji ? `${x.kanji}【${x.kana}】` : x.kana);
+    const byRef = new Map(conj.filter(({ x }) => x.jlpt >= 4).map((y) => [ref(y.x), y.x]));
+    for (const r of VOLITIONAL_VI) expect(byRef.get(r)?.pos, r).toContain('vi');
+    for (const r of NOT_VOLITIONAL) expect(byRef.get(r)?.pos, r).toContain('vt');
+  });
+  it('N5/N4: Potential-/Willensform for most verbs, ている for almost all', () => {
+    const verbs = conj.filter(({ x, c }) => x.jlpt >= 4 && formsFor(c).includes('pot'));
+    const pot = verbs.filter(({ x, c }) => supports(x, c, 'pot')).length;
+    const teiru = verbs.filter(({ x, c }) => supports(x, c, 'teiru')).length;
+    expect(pot / verbs.length).toBeGreaterThan(0.6);
+    expect(teiru / verbs.length).toBeGreaterThan(0.9);
   });
   it('every form is kana, and the written form keeps the kanji stem', () => {
     for (const { x, c } of conj) {

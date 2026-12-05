@@ -484,6 +484,149 @@
       "group": "forms"
     },
     {
+      "id": "teiru",
+      "title": "Verlaufsform ～ている",
+      "subtitle": "Gerade dabei sein – oder ein Zustand",
+      "taeKim": "https://guidetojapanese.org/learn/grammar/teform",
+      "practice": {
+        "href": "#/grammar/conj?kinds=verb&forms=teiru",
+        "label": "Konjugation üben"
+      },
+      "blocks": [
+        {
+          "p": "Die Verlaufsform ist die **て-Form ＋ いる** (höflich ＋ います). Sie hat zwei Bedeutungen:"
+        },
+        {
+          "list": [
+            "**Gerade dabei:** bei Handlungen, die dauern – 食べている „isst gerade“, 雨が降っている „es regnet (gerade)“.",
+            "**Zustand nach einer Veränderung:** bei Verben, die einen Moment beschreiben – 結婚している „ist verheiratet“, 知っている „weiß (Bescheid)“, 来ている „ist da (gekommen)“.",
+            "**Verneint:** ～ていない (食べていない „isst nicht / hat noch nicht gegessen“).",
+            "Gesprochen fällt das い oft weg (食べてる) – geübt wird hier die volle Form."
+          ]
+        },
+        {
+          "conj": {
+            "words": [
+              "食べる【たべる】",
+              "読む【よむ】",
+              "書く【かく】",
+              "待つ【まつ】",
+              "泳ぐ【およぐ】",
+              "知る【しる】",
+              "行く【いく】",
+              "する",
+              "来る【くる】"
+            ],
+            "forms": [
+              "te",
+              "teiru",
+              "teimasu"
+            ]
+          }
+        },
+        {
+          "p": "**Merkhilfe:** Wer die て-Form kann, kann auch die Verlaufsform – es kommen keine neuen Lautänderungen dazu. Achtung: 知る steht fast immer als 知っている („wissen“), „nicht wissen“ heißt aber 知らない."
+        }
+      ],
+      "group": "forms"
+    },
+    {
+      "id": "potential",
+      "title": "Potentialform – können",
+      "subtitle": "„Ich kann …“ als eigene Verbform",
+      "taeKim": "https://guidetojapanese.org/learn/grammar/potential",
+      "practice": {
+        "href": "#/grammar/conj?kinds=verb&forms=potential",
+        "label": "Konjugation üben"
+      },
+      "blocks": [
+        {
+          "p": "Statt eines Hilfsverbs wie „können“ ändert Japanisch das Verb selbst. Heraus kommt ein neues る-Verb, das sich ganz normal weiter beugt (書ける → 書けない, 書けます)."
+        },
+        {
+          "list": [
+            "**る-Verben:** る → られる (食べる → 食べられる, 見る → 見られる).",
+            "**う-Verben:** der letzte Laut wandert von der u- in die e-Spalte, dann る (書く → 書ける, 話す → 話せる, 買う → 買える, 待つ → 待てる).",
+            "**する → できる**, **来る → 来られる** (こられる).",
+            "Was man kann, steht meist mit が statt を: 日本語が話せる „kann Japanisch sprechen“.",
+            "Umgangssprachlich fällt bei る-Verben oft das ら weg (食べれる, 見れる). Verstehen ja – im Trainer zählt die Standardform mit られる."
+          ]
+        },
+        {
+          "conj": {
+            "words": [
+              "食べる【たべる】",
+              "見る【みる】",
+              "書く【かく】",
+              "話す【はなす】",
+              "買う【かう】",
+              "待つ【まつ】",
+              "読む【よむ】",
+              "泳ぐ【およぐ】",
+              "行く【いく】",
+              "する",
+              "来る【くる】"
+            ],
+            "forms": [
+              "pot"
+            ]
+          }
+        },
+        {
+          "p": "**Nicht bei allem:** Verben, die von selbst passieren (咲く „blühen“, 降る „fallen“ bei Regen, 分かる „verstehen“), haben keine Potentialform – 分かる heißt schon „verstehen können“."
+        }
+      ],
+      "group": "forms"
+    },
+    {
+      "id": "volitional",
+      "title": "Willensform – lass uns …",
+      "subtitle": "Vorschläge und Absichten: ～よう / ～ましょう",
+      "taeKim": "https://guidetojapanese.org/learn/grammar/desire",
+      "practice": {
+        "href": "#/grammar/conj?kinds=verb&forms=volitional",
+        "label": "Konjugation üben"
+      },
+      "blocks": [
+        {
+          "p": "Mit der Willensform schlägt man vor, etwas gemeinsam zu tun („lass uns …“), oder sagt, was man vorhat. Höflich ist ～ましょう – mit demselben Stamm wie ～ます."
+        },
+        {
+          "list": [
+            "**る-Verben:** る → よう (食べる → 食べよう).",
+            "**う-Verben:** der letzte Laut wandert in die o-Spalte, dann う (書く → 書こう, 飲む → 飲もう, 行く → 行こう).",
+            "**する → しよう**, **来る → 来よう** (こよう).",
+            "**Höflich:** ～ましょう (食べましょう, 行きましょう). Als Frage ～ましょうか: „Soll ich / sollen wir …?“",
+            "Mit と思う sagt man, was man vorhat: 行こうと思う „ich habe vor zu gehen“."
+          ]
+        },
+        {
+          "conj": {
+            "words": [
+              "食べる【たべる】",
+              "見る【みる】",
+              "書く【かく】",
+              "飲む【のむ】",
+              "買う【かう】",
+              "待つ【まつ】",
+              "帰る【かえる】",
+              "行く【いく】",
+              "する",
+              "来る【くる】"
+            ],
+            "forms": [
+              "vol",
+              "mashou"
+            ]
+          }
+        },
+        {
+          "p": "**Merkhilfe:** Die Endung klingt wie ein langes o: 行こう (ikō), 帰ろう (kaerō). Beim Hören auf den langen Vokal am Ende achten."
+        }
+      ],
+      "group": "forms"
+    },
+    {
       "id": "adj-i",
       "title": "い-Adjektive",
       "subtitle": "Adjektive, die sich selbst beugen",

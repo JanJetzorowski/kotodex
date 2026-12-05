@@ -7,10 +7,15 @@ export type ConjClass =
   | 'v5k-s' | 'v5r-i' | 'v5u-s' | 'v5aru' | 'vk' | 'vs-i'
   | 'adj-i' | 'adj-ix' | 'adj-na';
 
-export type Form = 'masu' | 'masen' | 'mashita' | 'masendeshita' | 'nai' | 'ta' | 'nakatta' | 'te';
+/**
+ * teiru/teimasu = て-Form + いる/います (Verlaufsform, Zustand) · pot = Potentialform (können) ·
+ * vol = Willensform (lass uns …, kurz) · mashou = Willensform höflich.
+ */
+export type Form = 'masu' | 'masen' | 'mashita' | 'masendeshita' | 'nai' | 'ta' | 'nakatta' | 'te'
+  | 'teiru' | 'teimasu' | 'pot' | 'vol' | 'mashou';
 export type WordKind = 'verb' | 'adj-i' | 'adj-na';
 
-export const VERB_FORMS: Form[] = ['masu', 'masen', 'mashita', 'masendeshita', 'nai', 'ta', 'nakatta', 'te'];
+export const VERB_FORMS: Form[] = ['masu', 'masen', 'mashita', 'masendeshita', 'nai', 'ta', 'nakatta', 'te', 'teiru', 'teimasu', 'pot', 'vol', 'mashou'];
 export const ADJ_FORMS: Form[] = ['nai', 'ta', 'nakatta', 'te'];
 
 /** Godan rows: a i u e o (う-verbs use わ for the a-row). */
@@ -28,7 +33,10 @@ const TE_TA: Record<string, [string, string]> = {
   n: ['んで', 'んだ'], b: ['んで', 'んだ'], m: ['んで', 'んだ'],
   k: ['いて', 'いた'], g: ['いで', 'いだ'], s: ['して', 'した'],
 };
-const MASU: Partial<Record<Form, string>> = { masu: 'ます', masen: 'ません', mashita: 'ました', masendeshita: 'ませんでした' };
+const MASU: Partial<Record<Form, string>> = { masu: 'ます', masen: 'ません', mashita: 'ました', masendeshita: 'ませんでした', mashou: 'ましょう' };
+/** Forms built on the て-Form (same sound changes, then いる / います). */
+const TE_BASED: Partial<Record<Form, string>> = { teiru: 'いる', teimasu: 'います' };
+const teLike = (form: Form) => form === 'te' || form === 'ta' || !!TE_BASED[form];
 const PLAIN: Partial<Record<Form, string>> = { nai: 'ない', nakatta: 'なかった' };
 
 const ENDING: Record<ConjClass, RegExp> = {
@@ -57,21 +65,69 @@ export function formsFor(c: ConjClass): Form[] {
   return wordKind(c) === 'verb' ? VERB_FORMS : ADJ_FORMS;
 }
 
+const ref = (w: Word) => (w.kanji ? `${w.kanji}【${w.kana}】` : w.kana);
+/** ている makes no sense for these (いる itself, いる "brauchen"). */
+const NO_TEIRU = new Set(['居る【いる】', '要る【いる】']);
+/**
+ * Intransitive verbs (JMdict vi) you do on purpose, so "kann …" and "lass uns …" make sense – N5/N4, checked by hand.
+ * Not listed = happens by itself (咲く, 降る, 始まる, 分かる, 疲れる …) → no Potential-/Willensform.
+ */
+export const VOLITIONAL_VI = new Set([
+  '会う【あう】', '遊ぶ【あそぶ】', '歩く【あるく】', '行く【いく】', '居る【いる】', '起きる【おきる】', '泳ぐ【およぐ】', '降りる【おりる】',
+  '帰る【かえる】', '答える【こたえる】', '住む【すむ】', '座る【すわる】', '立つ【たつ】', '出かける【でかける】', '出る【でる】', '飛ぶ【とぶ】',
+  '並ぶ【ならぶ】', 'なる', '寝る【ねる】', '登る【のぼる】', '乗る【のる】', '入る【はいる】', '走る【はしる】', '働く【はたらく】',
+  '休む【やすむ】', '渡る【わたる】',
+  '集まる【あつまる】', '生きる【いきる】', '動く【うごく】', '移る【うつる】', '踊る【おどる】', '下りる【おりる】', '勝つ【かつ】', '通う【かよう】',
+  '変わる【かわる】', '騒ぐ【さわぐ】', '進む【すすむ】', '滑る【すべる】', '通る【とおる】', '泊まる【とまる】', '泣く【なく】', '逃げる【にげる】',
+  '眠る【ねむる】', '残る【のこる】', '引っ越す【ひっこす】', '回る【まわる】', '向かう【むかう】', '戻る【もどる】', '痩せる【やせる】', '寄る【よる】',
+  '別れる【わかれる】', '笑う【わらう】',
+]);
+/** Transitive, but without natural Potential-/Willensform: mishaps, giving to me, humble verbs. */
+export const NOT_VOLITIONAL = new Set([
+  '無くす【なくす】', '間違える【まちがえる】', '呉れる【くれる】', '致す【いたす】', '申す【もうす】', '申し上げる【もうしあげる】',
+  '差し上げる【さしあげる】', '召し上がる【めしあがる】',
+]);
+/** 知れる means "bekannt werden" – "kann wissen" is 知ることができる. */
+const NO_POTENTIAL = new Set(['知る【しる】']);
+
+/**
+ * Whether the trainer may ask this form of this word. Potential- and Willensform only for N5/N4 verbs (their lists are
+ * checked by hand): transitive ones, the intransitive verbs in VOLITIONAL_VI, する and 来る.
+ */
+export function supports(w: Word, c: ConjClass, form: Form): boolean {
+  if (!formsFor(c).includes(form)) return false;
+  if (TE_BASED[form]) return c !== 'v5r-i' && c !== 'v5aru' && !NO_TEIRU.has(ref(w));
+  if (form === 'pot' || form === 'vol' || form === 'mashou') {
+    if (c === 'v5r-i' || c === 'v5aru' || w.jlpt < 4 || NOT_VOLITIONAL.has(ref(w))) return false;
+    if (form === 'pot' && NO_POTENTIAL.has(ref(w))) return false;
+    if (w.kana === 'する' || w.kana === 'くる') return true;
+    return w.pos.includes('vt') || VOLITIONAL_VI.has(ref(w));
+  }
+  return true;
+}
+
 /** The change to the kana reading: drop `cut` characters at the end, append `tail`. */
 export interface Change { cut: number; tail: string; }
 
 export function change(c: ConjClass, form: Form): Change {
+  if (wordKind(c) !== 'verb' && !ADJ_FORMS.includes(form)) throw new Error(`change: ${form} is a verb form (${c})`);
+  if (TE_BASED[form]) {
+    const te = change(c, 'te');
+    return { cut: te.cut, tail: te.tail + TE_BASED[form] };
+  }
   if (c === 'adj-na') return { cut: 0, tail: { nai: 'じゃない', ta: 'だった', nakatta: 'じゃなかった', te: 'で' }[form as 'nai'] };
   if (c === 'adj-i' || c === 'adj-ix') {
     const tail = { nai: 'くない', ta: 'かった', nakatta: 'くなかった', te: 'くて' }[form as 'nai'];
     return c === 'adj-i' ? { cut: 1, tail } : { cut: 2, tail: 'よ' + tail };
   }
   if (c === 'v1') {
-    const ending = MASU[form] ?? PLAIN[form] ?? (form === 'ta' ? 'た' : 'て');
+    const ending = MASU[form] ?? PLAIN[form] ?? { ta: 'た', te: 'て', pot: 'られる', vol: 'よう' }[form as 'te'];
     return { cut: 1, tail: ending };
   }
   if (c === 'vk' || c === 'vs-i') {
     const [i, a] = c === 'vk' ? ['き', 'こ'] : ['し', 'し'];
+    if (form === 'pot') return { cut: 2, tail: c === 'vk' ? 'こられる' : 'できる' };
+    if (form === 'vol') return { cut: 2, tail: c === 'vk' ? 'こよう' : 'しよう' };
     if (MASU[form]) return { cut: 2, tail: i + MASU[form] };
     if (PLAIN[form]) return { cut: 2, tail: a + PLAIN[form] };
     return { cut: 2, tail: i + (form === 'ta' ? 'た' : 'て') };
@@ -80,6 +136,8 @@ export function change(c: ConjClass, form: Form): Change {
   const row = ROWS[key];
   if (MASU[form]) return { cut: 1, tail: (c === 'v5aru' ? 'い' : row[1]) + MASU[form] };
   if (PLAIN[form]) return c === 'v5r-i' ? { cut: 2, tail: PLAIN[form]! } : { cut: 1, tail: row[0] + PLAIN[form] };
+  if (form === 'pot') return { cut: 1, tail: row[3] + 'る' };
+  if (form === 'vol') return { cut: 1, tail: row[4] + 'う' };
   const idx = form === 'ta' ? 1 : 0;
   if (c === 'v5k-s') return { cut: 1, tail: ['って', 'った'][idx] };
   if (c === 'v5u-s') return { cut: 1, tail: ['うて', 'うた'][idx] };
@@ -124,12 +182,22 @@ export const FORM_LABEL: Record<Form, string> = {
   ta: 'Vergangenheit',
   nakatta: 'verneinte Vergangenheit',
   te: 'て-Form',
+  teiru: 'Verlaufsform',
+  teimasu: 'Verlaufsform höflich',
+  pot: 'Potentialform (können)',
+  vol: 'Willensform (lass uns)',
+  mashou: 'Willensform höflich',
 };
 
 /** Ending shown with the form name, so it is clear which variant is asked (じゃない, not ではない). */
 export function formEnding(c: ConjClass, form: Form): string {
   if (c === 'adj-na') return { nai: '～じゃない', ta: '～だった', nakatta: '～じゃなかった', te: '～で' }[form as 'nai'];
-  return { masu: '～ます', masen: '～ません', mashita: '～ました', masendeshita: '～ませんでした', nai: '～ない', ta: '～た', nakatta: '～なかった', te: '～て' }[form];
+  if (form === 'pot') return c === 'v1' || c === 'vk' ? '～られる' : c === 'vs-i' ? 'できる' : '～える (e-Laut ＋ る)';
+  if (form === 'vol') return c === 'v1' || c === 'vk' ? '～よう' : c === 'vs-i' ? '～しよう' : '～おう (o-Laut ＋ う)';
+  return {
+    masu: '～ます', masen: '～ません', mashita: '～ました', masendeshita: '～ませんでした', nai: '～ない', ta: '～た', nakatta: '～なかった', te: '～て',
+    teiru: '～ている', teimasu: '～ています', mashou: '～ましょう',
+  }[form];
 }
 
 export const CLASS_LABEL: Record<ConjClass, string> = {
@@ -142,16 +210,19 @@ export const CLASS_LABEL: Record<ConjClass, string> = {
 
 /** One line explaining the rule that was applied, e.g. "う-Verb auf く: く → いて". */
 export function ruleHint(c: ConjClass, form: Form): string {
+  if (TE_BASED[form]) return `て-Form ＋ ${TE_BASED[form]} · ${ruleHint(c, 'te')}`;
   const ch = change(c, form);
   const plainMasu = MASU[form] ?? PLAIN[form];
   if (c === 'adj-na') return `な-Adjektiv: ＋${ch.tail}`;
   if (c === 'adj-i') return `い-Adjektiv: い → ${ch.tail}`;
   if (c === 'adj-ix') return `いい ist die Ausnahme: いい → ${ch.tail}`;
-  if (c === 'v1') return `る-Verb: る weg, ＋${ch.tail}`;
+  if (c === 'v1') return `る-Verb: る weg, ＋${ch.tail}${form === 'pot' ? ' (nicht nur れる)' : ''}`;
   if (c === 'vk') return `来る ist unregelmäßig: くる → ${ch.tail}`;
-  if (c === 'vs-i') return `する ist unregelmäßig: する → ${ch.tail}`;
+  if (c === 'vs-i') return form === 'pot' ? 'する → できる (ein eigenes Verb)' : `する ist unregelmäßig: する → ${ch.tail}`;
   const u = ROWS[GODAN_KEY[c]!][2];
   if (c === 'v5r-i' && PLAIN[form]) return `ある ist die Ausnahme: ある → ${ch.tail}`;
+  if (form === 'pot') return `う-Verb: ${u} → ${ch.tail.slice(0, 1)} (e-Laut), ＋る`;
+  if (form === 'vol') return `う-Verb: ${u} → ${ch.tail.slice(0, 1)} (o-Laut), ＋う`;
   if (c === 'v5aru' && MASU[form]) return `Höflichkeitsverb: る → い (nicht り), ＋${MASU[form]}`;
   if (c === 'v5k-s' && !plainMasu) return `行く ist die Ausnahme: く → ${ch.tail} (nicht い${ch.tail.slice(1)})`;
   if (c === 'v5u-s' && !plainMasu) return `Sonderform: う → ${ch.tail}`;
@@ -165,13 +236,13 @@ export function ruleId(c: ConjClass, form: Form): string {
   let group: string = c;
   const key = GODAN_KEY[c];
   if (key && c !== 'v5k-s' && c !== 'v5u-s' && c !== 'v5r-i' && c !== 'v5aru') {
-    if (form === 'te' || form === 'ta') group = { u: 'v5-tsu', t: 'v5-tsu', r: 'v5-tsu', n: 'v5-nu', b: 'v5-nu', m: 'v5-nu', k: 'v5k', g: 'v5g', s: 'v5s' }[key]!;
+    if (teLike(form)) group = { u: 'v5-tsu', t: 'v5-tsu', r: 'v5-tsu', n: 'v5-nu', b: 'v5-nu', m: 'v5-nu', k: 'v5k', g: 'v5g', s: 'v5s' }[key]!;
     else if (MASU[form]) group = 'v5';
-    else group = key === 'u' ? 'v5u' : 'v5';
+    else group = key === 'u' && PLAIN[form] ? 'v5u' : 'v5';
   }
-  if ((c === 'v5r-i' || c === 'v5aru') && !(c === 'v5r-i' ? PLAIN[form] : MASU[form])) group = form === 'te' || form === 'ta' ? 'v5-tsu' : 'v5';
-  if (c === 'v5k-s' && (MASU[form] || PLAIN[form])) group = 'v5';
-  if (c === 'v5u-s' && (MASU[form] || PLAIN[form])) group = MASU[form] ? 'v5' : 'v5u';
+  if ((c === 'v5r-i' || c === 'v5aru') && !(c === 'v5r-i' ? PLAIN[form] : MASU[form])) group = teLike(form) ? 'v5-tsu' : 'v5';
+  if (c === 'v5k-s' && !teLike(form)) group = 'v5';
+  if (c === 'v5u-s' && !teLike(form)) group = PLAIN[form] ? 'v5u' : 'v5';
   return `conj:${form}:${group}`;
 }
 

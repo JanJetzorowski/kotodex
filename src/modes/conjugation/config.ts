@@ -1,6 +1,7 @@
 import type { Form, WordKind } from '../../data/conjugation';
 
-export type FormGroup = 'polite' | 'nai' | 'ta' | 'nakatta' | 'te';
+export type FormGroup = 'polite' | 'nai' | 'ta' | 'nakatta' | 'te' | 'teiru' | 'potential' | 'volitional';
+export const FORM_GROUPS: FormGroup[] = ['polite', 'nai', 'ta', 'nakatta', 'te', 'teiru', 'potential', 'volitional'];
 
 export interface ConjConfig {
   /** JLPT level of the words. */
@@ -22,6 +23,9 @@ export const GROUP_FORMS: Record<FormGroup, Form[]> = {
   ta: ['ta'],
   nakatta: ['nakatta'],
   te: ['te'],
+  teiru: ['teiru', 'teimasu'],
+  potential: ['pot'],
+  volitional: ['vol', 'mashou'],
 };
 
 export const GROUP_LABEL: Record<FormGroup, { label: string; ending: string }> = {
@@ -30,6 +34,9 @@ export const GROUP_LABEL: Record<FormGroup, { label: string; ending: string }> =
   ta: { label: 'Vergangenheit', ending: 'た' },
   nakatta: { label: 'verneinte Verg.', ending: 'なかった' },
   te: { label: 'て-Form', ending: 'て' },
+  teiru: { label: 'Verlaufsform', ending: 'ている' },
+  potential: { label: 'Potentialform', ending: 'られる' },
+  volitional: { label: 'Willensform', ending: 'よう' },
 };
 
 export const KIND_LABEL: Record<WordKind, string> = { verb: 'Verben', 'adj-i': 'い-Adjektive', 'adj-na': 'な-Adjektive' };

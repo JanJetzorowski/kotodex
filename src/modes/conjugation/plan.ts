@@ -1,5 +1,5 @@
 // Tasks for the conjugation trainer and their order: weak rules (e.g. う-verbs + て) come up more often.
-import { conjClass, conjugateKana, conjugateWritten, formsFor, ruleId, wordKind, type ConjClass, type Form } from '../../data/conjugation';
+import { conjClass, conjugateKana, conjugateWritten, formsFor, ruleId, supports, wordKind, type ConjClass, type Form } from '../../data/conjugation';
 import { createPicker } from '../../services/selection';
 import type { Kana, Progress, Word } from '../../types';
 import { tokenize, type Unit } from '../kana-words/wordTrainer';
@@ -28,7 +28,7 @@ export function buildConjTasks(words: Word[], all: Kana[], c: Pick<ConjConfig, '
     const cls = conjClass(word);
     if (!cls || !c.kinds.includes(wordKind(cls))) continue;
     for (const form of formsFor(cls)) {
-      if (!forms.has(form)) continue;
+      if (!forms.has(form) || !supports(word, cls, form)) continue;
       const kana = conjugateKana(word.kana, cls, form);
       const units = tokenize(kana, byChar);
       if (!units) continue;
