@@ -20,6 +20,7 @@ import { WordsTab } from './pages/WordsTab';
 import { WordsQuizPage } from './modes/words-quiz/WordsQuiz';
 import { WordsReadingPage } from './modes/words-reading/WordsReading';
 import { ReadingPage } from './modes/reading/Reading';
+import { NumbersPage } from './modes/numbers/NumbersPage';
 import { DictionaryPage } from './pages/dictionary/Dictionary';
 import { KanaTab } from './pages/KanaTab';
 import { MoreTab } from './pages/MoreTab';
@@ -37,7 +38,7 @@ const TABS = [
 ];
 
 /** Routes that take the whole screen (no tab bar), e.g. running games. */
-const FULLSCREEN = ['/kana/speed', '/kana/endless', '/kana/weak', '/kana/words', '/kana/listen', '/words/quiz', '/words/reading', '/words/read', '/words/cards', '/kanji/quiz', '/kanji/cards', '/grammar/conj', '/grammar/tiles', '/grammar/particles'];
+const FULLSCREEN = ['/kana/speed', '/kana/endless', '/kana/weak', '/kana/words', '/kana/listen', '/words/quiz', '/words/reading', '/words/read', '/words/numbers', '/words/cards', '/kanji/quiz', '/kanji/cards', '/grammar/conj', '/grammar/tiles', '/grammar/particles'];
 
 function Page({ route }: { route: string }) {
   const path = route.split('?')[0];
@@ -49,6 +50,7 @@ function Page({ route }: { route: string }) {
   if (path === '/words/quiz') return <WordsQuizPage route={route} />;
   if (path === '/words/reading') return <WordsReadingPage />;
   if (path === '/words/read') return <ReadingPage />;
+  if (path === '/words/numbers') return <NumbersPage />;
   if (path === '/kanji/quiz') return <KanjiQuizPage />;
   if (path === '/kanji/cards') return <CardsPage kind="kanji" />;
   if (path === '/words/cards') return <CardsPage kind="word" />;

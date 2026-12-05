@@ -219,7 +219,7 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 
 **Roadmap – Reihenfolge (mit Jan, 2026-12-04; Details in „Nächste Schritte“ unten)**
 Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 2 „Meine Eselsbrücke“ ✅ · 3 Gist-Sync ✅ · 4 Hör-Rätsel ✅
-(Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) ✅ · 6 Lesesätze aus bekannten Wörtern ✅ · 7 Zahlen/Uhrzeit/
+(Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) ✅ · 6 Lesesätze aus bekannten Wörtern ✅ · 7 ✅ Zahlen/Uhrzeit/
 Datum · 8 Speed-Modus Kanji/Wörter · 9 Bild → Wort · 10 mehr Konjugationsformen (ている, Potential, Willensform) · 11 Statistik-Seite
 · 12 Nachzeichnen (optional). Nebenbei (Daten): 7 Kanji ohne Level und fehlende Waller-Wörter gegen tanos prüfen, Satz-Übersetzungen
 N3–N1, Partikel-Meldungen aus Jans Backup prüfen.
@@ -253,6 +253,10 @@ Homographen verknüpft (は→羽/はあ, で→出, の→野), reine Grammatik
 Grammatik-Eintrag mit genau dieser Hauptlesung, und Grammatik-Einträge bestimmen nie das Level und sind keine „unbekannten Wörter“.
 Folge: N5 531 / N4 1239 Sätze (vorher 307 / 740); alle N5/N4-Sätze haben Deutsch (1457 von Claude übersetzt). Weitere kaputte
 Quellsätze (von den Übersetzungs-Agenten gemeldet) stehen mit Grund in `data-manual/sentences-exclude.json`.
+Zahlen & Zeit ✅ (2026-12-05): Engine `src/data/numbers.ts` (Zahlen bis 99.999.999 mit Lautwechseln, Uhrzeit mit ふん/ぷん, Monate,
+Tage; alle akzeptierten Varianten, erste = Audio), unregelmäßige Formen per `npm run check:numbers` gegen JMdict geprüft (33/33).
+Modus `src/modes/numbers/` (Route `#/words/numbers`, Karte im Wörter-Tab): Lesen (Ziffern → Romaji, großzügiger Vergleich) oder Hören
+(→ Ziffern, beliebige Trenner); Fortschritt je Art `num:small|medium|large|time|date`.
 Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → Lernkarten haben Vorrang.
 1. ✅ (2026-12-04) Kleine Sachen: Kana-Speed-Vertipper zählen nicht für den Dex (Punkt 6) + Backup-Import „Zusammenführen“ (Punkt 7, erster Teil).
 2. ✅ (2026-12-04, `src/modes/cards/`, Routen `#/kanji/cards` + `#/words/cards`) **Lernkarten** (wie Anki) für Kanji und Wörter: Auswahl N5–N1 (Mehrfachauswahl), Jōyō, Kapitel; Sortierung Häufigkeit/

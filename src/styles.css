@@ -1178,3 +1178,13 @@ rt { font-size: 0.5em; font-weight: 400; color: var(--muted); letter-spacing: 0;
 .rd-word:active { background: var(--surface-2); }
 .rd-translation { font-size: 17px; }
 .rd-rate .btn { flex: 1; min-height: 52px; font-size: 17px; }
+
+/* Zahlen & Zeit */
+.nm-shown { font-size: 52px; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.nm-form { display: flex; gap: 8px; }
+.nm-input { flex: 1; min-width: 0; min-height: 52px; padding: 0 14px; border: 2px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); font-size: 20px; }
+.nm-input.right { border-color: var(--good); background: var(--good-bg); }
+.nm-input.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.nm-form .btn { min-width: 96px; }
+.nm-preview { margin: 0; text-align: center; font-size: 22px; color: var(--muted); }
+.nm-solution .jp { font-size: 22px; }

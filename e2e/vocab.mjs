@@ -1,6 +1,8 @@
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { CHROME, connect, fakeJapaneseVoice, sleep } from './cdp.mjs';
+import { toRomaji } from 'wanakana';
+import { dateReadings, numberReadings, timeReadings } from '../src/data/numbers.ts';
 
 const [, , shotsDir, dataDir, profileDir, scheme = 'dark'] = process.argv;
 const kana = JSON.parse(readFileSync(`${dataDir}/kana.json`, 'utf8')).kana;
@@ -280,6 +282,47 @@ try {
   await click('Verstanden');
   await sleep(200);
   check('reading: counted as read + understood', (await text('.ks-accuracy strong')) === '1' && (await text('.ks-score strong')) === '1');
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(300);
+
+  // Zahlen & Zeit: read (type the reading) and hear (type the digits)
+  const readingOf = (shown) => {
+    if (shown.includes(':')) { const [h, m] = shown.split(':').map(Number); return timeReadings(h, m)[0]; }
+    if (shown.includes('月')) { const [m, d] = shown.match(/\d+/g).map(Number); return dateReadings(m, d)[0]; }
+    return numberReadings(Number(shown.replace(/\./g, '')))[0];
+  };
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/words/numbers' });
+  await sleep(1200);
+  check('numbers setup', (await text('.page-header h1')) === 'Zahlen & Zeit');
+  await click('Start');
+  await sleep(400);
+  let shown = await target();
+  await q(`document.querySelector('.nm-input').focus()`);
+  await c.type(toRomaji(readingOf(shown)).replace(/ ?/g, ''));
+  await click('Prüfen');
+  await sleep(150);
+  check('numbers: right reading accepted', (await text('.nm-solution strong')) === 'Richtig!', `${shown} → ${readingOf(shown)} | typed ${await q("document.querySelector('.nm-input').value")} | ${await text('.nm-solution')}`);
+  await c.shot(`${shotsDir}/${scheme}-vocab-14-numbers.png`);
+  await click('Weiter');
+  await sleep(200);
+  shown = await target();
+  await q(`document.querySelector('.nm-input').focus()`);
+  await c.type('xyz');
+  await click('Prüfen');
+  await sleep(150);
+  check('numbers: wrong → correct reading shown', (await text('.nm-solution strong')) === 'Richtig wäre:' && (await text('.nm-solution'))?.includes(readingOf(shown)), `${shown} | ${await text('.nm-solution')}`);
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(300);
+  await q(`[...document.querySelectorAll('.segmented[aria-label="Richtung"] button')].find((b) => b.textContent.includes('🔊')).click()`);
+  await click('Start');
+  await sleep(400);
+  shown = await target();
+  check('numbers (hear): spoken in kana', (await q(`window.__spoken.at(-1)`)) === readingOf(shown), `${shown} | ${await q(`window.__spoken.at(-1)`)}`);
+  await q(`document.querySelector('.nm-input').focus()`);
+  await c.type(shown.includes('月') ? shown.match(/\d+/g).join('/') : shown.replace(/\./g, ''));
+  await click('Prüfen');
+  await sleep(150);
+  check('numbers (hear): digits accepted', (await text('.nm-solution strong')) === 'Richtig!', shown);
   await q(`document.querySelector('.ks-top .icon-btn').click()`);
   await sleep(300);
 

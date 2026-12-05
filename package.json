@@ -15,6 +15,7 @@
     "data:words": "node --max-old-space-size=4096 scripts/build-data.ts",
     "data:kanji": "node --max-old-space-size=4096 scripts/build-kanji.ts",
     "data:sentences": "node --max-old-space-size=6144 scripts/build-sentences.ts",
+    "check:numbers": "node --max-old-space-size=4096 scripts/check-numbers.ts",
     "e2e": "node e2e/run-all.mjs"
   },
   "dependencies": {

@@ -12,6 +12,7 @@ const MODES = [
   { title: 'Vokabel-Quiz', text: 'Wort ↔ Bedeutung mit 4 Antworten, auch per Hören. Neue Wörter kommen dosiert.', icon: '語', href: '#/words/quiz' },
   { title: 'Lesung tippen', text: 'Wort mit Kanji sehen und die Lesung in Romaji tippen.', icon: '読', href: '#/words/reading' },
   { title: 'Lesesätze', text: 'Echte Sätze aus Wörtern lesen, die du schon kannst – Wörter antippen zum Nachschlagen.', icon: '話', href: '#/words/read' },
+  { title: 'Zahlen & Zeit', text: 'Zahlen, Uhrzeiten und Daten lesen oder hören – mit allen Lautwechseln (さんびゃく, いっぷん, ついたち).', icon: '数', href: '#/words/numbers' },
   { title: 'Kana-Wörter', text: 'Wörter in Kana lesen (im Kana-Tab) – gut als Einstieg.', icon: 'か', href: '#/kana/words' },
 ];
 
