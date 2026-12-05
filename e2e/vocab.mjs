@@ -224,6 +224,35 @@ try {
   await q(`document.querySelector('.ks-top .icon-btn').click()`);
   await sleep(400);
 
+  // Lang oder kurz? – hear a real word, pick it over a long/short or っ variant
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/kana' });
+  await sleep(1000);
+  check('kana tab: listening card', !!(await q(`document.querySelector('a.mode-card[href="#/kana/listen"]')`)));
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/kana/listen' });
+  await sleep(1500);
+  check('listen setup: words counted', /^\d+ Wörter/.test((await text('.ks-setup-info')) ?? ''), await text('.ks-setup-info'));
+  await click('Start');
+  await sleep(700);
+  const lt = async () => { const [id, trap] = (await target()).split('|'); return { w: byId.get(id), trap }; };
+  let cur = await lt();
+  const lopts = await q(`[...document.querySelectorAll('.hl-option')].map((b) => b.dataset.option)`);
+  check('listen: 2 options = word + trap, word spoken', lopts.length === 2 && lopts.includes(cur.w.kana) && lopts.includes(cur.trap) && cur.trap !== cur.w.kana && (await q(`window.__spoken.at(-1)`)) === cur.w.kana, `${cur.w.kana} / ${cur.trap}`);
+  await c.shot(`${shotsDir}/${scheme}-vocab-11-listen.png`);
+  await q(`document.querySelector('.hl-option[data-option="${cur.w.kana}"]').click()`);
+  await sleep(150);
+  check('listen: right → Richtig + meaning', (await text('.wq-right')) === 'Richtig!' && !!(await text('.hl-meaning')));
+  for (let i = 0; i < 30 && (await lt()).w.id === cur.w.id; i++) await sleep(100);
+  cur = await lt();
+  await q(`document.querySelector('.hl-option[data-option="${cur.trap}"]').click()`);
+  await sleep(150);
+  await q(`[...document.querySelectorAll('.hl-compare .btn')][1].click()`);
+  await sleep(50);
+  check('listen: wrong → compare both (your choice spoken)', (await q(`window.__spoken.at(-1)`)) === cur.trap, String(await q(`window.__spoken.at(-1)`)));
+  await c.shot(`${shotsDir}/${scheme}-vocab-12-listen-wrong.png`);
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(400);
+  check('listen summary: 1 / 2 + missed word', (await text('.big-score'))?.includes('1 / 2') && (await text('.kw-list'))?.includes(cur.w.kana), await text('.big-score'));
+
   // Wörterdex
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/dex/words' });
   await sleep(1500);

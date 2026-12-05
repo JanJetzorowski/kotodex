@@ -1162,3 +1162,10 @@ rt { font-size: 0.5em; font-weight: 400; color: var(--muted); letter-spacing: 0;
 /* sync */
 .sync-row { display: flex; gap: 8px; margin: 10px 0; }
 .sync-input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 16px; }
+
+/* listening: long or short */
+.hl-meaning { font-size: 16px; color: var(--muted); }
+.hl-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hl-option { justify-content: center; position: relative; min-height: 96px; font-size: 30px; }
+.hl-option .wq-key { position: absolute; top: 8px; left: 8px; }
+.hl-compare .btn { flex: 1; min-height: 48px; font-size: 18px; }

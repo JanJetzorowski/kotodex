@@ -166,7 +166,7 @@ Freie Tabs, jeder Modus jederzeit spielbar, beliebig lange.
 - ✅ Wörterdex (im Dex-Tab, nach Kapiteln). Offen: Kanjidex.
 - ✅ Verwechslungs-Training (automatisch aus Fehlerdaten) – umgesetzt als „Schwächen-Training“
   (Problemzeichen abarbeiten + Verwechsler-Paare, „Üben“-Knopf im Kanadex), 2026-12-03.
-- Hör-Unterscheidung: lange Vokale und kleines っ (おばさん/おばあさん, きて/きって).
+- ✅ Hör-Unterscheidung: lange Vokale und kleines っ (おばさん/おばあさん, きて/きって) – Modus „Lang oder kurz?“ (2026-12-05).
 - Zahlen, Uhrzeit, Datum.
 - Kurze Lesesätze nur aus bekannten Wörtern, mit Antippen zum Nachschlagen; Furigana nur
   über Kanji, die noch nicht „sicher“ sind.
@@ -219,7 +219,7 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 
 **Roadmap – Reihenfolge (mit Jan, 2026-12-04; Details in „Nächste Schritte“ unten)**
 Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 2 „Meine Eselsbrücke“ ✅ · 3 Gist-Sync ✅ · 4 Hör-Rätsel ✅
-(Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) · 6 Lesesätze aus bekannten Wörtern · 7 Zahlen/Uhrzeit/
+(Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) ✅ · 6 Lesesätze aus bekannten Wörtern · 7 Zahlen/Uhrzeit/
 Datum · 8 Speed-Modus Kanji/Wörter · 9 Bild → Wort · 10 mehr Konjugationsformen (ている, Potential, Willensform) · 11 Statistik-Seite
 · 12 Nachzeichnen (optional). Nebenbei (Daten): 7 Kanji ohne Level und fehlende Waller-Wörter gegen tanos prüfen, Satz-Übersetzungen
 N3–N1, Partikel-Meldungen aus Jans Backup prüfen.
@@ -241,6 +241,10 @@ Hör-Rätsel ✅ (2026-12-05): Richtung `audio-kanji` im Vokabel-Quiz (Karte im 
 Kanji-Schreibung, Optionen ohne Furigana; falsche Antworten bevorzugt mit gemeinsamem Kanji (`sharedKanjiSimilarity`, Pool = Level +
 Wörter anderer Level mit gemeinsamem Kanji, `riddlePool`); Homophone nie zusammen (`wordsConflict`: gleiche Kana). Nebenbei behoben:
 Setup setzte eine gespeicherte Hör-Richtung zurück, weil die Stimmen-Erkennung asynchron ist.
+Lang oder kurz? ✅ (2026-12-05): `src/modes/kana-listen/` (Route `#/kana/listen`, Karte im Kana-Tab): echtes Wort hören, zwischen
+Wort und regelbasierter Falle wählen (`traps`: Vokal kürzen/verlängern, っ entfernen/einfügen; die Falle ist oft kein echtes Wort und
+wird nie mit Bedeutung gezeigt). Fortschritt je Kontrast `hear:long|short|tsu|no-tsu` (type `grammar`); nach Fehler beide Varianten
+anhörbar. Braucht eine japanische Stimme.
 Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → Lernkarten haben Vorrang.
 1. ✅ (2026-12-04) Kleine Sachen: Kana-Speed-Vertipper zählen nicht für den Dex (Punkt 6) + Backup-Import „Zusammenführen“ (Punkt 7, erster Teil).
 2. ✅ (2026-12-04, `src/modes/cards/`, Routen `#/kanji/cards` + `#/words/cards`) **Lernkarten** (wie Anki) für Kanji und Wörter: Auswahl N5–N1 (Mehrfachauswahl), Jōyō, Kapitel; Sortierung Häufigkeit/

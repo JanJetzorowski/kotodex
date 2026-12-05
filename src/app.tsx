@@ -12,6 +12,7 @@ import { KanaEndlessPage } from './modes/kana-endless/KanaEndless';
 import { KanaSpeedPage } from './modes/kana-speed/KanaSpeed';
 import { WeakTrainingPage } from './modes/kana-weak/WeakTraining';
 import { KanaWordsPage } from './modes/kana-words/KanaWords';
+import { KanaListenPage } from './modes/kana-listen/KanaListen';
 import { DexTab } from './pages/DexTab';
 import { KanjiTab } from './pages/KanjiTab';
 import { KanjiQuizPage } from './modes/kanji-quiz/KanjiQuiz';
@@ -35,7 +36,7 @@ const TABS = [
 ];
 
 /** Routes that take the whole screen (no tab bar), e.g. running games. */
-const FULLSCREEN = ['/kana/speed', '/kana/endless', '/kana/weak', '/kana/words', '/words/quiz', '/words/reading', '/words/cards', '/kanji/quiz', '/kanji/cards', '/grammar/conj', '/grammar/tiles', '/grammar/particles'];
+const FULLSCREEN = ['/kana/speed', '/kana/endless', '/kana/weak', '/kana/words', '/kana/listen', '/words/quiz', '/words/reading', '/words/cards', '/kanji/quiz', '/kanji/cards', '/grammar/conj', '/grammar/tiles', '/grammar/particles'];
 
 function Page({ route }: { route: string }) {
   const path = route.split('?')[0];
@@ -43,6 +44,7 @@ function Page({ route }: { route: string }) {
   if (path === '/kana/endless') return <KanaEndlessPage />;
   if (path === '/kana/weak') return <WeakTrainingPage route={route} />;
   if (path === '/kana/words') return <KanaWordsPage />;
+  if (path === '/kana/listen') return <KanaListenPage />;
   if (path === '/words/quiz') return <WordsQuizPage route={route} />;
   if (path === '/words/reading') return <WordsReadingPage />;
   if (path === '/kanji/quiz') return <KanjiQuizPage />;
