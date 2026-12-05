@@ -165,8 +165,8 @@ Freie Tabs, jeder Modus jederzeit spielbar, beliebig lange.
   Distraktoren) und „Lesung tippen“; alle Level N5–N1 in Kapiteln à 30 Wörter (feste, gemischte
   Reihenfolge), neue Wörter dosiert (max. 8 „in Arbeit“). Offen: Bild → Wort (braucht `image`-Daten).
 - Später evtl.: wichtige Wörter außerhalb der JLPT-Listen (JMdict „common“, braucht gute Filterung).
-  Auffällig (2026-12-05): Wallers Listen in stephenmk/yomitan-jlpt-vocab enthalten 顔, 父, 母, 日本語, 私たち nicht – gegen
-  tanos.co.uk prüfen, nichts von Hand ergänzen.
+  Geprüft (2026-12-05): 顔, 父, 母, 日本語, 私たち fehlen auch in Wallers archivierten Originallisten (Wayback, tanos.co.uk ist offline) –
+  bewusst nicht ergänzt.
 - ✅ Kana-Wörter lesen (eigener Modus „Kana-Wörter“, 2026-12-03): echte N5-Wörter in Kana tippen,
   っ/ー/erweiterte Katakana, danach Bedeutung + Kanji.
 - Kanji: Bild/Bedeutung → Kanji, Kanji-Wort → Lesung tippen, ähnliche Kanji
@@ -207,7 +207,7 @@ Lernkarten für Kanji und Wörter (Durchblättern + Wiederholen; bei Jōyō/Alle
 Häufigkeit/Strichzahl in 20er-Gruppen, „Diese 20 als Lernkarten“ je Gruppe, Detail mit Vor/Zurück, Audio und markierter Lesung je
 Beispielwort). Kapitel = Häufigkeit innerhalb eines Levels; nur bei Jōyō/Alle mischt „Häufigkeit“ die Level.
 Lesung-Schalter während der Runde (Vokabel-Quiz, Kanji → Bedeutung) und 🔊 nach der Antwort in Quiz, Lesung tippen, Kana-Wörter.
-Grammatik-Tab mit Konjugations-Trainer und 6 Erklärkarten (Verbgruppen, ます, ない, て/た, い-/な-Adjektive).
+Grammatik-Tab mit Konjugations-Trainer und Erklärkarten (Verbgruppen, ます, ない, て/た, ている, Potential, Willensform, い-/な-Adjektive).
 Seit 2026-12-05 außerdem: Grammatik-Tab komplett (Satzbau-Kacheln, Partikel-Lücken, 13 Erklärkarten in 3 Gruppen), Bausteine,
 „Meine Eselsbrücke“, Gist-Abgleich iPhone ↔ PC, Hör-Rätsel, „Lang oder kurz?“, Lesesätze, Zahlen & Zeit, Kanji-/Wörter-Speed
 (Details je Punkt in der Roadmap unten). Tab „Wörterbuch“ heißt in der Leiste „Suche“.
@@ -232,8 +232,8 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 2 „Meine Eselsbrücke“ ✅ · 3 Gist-Sync ✅ · 4 Hör-Rätsel ✅
 (Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) ✅ · 6 Lesesätze aus bekannten Wörtern ✅ · 7 ✅ Zahlen/Uhrzeit/
 Datum · 8 Speed-Modus Kanji/Wörter ✅ · getrennter Fortschritt Bedeutung ↔ Lesung ✅
-· 9 Bild → Wort ✅ · 10 mehr Konjugationsformen (ている, Potential, Willensform) · 11 Statistik-Seite
-· 12 Nachzeichnen (optional). Nebenbei (Daten): 7 Kanji ohne Level und fehlende Waller-Wörter gegen tanos prüfen, Satz-Übersetzungen
+· 9 Bild → Wort ✅ · 10 mehr Konjugationsformen (ている, Potential, Willensform) ✅ · 11 Statistik-Seite ✅
+· 12 Nachzeichnen (optional). Nebenbei (Daten): ✅ 7 Kanji ohne Level und fehlende Waller-Wörter geprüft (bleiben so), offen: Satz-Übersetzungen
 N3–N1, Partikel-Meldungen aus Jans Backup prüfen.
 Bedeutung ↔ Lesung ✅ (2026-12-05, Jans Entscheidungen: Dex mit Umschalter, Lernkarten-Fähigkeit vorher wählen, Alt-Fortschritt nur
 Bedeutung): Zuordnung Bedeutung ← Kanji-Quiz k-m/m-k, Kanji-/Wörter-Speed, Vokabel-Quiz JP↔DE; Lesung ← Kanji-Quiz k-r, Lesung tippen,
@@ -242,6 +242,17 @@ nur mit Kanji-Schreibung). Dosierung („in Arbeit“), Gewichtung und Kapitel-Z
 (`SkillHint`). Kanjidex/Wörterdex: Anzeige Bedeutung · Lesung · Fehler (Heatmap über beide, `pages/dexView.ts`), Details zeigen beide
 Stufen (`SkillStages`), Kanji-/Wörter-Tab je ein Balken pro Fähigkeit (`LevelOverview`). Lesesätze: „bekannt“ = Bedeutung ≥ gelernt,
 Furigana „wo nötig“ = Lesung des Worts < sicher (außerhalb verknüpfter Wörter: Lesung der Kanji).
+Statistik ✅ (2026-12-05): vierter Bereich im Dex-Tab (`#/dex/stats`, `src/pages/stats/`), nur aus dem gespeicherten Fortschritt (keine
+neue Speicherung, keine Serien/Tagesziele): Antworten + Trefferquote, verschiedene Einträge heute / in 7 Tagen, je Bereich (Kana, Wörter
+und Kanji je Bedeutung/Lesung, Grammatik & Sätze) Stufen-Balken über die gesehenen Einträge, „gelernt“, golden, verblasst
+(„Zum Auffrischen“), häufigste Verwechslungen, schwierigste Einträge (Fehlerquote, ≥ 4 Antworten, ohne Sätze), Rekorde.
+Konjugation ている/Potential/Willensform ✅ (2026-12-05): neue Formen `teiru`/`teimasu`, `pot`, `vol`/`mashou` in
+`src/data/conjugation.ts` (ている = て-Regeln + いる, eigene Fortschritts-IDs `conj:teiru:…`; alte Regel-IDs unverändert, Test).
+`supports(word, cls, form)` entscheidet, was gefragt wird: ている nicht für ある/居る/要る/Höflichkeitsverben; Potential-/Willensform nur
+N5/N4 und nur für Verben, die man absichtlich tut (alle `vt` außer `NOT_VOLITIONAL`, dazu die von Hand geprüften intransitiven in
+`VOLITIONAL_VI`, する, 来る; 知る ohne Potential). N3–N1 bekommen diese zwei Formen erst nach einer eigenen Prüfung. Trainer-Gruppen
+Verlaufsform/Potentialform/Willensform, 3 neue Erklärkarten (`teiru`, `potential`, `volitional`; Tae Kim: teform, potential, desire).
+Potential nur mit られる (食べれる = Umgangssprache, im Setup erklärt).
 Bild → Wort ✅ (2026-12-05): Richtung `image` im Vokabel-Quiz (Karte „Bilder-Quiz“ im Wörter-Tab → `#/words/quiz?d=image`, startet
 mit dem ganzen Level): Emoji groß, 4 Wörter mit Furigana-Schalter; Pool und falsche Antworten nur aus Wörtern mit Bild (`poolFilter`),
 nie zwei mit gleichem Bild; zählt für die Bedeutung. Daten siehe Datenmodell → Bilder. Idee für später: „Hören → Bild“.
@@ -297,9 +308,9 @@ Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → 
    schon – ergänzen: Sortierung (Häufigkeit = KANJIDIC2 `freq`, Kapitel, Strichzahl), Auswahl „alle Jōyō“ (die 172 fehlenden
    Jōyō-Kanji über die Pipeline ergänzen: KANJIDIC2 grade ≤ 8 ohne JLPT-Level), Vor/Zurück im Detail, Beispielwörter mit
    markierter Lesung (Punkt 8), Audio (Punkt 9), Knopf „Lernkarten“ startet die aktuelle Auswahl als Karteikarten.
-   Offen (Daten): 7 häufige Kanji haben in kanji-data kein `jlpt_new` und stehen deshalb nur unter „Jōyō“: 分 的 無 可 身 韓 岡
-   (分 hat nur `jlpt_old` 4). Level nicht raten – gegen Wallers Originallisten (tanos.co.uk) prüfen, dann per Datei in
-   `data-manual/` mit Quelle nachtragen. Radikal-Ersatzzeichen aus KRADFILE (化 statt 亻) werden noch nicht abgebildet (Punkt 5).
+   Geprüft (2026-12-05): 7 häufige Kanji ohne `jlpt_new` (分 的 無 可 身 韓 岡; 分 hat nur `jlpt_old` 4) stehen in keiner von Wallers
+   Originallisten – tanos.co.uk gibt es nicht mehr, geprüft am Wayback-Archiv (Stand 2020: 79/166/367/367/1232 Kanji, identisch mit
+   unseren Listen). Sie bleiben „nur Jōyō“. Radikal-Ersatzzeichen aus KRADFILE (化 statt 亻) werden noch nicht abgebildet (Punkt 5).
    Nur das Layout ist Vorbild – keine Inhalte von kanjikana übernehmen.
 4. ✅ (2026-12-04) Lesung während der Runde ein-/ausblendbar + Audio in den Quizzen (Rest von Punkt 9): Schalter „あ Lesung“
    oben rechts in der Frage-Karte (`ReadingToggle` in `src/components/QuizAudio.tsx`) – Vokabel-Quiz JP→DE/DE→JP (Furigana),

@@ -409,6 +409,16 @@ try {
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/kana/words' });
   await sleep(1200);
   check('Kana-Wörter: level picker, N5 default', (await text('.ks-setup-info'))?.includes('aus N5'), await text('.ks-setup-info'));
+
+  // Statistik (Dex tab): areas per skill, totals, confusions – from the progress of this run
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/dex/stats' });
+  await sleep(2000);
+  check('stats: title + 4-way dex switch', (await text('.page-header h1')) === 'Statistik' && (await q(`document.querySelectorAll('.dex-switch button').length`)) === 4);
+  const answersShown = Number((await text('.st-overview .stat strong'))?.replace(/\./g, ''));
+  check('stats: answers counted', answersShown > 50, String(answersShown));
+  check('stats: 6 areas, words split into meaning and reading', (await q(`document.querySelectorAll('.st-area').length`)) === 6 && /^\d+ gelernt · [1-9]\d* \/ 8\.241 gesehen/.test((await text('.st-area[data-area="word-r"] .st-area-head .small')) ?? ''), await text('.st-area[data-area="word-r"]'));
+  check('stats: confusions and hardest entries listed', (await q(`document.querySelectorAll('.st-list li').length`)) >= 2, await text('.stats'));
+  await c.shot(`${shotsDir}/${scheme}-vocab-15-stats.png`, true);
   c.close();
 } catch (e) {
   problems.push('SCRIPT ' + e.stack);

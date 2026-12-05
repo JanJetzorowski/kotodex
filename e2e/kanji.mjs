@@ -119,14 +119,14 @@ try {
   // Kanjidex
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/dex/kanji' });
   await sleep(1500);
-  check('kanjidex: title + 3-way switch', (await text('.page-header h1')) === 'Kanjidex' && (await q(`document.querySelectorAll('.dex-switch button').length`)) === 3);
+  check('kanjidex: title + dex switch incl. Statistik', (await text('.page-header h1')) === 'Kanjidex' && (await q(`document.querySelectorAll('.dex-switch button').length`)) === 4);
   check('kanjidex: chapter 1 with 20 tiles', (await q(`document.querySelectorAll('.kd-grid .kd-cell').length`)) === 20);
   const collected = await text('.dex-summary-head');
   check('kanjidex counts practised kanji', /^(\d+) \/ 79/.test(collected) && Number(collected.split(' ')[0]) > 8, collected);
   await c.shot(`${shotsDir}/${scheme}-kanji-06-dex.png`);
   await q(`[...document.querySelectorAll('.dex-controls .segmented button')].find((b) => b.textContent === 'Lesung').click()`);
   await sleep(200);
-  check('kanjidex: Lesung view = only the k-r answer', (await text('.dex-summary-head'))?.startsWith('1 / 79 gesammelt') && !!(await q(`document.querySelector('.kd-cell.stage-1[aria-label*="Lesung gesehen"]')`)), await text('.dex-summary-head'));
+  check('kanjidex: Lesung view = only the k-r answer', (await text('.dex-summary-head'))?.startsWith('1 / 79 gesammelt'), await text('.dex-summary-head'));
   await c.shot(`${shotsDir}/${scheme}-kanji-06b-dex-reading.png`);
   await q(`[...document.querySelectorAll('.dex-controls .segmented button')].find((b) => b.textContent === 'Bedeutung').click()`);
   await sleep(200);
@@ -135,6 +135,11 @@ try {
   const sheet = await text('.sheet');
   check('detail: readings, meaning, examples', sheet?.includes('ニチ') && sheet.includes('day') && sheet.includes('Beispielwörter') && sheet.includes('Sonne'), sheet?.slice(0, 160));
   check('detail: stage per skill', (await q(`document.querySelectorAll('.sheet .skill-row').length`)) === 2, await text('.sheet .skill-stages'));
+  await q(`document.querySelector('.sheet-backdrop').click()`);
+  await sleep(200);
+  await c.send('Page.navigate', { url: `http://localhost:4173/#/dex/kanji?k=${encodeURIComponent(krTarget.replace('kanji-', ''))}` });
+  await sleep(1500);
+  check('detail of the k-r kanji: Lesung gesehen, Bedeutung separate', (await text('.sheet .skill-row[data-skill="reading"]'))?.includes('gesehen'), await text('.sheet .skill-stages'));
   await c.shot(`${shotsDir}/${scheme}-kanji-07-detail.png`);
   await q(`document.querySelector('.sheet-backdrop').click()`);
   await sleep(200);
