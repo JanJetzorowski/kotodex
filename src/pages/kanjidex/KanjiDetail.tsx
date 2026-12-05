@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import { ExampleReadingTag, KanjiReadings } from '../../components/KanjiReadings';
 import { Sheet, SheetClose, useCanSpeak } from '../../components/Sheet';
 import { loadParts, partHref } from '../../data/parts';
+import { MnemonicEditor } from '../../components/Mnemonic';
 import { useAsync } from '../../lib/useAsync';
 import { speak } from '../../lib/speech';
 import { kanjiGerman } from '../../data/kanjiMeaning';
@@ -37,6 +38,7 @@ export function KanjiDetail({ k, kanjiByChar, wordsById, progress: p, nav, onSel
   useEffect(() => { top.current?.closest('.sheet')?.scrollTo(0, 0); }, [k.id]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if ((e.target as HTMLElement | null)?.closest?.('textarea, input')) return; // typing the mnemonic
       const n = navRef.current;
       if (e.key === 'ArrowLeft' && n?.prev) onSelect(n.prev);
       if (e.key === 'ArrowRight' && n?.next) onSelect(n.next);
@@ -47,6 +49,7 @@ export function KanjiDetail({ k, kanjiByChar, wordsById, progress: p, nav, onSel
   // KRADFILE substitutes that stay visible but mean only a piece of that kanji (个 = the roof).
   const partsData = useAsync(loadParts, []);
   const pieceOnly = new Set(partsData.status === 'ok' ? partsData.value.filter((x) => x.sub?.includes(x.g)).map((x) => x.g) : []);
+  const partsByGlyph = new Map(partsData.status === 'ok' ? partsData.value.map((x) => [x.g, x]) : []);
   const info = [
     k.jlpt ? `JLPT N${k.jlpt}` : 'Jōyō, kein JLPT-Level',
     `${k.strokes} Striche`,
@@ -110,6 +113,9 @@ export function KanjiDetail({ k, kanjiByChar, wordsById, progress: p, nav, onSel
           </div>
         </>
       )}
+
+      <h3 class="sub-title">Meine Eselsbrücke</h3>
+      <MnemonicEditor k={k} parts={partsByGlyph} />
 
       <h3 class="sub-title">Beispielwörter</h3>
       {examples.length > 0 ? (

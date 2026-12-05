@@ -9,7 +9,7 @@ type Msg = { kind: 'ok' | 'error'; text: string } | null;
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
-function mergeMessage({ progress: p, highscores: h }: MergeSummary): string {
+function mergeMessage({ progress: p, highscores: h, settings: st }: MergeSummary): string {
   const taken = p.added + p.updated;
   const parts = [
     taken
@@ -19,6 +19,7 @@ function mergeMessage({ progress: p, highscores: h }: MergeSummary): string {
   ];
   const records = h.added + h.improved;
   if (records) parts.push(`${plural(records, 'Rekord', 'Rekorde')} übernommen`);
+  if (st.updated) parts.push(`${plural(st.updated, 'Eselsbrücke/Liste', 'Eselsbrücken/Listen')} aktualisiert`);
   return `Zusammengeführt: ${parts.join(', ')}.`;
 }
 
@@ -121,7 +122,7 @@ export function SettingsPage() {
               und {plural(pending.highscores.length, 'Rekord', 'Rekorden')}.
             </p>
             <ul class="plain-list small">
-              <li><strong>Zusammenführen:</strong> Pro Zeichen, Wort und Kanji gilt der zuletzt geübte Stand, bei Rekorden der höhere. Einstellungen dieses Geräts bleiben.</li>
+              <li><strong>Zusammenführen:</strong> Pro Zeichen, Wort und Kanji gilt der zuletzt geübte Stand, bei Rekorden der höhere. Einstellungen dieses Geräts bleiben; bei Eselsbrücken gilt die neuere Fassung.</li>
               <li><strong>Ersetzen:</strong> Alle aktuellen Daten auf diesem Gerät werden durch die Sicherung überschrieben.</li>
             </ul>
             <div class="btn-row">

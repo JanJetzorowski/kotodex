@@ -176,6 +176,31 @@ try {
   check('今: 个 (only the roof) links to Bausteine, not to the kanji 个', imaParts.some((x) => x.startsWith('A:个:#/kanji/parts?p=')), imaParts.join(' | '));
   await q(`document.querySelector('.sheet-backdrop')?.click()`);
 
+  // Meine Eselsbrücke: typed text is saved, survives browsing to another kanji and back
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/dex/kanji?k=%E4%BC%91' });
+  await sleep(1500);
+  check('休 detail: mnemonic field with parts hint', !!(await q(`document.querySelector('.mnemonic-input')`)) && (await text('.mnemonic-foot'))?.includes('亻 Mensch'), await text('.mnemonic-foot'));
+  await q(`document.querySelector('.mnemonic-input').focus()`);
+  await c.type('Ein Mensch lehnt am Baum');
+  await sleep(1200);
+  check('mnemonic saved', (await text('.mnemonic-status')) === 'Gespeichert', await text('.mnemonic-status'));
+  await c.shot(`${shotsDir}/${scheme}-kanji-11-mnemonic.png`);
+  await c.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
+  await c.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 });
+  await sleep(300);
+  check('arrow keys while typing do not browse', (await text('.sheet .detail-char')) === '休', await text('.sheet .detail-char'));
+  await q(`document.querySelector('.mnemonic-input').blur()`);
+  await q(`[...document.querySelectorAll('.kd-nav .btn')].pop().click()`);
+  await sleep(400);
+  const other = await text('.sheet .detail-char');
+  check('next kanji has its own (empty) mnemonic', other !== '休' && (await q(`document.querySelector('.mnemonic-input').value`)) === '', other);
+  await q(`[...document.querySelectorAll('.kd-nav .btn')][0].click()`);
+  await sleep(400);
+  check('back to 休: mnemonic still there', (await text('.sheet .detail-char')) === '休' && (await q(`document.querySelector('.mnemonic-input').value`)) === 'Ein Mensch lehnt am Baum');
+  const stored = await q(`new Promise((res) => { const r = indexedDB.open('kotodex'); r.onsuccess = () => { const g = r.result.transaction('settings').objectStore('settings').get('mnemonic:休'); g.onsuccess = () => res(g.result?.value?.text ?? null); }; })`);
+  check('mnemonic stored in settings (part of the backup)', stored === 'Ein Mensch lehnt am Baum', String(stored));
+  await q(`document.querySelector('.sheet-backdrop')?.click()`);
+
   // Info page lists KANJIDIC2
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/more/info' });
   await sleep(1200);

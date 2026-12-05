@@ -99,3 +99,22 @@ describe('parseBackup', () => {
     expect(() => parseBackup(JSON.stringify({ ...backup({}), highscores: [{ score: 1 }] }))).toThrow(/Rekorde/);
   });
 });
+
+describe('planMerge – own content in settings', () => {
+  const base = (settings: { key: string; value: unknown }[]): LocalData => ({ progress: [], highscores: [], settings });
+  const file = (settings: { key: string; value: unknown }[]): BackupFile => ({ app: 'kotodex', version: 1, exportedAt: '', progress: [], highscores: [], settings });
+  it('the newer mnemonic wins, other settings stay local', () => {
+    const plan = planMerge(
+      base([{ key: 'mnemonic:日', value: { text: 'alt', at: 1 } }, { key: 'sound', value: true }, { key: 'mnemonic:月', value: { text: 'neu hier', at: 9 } }]),
+      file([{ key: 'mnemonic:日', value: { text: 'neu', at: 5 } }, { key: 'sound', value: false }, { key: 'mnemonic:月', value: { text: 'alt dort', at: 2 } }, { key: 'mnemonic:木', value: { text: 'nur dort', at: 3 } }]),
+    );
+    expect(plan.settings.map((s) => s.key).sort()).toEqual(['mnemonic:日', 'mnemonic:木']);
+    expect((plan.settings.find((s) => s.key === 'mnemonic:日')!.value as { text: string }).text).toBe('neu');
+    expect(plan.summary.settings).toEqual({ added: 1, updated: 1 });
+  });
+  it('particle reports of both devices are combined', () => {
+    const r = (id: number, given: string) => ({ id, offset: 2, expected: 'に', given, at: 1 });
+    const plan = planMerge(base([{ key: 'particles.reports', value: [r(1, 'で')] }]), file([{ key: 'particles.reports', value: [r(1, 'で'), r(2, 'を')] }]));
+    expect((plan.settings[0].value as unknown[]).length).toBe(2);
+  });
+});

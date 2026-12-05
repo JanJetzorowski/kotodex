@@ -1,5 +1,7 @@
 import { db, type Highscore, type SettingRow } from '../db';
 import type { Progress } from '../types';
+import { MNEMONIC_PREFIX } from './mnemonics';
+import { REPORTS_KEY } from '../modes/particles/config';
 
 export interface BackupFile {
   app: 'kotodex';
@@ -76,8 +78,8 @@ export interface MergeSummary {
   progress: { added: number; updated: number; unchanged: number };
   /** Records only in the backup / higher in the backup. */
   highscores: { added: number; improved: number };
-  /** Settings this device did not have yet. */
-  settings: { added: number };
+  /** Settings this device did not have yet; mnemonics replaced by a newer version; merged report lists. */
+  settings: { added: number; updated?: number };
 }
 
 export interface MergePlan { progress: Progress[]; highscores: Highscore[]; settings: SettingRow[]; summary: MergeSummary; }
@@ -87,7 +89,8 @@ export interface MergePlan { progress: Progress[]; highscores: Highscore[]; sett
  * - Progress: per item the later `lastSeen` wins as a whole (counters, stage, confusions stay consistent);
  *   `bestStreak` is the maximum of both. Summing counters would double-count shared history.
  * - Highscores: per key the higher score wins.
- * - Settings: this device keeps its own; keys it does not have yet are taken from the backup.
+ * - Settings: this device keeps its own; keys it does not have yet are taken from the backup. Exceptions: own content
+ *   – kanji mnemonics ("mnemonic:…", the newer text wins) and the particle reports (both lists are combined).
  */
 export function planMerge(local: LocalData, incoming: BackupFile): MergePlan {
   const summary: MergeSummary = {
@@ -127,9 +130,23 @@ export function planMerge(local: LocalData, incoming: BackupFile): MergePlan {
     }
   }
 
-  const localKeys = new Set(local.settings.map((s) => s.key));
-  const settings = incoming.settings.filter((s) => !localKeys.has(s.key));
-  summary.settings.added = settings.length;
+  const localSettings = new Map(local.settings.map((s) => [s.key, s]));
+  const settings: SettingRow[] = [];
+  let settingsUpdated = 0;
+  for (const theirs of incoming.settings) {
+    const mine = localSettings.get(theirs.key);
+    if (!mine) { settings.push(theirs); summary.settings.added++; continue; }
+    if (theirs.key.startsWith(MNEMONIC_PREFIX)) {
+      const at = (r: SettingRow) => (r.value as { at?: number } | null)?.at ?? 0;
+      if (at(theirs) > at(mine)) { settings.push(theirs); settingsUpdated++; }
+    } else if (theirs.key === REPORTS_KEY && Array.isArray(theirs.value) && Array.isArray(mine.value)) {
+      const id = (r: { id: number; offset: number; given: string }) => `${r.id}:${r.offset}:${r.given}`;
+      const known = new Set((mine.value as { id: number; offset: number; given: string }[]).map(id));
+      const extra = (theirs.value as { id: number; offset: number; given: string }[]).filter((r) => !known.has(id(r)));
+      if (extra.length) { settings.push({ key: REPORTS_KEY, value: [...mine.value, ...extra] }); settingsUpdated++; }
+    }
+  }
+  if (settingsUpdated) summary.settings.updated = settingsUpdated;
 
   return { progress, highscores, settings, summary };
 }

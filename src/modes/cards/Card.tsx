@@ -12,6 +12,7 @@ import { STAGE_NAMES } from '../../pages/kanadex/labels';
 import { useSettings } from '../../services/settings';
 import type { Kanji, Stage, Word } from '../../types';
 import { KanjiMeaning } from '../kanji-quiz/Play';
+import { MnemonicNote } from '../../components/Mnemonic';
 import type { CardKind } from './config';
 import type { ChapterPos } from './deck';
 
@@ -110,6 +111,7 @@ function KanjiSection({ id, k, ctx }: { id: SectionId; k: Kanji; ctx: CardCtx })
       <>
         <KanjiMeaning k={k} wordsById={ctx.wordsById} big />
         {k.deFromEn && <p class="small muted translated-note">aus dem Englischen übersetzt</p>}
+        <MnemonicNote char={k.char} />
       </>
     );
   }
