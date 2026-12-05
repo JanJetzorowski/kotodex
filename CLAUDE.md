@@ -233,7 +233,7 @@ Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 
 (Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) ✅ · 6 Lesesätze aus bekannten Wörtern ✅ · 7 ✅ Zahlen/Uhrzeit/
 Datum · 8 Speed-Modus Kanji/Wörter ✅ · getrennter Fortschritt Bedeutung ↔ Lesung ✅
 · 9 Bild → Wort ✅ · 10 mehr Konjugationsformen (ている, Potential, Willensform) ✅ · 11 Statistik-Seite ✅
-· 12 Nachzeichnen (optional). Nebenbei (Daten): ✅ 7 Kanji ohne Level und fehlende Waller-Wörter geprüft (bleiben so), offen: Satz-Übersetzungen
+· 12 Nachzeichnen (optional; Jan 2026-12-05: „erstmal nicht“ – KanjiVG r20260714, xml.gz 3,6 MB, wäre die Quelle). Nebenbei (Daten): ✅ 7 Kanji ohne Level und fehlende Waller-Wörter geprüft (bleiben so), offen: Satz-Übersetzungen
 N3–N1, Partikel-Meldungen aus Jans Backup prüfen.
 Bedeutung ↔ Lesung ✅ (2026-12-05, Jans Entscheidungen: Dex mit Umschalter, Lernkarten-Fähigkeit vorher wählen, Alt-Fortschritt nur
 Bedeutung): Zuordnung Bedeutung ← Kanji-Quiz k-m/m-k, Kanji-/Wörter-Speed, Vokabel-Quiz JP↔DE; Lesung ← Kanji-Quiz k-r, Lesung tippen,
