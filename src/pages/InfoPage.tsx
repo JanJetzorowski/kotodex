@@ -82,6 +82,10 @@ export function InfoPage() {
       <Section title="Quellen & Lizenzen">
         <p class="small"><strong>Kana-Tabelle:</strong> eigene Zusammenstellung (Hepburn-Umschrift mit gängigen Varianten).</p>
         <p class="small">
+          <strong>Bilder-Quiz:</strong> Die Bilder sind Emoji aus der Systemschrift deines Geräts; welches Emoji zu welchem Wort passt,
+          hat Claude ausgewählt (nur eindeutig zeichenbare Wörter, Datei images.json).
+        </p>
+        <p class="small">
           <strong>Grammatik:</strong> Erklärungen von Claude geschrieben (zum Prüfen markiert); die Beispielformen berechnet die App
           regelbasiert aus den JMdict-Wortarten. Jedes Thema verlinkt auf{' '}
           <a href="https://guidetojapanese.org/learn/grammar" target="_blank" rel="noopener noreferrer">Tae Kims Guide to Learning Japanese</a>{' '}

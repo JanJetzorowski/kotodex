@@ -1,4 +1,5 @@
 import type { Word } from '../types';
+import { imageIndex, type ImagesFile } from './images';
 
 export interface WordsMeta {
   version: number;
@@ -37,9 +38,21 @@ function loadLevel(level: number): Promise<Word[]> {
   return p;
 }
 
-/** All words of all available levels (N5 first). */
+let imagesCache: Promise<ImagesFile | null> | null = null;
+/** Emoji pictures (optional – without the file there is just no picture quiz). */
+function loadImages(): Promise<ImagesFile | null> {
+  imagesCache ??= getJson<ImagesFile>('data/images.json').catch((e) => { console.warn('[images]', e); imagesCache = null; return null; });
+  return imagesCache;
+}
+
+/** All words of all available levels (N5 first), with their emoji picture where there is one. */
 export async function loadAllWords(): Promise<{ meta: WordsMeta; words: Word[] }> {
   const meta = await loadWordsMeta();
-  const lists = await Promise.all(meta.levels.map(loadLevel));
-  return { meta, words: lists.flat() };
+  const [lists, images] = await Promise.all([Promise.all(meta.levels.map(loadLevel)), loadImages()]);
+  const words = lists.flat();
+  if (images) {
+    const byId = new Map(words.map((w) => [w.id, w]));
+    for (const [id, image] of imageIndex(images, words)) byId.get(id)!.image = image;
+  }
+  return { meta, words };
 }

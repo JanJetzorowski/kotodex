@@ -849,6 +849,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Kanji ---------- */
 .kq-kanji { font-size: 96px; line-height: 1.1; font-weight: 500; }
+.wq-image { font-size: 92px; line-height: 1.15; letter-spacing: 0.02em; }
 .kq-grid { display: grid; grid-template-columns: 1fr 1fr; }
 .kq-grid .wq-option { justify-content: center; min-height: 96px; position: relative; }
 .kq-grid .wq-key { position: absolute; top: 8px; left: 8px; }

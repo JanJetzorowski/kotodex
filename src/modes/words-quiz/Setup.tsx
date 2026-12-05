@@ -8,7 +8,7 @@ import { SkillHint } from '../../components/SkillStages';
 import type { SkillMaps } from '../../lib/useSkillProgress';
 import { setSetting, useSettings } from '../../services/settings';
 import type { Word } from '../../types';
-import { directionSkill, isAudio, MAX_LEARNING, writtenWithKanji, type Direction, type QuizConfig } from './config';
+import { directionSkill, isAudio, MAX_LEARNING, poolFilter, type Direction, type QuizConfig } from './config';
 
 interface Props { words: Word[]; levels: number[]; progress: SkillMaps; initial: QuizConfig; onStart: (c: QuizConfig) => void; onBack: () => void; }
 
@@ -20,7 +20,7 @@ export function Setup({ words, levels, progress: maps, initial, onStart, onBack 
   const now = Date.now();
   const direction = isAudio(c.direction) && !canSpeak ? 'jp-de' : c.direction;
   const progress = maps[directionSkill(direction)];
-  const scoped = wordsInScope(words, c.scope).filter((w) => c.direction !== 'audio-kanji' || writtenWithKanji(w));
+  const scoped = wordsInScope(words, c.scope).filter(poolFilter(c.direction));
   let learned = 0;
   let learning = 0;
   for (const w of scoped) {
@@ -29,17 +29,22 @@ export function Setup({ words, levels, progress: maps, initial, onStart, onBack 
     if (effectiveStage(p, now) >= 2) learned++; else learning++;
   }
   const riddle = direction === 'audio-kanji';
+  const picture = direction === 'image';
+  const title = riddle ? 'Hör-Rätsel' : picture ? 'Bilder-Quiz' : 'Vokabel-Quiz';
+  const subtitle = riddle
+    ? 'Wort hören, die richtige Kanji-Schreibweise wählen – 4 Antworten.'
+    : picture ? 'Bild sehen, das passende japanische Wort wählen – 4 Antworten.' : 'Wort und Bedeutung zuordnen – 4 Antworten.';
 
   return (
     <div class="ks-setup">
       <PageHeader
-        title={riddle ? 'Hör-Rätsel' : 'Vokabel-Quiz'}
-        subtitle={riddle ? 'Wort hören, die richtige Kanji-Schreibweise wählen – 4 Antworten.' : 'Wort und Bedeutung zuordnen – 4 Antworten.'}
+        title={title}
+        subtitle={subtitle}
         onBack={onBack}
       />
 
       <div class="card stack">
-        <ScopePicker words={words} levels={levels} progress={progress} value={c.scope} onChange={(scope) => setC({ ...c, scope })} />
+        <ScopePicker words={words} levels={levels} progress={progress} value={c.scope} onChange={(scope) => setC({ ...c, scope })} filter={riddle || picture ? poolFilter(direction) : undefined} />
       </div>
 
       <div class="card stack">
@@ -52,6 +57,7 @@ export function Setup({ words, levels, progress: maps, initial, onStart, onBack 
               { value: 'audio' as const, label: <><span class="seg-kana">🔊</span>→ 語</> },
               { value: 'audio-kanji' as const, label: <><span class="seg-kana">🔊</span>→ <span class="jp">字</span></> },
             ] : []),
+            { value: 'image', label: <><span class="seg-kana">🖼️</span>→ 語</> },
           ]}
           value={direction}
           onChange={(d) => setC({ ...c, direction: d })}
@@ -73,7 +79,9 @@ export function Setup({ words, levels, progress: maps, initial, onStart, onBack 
       </div>
 
       <div class="ks-setup-info">
-        <span><strong>{learned}</strong> gelernt · <strong>{learning}</strong> in Arbeit · {scoped.length - learned - learning} neu</span>
+        {picture && scoped.length === 0
+          ? <span>Bilder gibt es bisher nur für konkrete Wörter aus N5–N3.</span>
+          : <span><strong>{learned}</strong> gelernt · <strong>{learning}</strong> in Arbeit · {scoped.length - learned - learning} neu</span>}
       </div>
 
       <button class="btn btn-primary btn-big" disabled={scoped.length === 0} onClick={() => onStart({ ...c, direction })}>Start</button>
@@ -91,6 +99,7 @@ export function Setup({ words, levels, progress: maps, initial, onStart, onBack 
           <li>Falsche Antworten kommen bevorzugt aus deinen echten Verwechslungen.</li>
           <li>Unter der deutschen Bedeutung steht klein das Englische (die deutschen Bedeutungen aus JMdict sind nicht immer nach Häufigkeit sortiert).</li>
           <li>Hör-Rätsel (🔊 → 字): Du hörst ein Wort und wählst, wie es mit Kanji geschrieben wird. Die falschen Antworten teilen sich oft ein Kanji mit der richtigen; gleich klingende Wörter kommen nie zusammen dran.</li>
+          <li>Bilder-Quiz (🖼️ → 語): nur Wörter, die sich eindeutig zeichnen lassen (Tiere, Essen, Dinge, Wetter …). Die Bilder sind Emoji, von Claude passend zugeordnet; falsche Antworten haben immer ein anderes Bild.</li>
           <li>Der Knopf „あ Lesung“ oben rechts blendet die Furigana auch mitten in der Runde ein oder aus. Bei „Hören → Wort“ gibt es keine Furigana – dort ist die Lesung die Antwort.</li>
           <li>Nach einer falschen Antwort kannst du das Wort mit 🔊 anhören.</li>
           <li>Bedeutung und Lesung haben im Wörterdex je eine eigene Stufe: Japanisch ↔ Deutsch zählt für die Bedeutung, Hören → Wort und das Hör-Rätsel für die Lesung.</li>

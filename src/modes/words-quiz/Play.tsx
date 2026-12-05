@@ -14,7 +14,7 @@ import type { Progress, Word } from '../../types';
 import { CloseButton } from '../kana/KanaBoard';
 import { Headword } from '../../pages/dictionary/Ruby';
 import { posLabels } from '../../pages/dictionary/pos';
-import { directionSkill, isAudio, MAX_LEARNING, riddlePool, showsFurigana, writtenWithKanji, type QuizConfig } from './config';
+import { directionSkill, isAudio, MAX_LEARNING, poolFilter, riddlePool, showsFurigana, writtenWithKanji, type QuizConfig } from './config';
 
 export interface QuizStats {
   correct: number;
@@ -69,13 +69,15 @@ export function Play({ words, posTags, progress, config, onConfigChange, onEnd }
   latest.current = onEnd;
   const timer = useRef<number | undefined>(undefined);
   const kanjiOnly = config.direction === 'audio-kanji';
-  const levelWords = useRef(words.filter((w) => w.jlpt === config.scope.level && (!kanjiOnly || writtenWithKanji(w)))).current;
+  const picture = config.direction === 'image';
+  const fits = poolFilter(config.direction);
+  const levelWords = useRef(words.filter((w) => w.jlpt === config.scope.level && fits(w))).current;
   const allKanjiWords = useRef(kanjiOnly ? words.filter(writtenWithKanji) : []).current;
 
   const engine = useRef<{ picker: LearningPicker<Word>; prog: Map<string, Progress>; s: State } | null>(null);
   if (!engine.current) {
     const prog = new Map(progress);
-    const pool = wordsInScope(words, config.scope).filter((w) => !kanjiOnly || writtenWithKanji(w));
+    const pool = wordsInScope(words, config.scope).filter(fits);
     const picker = createLearningPicker(pool, prog, { maxLearning: MAX_LEARNING });
     const s: State = {
       q: makeQuestion(picker, prog), answered: null, correct: 0, wrong: 0, streak: 0, bestStreak: 0,
@@ -89,7 +91,11 @@ export function Play({ words, posTags, progress, config, onConfigChange, onEnd }
     const target = p.next();
     const distractors = kanjiOnly
       ? pickDistractors(target, riddlePool(target, levelWords, allKanjiWords), pr, 3, { conflicts: wordsConflict, similarity: sharedKanjiSimilarity })
-      : pickDistractors(target, levelWords, pr, 3, { conflicts: wordsConflict, similarity: wordSimilarity });
+      : pickDistractors(target, levelWords, pr, 3, {
+        // Pictures: two words with the same emoji would both be right.
+        conflicts: picture ? (a, b) => wordsConflict(a, b) || a.image === b.image : wordsConflict,
+        similarity: wordSimilarity,
+      });
     return { target, options: shuffle([target, ...distractors]), isNew: !(pr.get(target.id)?.seen) };
   }
 
@@ -187,6 +193,7 @@ export function Play({ words, posTags, progress, config, onConfigChange, onEnd }
           <span class="wq-word"><Headword w={q.target} furigana={furigana} /></span>
         )}
         {config.direction === 'de-jp' && <Meaning w={q.target} big />}
+        {picture && <span class="wq-image" role="img" aria-label="Bild">{q.target.image}</span>}
         {isAudio(config.direction) && (
           <button class="wq-audio" onClick={() => speak(q.target.kana)} aria-label="Nochmal hören">
             <span aria-hidden="true">🔊</span>

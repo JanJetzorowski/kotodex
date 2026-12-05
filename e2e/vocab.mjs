@@ -3,12 +3,14 @@ import { readFileSync } from 'node:fs';
 import { CHROME, connect, fakeJapaneseVoice, sleep } from './cdp.mjs';
 import { toRomaji } from 'wanakana';
 import { dateReadings, numberReadings, timeReadings } from '../src/data/numbers.ts';
+import { imageIndex } from '../src/data/images.ts';
 
 const [, , shotsDir, dataDir, profileDir, scheme = 'dark'] = process.argv;
 const kana = JSON.parse(readFileSync(`${dataDir}/kana.json`, 'utf8')).kana;
 const byChar = new Map(kana.map((k) => [k.char, k]));
 const words = [5, 4, 3, 2, 1].flatMap((l) => JSON.parse(readFileSync(`${dataDir}/words-n${l}.json`, 'utf8')).words);
 const byId = new Map(words.map((w) => [w.id, w]));
+const pictures = imageIndex(JSON.parse(readFileSync(`${dataDir}/images.json`, 'utf8')), words);
 const chrome = spawn(CHROME, ['--headless=new', '--remote-debugging-port=9344', `--user-data-dir=${profileDir}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
 const problems = [];
 const check = (label, ok, info = '') => { console.log(ok ? '✓' : '✗', label, info); if (!ok) problems.push(label); };
@@ -234,6 +236,38 @@ try {
   check('Hör-Rätsel: wrong → solution with furigana', (await q(`document.querySelectorAll('.wq-solution rt').length`)) > 0, await text('.wq-solution'));
   await q(`document.querySelector('.ks-top .icon-btn').click()`);
   await sleep(400);
+
+  // Bilder-Quiz: emoji → word (Words tab card → words quiz with preset, whole level)
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/words' });
+  await sleep(1000);
+  check('words tab: Bilder-Quiz card', !!(await q(`document.querySelector('a.mode-card[href="#/words/quiz?d=image"]')`)));
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/words/quiz?d=image' });
+  await sleep(1500);
+  check('Bilder-Quiz setup: title, whole level, counts for the meaning', (await text('.page-header h1')) === 'Bilder-Quiz' && (await q(`document.querySelector('.chapter.all')?.getAttribute('aria-checked')`)) === 'true' && (await text('.skill-hint'))?.includes('Bedeutung'), `${await text('.page-header h1')} | ${await text('.skill-hint')}`);
+  const pictureCount = Number((await text('.chapter.all span'))?.split(' / ')[1]);
+  check('Bilder-Quiz: only words with a picture', pictureCount > 20 && pictureCount < 200 && pictureCount === [...pictures.keys()].filter((id) => byId.get(id).jlpt === 5).length, String(pictureCount));
+  await click('Start');
+  await sleep(600);
+  let picturesOk = true;
+  for (let i = 0; i < 6; i++) {
+    const t = await target();
+    const shown = await text('.wq-image');
+    const opts = await q(`[...document.querySelectorAll('.wq-option')].map((b) => b.dataset.id)`);
+    const imgs = opts.map((id) => pictures.get(id));
+    if (shown !== pictures.get(t) || opts.length !== 4 || imgs.some((x) => !x) || new Set(imgs).size !== 4) { picturesOk = false; console.log('  picture round', t, shown, JSON.stringify(imgs)); }
+    if (i === 0) await c.shot(`${shotsDir}/${scheme}-vocab-10b-pictures.png`);
+    await answer(true);
+    await waitNext(t);
+  }
+  check('Bilder-Quiz: emoji of the target, 4 words with other pictures', picturesOk);
+  check('Bilder-Quiz: reading switch in the round', (await switchState()) !== null);
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(400);
+  await click('Einstellungen');
+  await sleep(300);
+  await q(`[...document.querySelectorAll('.segmented button')].find((b) => b.textContent === 'N1').click()`);
+  await sleep(200);
+  check('Bilder-Quiz: N1 has no pictures → hint, no start', (await text('.ks-setup-info'))?.includes('N5–N3') && (await q(`[...document.querySelectorAll('button')].find((b) => b.textContent === 'Start').disabled`)), await text('.ks-setup-info'));
 
   // Lang oder kurz? – hear a real word, pick it over a long/short or っ variant
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/kana' });

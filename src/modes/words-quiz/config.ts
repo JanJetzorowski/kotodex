@@ -1,14 +1,22 @@
 import type { Scope } from '../../data/chapters';
 
-/** audio-kanji = Hör-Rätsel: hear the word, pick how it is written in kanji. */
-export type Direction = 'jp-de' | 'de-jp' | 'audio' | 'audio-kanji';
+/** audio-kanji = Hör-Rätsel: hear the word, pick how it is written in kanji · image = Bild → Wort (emoji). */
+export type Direction = 'jp-de' | 'de-jp' | 'audio' | 'audio-kanji' | 'image';
+export const DIRECTIONS: Direction[] = ['jp-de', 'de-jp', 'audio', 'audio-kanji', 'image'];
 export const isAudio = (d: Direction) => d === 'audio' || d === 'audio-kanji';
 /** Hearing → written word trains the reading, word ↔ meaning the meaning. */
 export const directionSkill = (d: Direction): Skill => (isAudio(d) ? 'reading' : 'meaning');
 import type { Word } from '../../types';
 import type { Skill } from '../../services/progress';
+import { hasImage } from '../../data/images';
 /** Hör-Rätsel only uses words that are written with kanji. */
 export const writtenWithKanji = (w: Word) => !!w.kanji && !w.usuallyKana;
+/** Words a direction can ask (and take wrong answers from): Hör-Rätsel = written with kanji, Bild = has a picture. */
+export function poolFilter(d: Direction): (w: Word) => boolean {
+  if (d === 'audio-kanji') return writtenWithKanji;
+  if (d === 'image') return hasImage;
+  return () => true;
+}
 
 /**
  * Wrong options for the Hör-Rätsel: the words of the level plus words of any level that share a kanji with the
@@ -42,4 +50,5 @@ export const DIRECTION_LABEL: Record<Direction, string> = {
   'de-jp': 'Deutsch → Japanisch',
   audio: 'Hören → Wort',
   'audio-kanji': 'Hör-Rätsel (Hören → Kanji)',
+  image: 'Bild → Wort',
 };

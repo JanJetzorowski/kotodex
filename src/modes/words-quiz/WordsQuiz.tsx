@@ -10,7 +10,7 @@ import { useSkillProgress } from '../../lib/useSkillProgress';
 import { loadProgressMap } from '../../services/progress';
 import { getValue, setValue } from '../../services/settings';
 import type { Progress, Word } from '../../types';
-import { CONFIG_STORAGE_KEY, DEFAULT_CONFIG, directionSkill, isAudio, type Direction, type QuizConfig } from './config';
+import { CONFIG_STORAGE_KEY, DEFAULT_CONFIG, DIRECTIONS, directionSkill, isAudio, type Direction, type QuizConfig } from './config';
 import { Play, type QuizStats } from './Play';
 import { Setup } from './Setup';
 import { Summary } from './Summary';
@@ -21,7 +21,7 @@ export function WordsQuizPage({ route = '' }: { route?: string }) {
   const data = useAsync(loadAllWords, []);
   if (data.status === 'loading') return <Loading />;
   if (data.status === 'error') return <ErrorBox error={data.error} />;
-  const known = preset && (['jp-de', 'de-jp', 'audio', 'audio-kanji'] as Direction[]).includes(preset) ? preset : null;
+  const known = preset && DIRECTIONS.includes(preset) ? preset : null;
   return <WordsQuiz words={data.value.words} levels={data.value.meta.levels} posTags={data.value.meta.posTags} preset={known} onExit={() => navigate(known === 'audio-kanji' ? '/kanji' : '/words')} />;
 }
 
@@ -38,6 +38,8 @@ function WordsQuiz({ words, levels, posTags, preset, onExit }: { words: Word[]; 
   useEffect(() => {
     getValue<Partial<QuizConfig>>(CONFIG_STORAGE_KEY, {}).then((c) => {
       const merged = { ...DEFAULT_CONFIG, ...c, ...(preset ? { direction: preset } : {}) };
+      // Pictures exist for only a few words per chapter – the picture card starts with the whole level.
+      if (preset === 'image') merged.scope = { ...merged.scope, chapter: 'all' };
       setConfig({ ...merged, scope: normalizeScope(merged.scope, words, levels) });
     });
   }, []);
