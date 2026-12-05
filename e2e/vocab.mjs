@@ -195,6 +195,35 @@ try {
   await sleep(400);
   check('reading summary', (await text('.ks-result'))?.includes('4 / 5'), (await text('.ks-result'))?.slice(0, 100));
 
+  // Hör-Rätsel: hear a word, pick its kanji spelling (Kanji tab card → words quiz with preset)
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/kanji' });
+  await sleep(1000);
+  check('kanji tab: Hör-Rätsel card', !!(await q(`document.querySelector('a.mode-card[href="#/words/quiz?d=audio-kanji"]')`)));
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/words/quiz?d=audio-kanji' });
+  await sleep(1500);
+  check('Hör-Rätsel setup', (await text('.page-header h1')) === 'Hör-Rätsel' && (await q(`document.querySelector('.segmented[aria-label="Richtung"] button.active')?.textContent`))?.includes('字'), await text('.page-header'));
+  await click('Start');
+  await sleep(700);
+  let traps = 0;
+  let allKanji = true;
+  let heard = true;
+  for (let i = 0; i < 8; i++) {
+    const tw = byId.get(await target());
+    const opts = (await q(`[...document.querySelectorAll('.wq-option')].map((b) => b.dataset.id)`)).map((id) => byId.get(id));
+    if (!opts.every((o) => o.kanji && !o.usuallyKana) || (await q(`document.querySelectorAll('.wq-options rt').length`))) allKanji = false;
+    if (!(await q(`window.__spoken.includes(${JSON.stringify(tw.kana)})`))) heard = false;
+    if (opts.some((o) => o.id !== tw.id && [...tw.kanji].some((ch) => /[一-鿿]/.test(ch) && o.kanji.includes(ch)))) traps++;
+    if (i === 0) await c.shot(`${shotsDir}/${scheme}-vocab-10-riddle.png`);
+    const t = await answer(true);
+    await waitNext(t);
+  }
+  check('Hör-Rätsel: only kanji spellings, no furigana, word spoken', allKanji && heard);
+  check('Hör-Rätsel: traps share a kanji', traps >= 3, `${traps} / 8`);
+  await answer(false);
+  check('Hör-Rätsel: wrong → solution with furigana', (await q(`document.querySelectorAll('.wq-solution rt').length`)) > 0, await text('.wq-solution'));
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(400);
+
   // Wörterdex
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/dex/words' });
   await sleep(1500);

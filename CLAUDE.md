@@ -218,7 +218,7 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 - Vor jedem Commit: Typecheck, Unit-Tests, Build, betroffene E2E-Suites.
 
 **Roadmap – Reihenfolge (mit Jan, 2026-12-04; Details in „Nächste Schritte“ unten)**
-Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 2 „Meine Eselsbrücke“ ✅ · 3 Gist-Sync ✅ · 4 Hör-Rätsel
+Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 2 „Meine Eselsbrücke“ ✅ · 3 Gist-Sync ✅ · 4 Hör-Rätsel ✅
 (Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) · 6 Lesesätze aus bekannten Wörtern · 7 Zahlen/Uhrzeit/
 Datum · 8 Speed-Modus Kanji/Wörter · 9 Bild → Wort · 10 mehr Konjugationsformen (ている, Potential, Willensform) · 11 Statistik-Seite
 · 12 Nachzeichnen (optional). Nebenbei (Daten): 7 Kanji ohne Level und fehlende Waller-Wörter gegen tanos prüfen, Satz-Übersetzungen
@@ -237,6 +237,10 @@ beim ersten Mal geheim anlegen → laden → `mergeBackup` → vollständigen St
 (Token, Gist-ID, letzter Abgleich, Auto-Schalter) bleiben lokal: nie im Backup/Gist, beim Zusammenführen/Ersetzen ignoriert.
 Optional automatisch beim Öffnen/Zurückkehren (`useAutoSync`, höchstens alle 5 Min., Fehler nur in den Einstellungen). E2E-Suite
 `sync` simuliert die GitHub-API per CDP `Fetch`-Interception.
+Hör-Rätsel ✅ (2026-12-05): Richtung `audio-kanji` im Vokabel-Quiz (Karte im Kanji-Tab → `#/words/quiz?d=audio-kanji`): nur Wörter mit
+Kanji-Schreibung, Optionen ohne Furigana; falsche Antworten bevorzugt mit gemeinsamem Kanji (`sharedKanjiSimilarity`, Pool = Level +
+Wörter anderer Level mit gemeinsamem Kanji, `riddlePool`); Homophone nie zusammen (`wordsConflict`: gleiche Kana). Nebenbei behoben:
+Setup setzte eine gespeicherte Hör-Richtung zurück, weil die Stimmen-Erkennung asynchron ist.
 Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → Lernkarten haben Vorrang.
 1. ✅ (2026-12-04) Kleine Sachen: Kana-Speed-Vertipper zählen nicht für den Dex (Punkt 6) + Backup-Import „Zusammenführen“ (Punkt 7, erster Teil).
 2. ✅ (2026-12-04, `src/modes/cards/`, Routen `#/kanji/cards` + `#/words/cards`) **Lernkarten** (wie Anki) für Kanji und Wörter: Auswahl N5–N1 (Mehrfachauswahl), Jōyō, Kapitel; Sortierung Häufigkeit/

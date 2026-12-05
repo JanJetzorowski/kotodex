@@ -1,7 +1,7 @@
 import { useEffect, useReducer, useRef } from 'preact/hooks';
 import { toRomaji } from 'wanakana';
 import { wordsInScope } from '../../data/chapters';
-import { primaryDe, primaryEn, wordsConflict, wordSimilarity } from '../../data/wordMeaning';
+import { primaryDe, primaryEn, sharedKanjiSimilarity, wordsConflict, wordSimilarity } from '../../data/wordMeaning';
 import { sfx } from '../../lib/sound';
 import { useSettings } from '../../services/settings';
 import { speak } from '../../lib/speech';
@@ -14,7 +14,7 @@ import type { Progress, Word } from '../../types';
 import { CloseButton } from '../kana/KanaBoard';
 import { Headword } from '../../pages/dictionary/Ruby';
 import { posLabels } from '../../pages/dictionary/pos';
-import { MAX_LEARNING, showsFurigana, type QuizConfig } from './config';
+import { isAudio, MAX_LEARNING, riddlePool, showsFurigana, writtenWithKanji, type QuizConfig } from './config';
 
 export interface QuizStats {
   correct: number;
@@ -68,12 +68,15 @@ export function Play({ words, posTags, progress, config, onConfigChange, onEnd }
   const latest = useRef(onEnd);
   latest.current = onEnd;
   const timer = useRef<number | undefined>(undefined);
-  const levelWords = useRef(words.filter((w) => w.jlpt === config.scope.level)).current;
+  const kanjiOnly = config.direction === 'audio-kanji';
+  const levelWords = useRef(words.filter((w) => w.jlpt === config.scope.level && (!kanjiOnly || writtenWithKanji(w)))).current;
+  const allKanjiWords = useRef(kanjiOnly ? words.filter(writtenWithKanji) : []).current;
 
   const engine = useRef<{ picker: LearningPicker<Word>; prog: Map<string, Progress>; s: State } | null>(null);
   if (!engine.current) {
     const prog = new Map(progress);
-    const picker = createLearningPicker(wordsInScope(words, config.scope), prog, { maxLearning: MAX_LEARNING });
+    const pool = wordsInScope(words, config.scope).filter((w) => !kanjiOnly || writtenWithKanji(w));
+    const picker = createLearningPicker(pool, prog, { maxLearning: MAX_LEARNING });
     const s: State = {
       q: makeQuestion(picker, prog), answered: null, correct: 0, wrong: 0, streak: 0, bestStreak: 0,
       newlyLearned: new Set(), missed: [], startedAt: Date.now(), turn: 0, ended: false,
@@ -84,7 +87,9 @@ export function Play({ words, posTags, progress, config, onConfigChange, onEnd }
 
   function makeQuestion(p: LearningPicker<Word>, pr: Map<string, Progress>): Question {
     const target = p.next();
-    const distractors = pickDistractors(target, levelWords, pr, 3, { conflicts: wordsConflict, similarity: wordSimilarity });
+    const distractors = kanjiOnly
+      ? pickDistractors(target, riddlePool(target, levelWords, allKanjiWords), pr, 3, { conflicts: wordsConflict, similarity: sharedKanjiSimilarity })
+      : pickDistractors(target, levelWords, pr, 3, { conflicts: wordsConflict, similarity: wordSimilarity });
     return { target, options: shuffle([target, ...distractors]), isNew: !(pr.get(target.id)?.seen) };
   }
 
@@ -110,7 +115,7 @@ export function Play({ words, posTags, progress, config, onConfigChange, onEnd }
         if (before < 2 && effectiveStage(p, Date.now()) >= 2) s.newlyLearned.add(p.itemId);
       })
       .catch((e) => console.error('[progress]', e));
-    if (config.speakAfter && config.direction !== 'audio') void speak(target.kana);
+    if (config.speakAfter && !isAudio(config.direction)) void speak(target.kana);
     if (correct) {
       s.correct++;
       s.streak++;
@@ -138,7 +143,7 @@ export function Play({ words, posTags, progress, config, onConfigChange, onEnd }
 
   // Audio: speak the word when a question appears.
   useEffect(() => {
-    if (config.direction === 'audio') void speak(s.q.target.kana);
+    if (isAudio(config.direction)) void speak(s.q.target.kana);
   }, [s.turn]);
 
   // Desktop keys: 1–4 choose, Enter/Space next, R replay, Escape end.
@@ -173,16 +178,16 @@ export function Play({ words, posTags, progress, config, onConfigChange, onEnd }
         <div class="ks-score"><strong>{s.streak}</strong><small>Serie</small></div>
       </div>
 
-      <div class={`wq-prompt ${config.direction !== 'audio' ? 'with-toggle' : ''}`} key={`p${s.turn}`} data-target={q.target.id}>
+      <div class={`wq-prompt ${!isAudio(config.direction) ? 'with-toggle' : ''}`} key={`p${s.turn}`} data-target={q.target.id}>
         {q.isNew && <span class="wq-new">Neues Wort</span>}
-        {config.direction !== 'audio' && (
+        {!isAudio(config.direction) && (
           <ReadingToggle on={furigana} onChange={(v) => onConfigChange({ ...config, furigana: v })} />
         )}
         {config.direction === 'jp-de' && (
           <span class="wq-word"><Headword w={q.target} furigana={furigana} /></span>
         )}
         {config.direction === 'de-jp' && <Meaning w={q.target} big />}
-        {config.direction === 'audio' && (
+        {isAudio(config.direction) && (
           <button class="wq-audio" onClick={() => speak(q.target.kana)} aria-label="Nochmal hören">
             <span aria-hidden="true">🔊</span>
             <small>Nochmal hören</small>

@@ -6,16 +6,17 @@ import { useCanSpeak } from '../../components/Sheet';
 import { effectiveStage } from '../../services/progress';
 import { setSetting, useSettings } from '../../services/settings';
 import type { Progress, Word } from '../../types';
-import { MAX_LEARNING, type Direction, type QuizConfig } from './config';
+import { isAudio, MAX_LEARNING, writtenWithKanji, type Direction, type QuizConfig } from './config';
 
 interface Props { words: Word[]; levels: number[]; progress: Map<string, Progress>; initial: QuizConfig; onStart: (c: QuizConfig) => void; onBack: () => void; }
 
 export function Setup({ words, levels, progress, initial, onStart, onBack }: Props) {
   const canSpeak = useCanSpeak();
-  const [c, setC] = useState<QuizConfig>(initial.direction === 'audio' && !canSpeak ? { ...initial, direction: 'jp-de' } : initial);
+  // The voice check is async: keep the stored direction and only fall back while rendering.
+  const [c, setC] = useState<QuizConfig>(initial);
   const settings = useSettings();
   const now = Date.now();
-  const scoped = wordsInScope(words, c.scope);
+  const scoped = wordsInScope(words, c.scope).filter((w) => c.direction !== 'audio-kanji' || writtenWithKanji(w));
   let learned = 0;
   let learning = 0;
   for (const w of scoped) {
@@ -23,11 +24,16 @@ export function Setup({ words, levels, progress, initial, onStart, onBack }: Pro
     if (!p?.seen) continue;
     if (effectiveStage(p, now) >= 2) learned++; else learning++;
   }
-  const direction = c.direction === 'audio' && !canSpeak ? 'jp-de' : c.direction;
+  const direction = isAudio(c.direction) && !canSpeak ? 'jp-de' : c.direction;
+  const riddle = direction === 'audio-kanji';
 
   return (
     <div class="ks-setup">
-      <PageHeader title="Vokabel-Quiz" subtitle="Wort und Bedeutung zuordnen – 4 Antworten." onBack={onBack} />
+      <PageHeader
+        title={riddle ? 'Hör-Rätsel' : 'Vokabel-Quiz'}
+        subtitle={riddle ? 'Wort hören, die richtige Kanji-Schreibweise wählen – 4 Antworten.' : 'Wort und Bedeutung zuordnen – 4 Antworten.'}
+        onBack={onBack}
+      />
 
       <div class="card stack">
         <ScopePicker words={words} levels={levels} progress={progress} value={c.scope} onChange={(scope) => setC({ ...c, scope })} />
@@ -39,18 +45,22 @@ export function Setup({ words, levels, progress, initial, onStart, onBack }: Pro
           options={[
             { value: 'jp-de', label: <><span class="jp seg-kana">語</span>→ Deutsch</> },
             { value: 'de-jp', label: <><span class="seg-kana">De</span>→ 語</> },
-            ...(canSpeak ? [{ value: 'audio' as const, label: <><span class="seg-kana">🔊</span>→ 語</> }] : []),
+            ...(canSpeak ? [
+              { value: 'audio' as const, label: <><span class="seg-kana">🔊</span>→ 語</> },
+              { value: 'audio-kanji' as const, label: <><span class="seg-kana">🔊</span>→ <span class="jp">字</span></> },
+            ] : []),
           ]}
           value={direction}
           onChange={(d) => setC({ ...c, direction: d })}
         />
-        {direction !== 'audio' && (
+        {isAudio(c.direction) && !canSpeak && <p class="small text-bad">Für Hör-Aufgaben braucht es eine japanische Stimme (siehe Info-Seite).</p>}
+        {!isAudio(direction) && (
           <div class="field">
             <div class="field-label">Anzeige</div>
             <Toggle label="Furigana zeigen" hint="Lesung in Kana über den Kanji – auch während der Runde umschaltbar" checked={c.furigana} onChange={(furigana) => setC({ ...c, furigana })} />
           </div>
         )}
-        {direction !== 'audio' && canSpeak && (
+        {!isAudio(direction) && canSpeak && (
           <div class="field">
             <div class="field-label">Audio</div>
             <Toggle label="Wort vorlesen" hint="Nach jeder Antwort (japanische Stimme)" checked={c.speakAfter} onChange={(speakAfter) => setC({ ...c, speakAfter })} />
@@ -76,6 +86,7 @@ export function Setup({ words, levels, progress, initial, onStart, onBack }: Pro
           <li>Gelernte Wörter kommen zur Wiederholung, vor allem nach Fehlern oder langer Pause.</li>
           <li>Falsche Antworten kommen bevorzugt aus deinen echten Verwechslungen.</li>
           <li>Unter der deutschen Bedeutung steht klein das Englische (die deutschen Bedeutungen aus JMdict sind nicht immer nach Häufigkeit sortiert).</li>
+          <li>Hör-Rätsel (🔊 → 字): Du hörst ein Wort und wählst, wie es mit Kanji geschrieben wird. Die falschen Antworten teilen sich oft ein Kanji mit der richtigen; gleich klingende Wörter kommen nie zusammen dran.</li>
           <li>Der Knopf „あ Lesung“ oben rechts blendet die Furigana auch mitten in der Runde ein oder aus. Bei „Hören → Wort“ gibt es keine Furigana – dort ist die Lesung die Antwort.</li>
           <li>Nach einer falschen Antwort kannst du das Wort mit 🔊 anhören.</li>
           <li>Am PC: Tasten 1–4 wählen, Enter für Weiter, R spielt das Wort noch einmal ab.</li>

@@ -48,6 +48,12 @@ export function posFamily(w: Word): string {
   return p || 'other';
 }
 
+/** Hör-Rätsel: words that share a kanji with the target make the best traps (学校 / 高校 / 学生). */
+export function sharedKanjiSimilarity(a: Word, b: Word): number {
+  const shared = [...new Set(a.kanji ?? '')].filter((ch) => /[一-鿿々]/.test(ch) && (b.kanji ?? '').includes(ch)).length;
+  return shared * 3 + wordSimilarity(a, b);
+}
+
 export function wordSimilarity(a: Word, b: Word): number {
   return (posFamily(a) === posFamily(b) ? 2 : 0) + (Math.abs(a.kana.length - b.kana.length) <= 1 ? 1 : 0);
 }

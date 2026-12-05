@@ -43,7 +43,7 @@ function Page({ route }: { route: string }) {
   if (path === '/kana/endless') return <KanaEndlessPage />;
   if (path === '/kana/weak') return <WeakTrainingPage route={route} />;
   if (path === '/kana/words') return <KanaWordsPage />;
-  if (path === '/words/quiz') return <WordsQuizPage />;
+  if (path === '/words/quiz') return <WordsQuizPage route={route} />;
   if (path === '/words/reading') return <WordsReadingPage />;
   if (path === '/kanji/quiz') return <KanjiQuizPage />;
   if (path === '/kanji/cards') return <CardsPage kind="kanji" />;

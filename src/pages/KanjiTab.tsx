@@ -11,6 +11,7 @@ const MODES = [
   { title: 'Lernkarten', text: 'Kanji kennenlernen und wiederholen: vorne das Kanji, Bedeutung, Lesung und Beispielwörter einzeln aufdecken.', icon: '覚', href: '#/kanji/cards' },
   { title: 'Kanji-Übersicht', text: 'Alle Kanji als Raster – nach Kapitel, Häufigkeit oder Strichzahl, auch alle Jōyō-Kanji. Details mit Lesungen, Beispielwörtern und Aussprache.', icon: '覧', href: '#/dex/kanji' },
   { title: 'Bausteine', text: 'Kanji aus Teilen verstehen: erst der Baustein (亻, 氵, 口 …), dann alle Kanji damit.', icon: '部', href: '#/kanji/parts' },
+  { title: 'Hör-Rätsel', text: 'Wort hören und die richtige Kanji-Schreibweise wählen – die Fallen teilen sich oft ein Kanji.', icon: '聴', href: '#/words/quiz?d=audio-kanji' },
   { title: 'Kanji-Quiz', text: 'Kanji ↔ Bedeutung und Kanji → Lesung, 4 Antworten. Ähnlich aussehende Kanji als Falle.', icon: '字', href: '#/kanji/quiz' },
   { title: 'Lesung tippen', text: 'Wörter mit Kanji sehen und die Lesung tippen (im Wörter-Tab).', icon: '読', href: '#/words/reading' },
 ];
