@@ -1158,3 +1158,7 @@ rt { font-size: 0.5em; font-weight: 400; color: var(--muted); letter-spacing: 0;
 .mnemonic-status { flex: none; color: var(--good); }
 .mnemonic-note { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); font-size: 15px; line-height: 1.45; }
 .mnemonic-note .pill { margin: 0 6px 0 0; }
+
+/* sync */
+.sync-row { display: flex; gap: 8px; margin: 10px 0; }
+.sync-input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 16px; }

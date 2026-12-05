@@ -29,6 +29,7 @@ const suites = [
   ['cards', ['cards.mjs', SHOTS, tmp('cards'), 'dark'], 'cards'],
   ['overview', ['overview.mjs', SHOTS, tmp('overview'), 'dark'], 'overview'],
   ['grammar', ['grammar.mjs', SHOTS, DATA, tmp('grammar'), 'dark'], 'grammar'],
+  ['sync', ['sync.mjs', SHOTS, tmp('sync'), 'dark'], 'sync'],
 ];
 
 async function reachable() {

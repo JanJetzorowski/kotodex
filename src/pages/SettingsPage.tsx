@@ -2,26 +2,12 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { Section, Segmented, Toggle } from '../components/ui';
 import { db } from '../db';
 import { useLiveQuery } from '../lib/useLiveQuery';
-import { exportBackup, mergeBackup, parseBackup, restoreBackup, type BackupFile, type MergeSummary } from '../services/backup';
+import { exportBackup, mergeBackup, parseBackup, restoreBackup, type BackupFile } from '../services/backup';
+import { mergeMessage, plural } from './mergeMessage';
+import { SyncSection } from './SyncSection';
 import { applyTheme, getSetting, setSetting, useSettings, type Theme } from '../services/settings';
 
 type Msg = { kind: 'ok' | 'error'; text: string } | null;
-
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-
-function mergeMessage({ progress: p, highscores: h, settings: st }: MergeSummary): string {
-  const taken = p.added + p.updated;
-  const parts = [
-    taken
-      ? `${plural(taken, 'Eintrag', 'Einträge')} aus der Sicherung übernommen (${p.added} neu, ${p.updated} aktueller)`
-      : 'Keine neueren Einträge in der Sicherung',
-    `${plural(p.unchanged, 'Eintrag war', 'Einträge waren')} hier schon aktuell`,
-  ];
-  const records = h.added + h.improved;
-  if (records) parts.push(`${plural(records, 'Rekord', 'Rekorde')} übernommen`);
-  if (st.updated) parts.push(`${plural(st.updated, 'Eselsbrücke/Liste', 'Eselsbrücken/Listen')} aktualisiert`);
-  return `Zusammengeführt: ${parts.join(', ')}.`;
-}
 
 export function SettingsPage() {
   const settings = useSettings();
@@ -104,7 +90,7 @@ export function SettingsPage() {
           <strong>{plural(counts.highscores, 'Rekord', 'Rekorde')}</strong>.
         </p>
         <p class="small muted">
-          iPhone und PC abgleichen: auf einem Gerät exportieren, auf dem anderen importieren und „Zusammenführen“ wählen.
+          iPhone und PC abgleichen: auf einem Gerät exportieren, auf dem anderen importieren und „Zusammenführen“ wählen – oder unten den automatischen Abgleich einrichten.
         </p>
         <p class="small muted">
           Dauerhafter Speicher:{' '}
@@ -134,6 +120,8 @@ export function SettingsPage() {
         )}
         {msg && <p class={`small ${msg.kind === 'error' ? 'text-bad' : 'text-good'}`} role="status">{msg.text}</p>}
       </Section>
+
+      <SyncSection />
 
       <p class="muted small center pad-top">kotodex v{__APP_VERSION__}</p>
     </>

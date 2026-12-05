@@ -22,6 +22,7 @@ import { DictionaryPage } from './pages/dictionary/Dictionary';
 import { KanaTab } from './pages/KanaTab';
 import { MoreTab } from './pages/MoreTab';
 import { useSettings } from './services/settings';
+import { useAutoSync } from './lib/useAutoSync';
 
 const TABS = [
   { path: '/kana', label: 'Kana', icon: 'あ' },
@@ -64,6 +65,7 @@ function Page({ route }: { route: string }) {
 export function App() {
   const route = useRoute();
   const settings = useSettings();
+  useAutoSync();
   useEffect(() => setSoundEnabled(settings.sound), [settings.sound]);
   useEffect(() => window.scrollTo(0, 0), [route]);
 

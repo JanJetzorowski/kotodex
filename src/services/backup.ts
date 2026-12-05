@@ -12,11 +12,15 @@ export interface BackupFile {
   settings: SettingRow[];
 }
 
+/** Settings that belong to this device only and never leave it (sync token, gist id …). */
+export const LOCAL_ONLY_PREFIX = 'sync.';
+const shared = (s: SettingRow) => !s.key.startsWith(LOCAL_ONLY_PREFIX);
+
 export async function createBackup(): Promise<BackupFile> {
   const [progress, highscores, settings] = await Promise.all([
     db.progress.toArray(), db.highscores.toArray(), db.settings.toArray(),
   ]);
-  return { app: 'kotodex', version: 1, exportedAt: new Date().toISOString(), progress, highscores, settings };
+  return { app: 'kotodex', version: 1, exportedAt: new Date().toISOString(), progress, highscores, settings: settings.filter(shared) };
 }
 
 export function backupFileName(d = new Date()): string {
@@ -133,7 +137,7 @@ export function planMerge(local: LocalData, incoming: BackupFile): MergePlan {
   const localSettings = new Map(local.settings.map((s) => [s.key, s]));
   const settings: SettingRow[] = [];
   let settingsUpdated = 0;
-  for (const theirs of incoming.settings) {
+  for (const theirs of incoming.settings.filter(shared)) {
     const mine = localSettings.get(theirs.key);
     if (!mine) { settings.push(theirs); summary.settings.added++; continue; }
     if (theirs.key.startsWith(MNEMONIC_PREFIX)) {
@@ -168,9 +172,10 @@ export async function mergeBackup(b: BackupFile): Promise<MergeSummary> {
 /** Replaces all local data with the backup (one transaction – all or nothing). */
 export async function restoreBackup(b: BackupFile): Promise<void> {
   await db.transaction('rw', db.progress, db.highscores, db.settings, async () => {
+    const keep = (await db.settings.toArray()).filter((s) => !shared(s)); // this device's sync settings stay
     await Promise.all([db.progress.clear(), db.highscores.clear(), db.settings.clear()]);
     await db.progress.bulkPut(b.progress);
     await db.highscores.bulkPut(b.highscores);
-    await db.settings.bulkPut(b.settings);
+    await db.settings.bulkPut([...b.settings.filter(shared), ...keep]);
   });
 }

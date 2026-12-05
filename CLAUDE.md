@@ -209,7 +209,7 @@ Codes in `src/data/kanjiReadings.ts`, aus JmdictFurigana; die Pipeline nimmt zue
 aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/translations/README.md`).
 
 **Arbeiten & Testen**
-- `npm test` (Unit, vitest) · `npm run build` · `npm run e2e` (13 Browser-Suites headless gegen
+- `npm test` (Unit, vitest) · `npm run build` · `npm run e2e` (14 Browser-Suites headless gegen
   `vite preview`, iPhone-Viewport; Chrome-Pfad per `CHROME_PATH`) · `npm run data` (Wörter + Kanji).
   Headless-Chrome hat keine japanische Stimme → `fakeJapaneseVoice(c)` aus `e2e/cdp.mjs` (vor der ersten Navigation)
   zeigt die 🔊-Knöpfe und protokolliert Gesprochenes in `window.__spoken`.
@@ -218,7 +218,7 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 - Vor jedem Commit: Typecheck, Unit-Tests, Build, betroffene E2E-Suites.
 
 **Roadmap – Reihenfolge (mit Jan, 2026-12-04; Details in „Nächste Schritte“ unten)**
-Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 2 „Meine Eselsbrücke“ ✅ · 3 Gist-Sync · 4 Hör-Rätsel
+Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 2 „Meine Eselsbrücke“ ✅ · 3 Gist-Sync ✅ · 4 Hör-Rätsel
 (Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) · 6 Lesesätze aus bekannten Wörtern · 7 Zahlen/Uhrzeit/
 Datum · 8 Speed-Modus Kanji/Wörter · 9 Bild → Wort · 10 mehr Konjugationsformen (ている, Potential, Willensform) · 11 Statistik-Seite
 · 12 Nachzeichnen (optional). Nebenbei (Daten): 7 Kanji ohne Level und fehlende Waller-Wörter gegen tanos prüfen, Satz-Übersetzungen
@@ -231,6 +231,12 @@ KANJIDIC2 bzw. Unicode-Radikalnamen, Deutsch in `data-manual/translations/parts-
 Eselsbrücke ✅ (2026-12-05): Textfeld im Kanji-Detail (`src/components/Mnemonic.tsx`, Hilfszeile mit den Bausteinen), Anzeige in den
 Kanji-Lernkarten bei der Bedeutung. Gespeichert als Einstellung `mnemonic:<Kanji>` = `{ text, at }` → im Backup; `planMerge` nimmt
 bei Eselsbrücken die neuere Fassung und vereint die Partikel-Meldungen beider Geräte (sonst gewinnen lokale Einstellungen).
+Gist-Sync ✅ (2026-12-05): `src/services/sync.ts` + Einstellungen „Abgleich iPhone ↔ PC“ (`src/pages/SyncSection.tsx`). Pro Gerät ein
+klassischer GitHub-Token nur mit „gist“ (Link mit `?scopes=gist` vorbelegt); Ablauf: Gist suchen (Datei `kotodex-sync.json`) bzw.
+beim ersten Mal geheim anlegen → laden → `mergeBackup` → vollständigen Stand per PATCH hochladen. Einstellungen mit Präfix `sync.`
+(Token, Gist-ID, letzter Abgleich, Auto-Schalter) bleiben lokal: nie im Backup/Gist, beim Zusammenführen/Ersetzen ignoriert.
+Optional automatisch beim Öffnen/Zurückkehren (`useAutoSync`, höchstens alle 5 Min., Fehler nur in den Einstellungen). E2E-Suite
+`sync` simuliert die GitHub-API per CDP `Fetch`-Interception.
 Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → Lernkarten haben Vorrang.
 1. ✅ (2026-12-04) Kleine Sachen: Kana-Speed-Vertipper zählen nicht für den Dex (Punkt 6) + Backup-Import „Zusammenführen“ (Punkt 7, erster Teil).
 2. ✅ (2026-12-04, `src/modes/cards/`, Routen `#/kanji/cards` + `#/words/cards`) **Lernkarten** (wie Anki) für Kanji und Wörter: Auswahl N5–N1 (Mehrfachauswahl), Jōyō, Kapitel; Sortierung Häufigkeit/
