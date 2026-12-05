@@ -201,6 +201,34 @@ try {
   check('mnemonic stored in settings (part of the backup)', stored === 'Ein Mensch lehnt am Baum', String(stored));
   await q(`document.querySelector('.sheet-backdrop')?.click()`);
 
+  // Kanji-Speed: countdown hides the kanji, 15 s round, record saved
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/kanji/speed' });
+  await sleep(1500);
+  await q(`[...document.querySelectorAll('.segmented[aria-label="Zeit"] button')].find((b) => b.textContent.trim() === '15 s').click()`);
+  await sleep(100);
+  await click('Start');
+  await sleep(300);
+  check('speed: countdown hides the kanji', !!(await q(`document.querySelector('.ks-countdown')`)) && !(await q(`document.querySelector('.kq-kanji')`)));
+  await sleep(2300);
+  let rightAnswers = 0;
+  for (let i = 0; i < 6; i++) {
+    const t = await q(`document.querySelector('[data-target]').dataset.target`);
+    await q(`document.querySelector('.wq-option[data-id="${t}"]').click()`);
+    rightAnswers++;
+    await sleep(120);
+  }
+  const t2 = await q(`document.querySelector('[data-target]').dataset.target`);
+  await q(`[...document.querySelectorAll('.wq-option')].find((b) => b.dataset.id !== ${JSON.stringify('x')} && b.dataset.id !== document.querySelector('[data-target]').dataset.target).click()`);
+  await sleep(100);
+  check('speed: combo + score, wrong shows the answer', (await text('.ks-score strong')) !== '0' && !!(await q(`document.querySelector('.wq-option.right[data-id="${t2}"]')`)), await text('.ks-stats'));
+  await c.shot(`${shotsDir}/${scheme}-kanji-12-speed.png`);
+  await sleep(14000);
+  const res = await text('.ks-result');
+  check('speed: result with record', res?.includes('Neuer Rekord') && res.includes('Punkte') && res.includes(`✓`) === false, res?.slice(0, 120));
+  await click('Einstellungen');
+  await sleep(400);
+  check('speed: record shown in setup', (await text('.ks-setup-info'))?.startsWith('Rekord:'), await text('.ks-setup-info'));
+
   // Info page lists KANJIDIC2
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/more/info' });
   await sleep(1200);

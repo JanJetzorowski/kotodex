@@ -183,7 +183,7 @@ Freie Tabs, jeder Modus jederzeit spielbar, beliebig lange.
 - Auswahl-Logik (Gewichtung, Verwechslungen, Dex-Stufen) zentral in einem Service, damit
   alle Modi davon profitieren.
 
-## Stand & Übergabe (2026-12-03)
+## Stand & Übergabe (2026-12-05)
 
 **Live:** https://janjetzorowski.github.io/kotodex/ – jeder Push auf `main` deployt per GitHub Action.
 Git-Identität ist repo-lokal gesetzt (GitHub-noreply-Adresse, nie die private Mail). Jan testet auf
@@ -200,6 +200,9 @@ Häufigkeit/Strichzahl in 20er-Gruppen, „Diese 20 als Lernkarten“ je Gruppe,
 Beispielwort). Kapitel = Häufigkeit innerhalb eines Levels; nur bei Jōyō/Alle mischt „Häufigkeit“ die Level.
 Lesung-Schalter während der Runde (Vokabel-Quiz, Kanji → Bedeutung) und 🔊 nach der Antwort in Quiz, Lesung tippen, Kana-Wörter.
 Grammatik-Tab mit Konjugations-Trainer und 6 Erklärkarten (Verbgruppen, ます, ない, て/た, い-/な-Adjektive).
+Seit 2026-12-05 außerdem: Grammatik-Tab komplett (Satzbau-Kacheln, Partikel-Lücken, 13 Erklärkarten in 3 Gruppen), Bausteine,
+„Meine Eselsbrücke“, Gist-Abgleich iPhone ↔ PC, Hör-Rätsel, „Lang oder kurz?“, Lesesätze, Zahlen & Zeit, Kanji-/Wörter-Speed
+(Details je Punkt in der Roadmap unten). Tab „Wörterbuch“ heißt in der Leiste „Suche“.
 
 **Daten:** Wörter N5–N1 (8241, Waller/JMdict), Kanji N5–N1 (2211, KANJIDIC2/KRADFILE/Waller) + 172 Jōyō-Kanji ohne
 JLPT-Level (`kanji-joyo.json`, KANJIDIC2 grade ≤ 8) = alle 2136 Jōyō. Beispielwörter tragen `exampleReadings` (On/Kun/Sonderlesung,
@@ -220,9 +223,22 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 **Roadmap – Reihenfolge (mit Jan, 2026-12-04; Details in „Nächste Schritte“ unten)**
 Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 2 „Meine Eselsbrücke“ ✅ · 3 Gist-Sync ✅ · 4 Hör-Rätsel ✅
 (Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) ✅ · 6 Lesesätze aus bekannten Wörtern ✅ · 7 ✅ Zahlen/Uhrzeit/
-Datum · 8 Speed-Modus Kanji/Wörter · 9 Bild → Wort · 10 mehr Konjugationsformen (ている, Potential, Willensform) · 11 Statistik-Seite
+Datum · 8 Speed-Modus Kanji/Wörter ✅ · **NEU als Nächstes (Jans Idee, 2026-12-05): getrennter Fortschritt Bedeutung ↔ Lesung**
+(siehe unten) · 9 Bild → Wort · 10 mehr Konjugationsformen (ている, Potential, Willensform) · 11 Statistik-Seite
 · 12 Nachzeichnen (optional). Nebenbei (Daten): 7 Kanji ohne Level und fehlende Waller-Wörter gegen tanos prüfen, Satz-Übersetzungen
 N3–N1, Partikel-Meldungen aus Jans Backup prüfen.
+**Nächster Schritt – Fortschritt nach Fähigkeit trennen (Jans Idee, 2026-12-05, in neuer Instanz umsetzen):** Jan möchte sehen,
+ob er bei einem Kanji die *Bedeutung* zuverlässig erkennt (休 = „ausruhen“) und getrennt davon, ob er die *Aussprache/Lesung* kann.
+Heute gibt es pro Kanji/Wort nur EIN Progress-Item (`kanji-休`, `jm-…`), in das alle Modi schreiben (Kanji-Quiz k-m/m-k/k-r, Lernkarten,
+Speed; bei Wörtern Vokabel-Quiz, Lesung tippen, Hör-Rätsel, Lesesätze). Vorschlag zum Besprechen: zwei Fähigkeiten je Eintrag –
+Bedeutung (bestehende ID, bestehender Fortschritt bleibt dort) und Lesung (neue ID, z. B. `kanji-休:r` / `jm-…:r`, type wie bisher);
+Zuordnung der Modi: Bedeutung ← k-m, m-k, Kanji-/Wörter-Speed, Vokabel-Quiz JP↔DE, Lernkarten-Bedeutung; Lesung ← k-r, Lesung tippen,
+Hören → Wort, Hör-Rätsel. Dex/Übersichten zeigen beide Stufen (z. B. zwei Balken oder „B/L“), gewichtete Auswahl je Fähigkeit, Lesesätze
+nutzen „Lesung gelernt“ für Furigana/„bekannt“. Vorher mit Jan klären: Dex-Darstellung, ob Lernkarten-Wiederholen beide bewertet,
+Umgang mit Alt-Fortschritt (zählt nur als Bedeutung). Backup/Merge brauchen keine Änderung (neue IDs).
+Kanji-/Wörter-Speed ✅ (2026-12-05): `src/modes/speed-quiz/SpeedQuiz.tsx` (Routen `#/kanji/speed`, `#/words/speed`, Karten im Kanji- und
+Wörter-Tab): Level + 15/30/60/120 s, Countdown verdeckt das erste Item, 4 Bedeutungen, Combo-Multiplikator (`multiplier` aus Kana-Speed),
+Rekord je Art/Level/Zeit (`speed-quiz:<kind>:n<L>:<s>`), Antworten zählen für den Dex.
 Bausteine ✅ (2026-12-05): `#/kanji/parts` (`src/pages/parts/`), Daten `parts.json` aus `build-kanji.ts`: KRADFILE-Ersatz-Kanji
 (genau die 22 mit `code` in RADKFILE) → echte Form laut `data-manual/radical-forms.json` (13 per JIS-X-0212-Code dekodiert, 9 per
 WWWJDIC-Bild geprüft; 𠆢/𠂉/⺌ bleiben als 个/乞/尚 mit Hinweis „nur der obere Teil“, weil Schriften fehlen könnten); Bedeutungen aus

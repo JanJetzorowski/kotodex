@@ -10,6 +10,7 @@ import type { Progress } from '../types';
 const MODES = [
   { title: 'Lernkarten', text: 'Wörter kennenlernen und wiederholen: vorne das Wort, Bedeutung, Lesung und Kanji einzeln aufdecken.', icon: '覚', href: '#/words/cards' },
   { title: 'Vokabel-Quiz', text: 'Wort ↔ Bedeutung mit 4 Antworten, auch per Hören. Neue Wörter kommen dosiert.', icon: '語', href: '#/words/quiz' },
+  { title: 'Wörter-Speed', text: 'Gegen die Uhr: Wort sehen, Bedeutung antippen – Combo und Rekord wie bei Kana-Speed.', icon: '速', href: '#/words/speed' },
   { title: 'Lesung tippen', text: 'Wort mit Kanji sehen und die Lesung in Romaji tippen.', icon: '読', href: '#/words/reading' },
   { title: 'Lesesätze', text: 'Echte Sätze aus Wörtern lesen, die du schon kannst – Wörter antippen zum Nachschlagen.', icon: '話', href: '#/words/read' },
   { title: 'Zahlen & Zeit', text: 'Zahlen, Uhrzeiten und Daten lesen oder hören – mit allen Lautwechseln (さんびゃく, いっぷん, ついたち).', icon: '数', href: '#/words/numbers' },

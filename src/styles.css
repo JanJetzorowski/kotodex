@@ -1188,3 +1188,7 @@ rt { font-size: 0.5em; font-weight: 400; color: var(--muted); letter-spacing: 0;
 .nm-form .btn { min-width: 96px; }
 .nm-preview { margin: 0; text-align: center; font-size: 22px; color: var(--muted); }
 .nm-solution .jp { font-size: 22px; }
+
+/* Kanji-/Wörter-Speed */
+.sq-prompt { min-height: 170px; position: relative; }
+.sq-prompt .ks-countdown { position: static; }
