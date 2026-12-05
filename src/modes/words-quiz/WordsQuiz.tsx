@@ -1,17 +1,16 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { ErrorBox, Loading } from '../../components/ui';
 import { normalizeScope } from '../../data/chapters';
 import { loadAllWords } from '../../data/words';
-import { db } from '../../db';
 import { navigate } from '../../lib/router';
 import { unlockAudio } from '../../lib/sound';
 import { unlockSpeech } from '../../lib/speech';
 import { useAsync } from '../../lib/useAsync';
-import { useLiveQuery } from '../../lib/useLiveQuery';
+import { useSkillProgress } from '../../lib/useSkillProgress';
 import { loadProgressMap } from '../../services/progress';
 import { getValue, setValue } from '../../services/settings';
 import type { Progress, Word } from '../../types';
-import { CONFIG_STORAGE_KEY, DEFAULT_CONFIG, isAudio, type Direction, type QuizConfig } from './config';
+import { CONFIG_STORAGE_KEY, DEFAULT_CONFIG, directionSkill, isAudio, type Direction, type QuizConfig } from './config';
 import { Play, type QuizStats } from './Play';
 import { Setup } from './Setup';
 import { Summary } from './Summary';
@@ -34,8 +33,7 @@ function WordsQuiz({ words, levels, posTags, preset, onExit }: { words: Word[]; 
   const [config, setConfig] = useState<QuizConfig | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [summary, setSummary] = useState<{ config: QuizConfig; stats: QuizStats } | null>(null);
-  const rows = useLiveQuery(() => db.progress.where('type').equals('word').toArray(), [], [] as Progress[]);
-  const live = useMemo(() => new Map(rows.map((p) => [p.itemId, p])), [rows]);
+  const live = useSkillProgress('word');
 
   useEffect(() => {
     getValue<Partial<QuizConfig>>(CONFIG_STORAGE_KEY, {}).then((c) => {
@@ -49,7 +47,7 @@ function WordsQuiz({ words, levels, posTags, preset, onExit }: { words: Word[]; 
     if (isAudio(c.direction) || c.speakAfter) unlockSpeech();
     setConfig(c);
     void setValue(CONFIG_STORAGE_KEY, c);
-    const progress = await loadProgressMap(words.map((w) => w.id));
+    const progress = await loadProgressMap(words.map((w) => w.id), directionSkill(c.direction));
     setSession({ id: Date.now(), config: c, progress });
     setPhase('play');
   }

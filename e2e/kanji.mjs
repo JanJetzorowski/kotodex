@@ -102,11 +102,17 @@ try {
   await click('Einstellungen'); // one answer given → summary first
   await sleep(300);
   await q(`[...document.querySelectorAll('.segmented button')].find((b) => b.textContent.includes('Lesung')).click()`);
+  await sleep(100);
+  check('k-r: counts for the reading, nothing learned there yet', (await text('.skill-hint'))?.includes('Lesung') && (await text('.ks-setup-info'))?.startsWith('0 gelernt · 0 in Arbeit'), `${await text('.skill-hint')} | ${await text('.ks-setup-info')}`);
   await click('Start');
   await sleep(500);
   check('k-r: reading options', (await q(`document.querySelectorAll('.kq-reading').length`)) === 4, await text('.wq-options'));
   check('k-r: no reading switch, no readings in the prompt', (await switchState()) === null && !(await q(`document.querySelector('.kq-prompt-readings')`)));
   await c.shot(`${shotsDir}/${scheme}-kanji-05-kr.png`);
+  const krTarget = await answer(true);
+  await sleep(200);
+  const krRow = await q(`new Promise((r) => { const o = indexedDB.open('kotodex'); o.onsuccess = () => { const a = o.result.transaction('progress').objectStore('progress').get(${JSON.stringify(krTarget + ':r')}); a.onsuccess = () => { o.result.close(); r(a.result ?? null); }; }; })`);
+  check('k-r: answer stored as reading progress', krRow?.type === 'kanji' && krRow.seen === 1 && krRow.correct === 1, JSON.stringify(krRow));
   await q(`document.querySelector('.ks-top .icon-btn').click()`);
   await sleep(300);
 
@@ -118,10 +124,17 @@ try {
   const collected = await text('.dex-summary-head');
   check('kanjidex counts practised kanji', /^(\d+) \/ 79/.test(collected) && Number(collected.split(' ')[0]) > 8, collected);
   await c.shot(`${shotsDir}/${scheme}-kanji-06-dex.png`);
+  await q(`[...document.querySelectorAll('.dex-controls .segmented button')].find((b) => b.textContent === 'Lesung').click()`);
+  await sleep(200);
+  check('kanjidex: Lesung view = only the k-r answer', (await text('.dex-summary-head'))?.startsWith('1 / 79 gesammelt') && !!(await q(`document.querySelector('.kd-cell.stage-1[aria-label*="Lesung gesehen"]')`)), await text('.dex-summary-head'));
+  await c.shot(`${shotsDir}/${scheme}-kanji-06b-dex-reading.png`);
+  await q(`[...document.querySelectorAll('.dex-controls .segmented button')].find((b) => b.textContent === 'Bedeutung').click()`);
+  await sleep(200);
   await q(`[...document.querySelectorAll('.kd-cell')].find((b) => b.querySelector('.kd-cell-char').textContent === '日').click()`);
   await sleep(300);
   const sheet = await text('.sheet');
   check('detail: readings, meaning, examples', sheet?.includes('ニチ') && sheet.includes('day') && sheet.includes('Beispielwörter') && sheet.includes('Sonne'), sheet?.slice(0, 160));
+  check('detail: stage per skill', (await q(`document.querySelectorAll('.sheet .skill-row').length`)) === 2, await text('.sheet .skill-stages'));
   await c.shot(`${shotsDir}/${scheme}-kanji-07-detail.png`);
   await q(`document.querySelector('.sheet-backdrop').click()`);
   await sleep(200);

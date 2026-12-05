@@ -1,14 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { ErrorBox, Loading } from '../../components/ui';
 import { normalizeScope } from '../../data/chapters';
 import { loadKana } from '../../data/kana';
 import { loadAllWords } from '../../data/words';
-import { db } from '../../db';
 import { navigate } from '../../lib/router';
 import { unlockAudio } from '../../lib/sound';
 import { unlockSpeech } from '../../lib/speech';
 import { useAsync } from '../../lib/useAsync';
-import { useLiveQuery } from '../../lib/useLiveQuery';
+import { useSkillProgress } from '../../lib/useSkillProgress';
 import { loadProgressMap } from '../../services/progress';
 import { getValue, setValue } from '../../services/settings';
 import type { Kana, Progress, Word } from '../../types';
@@ -39,8 +38,7 @@ function WordsReading({ all, words, levels, onExit }: { all: Kana[]; words: Word
   const [summary, setSummary] = useState<{ config: ReadingConfig; stats: ReadingStats } | null>(null);
   const endRef = useRef<(() => void) | null>(null);
   const input = useKanaInput({ active: phase === 'play', onEscape: () => endRef.current?.() });
-  const rows = useLiveQuery(() => db.progress.where('type').equals('word').toArray(), [], [] as Progress[]);
-  const live = useMemo(() => new Map(rows.map((p) => [p.itemId, p])), [rows]);
+  const live = useSkillProgress('word').reading;
 
   useEffect(() => {
     getValue<Partial<ReadingConfig>>(CONFIG_STORAGE_KEY, {}).then((c) => {
@@ -56,7 +54,7 @@ function WordsReading({ all, words, levels, onExit }: { all: Kana[]; words: Word
     input.focus();
     setConfig(c);
     void setValue(CONFIG_STORAGE_KEY, c);
-    const progress = await loadProgressMap(words.map((w) => w.id));
+    const progress = await loadProgressMap(words.map((w) => w.id), 'reading');
     setSession({ id: Date.now(), config: c, progress });
     setPhase('play');
   }

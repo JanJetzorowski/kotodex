@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
-import { db } from '../../db';
-import { useLiveQuery } from '../../lib/useLiveQuery';
-import type { Progress } from '../../types';
+import { useSkillProgress } from '../../lib/useSkillProgress';
+import { pairOf } from '../../components/SkillStages';
 import { ErrorBox, Loading, PageHeader } from '../../components/ui';
 import { loadAllWords, type WordsMeta } from '../../data/words';
 import { useAsync } from '../../lib/useAsync';
@@ -28,8 +27,7 @@ function Dictionary({ meta, words }: { meta: WordsMeta; words: Word[] }) {
   const [selected, setSelected] = useState<Word | null>(null);
 
   const index = useMemo(() => buildIndex(words), [words]);
-  const progressRows = useLiveQuery(() => db.progress.where('type').equals('word').toArray(), [], [] as Progress[]);
-  const progress = useMemo(() => new Map(progressRows.map((p) => [p.itemId, p])), [progressRows]);
+  const progress = useSkillProgress('word');
   const all = useMemo(() => sortByReading(index), [index]);
   const results = useMemo(() => {
     const list = query.trim() ? search(index, query) : all;
@@ -112,7 +110,7 @@ function Dictionary({ meta, words }: { meta: WordsMeta; words: Word[] }) {
         <button class="btn dict-more" onClick={() => setLimit(limit + PAGE)}>Mehr anzeigen ({results.length - limit} weitere)</button>
       )}
 
-      {selected && <WordDetail w={selected} meta={meta} progress={progress.get(selected.id)} onClose={() => setSelected(null)} />}
+      {selected && <WordDetail w={selected} meta={meta} progress={pairOf(progress, selected.id)} onClose={() => setSelected(null)} />}
     </>
   );
 }

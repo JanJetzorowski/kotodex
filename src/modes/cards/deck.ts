@@ -2,7 +2,8 @@
 // Pure functions – the UI only renders what comes out of here.
 import { chaptersFor, normalizeScope, wordsInScope, type Leveled } from '../../data/chapters';
 import { byUrgency } from '../../services/selection';
-import type { Progress } from '../../types';
+import type { Progress, Word } from '../../types';
+import { readable } from '../words-reading/config';
 import { BLOCK_SIZE, chapterOpts, defaultConfig, ROUND_SIZES, type CardKind, type CardOrder, type CardsConfig, type RoundSize } from './config';
 
 export interface CardItem extends Leveled { freq?: number; grade?: number; strokes?: number; }
@@ -29,6 +30,12 @@ export function sourceItems<T extends CardItem>(items: T[], source: 'joyo' | 'al
 }
 
 export function selectCards<T extends CardItem>(items: T[], c: CardsConfig, kind: CardKind): T[] {
+  const cards = selectSource(items, c, kind);
+  // Reviewing the reading of a word only works if the front (kanji) does not show it already.
+  return kind === 'word' && c.mode === 'review' && c.skill === 'reading' ? cards.filter((it) => readable(it as unknown as Word)) : cards;
+}
+
+function selectSource<T extends CardItem>(items: T[], c: CardsConfig, kind: CardKind): T[] {
   switch (c.source) {
     case 'chapter': return wordsInScope(items, c.scope, chapterOpts(kind));
     case 'levels': return items.filter((it) => it.jlpt !== undefined && c.levels.includes(it.jlpt));
@@ -100,6 +107,7 @@ export function normalizeConfig(stored: Partial<CardsConfig>, items: CardItem[],
     roundSize: ROUND_SIZES.includes(c.roundSize) ? c.roundSize : d.roundSize,
     revealAll: !!c.revealAll,
     block: c.block === 'all' || (Number.isInteger(c.block) && c.block >= 1 && c.block <= Math.max(1, blocks)) ? c.block : 1,
+    skill: c.skill === 'reading' ? 'reading' : 'meaning',
     ...(custom ? { custom } : {}),
   };
 }

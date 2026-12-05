@@ -4,13 +4,48 @@ import { db } from '../db';
 import { DAY_MS, dayKey } from '../lib/date';
 import type { ItemType, Progress, Stage } from '../types';
 
+/**
+ * Kanji and words are trained in two skills: the meaning (休 = „ausruhen“) and the reading (やすむ, キュウ).
+ * Meaning keeps the plain item ID – all progress from before the split counts as meaning –, the reading is
+ * stored as "<item ID>:r" with the same type. Modes only deal with item IDs: recordAnswer, loadProgressMap and
+ * skillMap hand out progress keyed by the item ID (reading rows come back with itemId = the item ID).
+ * Kana and grammar items have one skill only (always "meaning").
+ */
+export type Skill = 'meaning' | 'reading';
+export const SKILLS: Skill[] = ['meaning', 'reading'];
+export const SKILL_LABEL: Record<Skill, string> = { meaning: 'Bedeutung', reading: 'Lesung' };
+const READING_SUFFIX = ':r';
+
+/** ID of the stored progress row of an item's skill. */
+export function progressId(itemId: string, skill: Skill = 'meaning'): string {
+  return skill === 'reading' ? itemId + READING_SUFFIX : itemId;
+}
+
+/** Stored row ID → item ID + skill (only meaningful for kanji and word rows). */
+export function splitProgressId(id: string): { itemId: string; skill: Skill } {
+  return id.endsWith(READING_SUFFIX) ? { itemId: id.slice(0, -READING_SUFFIX.length), skill: 'reading' } : { itemId: id, skill: 'meaning' };
+}
+
+/** Rows of one skill keyed by item ID (rows of the other skill are left out). */
+export function skillMap(rows: Progress[], skill: Skill = 'meaning'): Map<string, Progress> {
+  const map = new Map<string, Progress>();
+  for (const r of rows) {
+    const s = splitProgressId(r.itemId);
+    if (s.skill === skill) map.set(s.itemId, s.itemId === r.itemId ? r : { ...r, itemId: s.itemId });
+  }
+  return map;
+}
+
 export interface AnswerEvent {
+  /** Item ID (without skill suffix). */
   itemId: string;
   type: ItemType;
   correct: boolean;
   /** Item ID of the (wrong) answer that was given, if it maps to a known item. */
   given?: string;
   at?: number;
+  /** Kanji/words: which skill the answer shows (default meaning). */
+  skill?: Skill;
 }
 
 /** Requirements to reach a stage: correct answers in a row + distinct days within that streak. */
@@ -92,19 +127,25 @@ export function applyAnswer(prev: Progress | undefined, ev: AnswerEvent, now = e
   return p;
 }
 
-/** Records one answer atomically (read-modify-write in a single transaction). */
+/**
+ * Records one answer atomically (read-modify-write in a single transaction).
+ * Returns the new progress keyed by the item ID (see Skill).
+ */
 export async function recordAnswer(ev: AnswerEvent): Promise<Progress> {
-  return db.transaction('rw', db.progress, async () => {
-    const prev = await db.progress.get(ev.itemId);
-    const next = applyAnswer(prev, ev);
-    await db.progress.put(next);
-    return next;
+  const id = progressId(ev.itemId, ev.skill);
+  const next = await db.transaction('rw', db.progress, async () => {
+    const prev = await db.progress.get(id);
+    const n = applyAnswer(prev, { ...ev, itemId: id });
+    await db.progress.put(n);
+    return n;
   });
+  return id === ev.itemId ? next : { ...next, itemId: ev.itemId };
 }
 
-export async function loadProgressMap(ids: string[]): Promise<Map<string, Progress>> {
-  const rows = await db.progress.bulkGet(ids);
+/** Progress of one skill for these items, keyed by item ID. */
+export async function loadProgressMap(ids: string[], skill: Skill = 'meaning'): Promise<Map<string, Progress>> {
+  const rows = await db.progress.bulkGet(ids.map((id) => progressId(id, skill)));
   const map = new Map<string, Progress>();
-  rows.forEach((r) => r && map.set(r.itemId, r));
+  rows.forEach((r, i) => r && map.set(ids[i], r.itemId === ids[i] ? r : { ...r, itemId: ids[i] }));
   return map;
 }

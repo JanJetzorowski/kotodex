@@ -4,14 +4,17 @@ import { useCanSpeak } from '../../components/Sheet';
 import { PageHeader, Segmented, Toggle } from '../../components/ui';
 import { wordsInScope } from '../../data/chapters';
 import { effectiveStage } from '../../services/progress';
+import { SkillHint } from '../../components/SkillStages';
+import type { SkillMaps } from '../../lib/useSkillProgress';
 import { setSetting, useSettings } from '../../services/settings';
-import type { Kanji, Progress } from '../../types';
-import { canShowReadings, KANJI_CHAPTERS, type KanjiDirection, type KanjiQuizConfig } from './config';
+import type { Kanji } from '../../types';
+import { canShowReadings, directionSkill, KANJI_CHAPTERS, type KanjiDirection, type KanjiQuizConfig } from './config';
 
-interface Props { kanji: Kanji[]; levels: number[]; progress: Map<string, Progress>; initial: KanjiQuizConfig; onStart: (c: KanjiQuizConfig) => void; onBack: () => void; }
+interface Props { kanji: Kanji[]; levels: number[]; progress: SkillMaps; initial: KanjiQuizConfig; onStart: (c: KanjiQuizConfig) => void; onBack: () => void; }
 
-export function Setup({ kanji, levels, progress, initial, onStart, onBack }: Props) {
+export function Setup({ kanji, levels, progress: maps, initial, onStart, onBack }: Props) {
   const [c, setC] = useState(initial);
+  const progress = maps[directionSkill(c.direction)];
   const settings = useSettings();
   const canSpeak = useCanSpeak();
   const now = Date.now();
@@ -43,6 +46,7 @@ export function Setup({ kanji, levels, progress, initial, onStart, onBack }: Pro
           value={c.direction}
           onChange={(direction) => setC({ ...c, direction })}
         />
+        <SkillHint skill={directionSkill(c.direction)} />
         {canShowReadings(c.direction) && (
           <div class="field">
             <div class="field-label">Anzeige</div>
@@ -77,6 +81,7 @@ export function Setup({ kanji, levels, progress, initial, onStart, onBack }: Pro
           <li>Lesungen: On-Lesung in Katakana, Kun-Lesung in Hiragana; in Klammern die Okurigana (み(る) = 見る).</li>
           <li>Bei „Kanji → Bedeutung“ blendet „あ Lesung“ oben rechts die Lesungen auch mitten in der Runde ein oder aus.</li>
           <li>Nach einer falschen Antwort kannst du die Beispielwörter mit 🔊 anhören – so hörst du die Lesungen im echten Wort.</li>
+          <li>Bedeutung und Lesung haben im Kanjidex je eine eigene Stufe: „Kanji → Lesung“ zählt für die Lesung, die beiden anderen Richtungen für die Bedeutung. Auch „in Arbeit“ und „neu“ zählen je Fähigkeit.</li>
         </ul>
       </details>
     </div>

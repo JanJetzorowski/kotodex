@@ -14,7 +14,7 @@ import type { Progress, Word } from '../../types';
 import { CloseButton } from '../kana/KanaBoard';
 import { Headword } from '../../pages/dictionary/Ruby';
 import { posLabels } from '../../pages/dictionary/pos';
-import { isAudio, MAX_LEARNING, riddlePool, showsFurigana, writtenWithKanji, type QuizConfig } from './config';
+import { directionSkill, isAudio, MAX_LEARNING, riddlePool, showsFurigana, writtenWithKanji, type QuizConfig } from './config';
 
 export interface QuizStats {
   correct: number;
@@ -108,7 +108,7 @@ export function Play({ words, posTags, progress, config, onConfigChange, onEnd }
     const correct = w.id === target.id;
     s.answered = { chosen: w, correct };
     const before = effectiveStage(prog.get(target.id), Date.now());
-    recordAnswer({ itemId: target.id, type: 'word', correct, given: correct ? undefined : w.id })
+    recordAnswer({ itemId: target.id, type: 'word', correct, given: correct ? undefined : w.id, skill: directionSkill(config.direction) })
       .then((p) => {
         prog.set(p.itemId, p);
         picker.update(p);

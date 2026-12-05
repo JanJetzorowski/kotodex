@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'preact/hooks';
 import { ScopePicker } from '../../components/ScopePicker';
 import { PageHeader, Segmented, Toggle } from '../../components/ui';
-import { effectiveStage } from '../../services/progress';
+import { effectiveStage, SKILL_LABEL, type Skill } from '../../services/progress';
+import type { SkillMaps } from '../../lib/useSkillProgress';
 import { setSetting, useSettings } from '../../services/settings';
 import type { Progress } from '../../types';
-import { BLOCK_SIZE, chapterOpts, ROUND_SIZES, type CardKind, type CardMode, type CardOrder, type CardsConfig, type CardSource, type RoundSize } from './config';
+import { BLOCK_SIZE, chapterOpts, ROUND_SIZES, shownSkill, type CardKind, type CardMode, type CardOrder, type CardsConfig, type CardSource, type RoundSize } from './config';
 import { blockCount, frequencyBlock, isJoyo, selectCards, sourceItems, type CardItem } from './deck';
 
 /** Official number of Jōyō kanji (2010 list). */
@@ -14,14 +15,16 @@ interface Props {
   kind: CardKind;
   items: CardItem[];
   levels: number[];
-  progress: Map<string, Progress>;
+  progress: SkillMaps;
   initial: CardsConfig;
   onStart: (c: CardsConfig) => void;
   onBack: () => void;
 }
 
-export function Setup({ kind, items, levels, progress, initial, onStart, onBack }: Props) {
+export function Setup({ kind, items, levels, progress: maps, initial, onStart, onBack }: Props) {
   const [c, setC] = useState(initial);
+  const skill = shownSkill(c);
+  const progress = maps[skill];
   const settings = useSettings();
   const set = (patch: Partial<CardsConfig>) => setC({ ...c, ...patch });
   const selected = useMemo(() => selectCards(items, c, kind), [items, c, kind]);
@@ -55,6 +58,23 @@ export function Setup({ kind, items, levels, progress, initial, onStart, onBack 
               : 'Erst überlegen, dann aufdecken und selbst einschätzen: „Gewusst“ oder „Nochmal“. Zählt für den Dex.'}
           </p>
         </div>
+        {c.mode === 'review' && (
+          <div>
+            <Segmented<Skill>
+              label="Abfragen"
+              options={[{ value: 'meaning', label: 'Bedeutung' }, { value: 'reading', label: 'Lesung' }]}
+              value={c.skill}
+              onChange={(s) => set({ skill: s })}
+            />
+            <p class="small muted fc-mode-hint">
+              {c.skill === 'meaning'
+                ? `Weißt du, was ${kind === 'kanji' ? 'das Kanji' : 'das Wort'} bedeutet? Zählt für die Bedeutung im Dex.`
+                : kind === 'kanji'
+                  ? 'Weißt du, wie das Kanji gelesen wird (On/Kun)? Zählt für die Lesung im Dex.'
+                  : 'Weißt du, wie das Wort ausgesprochen wird? Nur Wörter mit Kanji – zählt für die Lesung im Dex.'}
+            </p>
+          </div>
+        )}
       </div>
 
       <div class="card stack">
@@ -122,7 +142,7 @@ export function Setup({ kind, items, levels, progress, initial, onStart, onBack 
 
       <div class="ks-setup-info">
         <span><strong>{selected.length}</strong> Karten</span>
-        <span><strong>{learned}</strong> gelernt · <strong>{learning}</strong> in Arbeit · {selected.length - learned - learning} neu</span>
+        <span><strong>{learned}</strong> gelernt · <strong>{learning}</strong> in Arbeit · {selected.length - learned - learning} neu{c.mode === 'review' ? ` (${SKILL_LABEL[skill]})` : ''}</span>
       </div>
 
       <button class="btn btn-primary btn-big" disabled={selected.length === 0} onClick={() => onStart(c)}>Start</button>
@@ -144,6 +164,10 @@ export function Setup({ kind, items, levels, progress, initial, onStart, onBack 
             ein paar Karten später noch einmal.
           </li>
           <li>Kein Tagesplan: Wiederholen nimmt immer die dringendsten Karten zuerst – viele Fehler, niedrige Stufe, lange nicht gesehen.</li>
+          <li>
+            Bedeutung und Lesung haben im Dex je eine eigene Stufe. Beim Wiederholen wählst du vorher, was du abfragst – die Runde nimmt
+            die dringendsten Karten genau dieser Fähigkeit.
+          </li>
           {kind === 'kanji' && <li>Häufigkeit = Rang in japanischen Zeitungen (KANJIDIC2). Kapitel = dieselben 20er-Kapitel wie im Kanji-Quiz.</li>}
           <li>🔊 an Lesungen und Beispielwörtern, wenn eine japanische Stimme installiert ist (siehe Info-Seite).</li>
           <li>Am PC: Leertaste = aufdecken / weiter, ← → = blättern, 1 / 2 = Nochmal / Gewusst.</li>

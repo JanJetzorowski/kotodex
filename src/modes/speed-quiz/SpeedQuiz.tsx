@@ -1,16 +1,15 @@
 // Speed mode for kanji and words: against the clock, pick the meaning (4 options). Countdown hides the first item,
 // combo multiplier and records per setting like Kana-Speed. Answers count for the Dex like in the quizzes.
-import { useEffect, useMemo, useReducer, useRef, useState } from 'preact/hooks';
+import { useEffect, useReducer, useRef, useState } from 'preact/hooks';
 import { ErrorBox, Loading, PageHeader, Segmented, Toggle } from '../../components/ui';
 import { kanjiConflict, kanjiMeaningDe, kanjiMeaningEn } from '../../data/kanjiMeaning';
 import { loadAllKanji } from '../../data/kanji';
 import { primaryDe, primaryEn, wordsConflict, wordSimilarity } from '../../data/wordMeaning';
 import { loadAllWords } from '../../data/words';
-import { db } from '../../db';
 import { navigate } from '../../lib/router';
 import { sfx, unlockAudio } from '../../lib/sound';
 import { useAsync } from '../../lib/useAsync';
-import { useLiveQuery } from '../../lib/useLiveQuery';
+import { useSkillProgress } from '../../lib/useSkillProgress';
 import { Headword } from '../../pages/dictionary/Ruby';
 import { pickDistractors, shuffle } from '../../services/distractors';
 import { submitHighscore, useHighscore } from '../../services/highscores';
@@ -49,8 +48,7 @@ function Speed({ kind, items, levels }: { kind: SpeedKind; items: Item[]; levels
   const [run, setRun] = useState<{ id: number; config: SpeedConfig } | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const storageKey = `speedQuiz.${kind}.lastConfig`;
-  const rows = useLiveQuery(() => db.progress.where('type').equals(kind).toArray(), [kind], [] as Progress[]);
-  const progress = useMemo(() => new Map(rows.map((p) => [p.itemId, p])), [rows]);
+  const progress = useSkillProgress(kind).meaning; // item → 4 meanings trains the meaning
   useEffect(() => { getValue<Partial<SpeedConfig>>(storageKey, {}).then((c) => setConfig({ ...DEFAULT_CONFIG, ...c })); }, []);
 
   function start(c: SpeedConfig) {

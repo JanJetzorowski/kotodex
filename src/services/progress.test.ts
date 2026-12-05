@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { DAY_MS } from '../lib/date';
-import { applyAnswer, effectiveStage } from './progress';
+import { applyAnswer, effectiveStage, progressId, skillMap, splitProgressId } from './progress';
 import { createPicker } from './selection';
 import type { Progress } from '../types';
 
@@ -59,5 +59,24 @@ describe('picker', () => {
     const counts = { a: 0, b: 0 } as Record<string, number>;
     for (let i = 0; i < 2000; i++) counts[pick.next().id]++;
     expect(counts.a).toBeGreaterThan(counts.b * 2);
+  });
+});
+
+describe('skills', () => {
+  it('meaning keeps the item ID, reading gets its own row', () => {
+    expect(progressId('kanji-休')).toBe('kanji-休');
+    expect(progressId('kanji-休', 'reading')).toBe('kanji-休:r');
+    expect(splitProgressId('kanji-休:r')).toEqual({ itemId: 'kanji-休', skill: 'reading' });
+    expect(splitProgressId('jm-1234')).toEqual({ itemId: 'jm-1234', skill: 'meaning' });
+  });
+  it('skillMap splits rows and keys both skills by item ID', () => {
+    const m = applyAnswer(undefined, { itemId: 'kanji-休', type: 'kanji', correct: true, at: T0 });
+    const r = applyAnswer(undefined, { itemId: 'kanji-休:r', type: 'kanji', correct: false, at: T0 });
+    const meaning = skillMap([m, r], 'meaning');
+    const reading = skillMap([m, r], 'reading');
+    expect([...meaning.keys()]).toEqual(['kanji-休']);
+    expect(meaning.get('kanji-休')!.correct).toBe(1);
+    expect([...reading.keys()]).toEqual(['kanji-休']);
+    expect(reading.get('kanji-休')).toMatchObject({ itemId: 'kanji-休', wrong: 1 });
   });
 });

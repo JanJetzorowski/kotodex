@@ -103,6 +103,11 @@ interface Progress { itemId: string; type: ItemType; seen: number; correct: numb
                      confusions: Record<string, number>; /* falsche Antwort → Anzahl */ }
 ```
 
+- **Zwei Fähigkeiten bei Kanji und Wörtern** (seit 2026-12-05): Bedeutung = bisherige ID (`kanji-休`, `jm-…`; aller Alt-Fortschritt
+  zählt als Bedeutung), Lesung = `<ID>:r` mit gleichem `type`. `progressId`/`skillMap`/`loadProgressMap(ids, skill)`/
+  `recordAnswer({ …, skill })` in `services/progress.ts` geben Fortschritt immer nach Item-ID geschlüsselt zurück (Lesungs-Zeilen mit
+  `itemId` = Item-ID); Live-Daten über `useSkillProgress(type)` (`lib/`). Kana/Grammatik haben nur eine Fähigkeit.
+
 - Kana-Tabelle (Gojūon, Dakuten, Handakuten, Yōon, später erweiterte Katakana wie ファ,
   ティ) darf von Hand als Datei angelegt werden. Romaji nach Hepburn, Varianten
   akzeptieren: shi/si, chi/ti, tsu/tu, fu/hu, ji/zi, ja/jya/zya, wo/o (を), n/nn (ん).
@@ -223,19 +228,17 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 **Roadmap – Reihenfolge (mit Jan, 2026-12-04; Details in „Nächste Schritte“ unten)**
 Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 2 „Meine Eselsbrücke“ ✅ · 3 Gist-Sync ✅ · 4 Hör-Rätsel ✅
 (Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) ✅ · 6 Lesesätze aus bekannten Wörtern ✅ · 7 ✅ Zahlen/Uhrzeit/
-Datum · 8 Speed-Modus Kanji/Wörter ✅ · **NEU als Nächstes (Jans Idee, 2026-12-05): getrennter Fortschritt Bedeutung ↔ Lesung**
+Datum · 8 Speed-Modus Kanji/Wörter ✅ · getrennter Fortschritt Bedeutung ↔ Lesung ✅
 (siehe unten) · 9 Bild → Wort · 10 mehr Konjugationsformen (ている, Potential, Willensform) · 11 Statistik-Seite
 · 12 Nachzeichnen (optional). Nebenbei (Daten): 7 Kanji ohne Level und fehlende Waller-Wörter gegen tanos prüfen, Satz-Übersetzungen
 N3–N1, Partikel-Meldungen aus Jans Backup prüfen.
-**Nächster Schritt – Fortschritt nach Fähigkeit trennen (Jans Idee, 2026-12-05, in neuer Instanz umsetzen):** Jan möchte sehen,
-ob er bei einem Kanji die *Bedeutung* zuverlässig erkennt (休 = „ausruhen“) und getrennt davon, ob er die *Aussprache/Lesung* kann.
-Heute gibt es pro Kanji/Wort nur EIN Progress-Item (`kanji-休`, `jm-…`), in das alle Modi schreiben (Kanji-Quiz k-m/m-k/k-r, Lernkarten,
-Speed; bei Wörtern Vokabel-Quiz, Lesung tippen, Hör-Rätsel, Lesesätze). Vorschlag zum Besprechen: zwei Fähigkeiten je Eintrag –
-Bedeutung (bestehende ID, bestehender Fortschritt bleibt dort) und Lesung (neue ID, z. B. `kanji-休:r` / `jm-…:r`, type wie bisher);
-Zuordnung der Modi: Bedeutung ← k-m, m-k, Kanji-/Wörter-Speed, Vokabel-Quiz JP↔DE, Lernkarten-Bedeutung; Lesung ← k-r, Lesung tippen,
-Hören → Wort, Hör-Rätsel. Dex/Übersichten zeigen beide Stufen (z. B. zwei Balken oder „B/L“), gewichtete Auswahl je Fähigkeit, Lesesätze
-nutzen „Lesung gelernt“ für Furigana/„bekannt“. Vorher mit Jan klären: Dex-Darstellung, ob Lernkarten-Wiederholen beide bewertet,
-Umgang mit Alt-Fortschritt (zählt nur als Bedeutung). Backup/Merge brauchen keine Änderung (neue IDs).
+Bedeutung ↔ Lesung ✅ (2026-12-05, Jans Entscheidungen: Dex mit Umschalter, Lernkarten-Fähigkeit vorher wählen, Alt-Fortschritt nur
+Bedeutung): Zuordnung Bedeutung ← Kanji-Quiz k-m/m-k, Kanji-/Wörter-Speed, Vokabel-Quiz JP↔DE; Lesung ← Kanji-Quiz k-r, Lesung tippen,
+Hören → Wort, Hör-Rätsel (`directionSkill` in den Mode-Configs); Lernkarten „Wiederholen“ mit `CardsConfig.skill` (Lesung bei Wörtern
+nur mit Kanji-Schreibung). Dosierung („in Arbeit“), Gewichtung und Kapitel-Zähler je Fähigkeit; Setups zeigen „Zählt im Dex für …“
+(`SkillHint`). Kanjidex/Wörterdex: Anzeige Bedeutung · Lesung · Fehler (Heatmap über beide, `pages/dexView.ts`), Details zeigen beide
+Stufen (`SkillStages`), Kanji-/Wörter-Tab je ein Balken pro Fähigkeit (`LevelOverview`). Lesesätze: „bekannt“ = Bedeutung ≥ gelernt,
+Furigana „wo nötig“ = Lesung des Worts < sicher (außerhalb verknüpfter Wörter: Lesung der Kanji).
 Kanji-/Wörter-Speed ✅ (2026-12-05): `src/modes/speed-quiz/SpeedQuiz.tsx` (Routen `#/kanji/speed`, `#/words/speed`, Karten im Kanji- und
 Wörter-Tab): Level + 15/30/60/120 s, Countdown verdeckt das erste Item, 4 Bedeutungen, Combo-Multiplikator (`multiplier` aus Kana-Speed),
 Rekord je Art/Level/Zeit (`speed-quiz:<kind>:n<L>:<s>`), Antworten zählen für den Dex.
@@ -402,5 +405,6 @@ Nach einem Schritt direkt mit dem nächsten weitermachen; eine frische Claude-In
 - JSX schluckt Zeilenumbrüche zwischen `{…}` und Text → `{' '}`.
 - Regex in Shell-Heredocs/`node -e`/Template-Strings verliert gern Backslashes – lieber Dateien mit dem Write-Tool schreiben.
 - `node -e "…${x}…"` in Bash: die Shell ersetzt `${…}` – Code mit Template-Strings in Dateien schreiben.
+- Python unter Windows schreibt im Textmodus CRLF → beim Schreiben `open(p, 'w', encoding='utf-8', newline='')` nehmen.
 - Write/Edit-Tool machen aus Backslash-u-Escapes (Unicode) echte Zeichen (in Regex-Klassen harmlos, aber unlesbar) – vorhandene Helfer wie
   `plain()` nutzen oder die Zeichen direkt schreiben (`[ァ-ヶ]`).

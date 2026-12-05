@@ -7,16 +7,18 @@ import { useAsync } from '../../lib/useAsync';
 import { speak } from '../../lib/speech';
 import { kanjiGerman } from '../../data/kanjiMeaning';
 import { primaryDe, primaryEn } from '../../data/wordMeaning';
+import { SkillStages, type SkillPair } from '../../components/SkillStages';
 import { effectiveStage, isGolden } from '../../services/progress';
-import type { Kanji, Progress, Word } from '../../types';
+import type { Kanji, Word } from '../../types';
 import { Headword } from '../dictionary/Ruby';
-import { percent, relativeDay, STAGE_NAMES } from '../kanadex/labels';
 
 interface Props {
   k: Kanji;
   kanjiByChar: Map<string, Kanji>;
   wordsById: Map<string, Word>;
-  progress?: Progress;
+  /** Progress in both skills; the big kanji is coloured by the skill the Dex shows. */
+  progress: SkillPair;
+  skill?: 'meaning' | 'reading';
   /** Position in the list the sheet was opened from – enables previous/next. */
   nav?: { index: number; total: number; prev?: Kanji; next?: Kanji };
   onSelect: (k: Kanji) => void;
@@ -24,8 +26,9 @@ interface Props {
 }
 
 /** Kanji info sheet: readings, meanings, parts, example words from the JLPT word lists, own progress. */
-export function KanjiDetail({ k, kanjiByChar, wordsById, progress: p, nav, onSelect, onClose }: Props) {
+export function KanjiDetail({ k, kanjiByChar, wordsById, progress, skill = 'meaning', nav, onSelect, onClose }: Props) {
   const now = Date.now();
+  const p = progress[skill];
   const stage = effectiveStage(p, now);
   const de = kanjiGerman(k, wordsById);
   const examples = k.examples.map((id, i) => ({ w: wordsById.get(id), i })).filter((x): x is { w: Word; i: number } => !!x.w);
@@ -68,12 +71,7 @@ export function KanjiDetail({ k, kanjiByChar, wordsById, progress: p, nav, onSel
         <SheetClose onClose={onClose} />
       </div>
 
-      {p?.seen ? (
-        <div class="word-progress">
-          <span class={`dex-swatch stage-${stage}`} aria-hidden="true" />
-          <span class="small">Stufe <strong>{STAGE_NAMES[stage]}</strong> · {p.seen}× geübt · Fehlerquote {percent(p.wrong, p.seen)} · zuletzt {relativeDay(p.lastSeen, now)}</span>
-        </div>
-      ) : null}
+      <SkillStages progress={progress} />
 
       {nav && (
         <div class="kd-nav">

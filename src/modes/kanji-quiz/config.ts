@@ -1,6 +1,9 @@
 import { KANJI_CHAPTER_SIZE, type Scope } from '../../data/chapters';
+import type { Skill } from '../../services/progress';
 
 export type KanjiDirection = 'k-m' | 'm-k' | 'k-r';
+/** Kanji → Lesung trains the reading, both meaning directions the meaning. */
+export const directionSkill = (d: KanjiDirection): Skill => (d === 'k-r' ? 'reading' : 'meaning');
 export interface KanjiQuizConfig {
   direction: KanjiDirection;
   scope: Scope;

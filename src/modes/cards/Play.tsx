@@ -96,7 +96,7 @@ export function Play({ kind, deck, config, ctx, index, progress, onEnd }: Props)
     if (!q || !card || s.ended || s.revealed.size === 0) return;
     const before = effectiveStage(s.prog.get(card.id), Date.now());
     s.pending.push(
-      recordAnswer({ itemId: card.id, type: kind, correct: known })
+      recordAnswer({ itemId: card.id, type: kind, correct: known, skill: config.skill })
         .then((p) => {
           s.prog.set(p.itemId, p);
           if (before < 2 && effectiveStage(p, Date.now()) >= 2) s.newlyLearned.add(p.itemId);

@@ -125,6 +125,23 @@ try {
   await click('Einstellungen');
   await sleep(300);
   check('setup remembers review mode', (await q(`document.querySelector('.segmented button.active')?.textContent`)) === 'Wiederholen');
+  // Review the reading: separate Dex skill, the meaning answers above stay untouched
+  await click('Lesung');
+  await sleep(200);
+  check('review Lesung: counts for the reading, nothing learned yet', (await text('.ks-setup-info'))?.includes('0 gelernt · 0 in Arbeit · 20 neu (Lesung)'), await text('.ks-setup-info'));
+  await click('Start');
+  await sleep(500);
+  await click('Aufdecken');
+  await sleep(150);
+  const readCard = await cardId();
+  await click('Gewusst');
+  await sleep(300);
+  const rowsReading = await dbKanji();
+  check('review Lesung: stored as reading progress only', rowsReading.length === 6 && rowsReading.some((r) => r.id === `${readCard}:r` && r.correct === 1) && rowsReading.filter((r) => !r.id.endsWith(':r')).length === 5, JSON.stringify(rowsReading));
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(400);
+  await click('Einstellungen');
+  await sleep(300);
   await click('Level');
   await sleep(200);
   const n5 = await text('.ks-setup-info');
@@ -148,6 +165,13 @@ try {
   await sleep(1200);
   check('words setup: no Häufigkeit / Jōyō', !(await q(`document.querySelector('.ks-setup').innerText.includes('Häufigkeit') || document.querySelector('.ks-setup').innerText.includes('Jōyō')`)));
   check('words setup: chapter 1 = 30 cards', (await text('.ks-setup-info'))?.startsWith('30 Karten'), await text('.ks-setup-info'));
+  await click('Wiederholen');
+  await click('Lesung');
+  await sleep(200);
+  const readable = Number((await text('.ks-setup-info'))?.split(' ')[0]);
+  check('words review Lesung: only words written with kanji', readable > 5 && readable < 30, await text('.ks-setup-info'));
+  await click('Durchblättern');
+  await sleep(200);
   await click('Start');
   await sleep(500);
   // find a word with kanji (front shows kanji, reading reveals furigana)

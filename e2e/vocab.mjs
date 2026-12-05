@@ -54,6 +54,8 @@ try {
   const switchState = () => q(`document.querySelector('.reading-toggle')?.getAttribute('aria-pressed') ?? null`);
   const toggleState = (label) => q(`[...document.querySelectorAll('.toggle')].find((b) => b.textContent.includes(${JSON.stringify(label)}))?.getAttribute('aria-checked') ?? null`);
   const showsKanji = (w) => !!w.kanji && !w.usuallyKana;
+  /** Stored word progress: row ID → seen (reading rows end in ":r"). */
+  const wordRows = () => q(`new Promise((r) => { const o = indexedDB.open('kotodex'); o.onsuccess = () => { const a = o.result.transaction('progress').objectStore('progress').getAll(); a.onsuccess = () => { o.result.close(); r(Object.fromEntries(a.result.filter((p) => p.type === 'word').map((p) => [p.itemId, p.seen]))); }; }; })`);
 
   // Words tab
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/words' });
@@ -143,6 +145,7 @@ try {
   await q(`[...document.querySelectorAll('.segmented button')].find((b) => b.textContent.includes('🔊')).click()`);
   await sleep(100);
   check('audio: no furigana / vorlesen option in setup', (await toggleState('Furigana zeigen')) === null && (await toggleState('Wort vorlesen')) === null);
+  check('audio: counts for the reading', (await text('.skill-hint'))?.includes('Lesung'), await text('.skill-hint'));
   await click('Start');
   await sleep(600);
   const at = byId.get(await target());
@@ -154,6 +157,7 @@ try {
   await q(`[...document.querySelectorAll('.segmented button')].find((b) => b.textContent.trim().startsWith('De')).click()`);
   await sleep(100);
   check('de-jp setup: furigana on again, vorlesen off', (await toggleState('Furigana zeigen')) === 'true' && (await toggleState('Wort vorlesen')) === 'false');
+  check('de-jp: counts for the meaning', (await text('.skill-hint'))?.includes('Bedeutung'), await text('.skill-hint'));
   await q(`[...document.querySelectorAll('.toggle')].find((b) => b.textContent.includes('Wort vorlesen')).click()`);
   const spokenBefore = await q(`window.__spoken.length`);
   await click('Start');
@@ -167,8 +171,10 @@ try {
   await sleep(300);
 
   // Lesung tippen
+  const rowsBeforeReading = await wordRows();
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/words/reading' });
   await sleep(1200);
+  check('reading: counts for the reading', (await text('.skill-hint'))?.includes('Lesung'), await text('.skill-hint'));
   const spokenBeforeReading = await q(`window.__spoken.length`);
   check('reading: setup counts kanji words', /\d+ Wörter mit Kanji/.test(await text('.ks-setup-info')), await text('.ks-setup-info'));
   await click('Start');
@@ -196,6 +202,9 @@ try {
   await q(`document.querySelector('.ks-top .icon-btn').click()`);
   await sleep(400);
   check('reading summary', (await text('.ks-result'))?.includes('4 / 5'), (await text('.ks-result'))?.slice(0, 100));
+  const rowsAfterReading = await wordRows();
+  const meaningRows = (rows) => JSON.stringify(Object.entries(rows).filter(([id]) => !id.endsWith(':r')).sort());
+  check('reading: answers go to the reading skill only', rowsAfterReading[`${r1.id}:r`] >= 1 && rowsAfterReading[`${r2.id}:r`] >= 1 && meaningRows(rowsAfterReading) === meaningRows(rowsBeforeReading), `${r1.id}:r=${rowsAfterReading[`${r1.id}:r`]}`);
 
   // Hör-Rätsel: hear a word, pick its kanji spelling (Kanji tab card → words quiz with preset)
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/kanji' });
@@ -336,9 +345,16 @@ try {
   await c.shot(`${shotsDir}/${scheme}-vocab-07-wordsdex.png`);
   await q(`[...document.querySelectorAll('.wd-tile')].find((b) => !b.className.includes('stage-0')).click()`);
   await sleep(300);
-  check('tile → detail with stage', (await text('.word-progress'))?.includes('Stufe'), await text('.word-progress'));
+  const detailStages = await text('.word-progress');
+  check('tile → detail with both skills', /Bedeutung (gesehen|gelernt|sicher)/.test(detailStages) && detailStages.includes('Lesung'), detailStages);
   await c.shot(`${shotsDir}/${scheme}-vocab-08-detail.png`);
   await q(`document.querySelector('.sheet-backdrop').click()`);
+  await q(`[...document.querySelectorAll('.dex-controls .segmented button')].find((b) => b.textContent === 'Lesung').click()`);
+  await sleep(200);
+  const readingSummary = await text('.dex-summary-head');
+  check('wordsdex: Lesung view counts the reading skill', /^(\d+) \/ 684 gesammelt/.test(readingSummary) && Number(readingSummary.split(' ')[0]) >= 5 && readingSummary !== summary, `${readingSummary} vs ${summary}`);
+  await c.shot(`${shotsDir}/${scheme}-vocab-08b-wordsdex-reading.png`);
+  await q(`[...document.querySelectorAll('.dex-controls .segmented button')].find((b) => b.textContent === 'Bedeutung').click()`);
   await q(`[...document.querySelectorAll('.wd-chapter-head')][1].click()`);
   await sleep(150);
   check('open second chapter', (await q(`document.querySelectorAll('.wd-grid').length`)) === 2);

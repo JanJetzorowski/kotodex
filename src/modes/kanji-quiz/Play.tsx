@@ -14,7 +14,7 @@ import { effectiveStage, recordAnswer } from '../../services/progress';
 import type { Kanji, Progress, Word } from '../../types';
 import { CloseButton } from '../kana/KanaBoard';
 import { Headword } from '../../pages/dictionary/Ruby';
-import { canShowReadings, KANJI_CHAPTERS, type KanjiQuizConfig } from './config';
+import { canShowReadings, directionSkill, KANJI_CHAPTERS, type KanjiQuizConfig } from './config';
 
 export interface KanjiQuizStats {
   correct: number;
@@ -111,7 +111,7 @@ export function Play({ kanji, wordsById, progress, config, onConfigChange, onEnd
     const correct = k.id === target.id;
     s.answered = { chosen: k, correct };
     const before = effectiveStage(prog.get(target.id), Date.now());
-    recordAnswer({ itemId: target.id, type: 'kanji', correct, given: correct ? undefined : k.id })
+    recordAnswer({ itemId: target.id, type: 'kanji', correct, given: correct ? undefined : k.id, skill: directionSkill(config.direction) })
       .then((p) => {
         prog.set(p.itemId, p);
         picker.update(p);

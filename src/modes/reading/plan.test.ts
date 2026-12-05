@@ -22,11 +22,16 @@ describe('readable', () => {
 });
 
 describe('needsFurigana', () => {
-  it('only over kanji that are not "sicher" yet', () => {
-    const kanji = new Map([['kanji-本', learned('kanji-本', 3, 'kanji')], ['kanji-読', learned('kanji-読', 1, 'kanji')]]);
-    expect(needsFurigana('本', 'unsure', kanji)).toBe(false);
-    expect(needsFurigana('読', 'unsure', kanji)).toBe(true);
-    expect(needsFurigana('本', 'always', kanji)).toBe(true);
-    expect(needsFurigana('読', 'never', kanji)).toBe(false);
+  const kanji = new Map([['kanji-大', learned('kanji-大', 3, 'kanji')], ['kanji-人', learned('kanji-人', 3, 'kanji')], ['kanji-読', learned('kanji-読', 1, 'kanji')]]);
+  it('outside known words: only over kanji whose reading is not "sicher" yet', () => {
+    expect(needsFurigana('大', 'unsure', { kanji })).toBe(false);
+    expect(needsFurigana('読', 'unsure', { kanji })).toBe(true);
+    expect(needsFurigana('大', 'always', { kanji })).toBe(true);
+    expect(needsFurigana('読', 'never', { kanji })).toBe(false);
+  });
+  it('inside a word the reading of the word decides', () => {
+    expect(needsFurigana('大人', 'unsure', { inWord: true, word: undefined, kanji })).toBe(true);
+    expect(needsFurigana('大人', 'unsure', { inWord: true, word: learned('w-otona', 2), kanji })).toBe(true);
+    expect(needsFurigana('読', 'unsure', { inWord: true, word: learned('w-yomu', 3), kanji })).toBe(false);
   });
 });

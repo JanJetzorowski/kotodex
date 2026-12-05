@@ -1,11 +1,9 @@
 import { useMemo } from 'preact/hooks';
 import { ErrorBox, Loading, PageHeader } from '../components/ui';
 import { loadAllKanji } from '../data/kanji';
-import { db } from '../db';
 import { useAsync } from '../lib/useAsync';
-import { useLiveQuery } from '../lib/useLiveQuery';
-import { effectiveStage } from '../services/progress';
-import type { Progress } from '../types';
+import { useSkillProgress } from '../lib/useSkillProgress';
+import { LevelOverview, levelRows } from '../components/LevelOverview';
 
 const MODES = [
   { title: 'Lernkarten', text: 'Kanji kennenlernen und wiederholen: vorne das Kanji, Bedeutung, Lesung und Beispielwörter einzeln aufdecken.', icon: '覚', href: '#/kanji/cards' },
@@ -19,16 +17,11 @@ const MODES = [
 
 export function KanjiTab() {
   const data = useAsync(loadAllKanji, []);
-  const rows = useLiveQuery(() => db.progress.where('type').equals('kanji').toArray(), [], [] as Progress[]);
-  const progress = useMemo(() => new Map(rows.map((p) => [p.itemId, p])), [rows]);
-  const perLevel = useMemo(() => {
-    if (data.status !== 'ok') return [];
-    const now = Date.now();
-    return data.value.meta.levels.map((level) => {
-      const list = data.value.kanji.filter((k) => k.jlpt === level);
-      return { level, total: list.length, learned: list.filter((k) => effectiveStage(progress.get(k.id), now) >= 2).length };
-    });
-  }, [data, progress]);
+  const maps = useSkillProgress('kanji');
+  const perLevel = useMemo(
+    () => (data.status === 'ok' ? levelRows(data.value.kanji, data.value.meta.levels, maps) : []),
+    [data, maps],
+  );
 
   return (
     <>
@@ -36,16 +29,7 @@ export function KanjiTab() {
       {data.status === 'loading' && <Loading />}
       {data.status === 'error' && <ErrorBox error={data.error} />}
       {perLevel.length > 0 && (
-        <div class="card level-overview">
-          {perLevel.map((l) => (
-            <div key={l.level} class="level-row">
-              <span class="pill">N{l.level}</span>
-              <span class="level-bar" aria-hidden="true"><i style={{ transform: `scaleX(${l.total ? l.learned / l.total : 0})` }} /></span>
-              <span class="small muted">{l.learned} / {l.total}</span>
-            </div>
-          ))}
-          <a class="small" href="#/dex/kanji">Zum Kanjidex →</a>
-        </div>
+        <LevelOverview rows={perLevel} href="#/dex/kanji" linkLabel="Zum Kanjidex →" />
       )}
       <div class="mode-list">
         {MODES.map((m) => (

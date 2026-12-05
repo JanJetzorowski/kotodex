@@ -3,16 +3,15 @@ import { ErrorBox, Loading } from '../../components/ui';
 import { normalizeScope } from '../../data/chapters';
 import { loadAllKanji } from '../../data/kanji';
 import { loadAllWords } from '../../data/words';
-import { db } from '../../db';
 import { navigate } from '../../lib/router';
 import { unlockAudio } from '../../lib/sound';
 import { unlockSpeech } from '../../lib/speech';
 import { useAsync } from '../../lib/useAsync';
-import { useLiveQuery } from '../../lib/useLiveQuery';
+import { useSkillProgress } from '../../lib/useSkillProgress';
 import { loadProgressMap } from '../../services/progress';
 import { getValue, setValue } from '../../services/settings';
 import type { Kanji, Progress, Word } from '../../types';
-import { CONFIG_STORAGE_KEY, DEFAULT_CONFIG, KANJI_CHAPTERS, type KanjiQuizConfig } from './config';
+import { CONFIG_STORAGE_KEY, DEFAULT_CONFIG, directionSkill, KANJI_CHAPTERS, type KanjiQuizConfig } from './config';
 import { Play, type KanjiQuizStats } from './Play';
 import { Setup } from './Setup';
 import { Summary } from './Summary';
@@ -36,8 +35,7 @@ function KanjiQuiz({ kanji, levels, words, onExit }: { kanji: Kanji[]; levels: n
   const [config, setConfig] = useState<KanjiQuizConfig | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [summary, setSummary] = useState<{ config: KanjiQuizConfig; stats: KanjiQuizStats } | null>(null);
-  const rows = useLiveQuery(() => db.progress.where('type').equals('kanji').toArray(), [], [] as Progress[]);
-  const live = useMemo(() => new Map(rows.map((p) => [p.itemId, p])), [rows]);
+  const live = useSkillProgress('kanji');
   const wordsById = useMemo(() => new Map(words.map((w) => [w.id, w])), [words]);
 
   useEffect(() => {
@@ -52,7 +50,7 @@ function KanjiQuiz({ kanji, levels, words, onExit }: { kanji: Kanji[]; levels: n
     unlockSpeech();
     setConfig(c);
     void setValue(CONFIG_STORAGE_KEY, c);
-    const progress = await loadProgressMap(kanji.map((k) => k.id));
+    const progress = await loadProgressMap(kanji.map((k) => k.id), directionSkill(c.direction));
     setSession({ id: Date.now(), config: c, progress });
     setPhase('play');
   }

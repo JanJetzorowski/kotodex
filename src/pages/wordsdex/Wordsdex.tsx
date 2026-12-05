@@ -1,18 +1,19 @@
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { ErrorBox, Loading, Segmented } from '../../components/ui';
 import { chaptersFor } from '../../data/chapters';
 import { loadAllWords, type WordsMeta } from '../../data/words';
-import { db } from '../../db';
 import { useAsync } from '../../lib/useAsync';
-import { useLiveQuery } from '../../lib/useLiveQuery';
-import { effectiveStage, isGolden } from '../../services/progress';
+import { useSkillProgress, type SkillMaps } from '../../lib/useSkillProgress';
+import { effectiveStage, isGolden, SKILL_LABEL } from '../../services/progress';
 import { getValue, setValue } from '../../services/settings';
 import type { Progress, Stage, Word } from '../../types';
+import { pairOf } from '../../components/SkillStages';
+import { bothSkills, DEX_VIEW_OPTIONS, viewSkill, type DexView } from '../dexView';
 import { WordDetail } from '../dictionary/WordDetail';
 import { HEAT_LABELS, percent, STAGE_NAMES } from '../kanadex/labels';
 import { heatBucket } from '../kanadex/layout';
 
-type View = 'dex' | 'heat';
+type View = DexView;
 interface Prefs { level: number; view: View; }
 const PREFS_KEY = 'wordsdex.prefs';
 
@@ -27,8 +28,9 @@ function Wordsdex({ meta, words }: { meta: WordsMeta; words: Word[] }) {
   const [prefs, setPrefs] = useState<Prefs>({ level: meta.levels[0], view: 'dex' });
   const [open, setOpen] = useState<Set<number>>(new Set([1]));
   const [selected, setSelected] = useState<Word | null>(null);
-  const rows = useLiveQuery(() => db.progress.where('type').equals('word').toArray(), [], [] as Progress[]);
-  const progress = useMemo(() => new Map(rows.map((p) => [p.itemId, p])), [rows]);
+  const maps = useSkillProgress('word');
+  const skill = viewSkill(prefs.view);
+  const progress = maps[skill];
   const now = Date.now();
 
   useEffect(() => {
@@ -54,8 +56,9 @@ function Wordsdex({ meta, words }: { meta: WordsMeta; words: Word[] }) {
     const p = progress.get(w.id);
     counts[effectiveStage(p, now)]++;
     if (isGolden(p, now)) golden++;
-    seen += p?.seen ?? 0;
-    wrong += p?.wrong ?? 0;
+    const both = bothSkills(maps, w.id);
+    seen += both.seen;
+    wrong += both.wrong;
   }
   const order: Stage[] = [4, 3, 2, 1];
   const toggle = (i: number) => setOpen((cur) => {
@@ -71,14 +74,15 @@ function Wordsdex({ meta, words }: { meta: WordsMeta; words: Word[] }) {
           <Segmented<number> options={meta.levels.map((l) => ({ value: l, label: `N${l}` }))} value={prefs.level} onChange={(level) => update({ level })} />
         )}
         <Segmented<View>
-          options={[{ value: 'dex', label: 'Dex-Stufen' }, { value: 'heat', label: 'Fehler-Heatmap' }]}
+          label="Anzeige"
+          options={DEX_VIEW_OPTIONS}
           value={prefs.view}
           onChange={(view) => update({ view })}
         />
       </div>
 
       <div class="card dex-summary">
-        {prefs.view === 'dex' ? (
+        {prefs.view !== 'heat' ? (
           <>
             <div class="dex-summary-head">
               <span><strong>{all.length - counts[0]}</strong> / {all.length} gesammelt</span>
@@ -123,40 +127,43 @@ function Wordsdex({ meta, words }: { meta: WordsMeta; words: Word[] }) {
             </button>
             {isOpen && (
               <div class="wd-grid">
-                {c.words.map((w) => <WordTile key={w.id} w={w} p={progress.get(w.id)} view={prefs.view} now={now} onSelect={setSelected} />)}
+                {c.words.map((w) => <WordTile key={w.id} w={w} maps={maps} view={prefs.view} now={now} onSelect={setSelected} />)}
               </div>
             )}
           </section>
         );
       })}
 
-      {selected && <WordDetail w={selected} meta={meta} progress={progress.get(selected.id)} onClose={() => setSelected(null)} />}
+      {selected && <WordDetail w={selected} meta={meta} progress={pairOf(maps, selected.id)} onClose={() => setSelected(null)} />}
     </>
   );
 }
 
-function WordTile({ w, p, view, now, onSelect }: { w: Word; p: Progress | undefined; view: View; now: number; onSelect: (w: Word) => void }) {
+function WordTile({ w, maps, view, now, onSelect }: { w: Word; maps: SkillMaps; view: View; now: number; onSelect: (w: Word) => void }) {
+  const skill = viewSkill(view);
+  const p: Progress | undefined = maps[skill].get(w.id);
+  const heat = bothSkills(maps, w.id);
   const stage = effectiveStage(p, now);
   const golden = isGolden(p, now);
   const main = w.kanji && !w.usuallyKana ? w.kanji : w.kana;
   const sub = w.kanji && !w.usuallyKana ? w.kana : '';
   let cls: string;
   let label: string;
-  if (view === 'dex') {
+  if (view !== 'heat') {
     cls = `stage-${stage}${golden ? ' golden' : ''}`;
-    label = `${main}, Stufe ${STAGE_NAMES[stage]}`;
-  } else if (!p?.seen) {
+    label = `${main}, ${SKILL_LABEL[skill]} ${STAGE_NAMES[stage]}`;
+  } else if (!heat.seen) {
     cls = 'heat-none';
     label = `${main}, noch nicht geübt`;
   } else {
-    cls = `heat-${heatBucket(p.wrong, p.seen)}`;
-    label = `${main}, Fehlerquote ${percent(p.wrong, p.seen)}`;
+    cls = `heat-${heatBucket(heat.wrong, heat.seen)}`;
+    label = `${main}, Fehlerquote ${percent(heat.wrong, heat.seen)}`;
   }
   return (
     <button class={`dex-cell wd-tile ${cls}`} onClick={() => onSelect(w)} aria-label={label}>
-      {golden && view === 'dex' && <span class="dex-star" aria-hidden="true">★</span>}
+      {golden && view !== 'heat' && <span class="dex-star" aria-hidden="true">★</span>}
       <span class="wd-main jp" lang="ja">{main}</span>
-      <span class="dex-sub jp" lang="ja">{view === 'heat' && p?.seen ? percent(p.wrong, p.seen) : sub}</span>
+      <span class="dex-sub jp" lang="ja">{view === 'heat' && heat.seen ? percent(heat.wrong, heat.seen) : sub}</span>
     </button>
   );
 }

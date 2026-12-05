@@ -1,5 +1,6 @@
 import { scopeLabel, type ChapterOpts, type Scope } from '../../data/chapters';
 import { KANJI_CHAPTERS } from '../kanji-quiz/config';
+import type { Skill } from '../../services/progress';
 
 export type CardKind = 'kanji' | 'word';
 /** browse = get to know the cards (no rating) · review = self-assessment that feeds the Dex. */
@@ -28,6 +29,8 @@ export interface CardsConfig {
   block: number | 'all';
   /** source custom: the items of one group of the Kanji-Übersicht, in its order. */
   custom?: { label: string; ids: string[] };
+  /** Review: which skill "Gewusst"/"Nochmal" rates (and whose urgency orders the round). */
+  skill: Skill;
 }
 
 /** Size of a frequency block – the same as a kanji chapter. */
@@ -46,6 +49,7 @@ export function defaultConfig(kind: CardKind): CardsConfig {
     roundSize: 20,
     revealAll: false,
     block: 1,
+    skill: 'meaning',
   };
 }
 
@@ -55,6 +59,9 @@ export const storageKey = (kind: CardKind) => `cards.${kind}.lastConfig`;
 export const chapterOpts = (kind: CardKind): ChapterOpts => (kind === 'kanji' ? KANJI_CHAPTERS : {});
 
 export const MODE_LABEL: Record<CardMode, string> = { browse: 'Durchblättern', review: 'Wiederholen' };
+
+/** Skill whose progress the setup and the cards show: review = the rated skill, browse = meaning. */
+export const shownSkill = (c: Pick<CardsConfig, 'mode' | 'skill'>): Skill => (c.mode === 'review' ? c.skill : 'meaning');
 
 export function selectionLabel(c: CardsConfig): string {
   if (c.source === 'custom') return c.custom?.label ?? 'Auswahl aus der Übersicht';

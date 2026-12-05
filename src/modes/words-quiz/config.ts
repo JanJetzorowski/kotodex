@@ -3,7 +3,10 @@ import type { Scope } from '../../data/chapters';
 /** audio-kanji = Hör-Rätsel: hear the word, pick how it is written in kanji. */
 export type Direction = 'jp-de' | 'de-jp' | 'audio' | 'audio-kanji';
 export const isAudio = (d: Direction) => d === 'audio' || d === 'audio-kanji';
+/** Hearing → written word trains the reading, word ↔ meaning the meaning. */
+export const directionSkill = (d: Direction): Skill => (isAudio(d) ? 'reading' : 'meaning');
 import type { Word } from '../../types';
+import type { Skill } from '../../services/progress';
 /** Hör-Rätsel only uses words that are written with kanji. */
 export const writtenWithKanji = (w: Word) => !!w.kanji && !w.usuallyKana;
 

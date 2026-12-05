@@ -4,16 +4,15 @@ import { useCanSpeak } from '../../components/Sheet';
 import { ErrorBox, Loading } from '../../components/ui';
 import { loadAllKanji } from '../../data/kanji';
 import { loadAllWords } from '../../data/words';
-import { db } from '../../db';
 import { navigate } from '../../lib/router';
 import { unlockAudio } from '../../lib/sound';
 import { useAsync } from '../../lib/useAsync';
-import { useLiveQuery } from '../../lib/useLiveQuery';
+import { useSkillProgress } from '../../lib/useSkillProgress';
 import { loadProgressMap } from '../../services/progress';
 import { getValue, setValue } from '../../services/settings';
 import type { Kanji, Progress, Word } from '../../types';
 import type { CardCtx } from './Card';
-import { storageKey, type CardKind, type CardsConfig } from './config';
+import { shownSkill, storageKey, type CardKind, type CardsConfig } from './config';
 import { chapterIndex, normalizeConfig, orderCards, reviewDeck, selectCards } from './deck';
 import { Play, type CardsStats } from './Play';
 import { Setup } from './Setup';
@@ -41,8 +40,7 @@ function Cards({ kind, data, onExit }: { kind: CardKind; data: Data; onExit: () 
   const [config, setConfig] = useState<CardsConfig | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [summary, setSummary] = useState<{ config: CardsConfig; stats: CardsStats } | null>(null);
-  const rows = useLiveQuery(() => db.progress.where('type').equals(kind).toArray(), [kind], [] as Progress[]);
-  const live = useMemo(() => new Map(rows.map((p) => [p.itemId, p])), [rows]);
+  const live = useSkillProgress(kind);
   const index = useMemo(() => chapterIndex(items, levels, kind), [items, levels, kind]);
   const canSpeak = useCanSpeak();
   const ctx = useMemo<CardCtx>(() => ({
@@ -61,7 +59,7 @@ function Cards({ kind, data, onExit }: { kind: CardKind; data: Data; onExit: () 
     setConfig(c);
     void setValue(storageKey(kind), c);
     const cards = selectCards(items, c, kind);
-    const progress = await loadProgressMap(cards.map((it) => it.id));
+    const progress = await loadProgressMap(cards.map((it) => it.id), shownSkill(c));
     const deck = c.mode === 'review' ? reviewDeck(cards, index, progress, c.roundSize) : orderCards(cards, c.order, index);
     if (!deck.length) return;
     setSession({ id: Date.now(), config: c, deck, progress });

@@ -6,21 +6,22 @@ import { ErrorBox, Loading, Segmented } from '../../components/ui';
 import { chaptersFor } from '../../data/chapters';
 import { loadAllKanji } from '../../data/kanji';
 import { loadAllWords } from '../../data/words';
-import { db } from '../../db';
 import { navigate } from '../../lib/router';
 import { useAsync } from '../../lib/useAsync';
-import { useLiveQuery } from '../../lib/useLiveQuery';
+import { useSkillProgress } from '../../lib/useSkillProgress';
 import { BLOCK_SIZE, storageKey, type CardsConfig } from '../../modes/cards/config';
 import { blockCount, frequencyBlock, isJoyo } from '../../modes/cards/deck';
 import { KANJI_CHAPTERS } from '../../modes/kanji-quiz/config';
-import { effectiveStage, isGolden } from '../../services/progress';
+import { effectiveStage, isGolden, SKILL_LABEL } from '../../services/progress';
 import { getValue, setValue } from '../../services/settings';
-import type { Kanji, Progress, Stage, Word } from '../../types';
+import type { Kanji, Stage, Word } from '../../types';
+import { pairOf } from '../../components/SkillStages';
+import { bothSkills, DEX_VIEW_OPTIONS, viewSkill, type DexView } from '../dexView';
 import { HEAT_LABELS, percent, STAGE_NAMES } from '../kanadex/labels';
 import { heatBucket } from '../kanadex/layout';
 import { KanjiDetail } from './KanjiDetail';
 
-type View = 'dex' | 'heat';
+type View = DexView;
 export type Selection = number | 'joyo' | 'all';
 export type Sort = 'chapter' | 'freq' | 'strokes';
 interface Prefs { sel: Selection; sort: Sort; view: View; }
@@ -80,8 +81,9 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
   const focused = focus ? kanjiByChar.get(focus) : undefined;
   const [prefs, setPrefs] = useState<Prefs>({ sel: focused ? (focused.jlpt ?? (isJoyo(focused) ? 'joyo' : 'all')) : levels[0], sort: 'chapter', view: 'dex' });
   const [selected, setSelected] = useState<Kanji | null>(focused ?? null);
-  const rows = useLiveQuery(() => db.progress.where('type').equals('kanji').toArray(), [], [] as Progress[]);
-  const progress = useMemo(() => new Map(rows.map((p) => [p.itemId, p])), [rows]);
+  const maps = useSkillProgress('kanji');
+  const skill = viewSkill(prefs.view);
+  const progress = maps[skill];
   const now = Date.now();
 
   const groups = useMemo(() => buildGroups(kanji, levels, prefs.sel, prefs.sort), [kanji, levels, prefs.sel, prefs.sort]);
@@ -115,7 +117,7 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
       : typeof prefs.sel === 'number'
         ? { source: 'levels', levels: [prefs.sel] }
         : { source: prefs.sel, block: 'all' };
-    await setValue(storageKey('kanji'), { ...stored, ...patch, order: prefs.sort } satisfies Partial<CardsConfig>);
+    await setValue(storageKey('kanji'), { ...stored, ...patch, order: prefs.sort, skill } satisfies Partial<CardsConfig>);
     navigate('/kanji/cards');
   }
 
@@ -123,10 +125,10 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
   let seen = 0;
   let wrong = 0;
   for (const k of ordered) {
-    const p = progress.get(k.id);
-    counts[effectiveStage(p, now)]++;
-    seen += p?.seen ?? 0;
-    wrong += p?.wrong ?? 0;
+    counts[effectiveStage(progress.get(k.id), now)]++;
+    const both = bothSkills(maps, k.id);
+    seen += both.seen;
+    wrong += both.wrong;
   }
   const order: Stage[] = [4, 3, 2, 1];
   const toggle = (key: string) => setOpen((cur) => {
@@ -152,14 +154,15 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
           onChange={(sort) => update({ sort })}
         />
         <Segmented<View>
-          options={[{ value: 'dex', label: 'Dex-Stufen' }, { value: 'heat', label: 'Fehler-Heatmap' }]}
+          label="Anzeige"
+          options={DEX_VIEW_OPTIONS}
           value={prefs.view}
           onChange={(view) => update({ view })}
         />
       </div>
 
       <div class="card dex-summary">
-        {prefs.view === 'dex' ? (
+        {prefs.view !== 'heat' ? (
           <>
             <div class="dex-summary-head">
               <span><strong>{ordered.length - counts[0]}</strong> / {ordered.length} gesammelt</span>
@@ -206,12 +209,13 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
                   const p = progress.get(k.id);
                   const stage = effectiveStage(p, now);
                   const golden = isGolden(p, now);
-                  const cls = prefs.view === 'dex' ? `stage-${stage}${golden ? ' golden' : ''}` : !p?.seen ? 'heat-none' : `heat-${heatBucket(p.wrong, p.seen)}`;
+                  const heat = bothSkills(maps, k.id);
+                  const cls = prefs.view !== 'heat' ? `stage-${stage}${golden ? ' golden' : ''}` : !heat.seen ? 'heat-none' : `heat-${heatBucket(heat.wrong, heat.seen)}`;
                   return (
-                    <button key={k.id} class={`dex-cell kd-cell ${cls}`} onClick={() => setSelected(k)} aria-label={`${k.char}, ${k.meaningsDe[0] ?? k.meaningsEn[0] ?? ''}, Stufe ${STAGE_NAMES[stage]}`}>
-                      {golden && prefs.view === 'dex' && <span class="dex-star" aria-hidden="true">★</span>}
+                    <button key={k.id} class={`dex-cell kd-cell ${cls}`} onClick={() => setSelected(k)} aria-label={`${k.char}, ${k.meaningsDe[0] ?? k.meaningsEn[0] ?? ''}, ${SKILL_LABEL[skill]} ${STAGE_NAMES[stage]}`}>
+                      {golden && prefs.view !== 'heat' && <span class="dex-star" aria-hidden="true">★</span>}
                       <span class="kd-cell-char jp" lang="ja">{k.char}</span>
-                      <span class="dex-sub">{prefs.view === 'heat' && p?.seen ? percent(p.wrong, p.seen) : (k.meaningsDe[0] ?? k.meaningsEn[0] ?? '')}</span>
+                      <span class="dex-sub">{prefs.view === 'heat' && heat.seen ? percent(heat.wrong, heat.seen) : (k.meaningsDe[0] ?? k.meaningsEn[0] ?? '')}</span>
                     </button>
                   );
                 })}
@@ -227,7 +231,8 @@ function Kanjidex({ kanji, levels, words, focus }: { kanji: Kanji[]; levels: num
           k={selected}
           kanjiByChar={kanjiByChar}
           wordsById={wordsById}
-          progress={progress.get(selected.id)}
+          progress={pairOf(maps, selected.id)}
+          skill={skill}
           nav={pos >= 0 ? { index: pos, total: ordered.length, prev: ordered[pos - 1], next: ordered[pos + 1] } : undefined}
           onSelect={setSelected}
           onClose={() => setSelected(null)}

@@ -72,7 +72,7 @@ export function Play(props: Props) {
             s.missed.push(task.word);
           }
           if (latest.current.config.speak) void speak(task.word.kana);
-          recordAnswer({ itemId: task.word.id, type: 'word', correct: errors === 0 })
+          recordAnswer({ itemId: task.word.id, type: 'word', correct: errors === 0, skill: 'reading' })
             .then((p) => { prog.set(p.itemId, p); picker.update(p); })
             .catch((e) => console.error('[progress]', e));
         },

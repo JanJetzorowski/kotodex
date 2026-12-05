@@ -4,18 +4,22 @@ import { PageHeader, Segmented, Toggle } from '../../components/ui';
 import { wordsInScope } from '../../data/chapters';
 import { useCanSpeak } from '../../components/Sheet';
 import { effectiveStage } from '../../services/progress';
+import { SkillHint } from '../../components/SkillStages';
+import type { SkillMaps } from '../../lib/useSkillProgress';
 import { setSetting, useSettings } from '../../services/settings';
-import type { Progress, Word } from '../../types';
-import { isAudio, MAX_LEARNING, writtenWithKanji, type Direction, type QuizConfig } from './config';
+import type { Word } from '../../types';
+import { directionSkill, isAudio, MAX_LEARNING, writtenWithKanji, type Direction, type QuizConfig } from './config';
 
-interface Props { words: Word[]; levels: number[]; progress: Map<string, Progress>; initial: QuizConfig; onStart: (c: QuizConfig) => void; onBack: () => void; }
+interface Props { words: Word[]; levels: number[]; progress: SkillMaps; initial: QuizConfig; onStart: (c: QuizConfig) => void; onBack: () => void; }
 
-export function Setup({ words, levels, progress, initial, onStart, onBack }: Props) {
+export function Setup({ words, levels, progress: maps, initial, onStart, onBack }: Props) {
   const canSpeak = useCanSpeak();
   // The voice check is async: keep the stored direction and only fall back while rendering.
   const [c, setC] = useState<QuizConfig>(initial);
   const settings = useSettings();
   const now = Date.now();
+  const direction = isAudio(c.direction) && !canSpeak ? 'jp-de' : c.direction;
+  const progress = maps[directionSkill(direction)];
   const scoped = wordsInScope(words, c.scope).filter((w) => c.direction !== 'audio-kanji' || writtenWithKanji(w));
   let learned = 0;
   let learning = 0;
@@ -24,7 +28,6 @@ export function Setup({ words, levels, progress, initial, onStart, onBack }: Pro
     if (!p?.seen) continue;
     if (effectiveStage(p, now) >= 2) learned++; else learning++;
   }
-  const direction = isAudio(c.direction) && !canSpeak ? 'jp-de' : c.direction;
   const riddle = direction === 'audio-kanji';
 
   return (
@@ -53,6 +56,7 @@ export function Setup({ words, levels, progress, initial, onStart, onBack }: Pro
           value={direction}
           onChange={(d) => setC({ ...c, direction: d })}
         />
+        <SkillHint skill={directionSkill(direction)} />
         {isAudio(c.direction) && !canSpeak && <p class="small text-bad">Für Hör-Aufgaben braucht es eine japanische Stimme (siehe Info-Seite).</p>}
         {!isAudio(direction) && (
           <div class="field">
@@ -89,6 +93,7 @@ export function Setup({ words, levels, progress, initial, onStart, onBack }: Pro
           <li>Hör-Rätsel (🔊 → 字): Du hörst ein Wort und wählst, wie es mit Kanji geschrieben wird. Die falschen Antworten teilen sich oft ein Kanji mit der richtigen; gleich klingende Wörter kommen nie zusammen dran.</li>
           <li>Der Knopf „あ Lesung“ oben rechts blendet die Furigana auch mitten in der Runde ein oder aus. Bei „Hören → Wort“ gibt es keine Furigana – dort ist die Lesung die Antwort.</li>
           <li>Nach einer falschen Antwort kannst du das Wort mit 🔊 anhören.</li>
+          <li>Bedeutung und Lesung haben im Wörterdex je eine eigene Stufe: Japanisch ↔ Deutsch zählt für die Bedeutung, Hören → Wort und das Hör-Rätsel für die Lesung.</li>
           <li>Am PC: Tasten 1–4 wählen, Enter für Weiter, R spielt das Wort noch einmal ab.</li>
         </ul>
       </details>

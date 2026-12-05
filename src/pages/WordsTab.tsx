@@ -1,11 +1,9 @@
 import { useMemo } from 'preact/hooks';
 import { ErrorBox, Loading, PageHeader } from '../components/ui';
 import { loadAllWords } from '../data/words';
-import { db } from '../db';
 import { useAsync } from '../lib/useAsync';
-import { useLiveQuery } from '../lib/useLiveQuery';
-import { effectiveStage } from '../services/progress';
-import type { Progress } from '../types';
+import { useSkillProgress } from '../lib/useSkillProgress';
+import { LevelOverview, levelRows } from '../components/LevelOverview';
 
 const MODES = [
   { title: 'Lernkarten', text: 'Wörter kennenlernen und wiederholen: vorne das Wort, Bedeutung, Lesung und Kanji einzeln aufdecken.', icon: '覚', href: '#/words/cards' },
@@ -19,18 +17,11 @@ const MODES = [
 
 export function WordsTab() {
   const data = useAsync(loadAllWords, []);
-  const rows = useLiveQuery(() => db.progress.where('type').equals('word').toArray(), [], [] as Progress[]);
-  const progress = useMemo(() => new Map(rows.map((p) => [p.itemId, p])), [rows]);
-
-  const perLevel = useMemo(() => {
-    if (data.status !== 'ok') return [];
-    const now = Date.now();
-    return data.value.meta.levels.map((level) => {
-      const list = data.value.words.filter((w) => w.jlpt === level);
-      const learned = list.filter((w) => effectiveStage(progress.get(w.id), now) >= 2).length;
-      return { level, total: list.length, learned };
-    });
-  }, [data, progress]);
+  const maps = useSkillProgress('word');
+  const perLevel = useMemo(
+    () => (data.status === 'ok' ? levelRows(data.value.words, data.value.meta.levels, maps) : []),
+    [data, maps],
+  );
 
   return (
     <>
@@ -38,16 +29,7 @@ export function WordsTab() {
       {data.status === 'loading' && <Loading />}
       {data.status === 'error' && <ErrorBox error={data.error} />}
       {perLevel.length > 0 && (
-        <div class="card level-overview">
-          {perLevel.map((l) => (
-            <div key={l.level} class="level-row">
-              <span class="pill">N{l.level}</span>
-              <span class="level-bar" aria-hidden="true"><i style={{ transform: `scaleX(${l.total ? l.learned / l.total : 0})` }} /></span>
-              <span class="small muted">{l.learned} / {l.total}</span>
-            </div>
-          ))}
-          <a class="small" href="#/dex/words">Zum Wörterdex →</a>
-        </div>
+        <LevelOverview rows={perLevel} href="#/dex/words" linkLabel="Zum Wörterdex →" />
       )}
       <div class="mode-list">
         {MODES.map((m) => (

@@ -6,6 +6,7 @@ import { wordsInScope } from '../../data/chapters';
 import { setSetting, useSettings } from '../../services/settings';
 import type { Progress, Word } from '../../types';
 import { readable, type ReadingConfig } from './config';
+import { SkillHint } from '../../components/SkillStages';
 
 interface Props { words: Word[]; levels: number[]; progress: Map<string, Progress>; initial: ReadingConfig; onStart: (c: ReadingConfig) => void; onBack: () => void; }
 
@@ -21,6 +22,7 @@ export function Setup({ words, levels, progress, initial, onStart, onBack }: Pro
 
       <div class="card stack">
         <ScopePicker words={words} levels={levels} progress={progress} value={c.scope} onChange={(scope) => setC({ ...c, scope })} filter={readable} />
+        <SkillHint skill="reading" />
       </div>
       <div class="card stack">
         <div class="field">

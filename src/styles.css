@@ -707,6 +707,18 @@ button { font: inherit; color: inherit; }
 .level-row .small { min-width: 70px; text-align: right; font-variant-numeric: tabular-nums; }
 .level-bar { position: relative; flex: 1; height: 8px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
 .level-bar i { position: absolute; inset: 0; background: var(--good); transform-origin: left; }
+.level-bars { flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.level-bars .level-bar { flex: none; height: 6px; border-radius: 3px; }
+.level-bar.reading i, .lg-reading { background: var(--dex-3); }
+.lg-meaning { background: var(--good); }
+.level-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.level-legend i { display: inline-block; width: 10px; height: 6px; border-radius: 3px; margin-right: 5px; vertical-align: middle; }
+.level-legend a { margin-left: auto; }
+.skill-stages { flex-direction: column; align-items: stretch; gap: 6px; }
+.skill-row { display: grid; grid-template-columns: auto 74px 1fr; align-items: baseline; gap: 8px; }
+.skill-row .dex-swatch { align-self: center; }
+.skill-name { font-weight: 600; }
+.skill-hint { margin: 2px 0 0; }
 .scope-picker { display: flex; flex-direction: column; gap: 14px; }
 .chapter-grid {
   display: grid;
