@@ -5,6 +5,7 @@ import { ConjugationPage } from './modes/conjugation/Conjugation';
 import { SentenceTilesPage } from './modes/sentence-tiles/SentenceTiles';
 import { ParticlesPage } from './modes/particles/Particles';
 import { GrammarTab } from './pages/grammar/GrammarTab';
+import { PartsPage } from './pages/parts/PartsPage';
 import { setSoundEnabled } from './lib/sound';
 import { useRoute } from './lib/router';
 import { KanaEndlessPage } from './modes/kana-endless/KanaEndless';
@@ -46,6 +47,7 @@ function Page({ route }: { route: string }) {
   if (path === '/kanji/quiz') return <KanjiQuizPage />;
   if (path === '/kanji/cards') return <CardsPage kind="kanji" />;
   if (path === '/words/cards') return <CardsPage kind="word" />;
+  if (path === '/kanji/parts') return <PartsPage route={route} />;
   if (path === '/grammar/conj') return <ConjugationPage route={route} />;
   if (path === '/grammar/tiles') return <SentenceTilesPage />;
   if (path === '/grammar/particles') return <ParticlesPage />;

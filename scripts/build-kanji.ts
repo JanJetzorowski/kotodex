@@ -23,6 +23,7 @@ interface KdChar {
   readingMeaning?: { groups: { readings: { type: string; value: string }[]; meanings: { lang: string; value: string }[] }[] } | null;
 }
 interface Word { id: string; kanji?: string; kana: string; jlpt: number; usuallyKana?: boolean }
+interface RadicalForm { glyph: string; en?: string; de?: string; note?: string; source: string }
 interface Kanji {
   id: string;
   char: string;
@@ -49,7 +50,7 @@ async function main() {
   console.log('KANJIDIC2 + KRADFILE (jmdict-simplified, latest release)');
   const { release, asset } = await jmdictRelease();
   const files: Record<string, string> = {};
-  for (const prefix of ['kanjidic2-en', 'kradfile']) {
+  for (const prefix of ['kanjidic2-en', 'kradfile', 'radkfile']) {
     const a = asset(prefix);
     files[prefix] = join(dir, a.name);
     await download(a.browser_download_url, files[prefix]);
@@ -67,6 +68,13 @@ async function main() {
 
   const kd = JSON.parse(untarFirst(readFileSync(files['kanjidic2-en']), '.json').toString('utf8')) as { version: string; dictDate: string; characters: KdChar[] };
   const krad = (JSON.parse(untarFirst(readFileSync(files.kradfile), '.json').toString('utf8')) as { kanji: Record<string, string[]> }).kanji;
+  const radk = (JSON.parse(untarFirst(readFileSync(files.radkfile), '.json').toString('utf8')) as { radicals: Record<string, { strokeCount: number; code: string | null }> }).radicals;
+  // KRADFILE substitutes (化 for 亻 …) → real radical form, see data-manual/radical-forms.json.
+  const forms = (JSON.parse(readFileSync(join(ROOT, 'data-manual', 'radical-forms.json'), 'utf8')) as { forms: Record<string, RadicalForm> }).forms;
+  const unmapped = Object.entries(radk).filter(([ch, r]) => r.code && !forms[ch]).map(([ch]) => ch);
+  if (unmapped.length) throw new Error(`RADKFILE substitutes without entry in data-manual/radical-forms.json: ${unmapped.join(' ')}`);
+  const glyphOf = (p: string) => forms[p]?.glyph ?? p;
+  const partsDe = (JSON.parse(readFileSync(join(ROOT, 'data-manual', 'translations', 'parts-de.json'), 'utf8')) as { parts: Record<string, string> }).parts;
   const levelData = JSON.parse(readFileSync(levelsFile, 'utf8')) as Record<string, { jlpt_new?: number | null }>;
   const byChar = new Map(kd.characters.map((c) => [c.literal, c]));
   const kanjiDe = (JSON.parse(readFileSync(join(ROOT, 'data-manual', 'translations', 'kanji-de.json'), 'utf8')) as { kanji: Record<string, string[]> }).kanji;
@@ -127,7 +135,7 @@ async function main() {
       examples,
       exampleReadings,
       ...(asWord.length ? { asWord } : {}),
-      parts: (krad[char] ?? []).filter((p) => p !== char),
+      parts: [...new Set((krad[char] ?? []).filter((p) => p !== char).map(glyphOf))],
     };
     if (kanjiDe[char]?.length) translated++;
     return entry;
@@ -159,6 +167,43 @@ async function main() {
     console.log(`  N${lvl}: ${list.length} kanji (${noExample} without example word in the JLPT word lists)`);
   }
   writeFileSync(join(OUT, 'kanji-joyo.json'), JSON.stringify({ version: 1, jlpt: null, kanji: joyoExtra }) + '\n');
+
+  // Components (Bausteine): every part used by our kanji, with meaning, strokes and the kanji that contain it
+  // (easiest level first, then most frequent).
+  const allKanji = [...levels.flatMap((l) => perLevel.get(l)!), ...joyoExtra];
+  const kradOf = new Map<string, string[]>();
+  for (const [ch, f] of Object.entries(forms)) kradOf.set(f.glyph, [...(kradOf.get(f.glyph) ?? []), ch]);
+  const users = new Map<string, Kanji[]>();
+  for (const k of allKanji) for (const g of k.parts) users.set(g, [...(users.get(g) ?? []), k]);
+  const ourByChar = new Map(allKanji.map((k) => [k.char, k]));
+  const levelRank = (k: Kanji) => (k.jlpt ? 6 - k.jlpt : 6);
+  /** "radical (no. 1)" / "Radikal Nr. 1" says nothing about the meaning of a component. */
+  const noRadical = (list: string[]) => { const kept = list.filter((m) => !/radikal|radical/i.test(m)); return kept.length ? kept : list; };
+  const parts = [...users.entries()].map(([g, list]) => {
+    const subs = (kradOf.get(g) ?? []).filter((ch) => ch !== g || forms[ch]);
+    const subForms = subs.map((ch) => forms[ch]);
+    // A substitute that stays visible (个 for the roof 𠆢) must not get the meaning of the whole kanji.
+    const own = subs.includes(g) ? undefined : ourByChar.get(g);
+    const kd = subs.includes(g) ? undefined : byChar.get(g);
+    const side = (f: RadicalForm) => f.note?.replace(' im Kanji', '');
+    const en = subForms.some((f) => f.en)
+      ? subForms.map((f) => (subForms.length > 1 ? `${f.en} (${side(f)})` : f.en)).filter(Boolean).join(' / ')
+      : own ? noRadical(own.meaningsEn).slice(0, 2).join(', ') : kd?.readingMeaning?.groups?.[0]?.meanings.filter((m) => m.lang === 'en').slice(0, 2).map((m) => m.value).join(', ') ?? '';
+    const de = subForms.some((f) => f.de)
+      ? subForms.map((f) => (subForms.length > 1 ? `${f.de} (${side(f)})` : f.de)).filter(Boolean).join(' / ')
+      : own?.meaningsDe.length ? noRadical(own.meaningsDe).slice(0, 2).join(', ') : (partsDe[g] ?? '');
+    // "~…" in parts-de.json = description of the shape, not a meaning.
+    const shape = de.startsWith('~');
+    const note = subForms.length === 1 ? subForms[0].note : shape ? de.slice(1) : undefined;
+    const strokes = subs.length ? radk[subs[0]]?.strokeCount : radk[g]?.strokeCount ?? kd?.misc.strokeCounts[0];
+    const sorted = list.slice().sort((a, b) => levelRank(a) - levelRank(b) || (a.freq ?? 1e9) - (b.freq ?? 1e9) || a.char.localeCompare(b.char));
+    return {
+      g, ...(subs.length ? { sub: subs } : {}), ...(strokes ? { s: strokes } : {}), ...(en ? { en } : {}), ...(de && !shape ? { de } : {}),
+      ...(note ? { note } : {}), ...(own && !subs.length ? { kanji: true } : {}), k: sorted.map((k) => k.char),
+    };
+  }).sort((a, b) => b.k.length - a.k.length || (a.s ?? 99) - (b.s ?? 99));
+  writeFileSync(join(OUT, 'parts.json'), JSON.stringify({ version: 1, parts }) + '\n');
+  console.log(`  Components: ${parts.length} (${parts.filter((p) => !p.de && !p.note).length} without German meaning or shape note)`);
   const joyoTotal = [...perLevel.values()].flat().filter((k) => isJoyoGrade(k.grade)).length + joyoExtra.length;
   console.log(`  Jōyō without JLPT level: ${joyoExtra.length} kanji (${joyoExtra.filter((k) => k.examples.length === 0).length} without example word) · Jōyō total ${joyoTotal}`);
   console.log(`  Example readings: ${JSON.stringify(readingStats)}`);

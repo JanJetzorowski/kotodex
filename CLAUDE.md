@@ -218,6 +218,16 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 - Vor jedem Commit: Typecheck, Unit-Tests, Build, betroffene E2E-Suites.
 
 **Roadmap – Reihenfolge (mit Jan, 2026-12-04; Details in „Nächste Schritte“ unten)**
+Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 2 „Meine Eselsbrücke“ · 3 Gist-Sync · 4 Hör-Rätsel
+(Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) · 6 Lesesätze aus bekannten Wörtern · 7 Zahlen/Uhrzeit/
+Datum · 8 Speed-Modus Kanji/Wörter · 9 Bild → Wort · 10 mehr Konjugationsformen (ている, Potential, Willensform) · 11 Statistik-Seite
+· 12 Nachzeichnen (optional). Nebenbei (Daten): 7 Kanji ohne Level und fehlende Waller-Wörter gegen tanos prüfen, Satz-Übersetzungen
+N3–N1, Partikel-Meldungen aus Jans Backup prüfen.
+Bausteine ✅ (2026-12-05): `#/kanji/parts` (`src/pages/parts/`), Daten `parts.json` aus `build-kanji.ts`: KRADFILE-Ersatz-Kanji
+(genau die 22 mit `code` in RADKFILE) → echte Form laut `data-manual/radical-forms.json` (13 per JIS-X-0212-Code dekodiert, 9 per
+WWWJDIC-Bild geprüft; 𠆢/𠂉/⺌ bleiben als 个/乞/尚 mit Hinweis „nur der obere Teil“, weil Schriften fehlen könnten); Bedeutungen aus
+KANJIDIC2 bzw. Unicode-Radikalnamen, Deutsch in `data-manual/translations/parts-de.json` („~“ = Formbeschreibung). Im Kanji-Detail
+öffnen Bausteine, die selbst Kanji sind, das Kanji; alle anderen die Bausteine-Seite.
 Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → Lernkarten haben Vorrang.
 1. ✅ (2026-12-04) Kleine Sachen: Kana-Speed-Vertipper zählen nicht für den Dex (Punkt 6) + Backup-Import „Zusammenführen“ (Punkt 7, erster Teil).
 2. ✅ (2026-12-04, `src/modes/cards/`, Routen `#/kanji/cards` + `#/words/cards`) **Lernkarten** (wie Anki) für Kanji und Wörter: Auswahl N5–N1 (Mehrfachauswahl), Jōyō, Kapitel; Sortierung Häufigkeit/
@@ -314,7 +324,7 @@ Nach einem Schritt direkt mit dem nächsten weitermachen; eine frische Claude-In
    Ersatzzeichen für Radikalformen (z. B. 化 für 亻 bei 休, analog 扎→扌, 汁→氵, 込→⻌) – vor der Anzeige
    auf die echte Radikalform abbilden. Jōyō: 1964 der 2136 Jōyō-Kanji sind in unseren Levels
    (KANJIDIC2 `grade` 1–8), 247 weitere sind Namens-Kanji (grade 9); 172 Jōyō fehlen in Wallers Listen.
-   Dazu (aus einem Video, das Jan gut fand): Feld „Meine Eselsbrücke“ pro Kanji – Jan schreibt seine Geschichte
+   (Bausteine-Seite ✅ 2026-12-05, siehe Roadmap.) Dazu (aus einem Video, das Jan gut fand): Feld „Meine Eselsbrücke“ pro Kanji – Jan schreibt seine Geschichte
    selbst (Heisig-Kern; eigener Inhalt, in IndexedDB + Backup, kein `manual`-Datensatz nötig); Hör-Rätsel
    „Wort hören → richtige Kanji-Schreibweise wählen“; Lesesätze mit Furigana über noch nicht sicheren Kanji.
 6. ✅ (2026-12-04) Kana-Speed fairer für den Dex: Vertipper (`given: null`, z. B. „kq“) zählen nur für die Runde

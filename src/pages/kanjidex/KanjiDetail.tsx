@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { ExampleReadingTag, KanjiReadings } from '../../components/KanjiReadings';
 import { Sheet, SheetClose, useCanSpeak } from '../../components/Sheet';
+import { loadParts, partHref } from '../../data/parts';
+import { useAsync } from '../../lib/useAsync';
 import { speak } from '../../lib/speech';
 import { kanjiGerman } from '../../data/kanjiMeaning';
 import { primaryDe, primaryEn } from '../../data/wordMeaning';
@@ -42,6 +44,9 @@ export function KanjiDetail({ k, kanjiByChar, wordsById, progress: p, nav, onSel
     addEventListener('keydown', onKey);
     return () => removeEventListener('keydown', onKey);
   }, []);
+  // KRADFILE substitutes that stay visible but mean only a piece of that kanji (个 = the roof).
+  const partsData = useAsync(loadParts, []);
+  const pieceOnly = new Set(partsData.status === 'ok' ? partsData.value.filter((x) => x.sub?.includes(x.g)).map((x) => x.g) : []);
   const info = [
     k.jlpt ? `JLPT N${k.jlpt}` : 'Jōyō, kein JLPT-Level',
     `${k.strokes} Striche`,
@@ -95,10 +100,12 @@ export function KanjiDetail({ k, kanjiByChar, wordsById, progress: p, nav, onSel
           <h3 class="sub-title">Bausteine</h3>
           <div class="kd-parts">
             {k.parts.map((part) => {
+              // Parts that are kanji themselves open that kanji; radical forms (亻, 氵) and parts standing for only a
+              // piece of a kanji (个 = the roof) open the Bausteine page.
               const known = kanjiByChar.get(part);
-              return known
+              return known && !pieceOnly.has(part)
                 ? <button key={part} class="kd-part link jp" lang="ja" onClick={() => onSelect(known)} aria-label={`Kanji ${part} öffnen`}>{part}</button>
-                : <span key={part} class="kd-part jp" lang="ja">{part}</span>;
+                : <a key={part} class="kd-part link part jp" lang="ja" href={`#${partHref(part)}`} aria-label={`Baustein ${part} öffnen`}>{part}</a>;
             })}
           </div>
         </>

@@ -1,0 +1,28 @@
+{
+  "_info": "KRADFILE uses a substitute kanji where a component is not in JIS X 0208 (e.g. 化 for the person radical 亻). Exactly these 22 substitutes are marked in RADKFILE (jmdict-simplified radkfile JSON, field `code`). 13 have a JIS X 0212 code for the real form (decoded via EUC-JP, see `source`); 9 point to an image on WWWJDIC (https://www.edrdg.org/wwwjdic/gif212/<code>.png), checked visually on 2026-12-05. `en` = Unicode name of the CJK radical form (e.g. U+2E85 CJK RADICAL PERSON) where one exists; `de` translated by Claude (manual). Where the real form is outside common fonts (𠆢 U+201A2, 𠂉 U+20089, ⺌ U+2E8C), the substitute stays as `glyph` and `note` says which part is meant.",
+  "manual": true,
+  "forms": {
+    "化": { "glyph": "亻", "en": "person", "de": "Mensch", "note": "links im Kanji", "source": "image js01" },
+    "个": { "glyph": "个", "de": "Dach", "note": "nur das Dach oben", "source": "image js02 (𠆢 U+201A2)" },
+    "并": { "glyph": "丷", "note": "zwei Striche oben", "source": "image js07" },
+    "刈": { "glyph": "刂", "en": "knife", "de": "Messer", "note": "rechts im Kanji", "source": "JIS X 0212 0x3331 (U+2E89 CJK RADICAL KNIFE TWO)" },
+    "乞": { "glyph": "乞", "note": "nur der obere Teil", "source": "image js10 (𠂉 U+20089)" },
+    "込": { "glyph": "辶", "en": "walk", "de": "gehen", "note": "links unten im Kanji", "source": "JIS X 0212 0x6134 (U+2ECC CJK RADICAL SIMPLIFIED WALK)" },
+    "尚": { "glyph": "尚", "en": "small", "de": "klein", "note": "nur der obere Teil", "source": "image js04 (⺌ U+2E8C CJK RADICAL SMALL ONE)" },
+    "忙": { "glyph": "忄", "en": "heart", "de": "Herz", "note": "links im Kanji", "source": "JIS X 0212 0x3D38 (U+2E96 CJK RADICAL HEART ONE)" },
+    "扎": { "glyph": "扌", "en": "hand", "de": "Hand", "note": "links im Kanji", "source": "JIS X 0212 0x3F37 (U+2E98 CJK RADICAL HAND)" },
+    "汁": { "glyph": "氵", "en": "water", "de": "Wasser", "note": "links im Kanji", "source": "JIS X 0212 0x4653 (U+2EA1 CJK RADICAL WATER ONE)" },
+    "犯": { "glyph": "犭", "en": "dog", "de": "Hund", "note": "links im Kanji", "source": "JIS X 0212 0x4A6D (U+2EA8 CJK RADICAL DOG)" },
+    "艾": { "glyph": "艹", "en": "grass", "de": "Gras", "note": "oben im Kanji", "source": "image js03 (U+2EBE CJK RADICAL GRASS ONE)" },
+    "邦": { "glyph": "阝", "en": "city", "de": "Stadt", "note": "rechts im Kanji", "source": "image kozatoR (U+2ECF CJK RADICAL CITY)" },
+    "阡": { "glyph": "阝", "en": "mound", "de": "Hügel", "note": "links im Kanji", "source": "image kozatoL (U+2ED6 CJK RADICAL MOUND TWO)" },
+    "老": { "glyph": "耂", "en": "old", "de": "alt", "note": "oben im Kanji", "source": "image js05 (U+2EB9 CJK RADICAL OLD)" },
+    "杰": { "glyph": "灬", "en": "fire", "de": "Feuer", "note": "unten im Kanji", "source": "JIS X 0212 0x4944 (U+2EA3 CJK RADICAL FIRE)" },
+    "礼": { "glyph": "礻", "en": "spirit", "de": "Geist", "note": "links im Kanji", "source": "JIS X 0212 0x504B (U+2EAD CJK RADICAL SPIRIT TWO)" },
+    "疔": { "glyph": "疒", "source": "JIS X 0212 0x4D46" },
+    "禹": { "glyph": "禸", "source": "JIS X 0212 0x5072" },
+    "初": { "glyph": "衤", "en": "clothes", "de": "Kleidung", "note": "links im Kanji", "source": "JIS X 0212 0x5C33 (U+2EC2 CJK RADICAL CLOTHES)" },
+    "買": { "glyph": "罒", "en": "net", "de": "Netz", "note": "oben im Kanji", "source": "JIS X 0212 0x5474 (U+2EB2 CJK RADICAL NET TWO)" },
+    "滴": { "glyph": "啇", "source": "JIS X 0212 0x3557" }
+  }
+}

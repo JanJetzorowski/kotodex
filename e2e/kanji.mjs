@@ -152,6 +152,30 @@ try {
   await sleep(1500);
   check('kanji link → Kanjidex with 語', (await q('decodeURIComponent(location.hash)')) === '#/dex/kanji?k=語' && (await text('.sheet .detail-char')) === '語', await q('decodeURIComponent(location.hash)'));
 
+  // Bausteine: components with real radical forms, kanji per component, flashcards
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/kanji' });
+  await sleep(1200);
+  check('kanji tab: Bausteine card', !!(await q(`document.querySelector('a.mode-card[href="#/kanji/parts"]')`)));
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/kanji/parts' });
+  await sleep(1500);
+  const tiles = await q(`[...document.querySelectorAll('.part-tile')].map((b) => b.dataset.part)`);
+  check('parts: N5 grid, radical forms instead of substitutes', tiles.length > 30 && tiles.includes('亻') && !tiles.includes('化'), tiles.slice(0, 12).join(' '));
+  await c.shot(`${shotsDir}/${scheme}-kanji-09-parts.png`);
+  await q(`document.querySelector('.part-tile[data-part="亻"]').click()`);
+  await sleep(500);
+  const ps = await text('.sheet');
+  check('parts: 亻 = Mensch, left, from 化, kanji 休', ps?.includes('Mensch') && ps.includes('links im Kanji') && ps.includes('化') && !!(await q(`document.querySelector('.part-kanji-tile[data-kanji="休"]')`)), ps?.slice(0, 160));
+  await c.shot(`${shotsDir}/${scheme}-kanji-10-part-detail.png`);
+  const nCards = await q(`document.querySelector('.sheet .part-kanji').querySelectorAll('.part-kanji-tile').length`);
+  await q(`document.querySelector('.part-cards-btn').click()`);
+  await sleep(1500);
+  check('parts → flashcards with exactly these kanji', (await q('location.hash')) === '#/kanji/cards' && (await text('.ks-setup-info'))?.startsWith(`${nCards} Karten`) && (await text('.ks-setup'))?.includes('Baustein 亻'), `${nCards} | ${await text('.ks-setup-info')}`);
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/dex/kanji?k=%E4%BB%8A' });
+  await sleep(1500);
+  const imaParts = await q(`[...document.querySelectorAll('.kd-part')].map((e) => e.tagName + ':' + e.textContent + ':' + (e.getAttribute('href') ?? ''))`);
+  check('今: 个 (only the roof) links to Bausteine, not to the kanji 个', imaParts.some((x) => x.startsWith('A:个:#/kanji/parts?p=')), imaParts.join(' | '));
+  await q(`document.querySelector('.sheet-backdrop')?.click()`);
+
   // Info page lists KANJIDIC2
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/more/info' });
   await sleep(1200);

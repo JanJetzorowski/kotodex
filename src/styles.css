@@ -1132,3 +1132,21 @@ rt { font-size: 0.5em; font-weight: 400; color: var(--muted); letter-spacing: 0;
 .gt-kanji-card .fc-chip, .gt-kanji-card .fc-speak { background: var(--surface); }
 .gt-kanji-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
 .gt-kanji-char { font-size: 44px; line-height: 1; }
+
+/* Bausteine (kanji components) */
+.parts-intro { margin: 12px 2px 8px; }
+.parts-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.part-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 76px; padding: 6px 4px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); cursor: pointer; }
+.part-glyph { font-size: 30px; line-height: 1.1; }
+.part-meaning { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; color: var(--muted); }
+.part-count { position: absolute; top: 4px; right: 6px; font-size: 11px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.part-detail-glyph { font-size: 56px; }
+.part-kanji { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 6px 0 12px; }
+.part-kanji-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 10px; background: var(--surface-2); color: var(--text); text-decoration: none; }
+.part-kanji-tile .jp { font-size: 28px; line-height: 1.2; }
+.part-kanji-tile small { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 11px; color: var(--muted); }
+.part-kanji-tile .part-kanji-level { position: absolute; top: 2px; right: 4px; font-size: 9px; }
+.part-cards-btn { width: 100%; min-height: 44px; }
+.part-more { margin-top: 12px; }
+.part-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--muted); }
+.kd-part.part { text-decoration: none; border-style: dashed; }
