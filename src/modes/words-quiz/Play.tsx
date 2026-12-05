@@ -14,7 +14,7 @@ import type { Progress, Word } from '../../types';
 import { CloseButton } from '../kana/KanaBoard';
 import { Headword } from '../../pages/dictionary/Ruby';
 import { posLabels } from '../../pages/dictionary/pos';
-import { directionSkill, isAudio, MAX_LEARNING, poolFilter, riddlePool, showsFurigana, writtenWithKanji, type QuizConfig } from './config';
+import { directionSkill, isAudio, isPicture, MAX_LEARNING, poolFilter, riddlePool, showsFurigana, writtenWithKanji, type QuizConfig } from './config';
 
 export interface QuizStats {
   correct: number;
@@ -69,7 +69,8 @@ export function Play({ words, posTags, progress, config, onConfigChange, onEnd }
   latest.current = onEnd;
   const timer = useRef<number | undefined>(undefined);
   const kanjiOnly = config.direction === 'audio-kanji';
-  const picture = config.direction === 'image';
+  const picture = isPicture(config.direction);
+  const pictureOptions = config.direction === 'audio-image';
   const fits = poolFilter(config.direction);
   const levelWords = useRef(words.filter((w) => w.jlpt === config.scope.level && fits(w))).current;
   const allKanjiWords = useRef(kanjiOnly ? words.filter(writtenWithKanji) : []).current;
@@ -193,7 +194,7 @@ export function Play({ words, posTags, progress, config, onConfigChange, onEnd }
           <span class="wq-word"><Headword w={q.target} furigana={furigana} /></span>
         )}
         {config.direction === 'de-jp' && <Meaning w={q.target} big />}
-        {picture && <span class="wq-image" role="img" aria-label="Bild">{q.target.image}</span>}
+        {config.direction === 'image' && <span class="wq-image" role="img" aria-label="Bild">{q.target.image}</span>}
         {isAudio(config.direction) && (
           <button class="wq-audio" onClick={() => speak(q.target.kana)} aria-label="Nochmal hören">
             <span aria-hidden="true">🔊</span>
@@ -202,13 +203,15 @@ export function Play({ words, posTags, progress, config, onConfigChange, onEnd }
         )}
       </div>
 
-      <div class="wq-options">
+      <div class={`wq-options${pictureOptions ? ' pictures' : ''}`}>
         {q.options.map((w, i) => (
           <button key={`${s.turn}-${w.id}`} data-id={w.id} class={`wq-option ${optState(w)}`} onClick={() => choose(w)} disabled={!!answered}>
             <span class="wq-key" aria-hidden="true">{i + 1}</span>
             {config.direction === 'jp-de'
               ? <Meaning w={w} />
-              : <span class="wq-word small"><Headword w={w} furigana={furigana} /></span>}
+              : pictureOptions
+                ? <span class="wq-option-image" role="img" aria-label={`Bild ${i + 1}`}>{w.image}</span>
+                : <span class="wq-word small"><Headword w={w} furigana={furigana} /></span>}
           </button>
         ))}
       </div>

@@ -227,6 +227,7 @@ button { font: inherit; color: inherit; }
   justify-content: center;
   line-height: 1.15;
 }
+.segmented.grid { display: grid; }
 .segmented button.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
 .seg-kana { font-size: 20px; font-weight: 500; margin-bottom: 2px; }
 .page-header + .segmented { margin-bottom: 4px; }
@@ -863,6 +864,10 @@ button { font: inherit; color: inherit; }
 /* ---------- Kanji ---------- */
 .kq-kanji { font-size: 96px; line-height: 1.1; font-weight: 500; }
 .wq-image { font-size: 92px; line-height: 1.15; letter-spacing: 0.02em; }
+.wq-options.pictures { display: grid; grid-template-columns: 1fr 1fr; }
+.wq-options.pictures .wq-option { justify-content: center; min-height: 112px; position: relative; }
+.wq-options.pictures .wq-key { position: absolute; top: 8px; left: 8px; }
+.wq-option-image { font-size: 56px; line-height: 1.1; letter-spacing: 0.02em; }
 .kq-grid { display: grid; grid-template-columns: 1fr 1fr; }
 .kq-grid .wq-option { justify-content: center; min-height: 96px; position: relative; }
 .kq-grid .wq-key { position: absolute; top: 8px; left: 8px; }

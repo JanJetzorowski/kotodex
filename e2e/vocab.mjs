@@ -268,6 +268,29 @@ try {
   await q(`[...document.querySelectorAll('.segmented button')].find((b) => b.textContent === 'N1').click()`);
   await sleep(200);
   check('Bilder-Quiz: N1 has no pictures → hint, no start', (await text('.ks-setup-info'))?.includes('N5–N3') && (await q(`[...document.querySelectorAll('button')].find((b) => b.textContent === 'Start').disabled`)), await text('.ks-setup-info'));
+  // Hören → Bild: hear the word, tap its picture (counts for the reading)
+  await q(`[...document.querySelectorAll('.segmented button')].find((b) => b.textContent === 'N5').click()`);
+  await q(`[...document.querySelectorAll('.segmented[aria-label="Richtung"] button')].find((b) => b.textContent.includes('🔊') && b.textContent.includes('🖼')).click()`);
+  await sleep(200);
+  check('Hören → Bild: setup in a 3-column grid, counts for the reading', (await q(`document.querySelector('.segmented.grid')?.querySelectorAll('button').length`)) === 6 && (await text('.skill-hint'))?.includes('Lesung'), await text('.skill-hint'));
+  await c.shot(`${shotsDir}/${scheme}-vocab-10c-picture-setup.png`, true);
+  await click('Start');
+  await sleep(700);
+  let hearOk = true;
+  for (let i = 0; i < 5; i++) {
+    const t = await target();
+    const opts = await q(`[...document.querySelectorAll('.wq-options.pictures .wq-option')].map((b) => [b.dataset.id, b.textContent])`);
+    const heard = await q(`window.__spoken.includes(${JSON.stringify(byId.get(t).kana)})`);
+    if (opts.length !== 4 || !heard || !opts.some(([id, txt]) => id === t && txt.includes(pictures.get(t))) || new Set(opts.map(([id]) => pictures.get(id))).size !== 4) { hearOk = false; console.log('  hear round', t, JSON.stringify(opts)); }
+    if (i === 0) await c.shot(`${shotsDir}/${scheme}-vocab-10d-hear-picture.png`);
+    await answer(true);
+    await waitNext(t);
+  }
+  check('Hören → Bild: word spoken, 4 different pictures incl. the right one', hearOk);
+  await answer(false);
+  check('Hören → Bild: wrong → word + meaning shown', !!(await text('.wq-solution')), await text('.wq-solution'));
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(300);
 
   // Lang oder kurz? – hear a real word, pick it over a long/short or っ variant
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/kana' });

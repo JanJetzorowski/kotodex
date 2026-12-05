@@ -255,7 +255,8 @@ Verlaufsform/Potentialform/Willensform, 3 neue Erklärkarten (`teiru`, `potentia
 Potential nur mit られる (食べれる = Umgangssprache, im Setup erklärt).
 Bild → Wort ✅ (2026-12-05): Richtung `image` im Vokabel-Quiz (Karte „Bilder-Quiz“ im Wörter-Tab → `#/words/quiz?d=image`, startet
 mit dem ganzen Level): Emoji groß, 4 Wörter mit Furigana-Schalter; Pool und falsche Antworten nur aus Wörtern mit Bild (`poolFilter`),
-nie zwei mit gleichem Bild; zählt für die Bedeutung. Daten siehe Datenmodell → Bilder. Idee für später: „Hören → Bild“.
+nie zwei mit gleichem Bild; zählt für die Bedeutung. Daten siehe Datenmodell → Bilder. Dazu Richtung `audio-image` „Hören → Bild“
+(Wort hören, 4 Emoji im 2×2-Raster; zählt wie alle Hör-Aufgaben für die Lesung). Richtungs-Auswahl als 3×2-Raster (`Segmented columns`).
 Kanji-/Wörter-Speed ✅ (2026-12-05): `src/modes/speed-quiz/SpeedQuiz.tsx` (Routen `#/kanji/speed`, `#/words/speed`, Karten im Kanji- und
 Wörter-Tab): Level + 15/30/60/120 s, Countdown verdeckt das erste Item, 4 Bedeutungen, Combo-Multiplikator (`multiplier` aus Kana-Speed),
 Rekord je Art/Level/Zeit (`speed-quiz:<kind>:n<L>:<s>`), Antworten zählen für den Dex.

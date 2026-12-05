@@ -21,11 +21,18 @@ export interface SegOption<T> { value: T; label: ComponentChildren; }
 
 export function Segmented<T extends string | number>(props: {
   label?: string; options: SegOption<T>[]; value: T; onChange: (v: T) => void;
+  /** Lay the options out as a grid with this many columns (for many options on a phone). */
+  columns?: number;
 }) {
   return (
     <div class="field">
       {props.label && <div class="field-label">{props.label}</div>}
-      <div class="segmented" role="radiogroup" aria-label={props.label}>
+      <div
+        class={`segmented${props.columns ? ' grid' : ''}`}
+        role="radiogroup"
+        aria-label={props.label}
+        style={props.columns ? { gridTemplateColumns: `repeat(${props.columns}, 1fr)` } : undefined}
+      >
         {props.options.map((o) => (
           <button
             key={String(o.value)}

@@ -1,10 +1,15 @@
 import type { Scope } from '../../data/chapters';
 
-/** audio-kanji = Hör-Rätsel: hear the word, pick how it is written in kanji · image = Bild → Wort (emoji). */
-export type Direction = 'jp-de' | 'de-jp' | 'audio' | 'audio-kanji' | 'image';
-export const DIRECTIONS: Direction[] = ['jp-de', 'de-jp', 'audio', 'audio-kanji', 'image'];
-export const isAudio = (d: Direction) => d === 'audio' || d === 'audio-kanji';
-/** Hearing → written word trains the reading, word ↔ meaning the meaning. */
+/**
+ * audio-kanji = Hör-Rätsel: hear the word, pick how it is written in kanji · image = Bild → Wort (emoji) ·
+ * audio-image = Hören → Bild: hear the word, pick its emoji.
+ */
+export type Direction = 'jp-de' | 'de-jp' | 'audio' | 'audio-kanji' | 'image' | 'audio-image';
+export const DIRECTIONS: Direction[] = ['jp-de', 'de-jp', 'audio', 'audio-kanji', 'image', 'audio-image'];
+export const isAudio = (d: Direction) => d === 'audio' || d === 'audio-kanji' || d === 'audio-image';
+/** Directions of the picture quiz (only words with an emoji). */
+export const isPicture = (d: Direction) => d === 'image' || d === 'audio-image';
+/** Hearing (→ word, kanji or picture) trains the reading = how the word sounds; word ↔ meaning / picture the meaning. */
 export const directionSkill = (d: Direction): Skill => (isAudio(d) ? 'reading' : 'meaning');
 import type { Word } from '../../types';
 import type { Skill } from '../../services/progress';
@@ -14,7 +19,7 @@ export const writtenWithKanji = (w: Word) => !!w.kanji && !w.usuallyKana;
 /** Words a direction can ask (and take wrong answers from): Hör-Rätsel = written with kanji, Bild = has a picture. */
 export function poolFilter(d: Direction): (w: Word) => boolean {
   if (d === 'audio-kanji') return writtenWithKanji;
-  if (d === 'image') return hasImage;
+  if (isPicture(d)) return hasImage;
   return () => true;
 }
 
@@ -51,4 +56,5 @@ export const DIRECTION_LABEL: Record<Direction, string> = {
   audio: 'Hören → Wort',
   'audio-kanji': 'Hör-Rätsel (Hören → Kanji)',
   image: 'Bild → Wort',
+  'audio-image': 'Hören → Bild',
 };

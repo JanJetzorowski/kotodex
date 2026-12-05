@@ -8,7 +8,7 @@ import { SkillHint } from '../../components/SkillStages';
 import type { SkillMaps } from '../../lib/useSkillProgress';
 import { setSetting, useSettings } from '../../services/settings';
 import type { Word } from '../../types';
-import { directionSkill, isAudio, MAX_LEARNING, poolFilter, type Direction, type QuizConfig } from './config';
+import { directionSkill, isAudio, isPicture, MAX_LEARNING, poolFilter, type Direction, type QuizConfig } from './config';
 
 interface Props { words: Word[]; levels: number[]; progress: SkillMaps; initial: QuizConfig; onStart: (c: QuizConfig) => void; onBack: () => void; }
 
@@ -29,11 +29,12 @@ export function Setup({ words, levels, progress: maps, initial, onStart, onBack 
     if (effectiveStage(p, now) >= 2) learned++; else learning++;
   }
   const riddle = direction === 'audio-kanji';
-  const picture = direction === 'image';
+  const picture = isPicture(direction);
   const title = riddle ? 'Hör-Rätsel' : picture ? 'Bilder-Quiz' : 'Vokabel-Quiz';
   const subtitle = riddle
     ? 'Wort hören, die richtige Kanji-Schreibweise wählen – 4 Antworten.'
-    : picture ? 'Bild sehen, das passende japanische Wort wählen – 4 Antworten.' : 'Wort und Bedeutung zuordnen – 4 Antworten.';
+    : direction === 'image' ? 'Bild sehen, das passende japanische Wort wählen – 4 Antworten.'
+      : direction === 'audio-image' ? 'Wort hören, das passende Bild antippen – 4 Bilder.' : 'Wort und Bedeutung zuordnen – 4 Antworten.';
 
   return (
     <div class="ks-setup">
@@ -55,10 +56,12 @@ export function Setup({ words, levels, progress: maps, initial, onStart, onBack 
             { value: 'de-jp', label: <><span class="seg-kana">De</span>→ 語</> },
             ...(canSpeak ? [
               { value: 'audio' as const, label: <><span class="seg-kana">🔊</span>→ 語</> },
-              { value: 'audio-kanji' as const, label: <><span class="seg-kana">🔊</span>→ <span class="jp">字</span></> },
+              { value: 'audio-kanji' as const, label: <><span class="seg-kana">🔊</span><span>→ <span class="jp">字</span></span></> },
             ] : []),
             { value: 'image', label: <><span class="seg-kana">🖼️</span>→ 語</> },
+            ...(canSpeak ? [{ value: 'audio-image' as const, label: <><span class="seg-kana">🔊</span>→ 🖼️</> }] : []),
           ]}
+          columns={3}
           value={direction}
           onChange={(d) => setC({ ...c, direction: d })}
         />
@@ -99,6 +102,7 @@ export function Setup({ words, levels, progress: maps, initial, onStart, onBack 
           <li>Falsche Antworten kommen bevorzugt aus deinen echten Verwechslungen.</li>
           <li>Unter der deutschen Bedeutung steht klein das Englische (die deutschen Bedeutungen aus JMdict sind nicht immer nach Häufigkeit sortiert).</li>
           <li>Hör-Rätsel (🔊 → 字): Du hörst ein Wort und wählst, wie es mit Kanji geschrieben wird. Die falschen Antworten teilen sich oft ein Kanji mit der richtigen; gleich klingende Wörter kommen nie zusammen dran.</li>
+          <li>Hören → Bild (🔊 → 🖼️): Du hörst ein Wort und tippst das passende Bild an – gut, um Wörter am Klang zu erkennen. Zählt wie alle Hör-Aufgaben für die Lesung.</li>
           <li>Bilder-Quiz (🖼️ → 語): nur Wörter, die sich eindeutig zeichnen lassen (Tiere, Essen, Dinge, Wetter …). Die Bilder sind Emoji, von Claude passend zugeordnet; falsche Antworten haben immer ein anderes Bild.</li>
           <li>Der Knopf „あ Lesung“ oben rechts blendet die Furigana auch mitten in der Runde ein oder aus. Bei „Hören → Wort“ gibt es keine Furigana – dort ist die Lesung die Antwort.</li>
           <li>Nach einer falschen Antwort kannst du das Wort mit 🔊 anhören.</li>
