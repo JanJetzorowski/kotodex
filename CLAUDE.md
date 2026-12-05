@@ -219,7 +219,7 @@ aus dem Englischen: N5–N1 fertig (Workflow für Nachträge: `data-manual/trans
 
 **Roadmap – Reihenfolge (mit Jan, 2026-12-04; Details in „Nächste Schritte“ unten)**
 Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 2 „Meine Eselsbrücke“ ✅ · 3 Gist-Sync ✅ · 4 Hör-Rätsel ✅
-(Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) ✅ · 6 Lesesätze aus bekannten Wörtern · 7 Zahlen/Uhrzeit/
+(Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) ✅ · 6 Lesesätze aus bekannten Wörtern ✅ · 7 Zahlen/Uhrzeit/
 Datum · 8 Speed-Modus Kanji/Wörter · 9 Bild → Wort · 10 mehr Konjugationsformen (ている, Potential, Willensform) · 11 Statistik-Seite
 · 12 Nachzeichnen (optional). Nebenbei (Daten): 7 Kanji ohne Level und fehlende Waller-Wörter gegen tanos prüfen, Satz-Übersetzungen
 N3–N1, Partikel-Meldungen aus Jans Backup prüfen.
@@ -245,6 +245,14 @@ Lang oder kurz? ✅ (2026-12-05): `src/modes/kana-listen/` (Route `#/kana/listen
 Wort und regelbasierter Falle wählen (`traps`: Vokal kürzen/verlängern, っ entfernen/einfügen; die Falle ist oft kein echtes Wort und
 wird nie mit Bedeutung gezeigt). Fortschritt je Kontrast `hear:long|short|tsu|no-tsu` (type `grammar`); nach Fehler beide Varianten
 anhörbar. Braucht eine japanische Stimme.
+Lesesätze ✅ (2026-12-05): `src/modes/reading/` (Route `#/words/read`, Karte im Wörter-Tab). Sätze bis Level X, Filter „nur bekannte
+Wörter“ (alle verknüpften Wörter ≥ „gelernt“) / „max. 1 neues“ / „alle“; Furigana „wo nötig“ = nur über Kanji < „sicher“; Wort antippen →
+Wörterbuch-Eintrag; Übersetzung aufdecken, „Verstanden“/„Nicht ganz“ (`read:<id>`, gewichtet). Dafür liefert die Satz-Pipeline je Satz
+`w` = [Offset, Länge, Wort-ID] aus der B-Zeile. Dabei behoben (wichtig für alle Satz-Modi): Kana-Kopfwörter der B-Zeile wurden mit
+Homographen verknüpft (は→羽/はあ, で→出, の→野), reine Grammatik-Einträge zählten mit Wallers Level (と steht in N1) – jetzt gewinnt der
+Grammatik-Eintrag mit genau dieser Hauptlesung, und Grammatik-Einträge bestimmen nie das Level und sind keine „unbekannten Wörter“.
+Folge: N5 531 / N4 1239 Sätze (vorher 307 / 740); alle N5/N4-Sätze haben Deutsch (1457 von Claude übersetzt). Weitere kaputte
+Quellsätze (von den Übersetzungs-Agenten gemeldet) stehen mit Grund in `data-manual/sentences-exclude.json`.
 Jans Kernpunkt: Es gibt nur Abfragen, aber keinen Modus zum *Lernen* vorher → Lernkarten haben Vorrang.
 1. ✅ (2026-12-04) Kleine Sachen: Kana-Speed-Vertipper zählen nicht für den Dex (Punkt 6) + Backup-Import „Zusammenführen“ (Punkt 7, erster Teil).
 2. ✅ (2026-12-04, `src/modes/cards/`, Routen `#/kanji/cards` + `#/words/cards`) **Lernkarten** (wie Anki) für Kanji und Wörter: Auswahl N5–N1 (Mehrfachauswahl), Jōyō, Kapitel; Sortierung Häufigkeit/

@@ -17,6 +17,8 @@ export interface Sentence {
   p: [number, string, string][];
   /** Tile types: a = with case/topic particle, x = adverb/time, m = modifies the next tile, v = clause, e = end, o = other. */
   t: string;
+  /** Words from our lists: [offset, length, word id] (tap to look up, "known words"). */
+  w?: [number, number, string][];
 }
 
 export interface SentencesMeta {

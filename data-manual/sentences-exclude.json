@@ -1,7 +1,16 @@
 {
   "_info": "Tatoeba sentences left out of public/data/sentences-*.json, with the reason (broken or mistyped Japanese source). Read by scripts/build-sentences.ts.",
   "exclude": {
+    "103064": "Garbled idiom in the Japanese source (先見の明るい instead of 先見の明のある).",
     "106129": "Typo in the Japanese source (私にをタイプ instead of 私にタイプを) – tiles would teach a wrong particle order.",
+    "115221": "Irregular form 食べてなく – not a model sentence for learners.",
+    "137483": "Wrong verb in the Japanese source (見える \"is visible\" where 見られる \"may watch\" is meant).",
+    "159526": "The English translation says the opposite of the Japanese (Dante below Milton).",
+    "159536": "Colloquial ら-less form 食べれない – not a model sentence for learners.",
+    "180221": "Wrong word in the Japanese source (家の中 where \"between the houses\" is meant).",
+    "188943": "Wrong word in the Japanese source (飛行機 \"airplane\" where 飛行場 \"airport\" is meant).",
+    "196106": "Japanese reads oddly, meaning unclear.",
+    "198514": "Wrong kanji in the Japanese source (ホストを勤める – the host role is 務める).",
     "230461": "Japanese is incomplete (あの方たちに大変うれしいです – the verb 会えて is missing)."
   }
 }

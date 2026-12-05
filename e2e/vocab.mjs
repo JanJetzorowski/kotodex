@@ -253,6 +253,36 @@ try {
   await sleep(400);
   check('listen summary: 1 / 2 + missed word', (await text('.big-score'))?.includes('1 / 2') && (await text('.kw-list'))?.includes(cur.w.kana), await text('.big-score'));
 
+  // Lesesätze: read real sentences, tap words to look them up
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/words' });
+  await sleep(1000);
+  check('words tab: Lesesätze card', !!(await q(`document.querySelector('a.mode-card[href="#/words/read"]')`)));
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/words/read' });
+  await sleep(2500);
+  const knownInfo = await text('.ks-setup-info');
+  await q(`[...document.querySelectorAll('.segmented[aria-label="Wörter"] button')].find((b) => b.textContent.trim() === 'alle').click()`);
+  await sleep(300);
+  const allInfo = await text('.ks-setup-info');
+  check('reading setup: more sentences with "alle"', /^\d+ Sätze zum Lesen/.test(allInfo ?? '') && allInfo !== knownInfo, `${knownInfo} | ${allInfo}`);
+  await click('Start');
+  await sleep(600);
+  const nWords = await q(`document.querySelectorAll('.rd-word').length`);
+  check('reading: sentence with tappable words, furigana where kanji are not sure yet', nWords > 0 && ((await q(`document.querySelectorAll('.rd-sentence rt').length`)) > 0 || !/[一-鿿]/.test(await text('.rd-sentence'))), await text('.rd-sentence'));
+  await c.shot(`${shotsDir}/${scheme}-vocab-13-reading.png`);
+  await q(`document.querySelector('.rd-word').click()`);
+  await sleep(400);
+  check('reading: tap word → dictionary entry', !!(await q(`document.querySelector('.sheet .word-head')`)), (await text('.sheet .word-head'))?.slice(0, 60));
+  await q(`document.querySelector('.sheet-backdrop').click()`);
+  await sleep(200);
+  await click('Übersetzung zeigen');
+  await sleep(150);
+  check('reading: translation revealed', !!(await text('.rd-translation')), await text('.rd-translation'));
+  await click('Verstanden');
+  await sleep(200);
+  check('reading: counted as read + understood', (await text('.ks-accuracy strong')) === '1' && (await text('.ks-score strong')) === '1');
+  await q(`document.querySelector('.ks-top .icon-btn').click()`);
+  await sleep(300);
+
   // Wörterdex
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/dex/words' });
   await sleep(1500);

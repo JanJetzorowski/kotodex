@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generatedAt": "2026-12-04T23:43:02.699Z",
+ "generatedAt": "2026-12-05T01:19:03.046Z",
  "levels": [
   5,
   4,
@@ -15,28 +15,28 @@
  },
  "counts": {
   "n5": {
-   "sentences": 307,
-   "german": 66,
-   "translated": 241
+   "sentences": 531,
+   "german": 115,
+   "translated": 416
   },
   "n4": {
-   "sentences": 738,
-   "german": 138,
-   "translated": 600
+   "sentences": 1239,
+   "german": 217,
+   "translated": 1022
   },
   "n3": {
    "sentences": 1500,
-   "german": 623,
+   "german": 535,
    "translated": 0
   },
   "n2": {
    "sentences": 1500,
-   "german": 405,
+   "german": 416,
    "translated": 0
   },
   "n1": {
    "sentences": 1500,
-   "german": 804,
+   "german": 753,
    "translated": 0
   }
  }

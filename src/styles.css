@@ -1169,3 +1169,12 @@ rt { font-size: 0.5em; font-weight: 400; color: var(--muted); letter-spacing: 0;
 .hl-option { justify-content: center; position: relative; min-height: 96px; font-size: 30px; }
 .hl-option .wq-key { position: absolute; top: 8px; left: 8px; }
 .hl-compare .btn { flex: 1; min-height: 48px; font-size: 18px; }
+
+/* Lesesätze */
+.rd-prompt { gap: 10px; }
+.rd-sentence { margin: 0; font-size: 26px; line-height: 2; text-align: center; }
+.rd-sentence rt { font-size: 0.5em; }
+.rd-word { padding: 0 1px; border: 0; border-bottom: 2px dotted var(--accent); background: none; color: inherit; font: inherit; line-height: inherit; cursor: pointer; }
+.rd-word:active { background: var(--surface-2); }
+.rd-translation { font-size: 17px; }
+.rd-rate .btn { flex: 1; min-height: 52px; font-size: 17px; }

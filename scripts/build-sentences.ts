@@ -37,10 +37,12 @@ const MAX_LEN = 24;
 const MAX_PER_LEVEL = 1500;
 /** JMdict parts of speech of grammar words (they do not decide the level). */
 const FUNCTION_POS = new Set(['prt', 'aux', 'aux-v', 'aux-adj', 'cop', 'conj', 'suf', 'pref', 'int']);
+/** Kanji spellings that do not count as the normal way of writing the word. */
+const KANA_SPELLING_TAGS = new Set(['sK', 'rK', 'oK', 'iK']);
 /** Particles offered as gaps (the app decides which ones it really asks). */
 const GAP_PARTICLES = new Set(['は', 'が', 'を', 'に', 'で', 'へ', 'と', 'も', 'の', 'から', 'まで', 'より']);
 
-interface JmEntry { id: string; kanji: { text: string; common: boolean }[]; kana: { text: string; common: boolean }[]; sense: { partOfSpeech: string[] }[] }
+interface JmEntry { id: string; kanji: { text: string; common: boolean; tags: string[] }[]; kana: { text: string; common: boolean }[]; sense: { partOfSpeech: string[]; misc: string[] }[] }
 
 export interface Sentence {
   /** Tatoeba sentence id. */
@@ -62,6 +64,8 @@ export interface Sentence {
    * The app accepts other orders only for sentences without "v", moving a/x parts (m stays glued to the next tile).
    */
   t: string;
+  /** Words from our lists: [offset, length, word id] (from the Tanaka B-line, for tap-to-look-up and "known words"). */
+  w: [number, number, string][];
 }
 
 async function plain(name: string): Promise<string> {
@@ -179,11 +183,14 @@ async function main() {
 
   console.log('Word lists + JMdict …');
   const levelOfSeq = new Map<string, number>();
+  /** JMdict seq → our words (id + reading), to link B-line words to word ids. */
+  const ourWords = new Map<string, { id: string; kana: string }[]>();
   for (const lvl of [5, 4, 3, 2, 1]) {
     const f = join(OUT, `words-n${lvl}.json`);
     if (!existsSync(f)) continue;
-    for (const w of JSON.parse(readFileSync(f, 'utf8')).words as { id: string }[]) {
+    for (const w of JSON.parse(readFileSync(f, 'utf8')).words as { id: string; kana: string }[]) {
       const seq = w.id.replace(/^jm-/, '').replace(/-.*$/, '');
+      ourWords.set(seq, [...(ourWords.get(seq) ?? []), { id: w.id, kana: w.kana }]);
       levelOfSeq.set(seq, Math.max(levelOfSeq.get(seq) ?? 0, lvl));
     }
   }
@@ -208,8 +215,8 @@ async function main() {
    * null = too hard / unknown. Words outside the JLPT lists are estimated by their hardest kanji (JLPT kanji lists).
    */
   function tokenLevel(b: BToken): number | null {
-    let entries = b.seq ? [bySeq.get(b.seq)].filter((e): e is JmEntry => !!e) : (bySpelling.get(b.head) ?? []);
-    if (b.reading) entries = entries.filter((e) => e.kana.some((k) => k.text === b.reading));
+    const entries = resolveEntries(b);
+    if (entries.length && entries.every(isGrammarEntry)) return 0;
     const levels = entries.map((e) => levelOfSeq.get(e.id)).filter((l): l is number => !!l);
     if (levels.length) return Math.max(...levels);
     if (!entries.length) return null;
@@ -222,6 +229,62 @@ async function main() {
     if (!common && !pos.includes('exp')) return null;
     const kl = kanji.map((ch) => kanjiLevel.get(ch));
     return kl.every((l): l is number => !!l) ? Math.min(...kl) : null;
+  }
+
+  /**
+   * JMdict entries a B-line word means. A bare kana headword (は, に, よ) is the kana-only entry (the particle), not a
+   * homograph with kanji (羽, 荷, 夜); without such an entry, one usually written in kana (これ = 此れ).
+   */
+  function resolveEntries(b: BToken): JmEntry[] {
+    if (b.seq) return [bySeq.get(b.seq)].filter((e): e is JmEntry => !!e);
+    let entries = bySpelling.get(b.head) ?? [];
+    if (/[一-鿿々]/.test(b.head)) entries = entries.filter((e) => e.kanji.some((k) => k.text === b.head));
+    else {
+      // A grammar entry written in kana wins (は is the particle, not 羽; の = 乃[sK] is the particle, not 野).
+      // Otherwise every entry with this reading – content words in kana (ところ = 所).
+      const kanaish = entries.filter((e) => e.kanji.every((k) => k.tags.some((t) => KANA_SPELLING_TAGS.has(t))) || e.sense[0]?.misc?.includes('uk'));
+      const grammar = kanaish.filter((e) => e.sense.some((x) => x.partOfSpeech.some((p) => FUNCTION_POS.has(p))));
+      if (grammar.length) entries = grammar;
+      // Prefer entries whose main reading is exactly this (は = the particle, not はあ which lists は as a variant).
+      const primary = entries.filter((e) => e.kana[0]?.text === b.head);
+      if (primary.length) entries = primary;
+    }
+    if (b.reading) entries = entries.filter((e) => e.kana.some((k) => k.text === b.reading));
+    return entries;
+  }
+
+  /** Only grammar senses (particles, auxiliaries, conjunctions …): learned early, whatever level Waller gives them. */
+  const isGrammarEntry = (e: JmEntry) => e.sense.every((x) => x.partOfSpeech.every((p) => FUNCTION_POS.has(p) || p === 'exp'));
+
+  /** Our word id for a B-line word (the reading picks between two words of one entry), or null. */
+  function wordIdOf(b: BToken): string | null {
+    const entries = resolveEntries(b);
+    if (entries.length && entries.every(isGrammarEntry)) return null;
+    for (const e of entries) {
+      const list = ourWords.get(e.id);
+      if (!list) continue;
+      return (b.reading ? list.find((x) => x.kana === b.reading) : undefined)?.id ?? list[0].id;
+    }
+    return null;
+  }
+
+  /** Word spans in the sentence: each B-line word is searched (as it appears) from where the previous one ended. */
+  function wordSpans(jp: string, bline: string): [number, number, string][] {
+    const chars = [...jp];
+    const out: [number, number, string][] = [];
+    let cursor = 0;
+    for (const b of parseBLine(bline)) {
+      const needle = [...(b.surface ?? b.head)];
+      let at = -1;
+      for (let i = cursor; i + needle.length <= chars.length; i++) {
+        if (needle.every((ch, j) => chars[i + j] === ch)) { at = i; break; }
+      }
+      if (at < 0) continue;
+      cursor = at + needle.length;
+      const id = wordIdOf(b);
+      if (id) out.push([at, needle.length, id]);
+    }
+    return out;
   }
 
   console.log('Tatoeba …');
@@ -265,6 +328,7 @@ async function main() {
     if (/[「」『』"“”]/.test(jp)) { stats.quotes++; continue; }
     if (!de.has(id) && !en.has(id)) { stats.noTranslation++; continue; }
     const levels = parseBLine(bline).map(tokenLevel);
+    if (process.env.DEBUG_ID === id) console.log(id, parseBLine(bline).map((b, i) => `${b.head}:${levels[i]}`).join(" "));
     if (levels.some((l) => l === null) || !levels.some((l) => l)) {
       stats.unknownWords++;
       if (process.env.DEBUG_UNKNOWN) parseBLine(bline).forEach((b, i) => { if (levels[i] === null) unknown.set(b.head, (unknown.get(b.head) ?? 0) + 1); });
@@ -291,7 +355,7 @@ async function main() {
     byLevel.get(level)!.push({
       id: Number(id), jp,
       ...(de.has(id) ? { de: de.get(id) } : manualDe[id] ? { de: manualDe[id], dc: true, en: en.get(id) } : { en: en.get(id) }),
-      f, c, p, t,
+      f, c, p, t, w: wordSpans(jp, bline),
     });
     stats.kept++;
   }
