@@ -170,6 +170,41 @@ try {
   await sleep(1500);
   check('kanji link → Kanjidex with 語', (await q('decodeURIComponent(location.hash)')) === '#/dex/kanji?k=語' && (await text('.sheet .detail-char')) === '語', await q('decodeURIComponent(location.hash)'));
 
+  // Bausteine-Pfad: stages of 10, each kanji after its parts, words only from known kanji, cards per stage
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/kanji' });
+  await sleep(1000);
+  check('kanji tab: Bausteine-Pfad card', !!(await q(`document.querySelector('a.mode-card[href="#/kanji/path"]')`)));
+  await c.send('Page.navigate', { url: 'http://localhost:4173/#/kanji/path' });
+  await sleep(2000);
+  check('path: N5 = 8 stages of 10', (await text('.page-header h1')) === 'Bausteine-Pfad' && (await q(`document.querySelectorAll('[data-etappe]').length`)) === 8 && (await text('.path-summary'))?.startsWith('8 Etappen'), await text('.path-summary'));
+  const openStage = async (n) => {
+    if ((await q(`document.querySelector('[data-etappe="${n}"] .wd-chapter-head').getAttribute('aria-expanded')`)) !== 'true') await q(`document.querySelector('[data-etappe="${n}"] .wd-chapter-head').click()`);
+    await sleep(200);
+  };
+  await openStage(1);
+  await c.shot(`${shotsDir}/${scheme}-kanji-09a-path.png`);
+  check('path stage 1: 10 kanji rows, new Bausteine, words', (await q(`document.querySelectorAll('[data-etappe="1"] .path-row').length`)) === 10 && (await q(`document.querySelectorAll('[data-etappe="1"] .path-part').length`)) >= 1 && (await q(`document.querySelectorAll('[data-etappe="1"] .path-words li').length`)) >= 3);
+  const order = await q(`[...document.querySelectorAll('[data-etappe]')].map((s) => s.querySelector('.path-preview').textContent).join('')`);
+  check('path: 木 before 休, 日 before 間 (parts first)', order.indexOf('木') < order.indexOf('休') && order.indexOf('日') < order.indexOf('間') && order.length === 79, order);
+  const kyuStage = await q(`[...document.querySelectorAll('[data-etappe]')].find((s) => s.querySelector('.path-preview').textContent.includes('休')).dataset.etappe`);
+  await openStage(kyuStage);
+  const kyuRow = await text(`[data-etappe="${kyuStage}"] .path-row[data-kanji="休"]`);
+  check('path: 休 = 亻 Mensch + 木 Baum', kyuRow?.includes('亻 Mensch') && kyuRow.includes('木'), kyuRow);
+  for (let n = 1; n <= Number(kyuStage); n++) await openStage(n);
+  check('path: 亻 introduced once, in that stage or before', (await q(`document.querySelectorAll('.path-part[data-part="亻"]').length`)) === 1);
+  await q(`document.querySelector('.path-row[data-kanji="休"]').scrollIntoView({ block: 'center' })`);
+  await sleep(200);
+  await c.shot(`${shotsDir}/${scheme}-kanji-09b-path-stage.png`);
+  await q(`window.scrollTo(0, 0)`);
+  await q(`document.querySelector('[data-etappe="${kyuStage}"] .path-row[data-kanji="休"]').click()`);
+  await sleep(400);
+  check('path: tap → kanji detail with Eselsbrücke', (await text('.sheet .detail-char')) === '休' && !!(await q(`document.querySelector('.sheet textarea')`)), await text('.sheet .detail-char'));
+  await q(`document.querySelector('.sheet-backdrop').click()`);
+  await sleep(200);
+  await q(`[...document.querySelectorAll('[data-etappe="1"] .path-actions button')].find((b) => b.textContent.includes('Kanji')).click()`);
+  await sleep(1500);
+  check('path → flashcards with exactly that stage', (await q('location.hash')) === '#/kanji/cards' && (await text('.ks-setup-info'))?.startsWith('10 Karten') && (await text('.ks-setup'))?.includes('Aus dem Bausteine-Pfad: Etappe 1'), await text('.ks-setup-info'));
+
   // Bausteine: components with real radical forms, kanji per component, flashcards
   await c.send('Page.navigate', { url: 'http://localhost:4173/#/kanji' });
   await sleep(1200);

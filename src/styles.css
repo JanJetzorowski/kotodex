@@ -702,6 +702,27 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Wörter: Kapitel, Quiz, Lesung, Wörterdex ---------- */
 .dex-switch { margin-bottom: 12px; }
+.path-summary { margin: 0; }
+.path-preview { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 15px; letter-spacing: 0.04em; }
+.path-body { margin-top: 6px; }
+.path-body .sub-title:first-child { margin-top: 0; }
+.path-parts { display: flex; flex-wrap: wrap; gap: 6px; }
+.path-part { display: inline-flex; align-items: baseline; gap: 6px; min-height: 40px; padding: 6px 10px; border-radius: 10px; background: var(--surface-2); color: var(--text); text-decoration: none; }
+.path-part .jp { font-size: 20px; }
+.path-part small { color: var(--muted); font-size: 12px; }
+.path-kanji { padding-left: 0; list-style: none; }
+.path-kanji li { margin: 0; border-top: 1px solid var(--border); }
+.path-kanji li:first-child { border-top: none; }
+.path-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 8px 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: inherit; }
+.path-char { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 12px; font-size: 32px; background: var(--fill, var(--surface-2)); color: var(--ink, var(--text)); border: 1px dashed var(--border); }
+.path-char[class*="stage-"]:not(.stage-0) { border-color: transparent; }
+.path-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.path-formula .jp { font-size: 15px; color: var(--text); }
+.path-pulled { color: var(--gold); }
+.path-words { padding-left: 0; list-style: none; }
+.path-words li { display: flex; align-items: baseline; gap: 10px; margin: 4px 0; }
+.path-word { font-size: 18px; flex: none; }
+.path-actions { margin-top: 14px; flex-wrap: wrap; }
 .stats .section-title { margin-top: 18px; }
 .st-overview { margin-top: 0; }
 .st-note { margin: 10px 0 0; }

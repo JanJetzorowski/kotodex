@@ -10,6 +10,7 @@ const MODES = [
   { title: 'Kanji-Übersicht', text: 'Alle Kanji als Raster – nach Kapitel, Häufigkeit oder Strichzahl, auch alle Jōyō-Kanji. Details mit Lesungen, Beispielwörtern und Aussprache.', icon: '覧', href: '#/dex/kanji' },
   { title: 'Bausteine', text: 'Kanji aus Teilen verstehen: erst der Baustein (亻, 氵, 口 …), dann alle Kanji damit.', icon: '部', href: '#/kanji/parts' },
   { title: 'Hör-Rätsel', text: 'Wort hören und die richtige Kanji-Schreibweise wählen – die Fallen teilen sich oft ein Kanji.', icon: '聴', href: '#/words/quiz?d=audio-kanji' },
+  { title: 'Bausteine-Pfad', text: 'Kanji in Etappen à 10, jedes aus Teilen, die du schon kennst (休 = 亻 + 木) – mit Wörtern und eigener Eselsbrücke.', icon: '段', href: '#/kanji/path' },
   { title: 'Kanji-Quiz', text: 'Kanji ↔ Bedeutung und Kanji → Lesung, 4 Antworten. Ähnlich aussehende Kanji als Falle.', icon: '字', href: '#/kanji/quiz' },
   { title: 'Kanji-Speed', text: 'Gegen die Uhr: Kanji sehen, Bedeutung antippen – Combo und Rekord wie bei Kana-Speed.', icon: '速', href: '#/kanji/speed' },
   { title: 'Lesung tippen', text: 'Wörter mit Kanji sehen und die Lesung tippen (im Wörter-Tab).', icon: '読', href: '#/words/reading' },

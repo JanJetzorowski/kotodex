@@ -114,7 +114,7 @@ try {
   await waitFor(`document.querySelector('.ks-setup')`);
   const from = await q(`[...document.querySelectorAll('.ks-setup p.small')].find((p) => p.textContent.includes('Aus der Kanji-Übersicht'))?.innerText ?? ''`);
   const activeNow = await q(`[...document.querySelectorAll('.segmented button.active')].map((b) => b.textContent.trim()).join()`);
-  check('group → flashcards with exactly that group', (await text('.ks-setup-info'))?.startsWith('20 Karten') && activeNow.includes('Übersicht') && from.includes('Jōyō · Häufigste 1–20'), `${await text('.ks-setup-info')} | ${from}`);
+  check('group → flashcards with exactly that group', (await text('.ks-setup-info'))?.startsWith('20 Karten') && activeNow.includes('Auswahl') && from.includes('Jōyō · Häufigste 1–20'), `${await text('.ks-setup-info')} | ${from}`);
   await c.shot(S('05-cards-from-group'));
 
   // Frequency blocks in the flashcard setup

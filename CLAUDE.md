@@ -233,7 +233,9 @@ Jans Reihenfolge ab 2026-12-05 („folg der Reihenfolge“): 1 Bausteine ✅ · 
 (Wort hören → Kanji-Schreibweise) · 5 Hör-Unterscheidung (lange Vokale, っ) ✅ · 6 Lesesätze aus bekannten Wörtern ✅ · 7 ✅ Zahlen/Uhrzeit/
 Datum · 8 Speed-Modus Kanji/Wörter ✅ · getrennter Fortschritt Bedeutung ↔ Lesung ✅
 · 9 Bild → Wort ✅ · 10 mehr Konjugationsformen (ている, Potential, Willensform) ✅ · 11 Statistik-Seite ✅
-· 12 Nachzeichnen (optional; Jan 2026-12-05: „erstmal nicht“ – KanjiVG r20260714, xml.gz 3,6 MB, wäre die Quelle). Nebenbei (Daten): ✅ 7 Kanji ohne Level und fehlende Waller-Wörter geprüft (bleiben so), offen: Satz-Übersetzungen
+· 12 Nachzeichnen (optional; Jan 2026-12-05: „erstmal nicht“ – KanjiVG r20260714, xml.gz 3,6 MB, wäre die Quelle).
+Danach (Jan, 2026-12-05): Hören → Bild ✅ · Kanji über Bausteine (Bausteine-Pfad) ✅ · **jetzt Testphase: Jan testet die App, keine neuen
+Features, bis er sich meldet** (dann Feedback abarbeiten). Nebenbei (Daten): ✅ 7 Kanji ohne Level und fehlende Waller-Wörter geprüft (bleiben so), offen: Satz-Übersetzungen
 N3–N1, Partikel-Meldungen aus Jans Backup prüfen.
 Bedeutung ↔ Lesung ✅ (2026-12-05, Jans Entscheidungen: Dex mit Umschalter, Lernkarten-Fähigkeit vorher wählen, Alt-Fortschritt nur
 Bedeutung): Zuordnung Bedeutung ← Kanji-Quiz k-m/m-k, Kanji-/Wörter-Speed, Vokabel-Quiz JP↔DE; Lesung ← Kanji-Quiz k-r, Lesung tippen,
@@ -242,6 +244,13 @@ nur mit Kanji-Schreibung). Dosierung („in Arbeit“), Gewichtung und Kapitel-Z
 (`SkillHint`). Kanjidex/Wörterdex: Anzeige Bedeutung · Lesung · Fehler (Heatmap über beide, `pages/dexView.ts`), Details zeigen beide
 Stufen (`SkillStages`), Kanji-/Wörter-Tab je ein Balken pro Fähigkeit (`LevelOverview`). Lesesätze: „bekannt“ = Bedeutung ≥ gelernt,
 Furigana „wo nötig“ = Lesung des Worts < sicher (außerhalb verknüpfter Wörter: Lesung der Kanji).
+Bausteine-Pfad ✅ (2026-12-05): `#/kanji/path` (`src/pages/path/`, Karte im Kanji-Tab). Alle Kanji von N5 bis zum gewählten Level in
+Etappen à 10; `pathOrder`: ein Kanji kommt erst, wenn alle seine Teile, die selbst Kanji des Pfads sind, schon dran waren; sonst
+leichtestes Level zuerst (ein Teil, den ein leichteres Kanji braucht, wird auf dessen Level vorgezogen – 言 für 語, markiert
+„vorgezogen“), dann Häufigkeit. Je Etappe: neue Bausteine (Teile, die keine Kanji des Pfads sind, ohne Einzelstriche ノ ｜ 丶, Link zur
+Bausteine-Seite), Kanji-Zeilen mit Formel „休 = 亻 Mensch + 木 Baum“ (Stufe = Bedeutung), Wörter nur aus schon bekannten Kanji (je
+Schreibung einmal), Knöpfe „als Lernkarten“ (Kanji/Wörter, `custom.from`). Antippen öffnet das Kanji-Detail mit Eselsbrücke und Vor/Zurück
+im Pfad. Heisig nur als Methode erwähnt, keine Inhalte übernommen.
 Statistik ✅ (2026-12-05): vierter Bereich im Dex-Tab (`#/dex/stats`, `src/pages/stats/`), nur aus dem gespeicherten Fortschritt (keine
 neue Speicherung, keine Serien/Tagesziele): Antworten + Trefferquote, verschiedene Einträge heute / in 7 Tagen, je Bereich (Kana, Wörter
 und Kanji je Bedeutung/Lesung, Grammatik & Sätze) Stufen-Balken über die gesehenen Einträge, „gelernt“, golden, verblasst
@@ -383,7 +392,7 @@ Nach einem Schritt direkt mit dem nächsten weitermachen; eine frische Claude-In
 3. Ideen: Beispielsätze/Lesesätze aus Tatoeba (CC BY 2.0 FR), Konjugations-Trainer (regelbasiert aus
    JMdict-Wortarten, gut testbar), Hör-Modus, Statistik-Seite ohne Streak-Druck, Zahlen/Uhrzeit.
 4. Grammatik-Erklärungen nur als `manual` mit Tae-Kim-Verweis; Beispielsätze lieber aus Tatoeba als selbst erfunden.
-5. Kanji „aufsteigend“ über Bausteine lernen (Jans Idee, 2026-12-03, nur notiert): erst Radikal/Baustein, dann
+5. ✅ (2026-12-05, Bausteine-Pfad) Kanji „aufsteigend“ über Bausteine lernen (Jans Idee, 2026-12-03): erst Radikal/Baustein, dann
    Kanji, die ihn enthalten, dann Wörter damit – Prinzip wie Heisigs „Remembering the Kanji“ (Methode ja,
    aber keine Heisig-Schlüsselwörter/Geschichten/Reihenfolge übernehmen – urheberrechtlich geschützt; ebenso
    keine Genki-Inhalte). Daten sind da: `parts` aus KRADFILE (2145 von 2211 Kanji). Achtung: KRADFILE nutzt

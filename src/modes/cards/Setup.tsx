@@ -81,7 +81,7 @@ export function Setup({ kind, items, levels, progress: maps, initial, onStart, o
         <Segmented<CardSource>
           label="Auswahl"
           options={[
-            ...(c.custom ? [{ value: 'custom' as const, label: 'Übersicht' }] : []),
+            ...(c.custom ? [{ value: 'custom' as const, label: 'Auswahl' }] : []),
             { value: 'chapter', label: 'Kapitel' },
             { value: 'levels', label: 'Level' },
             ...(kind === 'kanji' ? [{ value: 'joyo' as const, label: 'Jōyō' }, { value: 'all' as const, label: 'Alle' }] : []),
@@ -96,7 +96,7 @@ export function Setup({ kind, items, levels, progress: maps, initial, onStart, o
           <LevelChips items={items} levels={levels} progress={progress} value={c.levels} onChange={(l) => set({ levels: l })} />
         )}
         {c.source === 'custom' && c.custom && (
-          <p class="small">Aus der Kanji-Übersicht: <strong>{c.custom.label}</strong> ({c.custom.ids.length} Kanji).</p>
+          <p class="small">Aus {c.custom.from ?? 'der Kanji-Übersicht'}: <strong>{c.custom.label}</strong> ({c.custom.ids.length} {kind === 'kanji' ? 'Kanji' : 'Wörter'}).</p>
         )}
         {c.source === 'all' && <p class="small">Alle Kanji in kotodex: N5–N1 und die Jōyō-Kanji ohne JLPT-Level.</p>}
         {c.source === 'joyo' && (

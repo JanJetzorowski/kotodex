@@ -28,7 +28,7 @@ export interface CardsConfig {
   /** joyo/all: frequency block (1 = the 20 most frequent, 2 = the next 20 …) or the whole selection. */
   block: number | 'all';
   /** source custom: the items of one group of the Kanji-Übersicht, in its order. */
-  custom?: { label: string; ids: string[] };
+  custom?: { label: string; ids: string[]; /** Where it came from, "dem Bausteine-Pfad" (default: der Kanji-Übersicht). */ from?: string };
   /** Review: which skill "Gewusst"/"Nochmal" rates (and whose urgency orders the round). */
   skill: Skill;
 }
